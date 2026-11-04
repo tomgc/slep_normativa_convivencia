@@ -9,7 +9,7 @@ maneja_sensibles: false
 tipo_pendiente: bug
 sesion_abierta: false
 maquina: MacBook-Pro-de-Tomas.local
-commit_cierre: 413add0
+commit_cierre: 1c6e559
 traspaso_vigente: traspaso_cierre_v04.md
 cierre_incompleto: no
 insumos_verificados: 2026-09-10
