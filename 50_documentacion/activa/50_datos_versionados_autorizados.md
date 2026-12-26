@@ -20,7 +20,19 @@
 ```
 40_salidas/datos/*.json        # catalogo, manifiesto y relaciones
 40_salidas/datos/**/*.json     # una norma por archivo, en normas/
+20_insumos/curaduria/metadatos_curados.json    # ficha de cada norma, escrita a mano (2026-12-25)
+20_insumos/ocr/manifiesto_ocr.json             # qué páginas se leyeron con OCR y con qué motor (2026-12-25)
+50_documentacion/andamios/cruce_referencia_instrumentos.csv    # qué instrumento cita cada norma; 25 filas (2026-12-25)
+package.json                                   # configuración (2026-12-25)
+package-lock.json                              # configuración (2026-12-25)
+.claude/settings.json                          # configuración: quita la firma de la herramienta (2026-12-25)
 ```
+
+> **Ampliada el 2026-12-25** (U-04 del kit) con seis archivos que ya estaban
+> versionados y publicados, y que ninguna lista cubría. Se abrió cada uno: hablan de
+> normas publicadas por el Estado y de herramientas, no de personas, y ninguno trae una
+> cadena con forma de RUT. Van por su ruta exacta. El resto de este documento es
+> del 2026-09-08 y explica las dos primeras líneas.
 
 ## Por qué dos líneas y no una
 
@@ -110,8 +122,8 @@ corpus los tocará.
    `CLAUDE.md` §10.4 los lista como versionados por diseño:
    `40_salidas/datos/catalogo.json` («catálogo maestro (versionado)») y
    `40_salidas/datos/normas/<slug>.json` («una norma por archivo (versionado)»).
-   `.gitignore` confirma el criterio en sus líneas 50 a 57: `40_salidas/datos/` se
-   versiona; `40_salidas/sitio_src/` y `40_salidas/sitio/` no.
+   En su bloque local, `.gitignore` deja fuera `40_salidas/sitio_src/` y
+   `40_salidas/sitio/`.
 3. **Son reproducibles.** Los regenera `00_run_all.R` desde los PDF versionados, y
    el workflow de CI los reconstruye en un runner limpio en cada push.
 4. **La excepción es de R1 y de nadie más.** Las reglas R2 (credenciales), R3
@@ -121,6 +133,6 @@ corpus los tocará.
 ## Lo que este archivo NO autoriza
 
 Cualquier otra ruta del repositorio, incluidas las demás de `40_salidas/`. En
-particular, un archivo de datos que apareciera en `20_insumos/` seguirá siendo
+particular, un archivo de datos nuevo que apareciera en `20_insumos/` seguirá siendo
 rechazado por R1, que es lo correcto: esa carpeta es la fuente legal de verdad y
 su contenido es intocable para el pipeline.

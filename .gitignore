@@ -134,3 +134,11 @@ _archivo/
 !50_documentacion/andamios/lab_motor_v9/**/*.md
 50_documentacion/andamios/lab_motor_v9/salida_v11/
 50_documentacion/andamios/lab_motor_v9/a3_presupuesto_tokens.R
+# N1, reabiertos por estar en 50_datos_versionados_autorizados.md (U-04, 2026-12-25): solo estos tres, por su nombre
+!20_insumos/curaduria/
+20_insumos/curaduria/*
+!20_insumos/curaduria/metadatos_curados.json
+!20_insumos/ocr/
+20_insumos/ocr/*
+!20_insumos/ocr/manifiesto_ocr.json
+!50_documentacion/andamios/cruce_referencia_instrumentos.csv
