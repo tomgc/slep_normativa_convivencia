@@ -7,8 +7,8 @@ sesion_actual: v04
 ultima_actividad: 2026-09-10
 maneja_sensibles: false
 tipo_pendiente: bug
-sesion_abierta: false
-maquina: MacBook-Pro-de-Tomas.local
+sesion_abierta: true
+maquina: estacion_macos
 commit_cierre: 392654c
 traspaso_vigente: traspaso_cierre_v04.md
 cierre_incompleto: no
