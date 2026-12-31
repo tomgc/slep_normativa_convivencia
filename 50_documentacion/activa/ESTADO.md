@@ -14,6 +14,7 @@ traspaso_vigente: traspaso_cierre_v04.md
 cierre_incompleto: no
 insumos_verificados: 2026-09-10
 ventana_insumos: ./20_insumos
+marco_estrategico: ENEP-1.2.1, PEL-1.2, A1-B2
 ---
 ## En que vamos
 Sitio publicado y estable (25 normas, 806 segmentos con ancla) con el índice lateral poblado y un buscador que expande la consulta y ya lleva un instrumento versionado. El buscador encuentra el ancla correcta en 8 de 10 consultas pero la pone primera en 0 de 10, y ese es el criterio del titular. Vía A sin avance desde la sesión 1; cuatro decisiones (D-A a D-D) y once dudas del log en manos del titular.
