@@ -2,18 +2,38 @@
   "slug": "dictamen_078_detectores_revision_mochilas",
   "tipo": "dictamen",
   "tipo_etiqueta": "Dictamen",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "078",
   "titulo": "Sobre el uso de medios tecnológicos para la detección de armas y artículos incendiados a partir de á Ley N° 21.809, Y la potestad de revisar mochilas, bolsos u otros efectos personales al interior de establecimientos educacionales. Sustituye Dictamen N° 65, de la Superintendencia de Educación.",
   "anio": 2026,
   "tema": ["convivencia escolar", "violencia y acoso escolar", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "estatuto del personal", "reconocimiento oficial", "seguridad escolar", "revisión de pertenencias"],
-  "fuente_anio": "verificación web del asistente, 2026-08-25 (Boletín Jurídico OLR); el PDF no trae fecha estructural legible: su carátula dice \"SANTIAGO, A 1 JUN MI\", con la fecha ilegible en la capa de texto.",
+  "fuente_anio": "lo verificó el Área de Monitoreo en la web, el 25 de agosto de 2026 (Boletín Jurídico OLR); en la carátula del PDF la fecha no se alcanza a leer",
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "vigente",
+    "estado": "anterior",
+    "rotulo": "Anterior a la Ley 21.827",
     "sustituye_a": ["dictamen_065_revision_mochilas"]
   },
+  "avisos": [
+    {
+      "clase": "vigencia",
+      "rotulo": "Anterior a la Ley 21.827",
+      "texto": "Afirma que no existe habilitación legal para revisar mochilas. Esa habilitación existe desde el 12 de agosto de 2026 (artículo 16 J de la Ley General de Educación) y la regula la Resolución Exenta 808, que sigue citando este dictamen para el examen de proporcionalidad.",
+      "corto": "No considera la habilitación para revisar mochilas, que existe desde agosto de 2026.",
+      "fuentes": [
+        {
+          "texto": "Ley 21.827, artículo 1, número 2",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1226950"
+        },
+        {
+          "texto": "Resolución Exenta 808, de 2026, nota 2",
+          "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0808-APRUEBA-CIRCULAR-QUE-IMPARTE-INST.-SOBRE-IMPLEMENTACION-DE-LA-FACULTAD-DE-REVISION-DE-MOCHILAS-Y-OTROS.pdf"
+        }
+      ]
+    }
+  ],
   "grupo_acto": null,
   "paginas": 9,
   "pdf": "dictamen_078_detectores_revision_mochilas.pdf",
@@ -21,7 +41,6 @@
   "origen_texto": "ocr_pendiente_revision",
   "fuente_origen_texto": "la capa de texto del PDF la produjo un reconocedor en el origen y arrastra sus errores (\"á Ley\" por \"la Ley\", \"artículos incendiados\" por \"incendiarios\", \"Resolución Exenta Ir 413\" por \"N° 413\"). Decisión del equipo, 2026-08-25: no se publica como cita textual hasta revisión humana.",
   "notas_ficha": ["Sustituye al Dictamen N° 65, de 2022, de la Superintendencia de Educación. La sustitución la declara el propio documento en su línea MATERIA.", "La capa de texto de este PDF fue producida por reconocimiento óptico en el origen y contiene errores de lectura (por ejemplo \"á Ley\" por \"la Ley\" y \"artículos incendiados\" por \"incendiarios\"). El texto se reproduce tal como viene en el documento oficial, sin corregir."],
-  "aviso_vigencia": null,
   "marca_revisar": ["texto_ocr"],
   "n_articulos": 0,
   "n_segmentos": 9,

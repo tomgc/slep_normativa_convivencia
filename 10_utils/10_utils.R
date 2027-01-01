@@ -90,34 +90,38 @@ escapar_html <- function(x) {
     gsub(pattern = ">", replacement = "&gt;",   fixed = TRUE)
 }
 
-# ---- Rotulo corto de una norma ----------------------------------------------
-# "Ley 20.536", "Decreto 24". Los numeros de ley chilenos se citan con separador
-# de miles y los de decreto no; el umbral de 1000 reproduce esa convencion sin una
-# tabla de excepciones.
+# ---- Nombre de una norma ----------------------------------------------------
+# "Ley 20.536", "Decreto Supremo 24", "Dictamen 78". Los números de ley chilenos se
+# citan con separador de miles y los de decreto no; el umbral de 1000 reproduce esa
+# convención sin una tabla de excepciones. El cero a la izquierda ("078") es del
+# nombre del archivo, no del número.
 #
-# Vive aqui, y no en cada script, por el mismo motivo que slugificar(): lo usan el
-# generador de paginas (34) y el de borradores interpretativos
+# Vive aquí, y no en cada script, por el mismo motivo que slugificar(): lo usan el
+# segmentador (32), el generador de páginas (34) y el de borradores interpretativos
 # (00_generar_borradores.R). Dos copias que se rotulan distinto son dos nombres
-# para la misma norma en el mismo sitio, y la copia que nadie recuerda alinear es
-# siempre la que se queda atras.
+# para la misma norma en el mismo sitio.
 formatear_numero <- function(numero) {
   n <- suppressWarnings(as.integer(numero))
-  if (is.na(n) || n < 1000L) return(numero)
-  # decimal.mark explicito: sin el, formatC avisa en cada llamada de que el
-  # separador de miles y el de decimales coinciden. La coma ademas es el separador
-  # decimal correcto en espanol.
+  if (is.na(n)) return(numero)
+  if (n < 1000L) return(as.character(n))
+  # decimal.mark explícito: sin él, formatC avisa en cada llamada de que el
+  # separador de miles y el de decimales coinciden. La coma además es el separador
+  # decimal correcto en español.
   formatC(n, big.mark = ".", decimal.mark = ",", format = "d")
 }
 
-# Dos archivos del MISMO acto administrativo comparten tipo y numero, asi que el
-# nombre corto los rotula igual y el sitio termina ofreciendo dos enlaces
+# Dos archivos del MISMO acto administrativo comparten tipo y número, así que el
+# nombre los rotula igual y el sitio termina ofreciendo dos enlaces
 # indistinguibles. El sufijo sale del ROL que 32_segmentar_articulos.R ya deriva de
-# la declaracion de curaduria (que slug esta nombrado como `resolucion`), nunca del
-# basename del archivo: la identidad viene de la fuente. Una norma sin grupo no
-# cambia de rotulo.
+# la declaración de curaduría (qué slug está nombrado como `resolucion`), nunca del
+# nombre del archivo. Una norma sin grupo no lleva sufijo.
 ROL_GRUPO <- c(resolucion = "resolución", cuerpo = "cuerpo")
+# El nombre del acto completo, sin decir cual de sus dos archivos es: asi lo nombra
+# quien escribe un aviso.
+nombre_del_acto <- function(nombre)
+  sub(paste0(", (", paste(ROL_GRUPO, collapse = "|"), ")$"), "", nombre)
 nombre_corto <- function(n) {
-  base <- paste(n$tipo_etiqueta, formatear_numero(n$numero))
-  if (is.null(n$grupo_acto)) return(base)
-  sprintf("%s (%s)", base, ROL_GRUPO[[n$grupo_acto$rol]])
+  base <- paste(TIPOS_EN_NOMBRE[[n[["tipo"]]]], formatear_numero(n[["numero"]]))
+  if (is.null(n[["grupo_acto"]])) return(base)
+  paste0(base, ", ", ROL_GRUPO[[n[["grupo_acto"]][["rol"]]]])
 }

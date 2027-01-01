@@ -2,6 +2,7 @@
   "slug": "ley_21809_convivencia_educativa",
   "tipo": "ley",
   "tipo_etiqueta": "Ley",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "21809",
   "titulo": "SOBRE CONVIVENCIA, BUEN TRATO Y BIENESTAR DE LAS COMUNIDADES EDUCATIVAS, CON EL OBJETIVO DE PREVENIR Y ERRADICAR EL ACOSO ESCOLAR, LA DISCRIMINACIÓN Y TODO TIPO DE VIOLENCIA EN LOS ESTABLECIMIENTOS EDUCACIONALES",
@@ -11,9 +12,11 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "vigente",
+    "estado": "sin_confirmar",
+    "rotulo": "Vigencia sin confirmar",
     "sustituye_a": []
   },
+  "avisos": [],
   "grupo_acto": null,
   "paginas": 30,
   "pdf": "ley_21809_convivencia_educativa.pdf",
@@ -21,7 +24,6 @@
   "origen_texto": "capa_texto_pdf",
   "fuente_origen_texto": null,
   "notas_ficha": [],
-  "aviso_vigencia": null,
   "marca_revisar": [],
   "n_articulos": 46,
   "n_segmentos": 47,

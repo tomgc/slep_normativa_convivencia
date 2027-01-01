@@ -2,6 +2,7 @@
   "slug": "circular_812_identidad_genero",
   "tipo": "circular",
   "tipo_etiqueta": "Circular",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "812",
   "titulo": null,
@@ -11,9 +12,11 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "vigente",
+    "estado": "sin_confirmar",
+    "rotulo": "Vigencia sin confirmar",
     "sustituye_a": []
   },
+  "avisos": [],
   "grupo_acto": null,
   "paginas": 10,
   "pdf": "circular_812_identidad_genero.pdf",
@@ -21,7 +24,6 @@
   "origen_texto": "ocr_pendiente_revision",
   "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar",
   "notas_ficha": [],
-  "aviso_vigencia": null,
   "marca_revisar": ["titulo", "anio", "texto_ocr"],
   "n_articulos": 0,
   "n_segmentos": 10,

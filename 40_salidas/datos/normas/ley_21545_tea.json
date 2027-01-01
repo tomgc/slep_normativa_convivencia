@@ -2,6 +2,7 @@
   "slug": "ley_21545_tea",
   "tipo": "ley",
   "tipo_etiqueta": "Ley",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "21545",
   "titulo": "ESTABLECE LA PROMOCIÓN DE LA INCLUSIÓN, LA ATENCIÓN INTEGRAL, Y LA PROTECCIÓN DE LOS DERECHOS DE LAS PERSONAS CON TRASTORNO DEL ESPECTRO AUTISTA EN EL ÁMBITO SOCIAL, DE SALUD Y EDUCACIÓN",
@@ -11,9 +12,11 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "vigente",
+    "estado": "sin_confirmar",
+    "rotulo": "Vigencia sin confirmar",
     "sustituye_a": []
   },
+  "avisos": [],
   "grupo_acto": null,
   "paginas": 9,
   "pdf": "ley_21545_tea.pdf",
@@ -21,7 +24,6 @@
   "origen_texto": "capa_texto_pdf",
   "fuente_origen_texto": null,
   "notas_ficha": [],
-  "aviso_vigencia": null,
   "marca_revisar": [],
   "n_articulos": 30,
   "n_segmentos": 31,

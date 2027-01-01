@@ -2,6 +2,7 @@
   "slug": "dto_565_centros_padres_apoderados",
   "tipo": "dto",
   "tipo_etiqueta": "Decreto supremo",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "565",
   "titulo": "APRUEBA REGLAMENTO GENERAL DE CENTROS DE PADRES Y APODERADOS   PARA    LOS    ESTABLECIMIENTOS     EDUCACIONALES RECONOCIDOS OFICIALMENTE POR EL MINISTERIO DE EDUCACION",
@@ -11,9 +12,11 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "vigente",
+    "estado": "sin_confirmar",
+    "rotulo": "Vigencia sin confirmar",
     "sustituye_a": []
   },
+  "avisos": [],
   "grupo_acto": null,
   "paginas": 7,
   "pdf": "dto_565_centros_padres_apoderados.pdf",
@@ -21,7 +24,6 @@
   "origen_texto": "capa_texto_pdf",
   "fuente_origen_texto": null,
   "notas_ficha": [],
-  "aviso_vigencia": null,
   "marca_revisar": [],
   "n_articulos": 20,
   "n_segmentos": 21,

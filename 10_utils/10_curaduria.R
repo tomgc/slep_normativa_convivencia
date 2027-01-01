@@ -1,0 +1,144 @@
+# =============================================================================
+# 10_curaduria.R - reglas de lo que el equipo declara en la curaduria
+# -----------------------------------------------------------------------------
+# Lee los campos `vigencia`, `alcance_texto` y los avisos de
+# 20_insumos/curaduria/metadatos_curados.json y los rechaza si les falta algo. NO
+# escribe ese archivo: ningun script lo hace.
+# Lo usa 32_segmentar_articulos.R y lo prueba tests/probar_curaduria.R.
+# Creado: 2027-01-01 (encargo 20270101_sitio_veraz_citas_estables)
+# =============================================================================
+
+# Un campo de la curaduria que tiene que traer texto. Nombra la norma y el campo: lo
+# va a leer la persona que acaba de editar el archivo.
+exigir_texto <- function(x, donde, reparo) {
+  if (!is.character(x) || length(x) != 1L || is.na(x) || !nzchar(trimws(x))) {
+    stop(sprintf("Curaduria, '%s': %s. Es obligatorio.", donde, reparo), call. = FALSE)
+  }
+  invisible(x)
+}
+
+# Un campo que tiene que venir entre llaves: con texto suelto en su lugar, R se
+# detendria mas adelante con un mensaje que no nombra la norma.
+exigir_objeto <- function(x, donde, campo) {
+  if (!is.list(x) || is.null(names(x))) {
+    stop(sprintf("Curaduria, '%s': %s va entre llaves { }, con sus campos adentro.", donde, campo),
+         call. = FALSE)
+  }
+  invisible(x)
+}
+
+# Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
+CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo",
+                      "vigencia", "alcance_texto", "notas_ficha")
+
+# Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
+# «sin efecto» declarado para una norma que no existe no se publica nunca.
+revisar_claves <- function(curadas, slugs) {
+  fuera <- setdiff(names(curadas), slugs)
+  if (length(fuera) > 0L) {
+    stop(sprintf("Curaduria: no hay ninguna norma que se llame '%s'. Se escribe igual que el archivo PDF, sin la extension.",
+                 paste(fuera, collapse = "', '")), call. = FALSE)
+  }
+  for (s in names(curadas)) {
+    sobra <- setdiff(names(curadas[[s]]), c(CLAVES_CURADURIA, paste0("fuente_", CLAVES_CURADURIA)))
+    if (length(sobra) > 0L) {
+      stop(sprintf("Curaduria, '%s': no se reconoce el campo '%s'. Los que hay son %s.", s,
+                   paste(sobra, collapse = "', '"), paste(CLAVES_CURADURIA, collapse = ", ")),
+           call. = FALSE)
+    }
+  }
+  invisible(curadas)
+}
+
+# ---- Vigencia y avisos -------------------------------------------------------
+# Los estados y lo que exige cada uno estan en ESTADOS_VIGENCIA (10_configuracion.R).
+#
+# Un aviso es lo que lee la persona. Trae siempre cuatro cosas: un rotulo de dos o
+# tres palabras, el texto completo (arriba de la pagina de la norma), el texto corto
+# (en los resultados del buscador) y de donde consta. Hay dos clases:
+#   vigencia        la norma dejo de regir, fue sustituida o quedo anterior a una ley.
+#   alcance_texto   el documento cargado no es la norma completa (un extracto, una
+#                   lamina). No dice nada sobre si rige.
+leer_aviso <- function(a, rotulo, donde, campo) {
+  exigir_texto(rotulo, donde, sprintf("`%s` sin `rotulo`", campo))
+  if (!is.null(a)) exigir_objeto(a, donde, sprintf("el aviso de `%s`", campo))
+  for (k in c("texto", "corto")) {
+    exigir_texto(a[[k]], donde, sprintf("el aviso de `%s` no trae `%s`", campo, k))
+  }
+  if (length(a[["fuentes"]]) == 0L) {
+    stop(sprintf("Curaduria, '%s': el aviso de `%s` no trae `fuentes`. Es obligatorio.",
+                 donde, campo), call. = FALSE)
+  }
+  for (f in a[["fuentes"]]) {
+    exigir_objeto(f, donde, sprintf("cada una de las `fuentes` del aviso de `%s`", campo))
+    exigir_texto(f[["texto"]], donde, sprintf("una fuente del aviso de `%s` no trae `texto`", campo))
+  }
+  list(clase = campo, rotulo = rotulo, texto = a[["texto"]], corto = a[["corto"]],
+       fuentes = lapply(a[["fuentes"]], function(f) f[intersect(c("texto", "url"), names(f))]))
+}
+
+vigencia_de <- function(donde, v) {
+  if (is.null(v)) return(list(estado = "sin_confirmar",
+                              rotulo = ESTADOS_VIGENCIA[["sin_confirmar"]]))
+  exigir_objeto(v, donde, "`vigencia`")
+  estado <- v[["estado"]]
+  if (is.null(estado) || !estado %in% setdiff(names(ESTADOS_VIGENCIA), "sin_confirmar")) {
+    stop(sprintf("Curaduria, '%s': vigencia.estado '%s' fuera del dominio (%s).", donde,
+                 if (is.null(estado)) "NULL" else estado,
+                 paste(setdiff(names(ESTADOS_VIGENCIA), "sin_confirmar"), collapse = ", ")),
+         call. = FALSE)
+  }
+  # Sin procedencia, decir que una norma rige o que dejo de regir es una afirmacion
+  # juridica sin respaldo. En los demas estados la fuente la exige su aviso.
+  if (estado %in% c("vigente", "sustituido")) {
+    exigir_texto(v[["fuente"]], donde, sprintf("vigencia '%s' sin `fuente`", estado))
+  }
+  if (identical(estado, "sustituido")) {
+    exigir_texto(v[["sustituido_por"]], donde, "vigencia 'sustituido' sin `sustituido_por`")
+  }
+  v[["rotulo"]] <- if (identical(estado, "anterior")) {
+    exigir_texto(v[["rotulo"]], donde, "vigencia 'anterior' sin `rotulo`")
+  } else ESTADOS_VIGENCIA[[estado]]
+  v
+}
+
+avisos_de <- function(donde, vigencia, alcance) {
+  c(
+    list(),
+    if (vigencia[["estado"]] %in% ESTADOS_CON_AVISO)
+      list(leer_aviso(vigencia[["aviso"]], vigencia[["rotulo"]], donde, "vigencia")),
+    if (!is.null(alcance)) {
+      exigir_objeto(alcance, donde, "`alcance_texto`")
+      list(leer_aviso(alcance, alcance[["rotulo"]], donde, "alcance_texto"))
+    }
+  )
+}
+
+# La vigencia de un acto que vive en dos archivos se declara en el GRUPO, una sola
+# vez, y la heredan sus miembros: si cada archivo declarara la suya, uno podria decir
+# que rige y el otro que no.
+vigencia_curada <- function(slug, curado, grupos) {
+  g <- Filter(function(g) slug %in% unlist(g[["miembros"]]), grupos)
+  if (length(g) == 0L) return(curado[["vigencia"]])
+  if (!is.null(curado[["vigencia"]])) {
+    stop(sprintf("Curaduria, '%s': pertenece al grupo '%s', asi que su `vigencia` se declara en el grupo y no en la norma.",
+                 slug, names(g)[1]), call. = FALSE)
+  }
+  g[[1]][["vigencia"]]
+}
+
+# El cuerpo de un acto que no trae fecha legible toma el anio de su resolucion: son
+# el mismo acto. Sin esto el sitio decia "sin anio determinado" junto a una norma que
+# el propio sitio fecha en la pagina de al lado.
+heredar_anio_del_grupo <- function(normas) {
+  slugs <- vapply(normas, function(n) n[["slug"]], character(1))
+  lapply(normas, function(n) {
+    if (is.null(n[["grupo_acto"]]) || !is.null(n[["anio"]])) return(n)
+    resolucion <- normas[[match(n[["grupo_acto"]][["resolucion"]], slugs)]]
+    if (is.null(resolucion[["anio"]])) return(n)
+    n[["anio"]] <- resolucion[["anio"]]
+    n[["fuente_anio"]] <- "es el año de la resolución que lo aprueba, del mismo acto administrativo"
+    n[["marca_revisar"]] <- I(setdiff(n[["marca_revisar"]], "anio"))
+    n
+  })
+}

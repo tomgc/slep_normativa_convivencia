@@ -2,6 +2,7 @@
   "slug": "ley_19979_jornada_escolar_completa",
   "tipo": "ley",
   "tipo_etiqueta": "Ley",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "19979",
   "titulo": "MODIFICA EL REGIMEN DE JORNADA ESCOLAR COMPLETA DIURNA Y OTROS CUERPOS LEGALES",
@@ -11,9 +12,11 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "vigente",
+    "estado": "sin_confirmar",
+    "rotulo": "Vigencia sin confirmar",
     "sustituye_a": []
   },
+  "avisos": [],
   "grupo_acto": null,
   "paginas": 22,
   "pdf": "ley_19979_jornada_escolar_completa.pdf",
@@ -21,7 +24,6 @@
   "origen_texto": "capa_texto_pdf",
   "fuente_origen_texto": null,
   "notas_ficha": [],
-  "aviso_vigencia": null,
   "marca_revisar": [],
   "n_articulos": 18,
   "n_segmentos": 19,

@@ -2,6 +2,7 @@
   "slug": "ley_21430_garantias_ninez",
   "tipo": "ley",
   "tipo_etiqueta": "Ley",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "21430",
   "titulo": "SOBRE GARANTÍAS Y PROTECCIÓN INTEGRAL DE LOS DERECHOS DE LA NIÑEZ Y ADOLESCENCIA",
@@ -11,9 +12,11 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "vigente",
+    "estado": "sin_confirmar",
+    "rotulo": "Vigencia sin confirmar",
     "sustituye_a": []
   },
+  "avisos": [],
   "grupo_acto": null,
   "paginas": 41,
   "pdf": "ley_21430_garantias_ninez.pdf",
@@ -21,7 +24,6 @@
   "origen_texto": "capa_texto_pdf",
   "fuente_origen_texto": null,
   "notas_ficha": [],
-  "aviso_vigencia": null,
   "marca_revisar": [],
   "n_articulos": 93,
   "n_segmentos": 94,

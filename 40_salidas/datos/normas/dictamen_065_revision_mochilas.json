@@ -2,20 +2,39 @@
   "slug": "dictamen_065_revision_mochilas",
   "tipo": "dictamen",
   "tipo_etiqueta": "Dictamen",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "065",
   "titulo": "Sobre la procedencia de implementar protocolos preventivos de revisión de mochilas y bolsos a estudiantes, y de instalar pórticos detectores de metales al interior de los establecimientos educacionales.",
   "anio": 2022,
   "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "estatuto del personal", "seguridad escolar", "revisión de pertenencias"],
-  "fuente_anio": "verificación web del asistente, 2026-08-25 (dato aportado por el equipo; no se deriva del PDF, que no trae fecha estructural propia)",
+  "fuente_anio": "el propio documento, que dice «SANTIAGO, 2 8 D I C 2022»",
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
     "estado": "sustituido",
     "sustituido_por": "dictamen_078_detectores_revision_mochilas",
     "fuente": "texto del propio documento: la línea MATERIA declara \"Sustituye Dictamen N° 65, de la Superintendencia de Educación\", y el cuerpo cita \"el Dictamen N 65, del año 2022\". Corroborado por el equipo con verificación web, 2026-08-25 (Boletín Jurídico OLR).",
+    "rotulo": "Sustituido",
     "sustituye_a": []
   },
+  "avisos": [
+    {
+      "clase": "vigencia",
+      "rotulo": "Sustituido",
+      "texto": "Lo sustituyó el Dictamen 78, de 2026. Ambos son anteriores al artículo 16 J de la Ley General de Educación, que desde el 12 de agosto de 2026 permite incorporar la revisión de mochilas en el reglamento interno, con resguardos.",
+      "corto": "Lo sustituyó el Dictamen 78, de 2026.",
+      "fuentes": [
+        {
+          "texto": "Dictamen 78, línea MATERIA"
+        },
+        {
+          "texto": "Ley 21.827, artículo 1, número 2, y artículo transitorio",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1226950"
+        }
+      ]
+    }
+  ],
   "grupo_acto": null,
   "paginas": 6,
   "pdf": "dictamen_065_revision_mochilas.pdf",
@@ -23,7 +42,6 @@
   "origen_texto": "capa_texto_pdf",
   "fuente_origen_texto": null,
   "notas_ficha": [],
-  "aviso_vigencia": null,
   "marca_revisar": [],
   "n_articulos": 0,
   "n_segmentos": 4,

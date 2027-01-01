@@ -56,6 +56,40 @@ TIPOS_NORMA <- c(
 )
 ORDEN_TIPOS <- names(TIPOS_NORMA)
 
+# El tipo cuando va en el NOMBRE de una norma ("Decreto Supremo 315") y no cuando
+# la describe ("Decreto supremo, 2011"). El nombre propio de una norma lleva
+# mayúsculas; su tipo, no.
+TIPOS_EN_NOMBRE <- c(
+  ley      = "Ley",
+  dfl      = "Decreto con Fuerza de Ley",
+  dto      = "Decreto Supremo",
+  circular = "Circular",
+  rex      = "Resolución Exenta",
+  dictamen = "Dictamen"
+)
+
+# ---- Vigencia ---------------------------------------------------------------
+# Dominio cerrado. Una norma sin vigencia declarada queda `sin_confirmar`: el
+# sitio no afirma que algo rige si nadie lo comprobó. Salir de ese estado exige
+# una persona que lo declare en la curaduría, con su fuente.
+#   sin_confirmar  por defecto. No se declara.
+#   vigente        comprobada. Exige `fuente`.
+#   sustituido     otra norma del corpus ocupó su lugar. Exige `sustituido_por` y
+#                  `fuente`.
+#   sin_efecto     dejó de regir por un acto que puede no estar en el corpus.
+#   anterior       rige, pero una ley posterior cambió aquello de lo que habla.
+#                  Exige `rotulo`, que nombra esa ley.
+# Los tres últimos exigen además un `aviso` con sus `fuentes`, que es lo que lee la
+# persona.
+ESTADOS_VIGENCIA <- c(
+  sin_confirmar = "Vigencia sin confirmar",
+  vigente       = "Vigente",
+  sustituido    = "Sustituido",
+  sin_efecto    = "Sin efecto",
+  anterior      = NA_character_
+)
+ESTADOS_CON_AVISO <- c("sustituido", "sin_efecto", "anterior")
+
 # ---- Umbral de capa de texto ------------------------------------------------
 # Un PDF de norma con menos de este numero de caracteres alfabeticos no tiene
 # capa de texto util: es un escaneo de imagen. Umbral tomado de la regla de
@@ -346,13 +380,15 @@ FUENTES_ALIAS <- c(
   denominacion     = "texto del corpus: denominacion junto al numero de ley"
 )
 
-# ALIAS_CONSULTA: 183 filas, 42 entradas (25 normas y 17 temas), 168 alias
+# ALIAS_CONSULTA: 181 filas, 42 entradas (25 normas y 17 temas), 168 alias
 # distintos. NINGUN alias se invento en el encargo v11: todos existen en
 # 50_documentacion/andamios/lab_motor_v9/a1_alias_procedencia.csv (260 filas), del
 # que se conservan las que tienen entre 1 y MAX_TOKENS_ALIAS tokens de contenido y
 # al menos una raiz que no este en RAICES_COMUNES_ALIAS. Se traen aqui como CODIGO
 # porque ese CSV no se versiona: la regla R1 del hook global rechaza extensiones de
 # datos fuera de 40_salidas/datos/.
+# Desde el 2027-01-01 son dos menos: el Decreto 315 llevaba "dfl" y "Decreto con
+# fuerza de ley" por el nombre de su archivo, y es un decreto supremo.
 #
 # data.frame y no tibble a proposito: 10_configuracion.R lo carga TODO script del
 # pipeline, incluidos los que no instalan tibble (31_extraer_texto.R declara
@@ -379,8 +415,6 @@ ALIAS_CONSULTA <- as.data.frame(matrix(
   "norma:dfl_1_estatuto_asistentes_educacion", "DFL 1 MINEDUC ESTATUTO ASISTENTES", "readme_nombre",
   "norma:dfl_1_estatuto_asistentes_educacion", "estatuto asistentes educacion", "slug",
   "norma:dfl_315_perdida_reconocimiento_oficial", "315", "numero",
-  "norma:dfl_315_perdida_reconocimiento_oficial", "Decreto con fuerza de ley", "tipo",
-  "norma:dfl_315_perdida_reconocimiento_oficial", "dfl", "tipo",
   "norma:dfl_315_perdida_reconocimiento_oficial", "DLF 315 PÉRDIDA RO", "readme_nombre",
   "norma:dfl_315_perdida_reconocimiento_oficial", "perdida reconocimiento oficial", "slug",
   "norma:dictamen_065_revision_mochilas", "065", "numero",
@@ -550,7 +584,7 @@ ALIAS_CONSULTA <- as.data.frame(matrix(
 # Validez de lectura: la tabla se usa en el sitio publicado, asi que un error aqui
 # viaja a produccion.
 stopifnot(
-  nrow(ALIAS_CONSULTA) == 183L,
+  nrow(ALIAS_CONSULTA) == 181L,
   !anyDuplicated(paste(ALIAS_CONSULTA[["entrada"]], tolower(ALIAS_CONSULTA[["alias"]]))),
   all(ALIAS_CONSULTA[["clave_fuente"]] %in% names(FUENTES_ALIAS)),
   all(nzchar(ALIAS_CONSULTA[["alias"]]))

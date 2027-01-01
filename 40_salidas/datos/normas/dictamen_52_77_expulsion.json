@@ -2,6 +2,7 @@
   "slug": "dictamen_52_77_expulsion",
   "tipo": "dictamen",
   "tipo_etiqueta": "Dictamen",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "52",
   "titulo": "Texto refundido de los Dictámenes N° 52 y 77, sobre las modificaciones introducidas por la Ley N° 21.128, Aula Segura, al Decreto con Fuerza de Ley N° 2, de 1998, del Ministerio de Educación, y la aplicación del procedimiento de expulsiones en establecimientos de educación que posean reconocimiento oficial del Estado.",
@@ -11,9 +12,11 @@
   "anios_alternativos": [2020],
   "fuente_anios_alternativos": "texto refundido: el documento refunde el Dictamen N° 52, de 17 de febrero de 2020, y el N° 77, de 19 de diciembre de 2025, ambos citados en su propia sección ANTECEDENTES. El catálogo lo ubica en 2025; una cita a «Dictamen N° 52, de 2020» apunta a este documento.",
   "vigencia": {
-    "estado": "vigente",
+    "estado": "sin_confirmar",
+    "rotulo": "Vigencia sin confirmar",
     "sustituye_a": []
   },
+  "avisos": [],
   "grupo_acto": null,
   "paginas": 8,
   "pdf": "dictamen_52_77_expulsion.pdf",
@@ -21,7 +24,6 @@
   "origen_texto": "capa_texto_pdf",
   "fuente_origen_texto": null,
   "notas_ficha": ["Texto refundido de dos dictámenes: Dictamen N° 52, de 17 de febrero de 2020, y Dictamen N° 77, de 19 de diciembre de 2025, ambos de la Superintendencia de Educación. El índice por año lo ubica en 2025, el más reciente de los dos."],
-  "aviso_vigencia": null,
   "marca_revisar": [],
   "n_articulos": 0,
   "n_segmentos": 9,

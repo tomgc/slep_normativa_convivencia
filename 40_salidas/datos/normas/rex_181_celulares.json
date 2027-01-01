@@ -2,6 +2,7 @@
   "slug": "rex_181_celulares",
   "tipo": "rex",
   "tipo_etiqueta": "Resolución exenta",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "181",
   "titulo": "RESOLUCIÓN N° 181 EXENTA, DE FECHA 26.02.2026 QUE “APRUEBA CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE EL USO DE DISPOSITIVOS MÓVILES ELECTRÓNICOS DE COMUNICACIÓN PERSONAL EN LOS ESTABLECIMIENTOS EDUCACIONALES”",
@@ -11,9 +12,23 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "vigente",
+    "estado": "sin_confirmar",
+    "rotulo": "Vigencia sin confirmar",
     "sustituye_a": []
   },
+  "avisos": [
+    {
+      "clase": "alcance_texto",
+      "rotulo": "Solo el extracto",
+      "texto": "Este documento informa que la circular sobre celulares fue aprobada. No contiene sus instrucciones, que todavía no están en esta biblioteca.",
+      "corto": "Informa que la circular fue aprobada, pero no contiene sus instrucciones.",
+      "fuentes": [
+        {
+          "texto": "El propio documento, de una página"
+        }
+      ]
+    }
+  ],
   "grupo_acto": null,
   "paginas": 1,
   "pdf": "rex_181_celulares.pdf",
@@ -21,7 +36,6 @@
   "origen_texto": "capa_texto_pdf",
   "fuente_origen_texto": null,
   "notas_ficha": [],
-  "aviso_vigencia": null,
   "marca_revisar": [],
   "n_articulos": 0,
   "n_segmentos": 1,

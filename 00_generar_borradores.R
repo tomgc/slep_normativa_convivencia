@@ -94,7 +94,7 @@ for (n in leyes) {
     sprintf("- **Artículos:** %d", n$n_articulos),
     sprintf("- **Temas:** %s",
             if (length(n$tema) == 0L) "*sin asignar*" else paste(n$tema, collapse = ", ")),
-    sprintf("- **Vigencia:** %s", n$vigencia$estado),
+    # Sin la vigencia: cambia con el tiempo, y la dice la pagina de la norma.
     "",
     if (!is.null(primero)) c(
       "## Primer artículo, textual",

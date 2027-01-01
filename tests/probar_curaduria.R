@@ -1,0 +1,74 @@
+# =============================================================================
+# probar_curaduria.R - prueba de las reglas de vigencia y avisos.
+# -----------------------------------------------------------------------------
+# No toca ningun archivo. Cada caso arma una declaracion en memoria y dice que tiene
+# que pasar; el script termina con codigo 1 si alguno no se cumple.
+# Uso, desde la raiz del repositorio:  Rscript tests/probar_curaduria.R
+# =============================================================================
+
+source(here::here("10_utils", "10_utils.R"))
+instalar_si_falta(c("jsonlite", "stringi", "fs", "here"))
+source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_curaduria.R"))
+
+fallas <- 0L
+comprobar <- function(caso, bien) {
+  cat(sprintf("  %-5s %s\n", if (isTRUE(bien)) "PASA" else "FALLA", caso))
+  if (!isTRUE(bien)) fallas <<- fallas + 1L
+}
+# El reparo que produce una expresion, o "" si no se detiene.
+reparo <- function(expr) tryCatch({ force(expr); "" }, error = function(e) conditionMessage(e))
+
+aviso <- list(texto = "Texto largo.", corto = "Texto corto.", fuentes = list(list(texto = "De aquí")))
+estado_de <- function(v) avisos_de("prueba", vigencia_de("prueba", v), NULL)
+
+cat("Reglas\n")
+comprobar("sin declarar nada queda «Vigencia sin confirmar»",
+          identical(vigencia_de("prueba", NULL)[["rotulo"]], "Vigencia sin confirmar"))
+comprobar("vigente sin fuente se detiene",
+          grepl("sin `fuente`", reparo(vigencia_de("prueba", list(estado = "vigente"))), fixed = TRUE))
+comprobar("vigente con fuente pasa y no lleva aviso",
+          length(estado_de(list(estado = "vigente", fuente = "Ley Chile"))) == 0L)
+comprobar("sustituido sin decir por cuál se detiene",
+          grepl("sin `sustituido_por`", reparo(vigencia_de("prueba", list(
+            estado = "sustituido", fuente = "x"))), fixed = TRUE))
+comprobar("sin efecto sin aviso se detiene",
+          grepl("no trae `texto`", reparo(estado_de(list(estado = "sin_efecto"))), fixed = TRUE))
+comprobar("un aviso sin fuentes se detiene",
+          grepl("no trae `fuentes`", reparo(estado_de(list(
+            estado = "sin_efecto", aviso = aviso[c("texto", "corto")]))), fixed = TRUE))
+comprobar("anterior sin nombrar la ley se detiene",
+          grepl("sin `rotulo`", reparo(vigencia_de("prueba", list(
+            estado = "anterior", aviso = aviso))), fixed = TRUE))
+comprobar("un estado inventado se detiene",
+          grepl("fuera del dominio", reparo(vigencia_de("prueba", list(estado = "derogada"))), fixed = TRUE))
+comprobar("la vigencia de un acto en dos archivos no se declara en uno solo",
+          grepl("se declara en el grupo", reparo(vigencia_curada("b", list(vigencia = list(estado = "vigente")),
+            list(g = list(miembros = list("a", "b"))))), fixed = TRUE))
+
+comprobar("una norma mal escrita se detiene y la nombra",
+          grepl("'ley_x'", reparo(revisar_claves(list(ley_x = list(anio = 2011)), "ley_xy")), fixed = TRUE))
+comprobar("un campo mal escrito se detiene y lo nombra",
+          grepl("'vigensia'", reparo(revisar_claves(list(a = list(vigensia = "x")), "a")), fixed = TRUE))
+comprobar("un campo con su fuente pasa",
+          !nzchar(reparo(revisar_claves(list(a = list(anio = 2011, fuente_anio = "x")), "a"))))
+comprobar("una vigencia o una fuente escritas como texto suelto se detienen",
+          grepl("`vigencia` va entre llaves", reparo(vigencia_de("prueba", "vigente")), fixed = TRUE) &&
+            grepl("`fuentes`", reparo(estado_de(list(estado = "sin_efecto",
+              aviso = c(aviso[c("texto", "corto")], list(fuentes = "Ley 1"))))), fixed = TRUE))
+
+cat("Datos publicados\n")
+normas <- lapply(sort(list.files(ruta_normas(), "[.]json$", full.names = TRUE)),
+                 jsonlite::fromJSON, simplifyVector = FALSE)
+estado <- vapply(normas, function(n) n[["vigencia"]][["estado"]], character(1))
+sin_fuente <- vapply(normas, function(n)
+  identical(n[["vigencia"]][["estado"]], "vigente") && is.null(n[["vigencia"]][["fuente"]]), logical(1))
+con_aviso <- vapply(normas, function(n) any(vapply(n[["avisos"]], function(a)
+  identical(a[["clase"]], "vigencia"), logical(1))), logical(1))
+comprobar("ninguna norma dice «Vigente» sin fuente", !any(sin_fuente))
+comprobar("toda norma sustituida, sin efecto o anterior trae su aviso",
+          all(con_aviso[estado %in% ESTADOS_CON_AVISO]))
+comprobar("y solo esas", !any(con_aviso[!estado %in% ESTADOS_CON_AVISO]))
+
+cat(sprintf("\nfallas: %d\n", fallas))
+if (fallas > 0L) quit(status = 1L)

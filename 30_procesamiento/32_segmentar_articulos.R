@@ -18,6 +18,7 @@
 source(here::here("10_utils", "10_utils.R"))
 instalar_si_falta(c("jsonlite", "fs", "stringi", "here"))
 source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_curaduria.R"))
 source(here::here("10_utils", "10_anclas.R"))
 
 ORIGEN <- "32_segmentar"
@@ -48,12 +49,21 @@ CURADURIA_GRUPOS <- if (is.null(.CUR[["grupos_acto"]])) list() else .CUR[["grupo
 # ---- Derivacion desde el nombre canonico ------------------------------------
 # El nombre es <tipo>_<numero>_<materia>.pdf y T2 lo fijo con verificacion de
 # md5. De ahi salen tres campos sin ninguna inferencia sobre el contenido.
-derivar_de_nombre <- function(slug) {
+#
+# La curaduria puede corregir el `tipo` cuando el nombre del archivo lo trae mal (el
+# Decreto 315 esta guardado como `dfl_315_...`). El nombre NO se cambia por eso: es la
+# direccion de una pagina ya publicada. Exige `fuente_tipo`.
+derivar_de_nombre <- function(slug, curado) {
   partes <- strsplit(slug, "_", fixed = TRUE)[[1]]
   tipo <- partes[1]
+  if (!is.null(curado[["tipo"]])) {
+    exigir_texto(curado[["fuente_tipo"]], slug, "`tipo` sin `fuente_tipo`")
+    tipo <- curado[["tipo"]]
+  }
   if (!tipo %in% names(TIPOS_NORMA)) {
-    stop(sprintf("Slug '%s': el prefijo '%s' no esta en TIPOS_NORMA. ", slug, tipo),
-         "Renombrar el PDF o ampliar la taxonomia en 10_utils/10_configuracion.R.")
+    stop(sprintf("Slug '%s': el tipo '%s' no esta en TIPOS_NORMA. ", slug, tipo),
+         "Renombrar el PDF, corregir la curaduria o ampliar la taxonomia en ",
+         "10_utils/10_configuracion.R.")
   }
   list(tipo = tipo, tipo_etiqueta = unname(TIPOS_NORMA[tipo]), numero = partes[2])
 }
@@ -294,31 +304,6 @@ segmentar_ocr <- function(texto) {
   })
 }
 
-# ---- Vigencia ----------------------------------------------------------------
-# Dominio cerrado de dos estados. `sustituido` exige las dos cosas: a que norma
-# se sustituyo y de donde consta. Una sustitucion sin procedencia es una
-# afirmacion juridica sin respaldo, y este sitio la publicaria en una banda roja
-# sobre el articulado.
-ESTADOS_VIGENCIA <- c("vigente", "sustituido")
-
-vigencia_de <- function(slug, curado) {
-  v <- curado[["vigencia"]]
-  if (is.null(v)) return(list(estado = "vigente"))
-  if (!v[["estado"]] %in% ESTADOS_VIGENCIA) {
-    stop(sprintf("Slug '%s': vigencia.estado '%s' fuera del dominio (%s).",
-                 slug, v[["estado"]], paste(ESTADOS_VIGENCIA, collapse = ", ")))
-  }
-  if (identical(v[["estado"]], "sustituido")) {
-    if (is.null(v[["sustituido_por"]]) || !nzchar(v[["sustituido_por"]])) {
-      stop(sprintf("Slug '%s': vigencia 'sustituido' sin `sustituido_por`.", slug))
-    }
-    if (is.null(v[["fuente"]]) || !nzchar(v[["fuente"]])) {
-      stop(sprintf("Slug '%s': vigencia 'sustituido' sin `fuente`. La procedencia es obligatoria.", slug))
-    }
-  }
-  v
-}
-
 # ---- Grupo de acto administrativo -------------------------------------------
 # Dos archivos del corpus pueden ser el MISMO acto: la Resolucion Exenta 482 de
 # 2018 es un PDF de una pagina que aprueba una circular, y esa circular es otro
@@ -392,6 +377,15 @@ derivar_sustituciones <- function(normas) {
       stop(sprintf("Slug '%s': declara `sustituido_por: %s`, que no existe en el corpus.",
                    n$slug, destino))
     }
+    # El aviso es texto escrito por una persona y el vinculo es un dato: si el aviso
+    # no nombra a la norma a la que lleva el vinculo, uno de los dos esta mal.
+    nombre <- nombre_del_acto(nombre_corto(normas[[match(destino, slugs)]]))
+    for (k in c("texto", "corto")) {
+      if (!grepl(nombre, n$avisos[[1]][[k]], fixed = TRUE)) {
+        stop(sprintf("Slug '%s': su aviso de vigencia (`%s`) no nombra a «%s», que es la norma que lo sustituye.",
+                     n$slug, k, nombre))
+      }
+    }
     sustituye[[destino]] <- c(sustituye[[destino]], n$slug)
   }
   lapply(normas, function(n) {
@@ -404,7 +398,6 @@ derivar_sustituciones <- function(normas) {
 # ---- Construccion de una norma ----------------------------------------------
 construir_norma <- function(meta) {
   slug <- meta$slug
-  d <- derivar_de_nombre(slug)
 
   # Se lee siempre el intermedio, sin mirar si el PDF tenia capa de texto. Desde
   # que existe el reconocimiento optico, "sin capa de texto" y "sin texto" dejaron
@@ -418,6 +411,8 @@ construir_norma <- function(meta) {
 
   cabecera <- if (is.null(meta$cabecera)) character(0) else as.character(meta$cabecera)
   curado <- if (!is.null(CURADURIA[[slug]])) CURADURIA[[slug]] else list()
+  d <- derivar_de_nombre(slug, curado)
+  vigencia <- vigencia_de(slug, vigencia_curada(slug, curado, CURADURIA_GRUPOS))
 
   titulo <- extraer_titulo(cabecera)
   anio   <- extraer_anio(cabecera)
@@ -462,6 +457,7 @@ construir_norma <- function(meta) {
     slug = slug,
     tipo = d$tipo,
     tipo_etiqueta = d$tipo_etiqueta,
+    fuente_tipo = curado[["fuente_tipo"]],
     # Capa de fuente segun el invariante 1 de la decision de funcionalidad del
     # 2026-08-25: todo lo que el sitio muestre declara de que clase de fuente
     # viene. Hoy el corpus es 100% normativo; el campo existe para que sumar
@@ -488,12 +484,12 @@ construir_norma <- function(meta) {
     # indistinguible de uno inventado. Mismo trato que `fuente_anio`.
     fuente_anios_alternativos = if (!is.null(curado[["fuente_anios_alternativos"]]))
       curado[["fuente_anios_alternativos"]] else NULL,
-    # Vigencia. Por defecto `vigente`; la sustitucion la declara la curaduria en
-    # la norma SUSTITUIDA y una sola vez. El vinculo inverso ("sustituye a") lo
-    # deriva el pipeline mas abajo, para que las dos direcciones no puedan
-    # divergir: si cada norma declarara su mitad, bastaria con que alguien
-    # editara una para que el sitio afirmara dos cosas incompatibles.
-    vigencia = vigencia_de(slug, curado),
+    # Vigencia. Por defecto `sin_confirmar`. La sustitucion la declara la curaduria
+    # en la norma SUSTITUIDA y una sola vez; el vinculo inverso ("sustituye a") lo
+    # deriva el pipeline mas abajo, para que las dos direcciones no diverjan.
+    vigencia = vigencia[setdiff(names(vigencia), "aviso")],
+    # Lo que la persona tiene que leer antes que el texto. Lista vacia si no hay nada.
+    avisos = avisos_de(slug, vigencia, curado[["alcance_texto"]]),
     # Grupo de acto administrativo: declara que este archivo y otro son el MISMO
     # acto. Lo consume 33_relaciones.R para no emitir vinculos dentro del grupo
     # y para dirigir a la resolucion toda cita de terceros al acto.
@@ -506,7 +502,6 @@ construir_norma <- function(meta) {
     origen_texto = origen_texto,
     fuente_origen_texto = if (!is.null(curado[["fuente_origen_texto"]])) curado[["fuente_origen_texto"]] else NULL,
     notas_ficha = I(if (!is.null(curado[["notas_ficha"]])) unlist(curado[["notas_ficha"]]) else character(0)),
-    aviso_vigencia = if (!is.null(curado[["aviso_vigencia"]])) curado[["aviso_vigencia"]] else NULL,
     marca_revisar = I(revisar),
     n_articulos = sum(vapply(arts, function(a) isTRUE(a$es_articulo), logical(1))),
     n_segmentos = length(arts),
@@ -517,12 +512,13 @@ construir_norma <- function(meta) {
 # ---- Corrida ----------------------------------------------------------------
 manifiesto <- jsonlite::fromJSON(ruta_salidas("intermedios", "extraccion.json"),
                                  simplifyDataFrame = FALSE)
+revisar_claves(CURADURIA, vapply(manifiesto, function(m) m$slug, character(1)))
 validar_grupos_acto(CURADURIA_GRUPOS,
                     vapply(manifiesto, function(m) m$slug, character(1)))
 log_msg(sprintf("Segmentando %d documentos.", length(manifiesto)), origen = ORIGEN)
 
 fs::dir_create(ruta_normas())
-normas <- derivar_sustituciones(unname(lapply(manifiesto, construir_norma)))
+normas <- derivar_sustituciones(heredar_anio_del_grupo(unname(lapply(manifiesto, construir_norma))))
 
 # ---- Anclas publicadas ------------------------------------------------------
 # Antes de escribir un solo JSON: si una cita ya publicada se fuera a perder, la
@@ -600,8 +596,7 @@ if (length(entraron) > 0L) {
       pendientes <- c(pendientes, sprintf("metadatos: %s", paste(n$marca_revisar, collapse = ", ")))
     }
     if (length(n$tema) == 0L) pendientes <- c(pendientes, "tema: sin asignar")
-    if (is.null(n$aviso_vigencia) && identical(n$vigencia$estado, "sustituido"))
-      pendientes <- c(pendientes, "vigencia: sustituido sin aviso")
+    if (identical(n$vigencia$estado, "sin_confirmar")) pendientes <- c(pendientes, "vigencia: sin confirmar")
     cat(sprintf("  %-46s %s\n", n$slug,
                 if (length(pendientes) == 0L) "sin pendientes"
                 else paste(pendientes, collapse = " | ")))
@@ -611,10 +606,12 @@ if (length(entraron) > 0L) {
   cat(strrep("-", 76), "\n\n", sep = "")
 }
 
-n_sustituidas <- sum(vapply(normas, function(n)
-  identical(n$vigencia$estado, "sustituido"), logical(1)))
-log_msg(sprintf("Vigencia: %d vigentes, %d sustituidas.",
-                length(normas) - n_sustituidas, n_sustituidas), origen = ORIGEN)
+por_estado <- table(factor(vapply(normas, function(n) n$vigencia$estado, character(1)),
+                           levels = names(ESTADOS_VIGENCIA)))
+log_msg(sprintf("Vigencia: %s. Normas con aviso: %d.",
+                paste(names(por_estado), por_estado, sep = "=", collapse = ", "),
+                sum(vapply(normas, function(n) length(n$avisos) > 0L, logical(1)))),
+        origen = ORIGEN)
 
 log_msg(sprintf("Segmentacion terminada: %d normas, %d articulos, %d documentos con marca de revision.",
                 length(normas),

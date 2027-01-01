@@ -2,6 +2,7 @@
   "slug": "dto_453_estatuto_docente",
   "tipo": "dto",
   "tipo_etiqueta": "Decreto supremo",
+  "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "453",
   "titulo": "APRUEBA REGLAMENTO DE LA LEY N° 19.070, ESTATUTO DE LOS PROFESIONALES DE LA EDUCACION",
@@ -11,9 +12,11 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "vigente",
+    "estado": "sin_confirmar",
+    "rotulo": "Vigencia sin confirmar",
     "sustituye_a": []
   },
+  "avisos": [],
   "grupo_acto": null,
   "paginas": 56,
   "pdf": "dto_453_estatuto_docente.pdf",
@@ -21,7 +24,6 @@
   "origen_texto": "capa_texto_pdf",
   "fuente_origen_texto": null,
   "notas_ficha": [],
-  "aviso_vigencia": null,
   "marca_revisar": [],
   "n_articulos": 64,
   "n_segmentos": 65,
