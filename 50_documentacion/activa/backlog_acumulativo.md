@@ -43,8 +43,9 @@ los mantiene el cierre.
 | 3 | traspaso_cierre_v03.md | 10 | Opus 5 y Fable 5 | Diseño completo del motor de búsqueda por encargo de alcance, y primeras correcciones que sí cambian el producto publicado. |
 | 4 | traspaso_cierre_v04.md | 10 | Opus 5 y Fable 5 | Integrar las revisiones externas del motor, emitir y ejecutar el encargo v11 (índice lateral, expansión de consulta, P7, instrumento) y fijar el principio de precedencia que reformula el v12. |
 | 6 | traspaso_cierre_v05.md | 10 | Opus 5.6 | Revisión integral, propósito redefinido en entrevista, mapa de fuentes y ruta aprobada hasta el piloto. |
+| 7 | traspaso_cierre_v06.md | 14 | Opus 5.6 | Encargos 1 y 2 publicados juntos, lista maestra de documentos con sus fuentes revisadas enteras y borrador de la primera ruta. |
 | Refinamientos menores no atribuibles | — | 0 | — | — |
-| **Total** | 5 | 62 | | |
+| **Total** | 6 | 76 | | |
 
 ## Detalle cronológico
 
@@ -203,6 +204,23 @@ los mantiene el cierre.
 61. Ruta de desarrollo aprobada: seis etapas, nueve encargos, primera carga de 24 textos y delegación limitada para escribir en `20_insumos/`. Retira el v12 y el v13, cuyas reglas pasan al encargo 5. Archivo `50_documentacion/activa/50_ruta_desarrollo.md`.
 62. Retiro de la atribución a la herramienta en los encabezados de cuatro documentos, señalado por la consola al publicar. El historial no se reescribe.
 
+### Sesión 7 — 2027-01-01
+
+63. Encargo que junta el 1 y el 2 de la ruta, a pedido del titular: avisos, vigencia con fuente, anclas congeladas, tipo y estado en cada resultado, filtros y pruebas antes de publicar. Publicado. Resuelve P1, P2 y P12 del traspaso v05. Expediente `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`.
+64. La guía de estilo gráfico del Área pasa a ser obligatoria en toda la interfaz, con aire suficiente y maqueta aprobada antes de programar. Regla del titular, aplicada en todo el sitio dentro del mismo encargo.
+65. Borrador de la primera ruta, violencia y acoso entre estudiantes, con cada afirmación en su artículo. Resuelve la redacción de P7 del v05. Archivo `50_documentacion/andamios/20270101_borrador_ruta_violencia_acoso_v1.md`.
+66. Lista maestra de todos los documentos que necesita el motor y reglas para mantenerla al día, fijadas por el titular: va antes que la biblioteca y registra descarga, versión, huella y aprobación de convivencia. Archivos `50_documentacion/activa/50_lista_maestra_documentos.csv` y `50_documentacion/activa/50_biblioteca_documentos.md`.
+67. Descarga de los documentos de la lista desde sus fuentes oficiales, a pedido del titular, con un orden fijo de intentos: sesión, navegador, consola y, al final, el titular.
+68. Revisión completa del sitio de la Superintendencia, después de que el titular preguntara si incluía todas sus secciones. Archivo `50_documentacion/andamios/20270101_revision_superintendencia_v1.md`.
+69. Revisión completa de los sitios del Ministerio, la Subsecretaría de Educación Parvularia y JUNJI, aprobada por el titular. Archivo `50_documentacion/andamios/20270101_revision_ministerio_junji_v1.md`.
+70. Comprobación de la lista maestra en cada publicación del sitio: si se contradice o no coincide con lo publicado, no se publica. Archivo `tests/revisar_lista_maestra.R`.
+71. Revisión breve cada lunes hasta el 30 de abril de 2027, y las dos tareas programadas leen los sitios oficiales en el navegador del computador del titular. Archivo `50_documentacion/activa/50_busqueda_mensual.md`.
+72. Corrección de once borradores de piezas que afirmaban una vigencia sin fuente o nombraban mal el Decreto 315, con autorización expresa del titular.
+73. La primera carga pasa de 24 a 25 textos: el titular suma el protocolo de JUNJI ante maltrato infantil y agresiones sexuales. Corrige la entrada 61.
+74. Carpeta institucional para los casos del piloto, creada por el titular fuera del repositorio y conectada con R por una variable de entorno. Resuelve esa parte de P10 del v05.
+75. Textos de partida para pedir versiones digitales a la Superintendencia y al Ministerio y la clave de Ley Chile. El titular los presenta como persona natural y con sus palabras. Archivo `50_documentacion/andamios/20270101_documentos_por_conseguir_v1.md`.
+76. Medición en una copia del cambio de las leyes y los decretos por su archivo sin notas al margen: ninguna ancla se mueve, entran artículos que faltaban y se pierden relaciones que solo decían las notas. Replantea el encargo 3. Archivo `50_documentacion/activa/50_ruta_desarrollo.md`.
+
 ## Delta del backlog
 
 | Versión | Entradas nuevas | Taxonomía | Lectura |
@@ -212,3 +230,4 @@ los mantiene el cierre.
 | v03 | 10 (tramo 33→42) | sin cambios; recuento diferido, reparto archivado: 33:sitio_navegacion; 34:sitio_navegacion; 35:infraestructura_pipeline; 36:gobernanza_docs; 37:sitio_navegacion; 38:diseno_visual; 39:corpus_insumos; 40:ocr_curaduria; 41:infraestructura_pipeline; 42:gobernanza_docs | El movimiento de la sesión fue de garantía a producto: la sesión 2 acumuló evidencia sin tocar el sitio, y esta volvió a cambiarlo, con la diferencia de que ahora cada cambio se expresa contra una medición previa. La entrada de `diseno_visual` es la primera desde el brief de la sesión 1 y cierra una categoría que llevaba dos sesiones vacía. `sitio_navegacion` concentra tres entradas porque el diseño y la corrección del buscador son la misma materia vista desde dos distancias. |
 | v04 | 10 (tramo 43→52) | sin cambios; recuento diferido, reparto archivado: 43:gobernanza_docs; 44:gobernanza_docs; 45:infraestructura_pipeline; 46:sitio_navegacion; 47:sitio_navegacion; 48:infraestructura_pipeline; 49:infraestructura_pipeline; 50:gobernanza_docs; 51:sitio_navegacion; 52:gobernanza_docs | La sesión reparte entre gobernanza_docs (integración, encargo, evaluación) y el par sitio_navegacion / infraestructura_pipeline que el encargo v11 movió; la entrada 51 es la única de esta sesión que abre trabajo nuevo en vez de cerrarlo. |
 | v05 | 10 (tramo 53→62) | sin cambios; recuento diferido, reparto archivado: 53:gobernanza_docs; 54:sitio_navegacion; 55:gobernanza_docs; 56:gobernanza_docs; 57:gobernanza_docs; 58:sitio_navegacion; 59:corpus_insumos; 60:corpus_insumos; 61:gobernanza_docs; 62:gobernanza_docs | La sesión fue de definición, no de construcción: el proyecto pasa de biblioteca con buscador a motor de orientación. El peso se mueve del buscador al corpus y a la firma de convivencia. |
+| v06 | 14 (tramo 63→76) | sin cambios; recuento diferido, reparto archivado: 63:sitio_navegacion; 64:diseno_visual; 65:contenido_interpretativo; 66:corpus_insumos; 67:corpus_insumos; 68:corpus_insumos; 69:corpus_insumos; 70:infraestructura_pipeline; 71:corpus_insumos; 72:contenido_interpretativo; 73:corpus_insumos; 74:infraestructura_pipeline; 75:gobernanza_docs; 76:corpus_insumos | El peso de la sesión está en el corpus: pasa de un mapa de fuentes a documentos descargados, con huella y con reglas. El producto volvió a cambiar y el contenido interpretativo se mueve por primera vez desde la fundación. |
