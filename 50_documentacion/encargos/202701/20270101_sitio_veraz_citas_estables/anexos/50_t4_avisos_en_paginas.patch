@@ -1,0 +1,223 @@
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index d3d623d803fa0311034f00bbe5927ae50e882bb0..6c576c3191243060186a44a3b44d8341b74b56ce 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -50,6 +50,51 @@ parrafos_html <- function(texto) {
+   paste0("<p>", escapar_html(trimws(bloques)), "</p>", collapse = "\n")
+ }
+ 
++# ---- Estado y avisos de una norma --------------------------------------------
++# Que se sabe de la vigencia y del texto, en palabras. Cuando la norma trae un aviso
++# de vigencia, el aviso lo dice y aqui no se repite.
++estado_en_palabras <- function(n) c(
++  if (!n$vigencia$estado %in% ESTADOS_CON_AVISO) n$vigencia$rotulo,
++  if (identical(n$origen_texto, "ocr_pendiente_revision")) "Transcripción sin revisar"
++)
++
++# Las normas que dejaron de regir van despues de las demas en cada listado.
++dejo_de_regir <- function(n) n$vigencia$estado %in% c("sustituido", "sin_efecto")
++
++# El aviso nombra a la norma que sustituye a esta (lo comprueba 32) y aqui ese
++# nombre se vuelve enlace.
++con_enlace_a_sustituta <- function(texto, n) {
++  h <- escapar_html(texto)
++  destino <- n$vigencia$sustituido_por
++  if (is.null(destino)) return(h)
++  nombre <- escapar_html(nombre_del_acto(nombre_de(destino)))
++  sub(nombre, sprintf('<a href="%s.html">%s</a>', destino, nombre), h, fixed = TRUE)
++}
++
++# Aviso completo, arriba de la pagina de la norma: lo primero que se lee.
++bloque_avisos <- function(n) {
++  if (length(n$avisos) == 0L) return(character(0))
++  c("```{=html}",
++    vapply(n$avisos, function(a) {
++      fuentes <- vapply(a$fuentes, function(f) {
++        if (is.null(f$url)) escapar_html(f$texto)
++        else sprintf('<a href="%s">%s</a>', escapar_html(f$url), escapar_html(f$texto))
++      }, character(1))
++      paste0('<div class="aviso" role="note">',
++             sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(a$rotulo),
++                     con_enlace_a_sustituta(a$texto, n)),
++             sprintf('<p class="procedencia">Consta en: %s</p>', paste(fuentes, collapse = "; ")),
++             "</div>")
++    }, character(1)),
++    "```",
++    "")
++}
++
++# Aviso corto, en los listados.
++avisos_cortos <- function(n) vapply(n$avisos, function(a)
++  sprintf("<strong>%s.</strong> %s", escapar_html(a$rotulo), con_enlace_a_sustituta(a$corto, n)),
++  character(1))
++
+ # ---- Bloque de relacionados --------------------------------------------------
+ # Va DESPUES del articulado y FUERA del contenedor indexado por Pagefind. Fuera a
+ # proposito: si las explicaciones entraran al indice, buscar "expulsion" empezaria
+@@ -135,7 +180,7 @@ pagina_norma <- function(n) {
+     paste0("anio:", if (is.null(n$anio)) "sin año determinado" else as.character(n$anio)),
+     paste0("fuente:", n$tipo_fuente),
+     paste0("texto:", if (ocr_sin_revisar) "OCR sin revisar" else "verificado"),
+-    paste0("vigencia:", if (identical(n$vigencia$estado, "sustituido")) "sustituida" else "vigente")
++    paste0("vigencia:", n$vigencia$rotulo)
+   )
+   if (length(n$tema) > 0L) filtros <- c(filtros, paste0("tema:", n$tema))
+   spans_filtro <- c(
+@@ -156,31 +201,10 @@ pagina_norma <- function(n) {
+     ""
+   )
+ 
+-  # Banda de vigencia. Va ARRIBA DE TODO, antes incluso de la ficha: si un
+-  # documento fue sustituido, esa es la primera cosa que quien lo consulta
+-  # necesita saber, y saberla despues de haber leido el articulado es tarde.
+-  # El texto lo compone el mecanismo desde el campo `vigencia`, no una nota
+-  # escrita a mano por norma: asi enlaza siempre a la sustituta y no puede quedar
+-  # desincronizado del dato.
+-  banda <- if (identical(n$vigencia$estado, "sustituido")) c(
+-    "```{=html}",
+-    '<div class="aviso aviso-fuerte" role="alert">',
+-    sprintf("<p><strong>Documento sustituido.</strong> Esta norma fue sustituida por %s. Se mantiene publicada como referencia histórica.</p>",
+-            enlace_norma(n$vigencia$sustituido_por)),
+-    sprintf('<p class="procedencia">Consta en: %s</p>', escapar_html(n$vigencia$fuente)),
+-    "</div>",
+-    "```",
+-    ""
+-  ) else if (length(n$vigencia$sustituye_a) > 0L) c(
+-    "```{=html}",
+-    '<div class="aviso" role="note">',
+-    sprintf("<p><strong>Sustituye a %s.</strong> Aquella norma se mantiene publicada como referencia histórica.</p>",
+-            paste(vapply(n$vigencia$sustituye_a, enlace_norma, character(1)),
+-                  collapse = " y ")),
+-    "</div>",
+-    "```",
+-    ""
+-  ) else character(0)
++  # Los avisos van ARRIBA DE TODO, antes incluso de la ficha: si un documento dejo de
++  # regir o no es la norma completa, esa es la primera cosa que necesita saber quien
++  # lo consulta, y saberla despues de haber leido el articulado es tarde.
++  avisos <- bloque_avisos(n)
+ 
+   # Aviso de texto reconocido, JUNTO AL ENLACE AL PDF, tal como lo fijo el equipo
+   # el 2026-08-25. La condicion completa es que el texto reconocido no se publica
+@@ -237,8 +261,7 @@ pagina_norma <- function(n) {
+             n$tipo_fuente, n$tipo_fuente, escapar_html(n$tipo_etiqueta),
+             paste0(
+               if (ocr_sin_revisar) '<span class="badge-fuente badge-ocr">OCR sin revisar</span>' else "",
+-              if (identical(n$vigencia$estado, "sustituido"))
+-                '<span class="badge-fuente badge-sustituida">sustituida</span>' else "")),
++              sprintf('<span class="badge-fuente badge-tipo">%s</span>', escapar_html(n$vigencia$rotulo)))),
+     "<dl>",
+     sprintf("<dt>Título oficial</dt><dd>%s</dd>",
+             if (is.null(n$titulo)) "<em>No fue posible extraerlo del documento. Pendiente de revisión del equipo.</em>"
+@@ -303,7 +326,7 @@ pagina_norma <- function(n) {
+       "```",
+       ""
+     )
+-    return(paste(c(cab, banda, ficha, abre, "", spans_filtro, cuerpo, cierra,
++    return(paste(c(cab, avisos, ficha, abre, "", spans_filtro, cuerpo, cierra,
+                    bloque_relacionados(n), ""),
+                  collapse = "\n"))
+   }
+@@ -347,7 +370,7 @@ pagina_norma <- function(n) {
+         "")
+     }))
+ 
+-    return(paste(c(cab, banda, ficha, abre, "", spans_filtro, encabezado_ocr,
++    return(paste(c(cab, avisos, ficha, abre, "", spans_filtro, encabezado_ocr,
+                    secciones, cierra, bloque_relacionados(n), ""),
+                  collapse = "\n"))
+   }
+@@ -368,7 +391,7 @@ pagina_norma <- function(n) {
+       "")
+   }))
+ 
+-  paste(c(cab, banda, ficha, abre, "", spans_filtro, secciones, cierra,
++  paste(c(cab, avisos, ficha, abre, "", spans_filtro, secciones, cierra,
+           bloque_relacionados(n), ""),
+         collapse = "\n")
+ }
+@@ -754,6 +777,18 @@ cargar_piezas <- function(anclas) {
+ 
+   publicables <- Filter(function(p) identical(p[["estado"]], "validada") && firmada(p), piezas)
+ 
++  # La vigencia de una norma la dice su pagina, y cambia. Las fichas sembradas antes
++  # de 2027 la traen copiada («vigente», sin que nadie lo hubiera comprobado): una
++  # firmada asi contradiria al sitio en la pagina de al lado.
++  copiada <- Filter(function(p) any(grepl("^\\s*-\\s*\\*\\*Vigencia:", unlist(strsplit(p[["cuerpo"]], "\n")))),
++                    publicables)
++  if (length(copiada) > 0L) {
++    stop("Hay piezas firmadas que repiten la vigencia de la norma:\n",
++         paste0("  ", vapply(copiada, rel, character(1)), collapse = "\n"),
++         "\n  Borra la línea que empieza con «- **Vigencia:**». La vigencia cambia con el tiempo, ",
++         "y la\n  dice la página de la norma, que la ficha ya enlaza.", call. = FALSE)
++  }
++
+   # Compuerta de anclas. Solo sobre lo PUBLICABLE: abortar el pipeline entero por
+   # un borrador que nadie ha firmado pararia el trabajo diario del equipo. Sobre
+   # los borradores se avisa, que es lo que convierte el aviso en tarea.
+@@ -903,16 +938,16 @@ extracto_tematico <- function(n, claves) {
+ ficha_tematica <- function(n, claves) {
+   ex <- extracto_tematico(n, claves)
+   corto <- nombre_corto(n)
+-  sustituida <- identical(n$vigencia$estado, "sustituido")
+   ocr <- identical(n$origen_texto, "ocr_pendiente_revision")
+ 
+   encabezado <- sprintf(
+     '<p class="tema-norma"><span class="badge-fuente badge-%s">%s</span><span class="badge-fuente badge-tipo">%s</span>%s%s <a href="%s.html"><strong>%s</strong></a>%s</p>',
+     n$tipo_fuente, n$tipo_fuente, escapar_html(n$tipo_etiqueta),
+-    if (sustituida) '<span class="badge-fuente badge-sustituida">sustituida</span>' else "",
++    sprintf('<span class="badge-fuente badge-tipo">%s</span>', escapar_html(n$vigencia$rotulo)),
+     if (ocr) '<span class="badge-fuente badge-ocr">OCR sin revisar</span>' else "",
+     n$slug, escapar_html(corto),
+     if (is.null(n$titulo)) "" else paste0(" — ", escapar_html(n$titulo)))
++  if (length(n$avisos) > 0L) encabezado <- c(encabezado, paste0("<p>", avisos_cortos(n), "</p>"))
+ 
+   if (is.null(ex)) {
+     return(c(encabezado,
+@@ -928,15 +963,13 @@ ficha_tematica <- function(n, claves) {
+ }
+ 
+ pagina_tema <- function(tema, normas_tema, claves) {
+-  # Dentro de cada capa: primero las vigentes, y las sustituidas al final con su
+-  # marca. Una norma sustituida sigue siendo parte de la historia del tema, pero
+-  # no es lo que hay que aplicar hoy.
++  # Dentro de cada capa, las que dejaron de regir van al final con su aviso: siguen
++  # siendo parte de la historia del tema, pero no son lo que hay que aplicar hoy.
+   cuerpo <- unlist(lapply(CAPAS_TEMA, function(capa) {
+     del_capa <- Filter(function(n) n$tipo %in% capa$tipos, normas_tema)
+     if (length(del_capa) == 0L) return(NULL)
+-    sustituida <- vapply(del_capa, function(n)
+-      identical(n$vigencia$estado, "sustituido"), logical(1))
+-    del_capa <- c(del_capa[!sustituida], del_capa[sustituida])
++    fuera <- vapply(del_capa, dejo_de_regir, logical(1))
++    del_capa <- c(del_capa[!fuera], del_capa[fuera])
+     c(sprintf("## %s {#%s}", capa$titulo, capa$id),
+       "",
+       "```{=html}",
+@@ -1018,16 +1051,11 @@ pagina_home <- function(cat) {
+ # ---- Indices ----------------------------------------------------------------
+ item_norma <- function(n) {
+   corto <- nombre_corto(n)
+-  marcas <- c(
+-    if (identical(n$vigencia$estado, "sustituido"))
+-      sprintf("**sustituida por %s**", nombre_de(n$vigencia$sustituido_por)) else NULL,
+-    if (identical(n$origen_texto, "ocr_pendiente_revision"))
+-      "*transcripción OCR en revisión*" else NULL
+-  )
++  marcas <- c(estado_en_palabras(n), avisos_cortos(n))
+   sprintf('- [%s](%s.qmd)%s%s',
+           corto, n$slug,
+           if (is.null(n$titulo)) "" else paste0(" — ", n$titulo),
+-          if (length(marcas)) paste0(" · ", paste(marcas, collapse = " · ")) else "")
++          paste0(". ", paste(marcas, collapse = ". ")))
+ }
+ 
+ pagina_indice <- function(titulo, subtitulo, grupos) {
+@@ -1240,7 +1268,6 @@ for (t in temas) {
+ # muestra mejor.
+ filas_tema <- vapply(temas, function(t) {
+   ns <- por_tema[[t]]
+-  sust <- sum(vapply(ns, function(n) identical(n$vigencia$estado, "sustituido"), logical(1)))
+   sprintf("| [%s](%s.qmd) | %d | %s |", t, slug_tema(t), length(ns),
+           paste(sort(unique(vapply(ns, function(n) n$tipo_etiqueta, character(1)))), collapse = ", "))
+ }, character(1))

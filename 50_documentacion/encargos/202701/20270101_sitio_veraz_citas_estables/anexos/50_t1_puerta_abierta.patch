@@ -1,0 +1,89 @@
+diff --git a/.gitignore b/.gitignore
+index fbdd584582157cc09105df1380c369f8677f0f10..6f286fdb3ab752e721c0a56d7062b293adc4e3d1 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -123,9 +123,13 @@ _archivo/
+ /diagnostico_*.md
+ /verificar_*.R
+ /listar_*.R
+-40_salidas/sitio_src/
+-40_salidas/sitio/
+-40_salidas/intermedios/
++# N1 y N5, reabiertas (2027-01-01): lo que el proyecto publica tiene que aparecer
++# como pendiente cuando es nuevo. Son las cuatro rutas por donde entra una norma,
++# una pieza, una transcripcion o un JSON. Las extensiones de datos de N1 (csv, xlsx
++# y las demas) siguen ignoradas tambien aqui adentro.
++!40_salidas/
++40_salidas/*
++!40_salidas/datos/
+ # Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/POLITICA_PROYECTO.md (ignoraba copias mecánicas)
+ # Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md (ignoraba copias mecánicas)
+ 50_documentacion/andamios/lab_motor_v9/**
+@@ -134,11 +138,11 @@ _archivo/
+ !50_documentacion/andamios/lab_motor_v9/**/*.md
+ 50_documentacion/andamios/lab_motor_v9/salida_v11/
+ 50_documentacion/andamios/lab_motor_v9/a3_presupuesto_tokens.R
+-# N1, reabiertos por estar en 50_datos_versionados_autorizados.md (U-04, 2026-12-25): solo estos tres, por su nombre
++# Las normas: un PDF nuevo tiene que verse para poder publicarlo
++!20_insumos/normativa/
++# Los metadatos y las piezas que escribe el equipo
+ !20_insumos/curaduria/
+-20_insumos/curaduria/*
+-!20_insumos/curaduria/metadatos_curados.json
++# Las transcripciones, que una persona corrige a mano
+ !20_insumos/ocr/
+-20_insumos/ocr/*
+-!20_insumos/ocr/manifiesto_ocr.json
++# Autorizado por su nombre en 50_datos_versionados_autorizados.md (U-04, 2026-12-25)
+ !50_documentacion/andamios/cruce_referencia_instrumentos.csv
+diff --git a/CLAUDE.md b/CLAUDE.md
+index c4e1d83dcd656c1ba27a9083b9d8ba039c91dcba..3e3c7e66b7c019ada0d4cb3d777fcad010272450 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -288,9 +288,19 @@ El escáner nunca toca el data root de OneDrive.
+ 
+ ## 10. Frontera de clases del proyecto
+ 
+-Todo el proyecto es clase 1 (R). Si aparece un componente de clase 2, se
+-declara aquí (componente, ruta, clase, lenguaje y convenciones) antes de
+-escribir su primera línea.
++Todo el proyecto es clase 1 (R), salvo lo que declara esta tabla. Un componente
++de clase 2 que no esté aquí se agrega (componente, ruta, clase, lenguaje y
++convenciones) antes de escribir su primera línea.
++
++| Componente | Ruta | Clase | Lenguaje y convenciones |
++|---|---|---|---|
++| Motor de reconocimiento de situaciones y su índice (encargo 5 de la ruta; todavía no existe) | La fija el encargo 5 en esta fila, antes de su primera línea | 2 | JavaScript, sin servicios externos: el texto de la situación no sale del navegador. Un paso del pipeline en R lo llama para construir el índice, igual que hoy llama a Pagefind, para que el índice y la consulta salgan del mismo código |
++| Página de registro del piloto (encargo 7; todavía no existe) | La fija el encargo 7 en esta fila, antes de su primera línea | 2 | HTML y JavaScript en el navegador. Genera un archivo que R lee desde la raíz de datos (§11.2) |
++
++Siguen siendo clase 1, como auxiliares de R: las plantillas de
++`30_procesamiento/34_plantillas_sitio/` (HTML, CSS y JavaScript que consume un
++render de Quarto lanzado desde R) y el `.mjs` de `tests/`, que solo consulta
++Pagefind y devuelve datos a una prueba escrita en R.
+ 
+ ---
+ 
+@@ -298,7 +308,7 @@ escribir su primera línea.
+ 
+ > Bloque específico del proyecto. Todo lo anterior es el contrato canónico del
+ > kit (`herramientas_dev/gobernanza/CLAUDE.md`) y se actualiza por copia desde
+-> ahí; esta sección es lo único que se edita aquí.
++> ahí; esta sección y la tabla de la §10 son lo único que se edita aquí.
+ 
+ ### 11.1 Descripción
+ 
+@@ -327,6 +337,14 @@ Si algún día un PDF resultara contener datos de una persona natural (no se
+ espera: son normas publicadas), congelar su procesamiento y avisar antes de
+ publicar nada.
+ 
++**Única excepción, los casos del piloto (Rama B).** Desde el encargo 7 se
++guardan relatos de situaciones y respuestas del equipo. Viven fuera del
++repositorio, en la carpeta institucional de OneDrive del proyecto, que se
++resuelve con la variable de entorno `SLEP_NORMATIVA_CONVIVENCIA_DATA_ROOT` (en
++`~/.Renviron`). Para ellos la sección 3 sí aplica completa. Ningún caso entra al
++repositorio, tampoco sus vectores, porque de ellos se puede recuperar parte del
++texto. Al sitio llegan solo ejemplos redactados de nuevo.
++
+ ### 11.3 Stack
+ 
+ | Capa | Herramienta |

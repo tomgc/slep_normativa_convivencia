@@ -1,0 +1,86 @@
+diff --git a/.github/workflows/publicar.yml b/.github/workflows/publicar.yml
+index 1f1e82ee76e8d7401c69106ff8fe44551fbeb6dc..4194ecc6beffc67036290565d0505fb9f64a303b 100644
+--- a/.github/workflows/publicar.yml
++++ b/.github/workflows/publicar.yml
+@@ -40,13 +40,15 @@ env:
+ 
+ jobs:
+   construir:
+-    runs-on: ubuntu-latest
++    # Version FIJA: los paquetes de R de mas abajo son binarios para esta version de
++    # Ubuntu («noble»). Con ubuntu-latest, el dia que GitHub la cambie dejan de cargar.
++    runs-on: ubuntu-24.04
+     steps:
+       - name: Clonar el repositorio
+         uses: actions/checkout@v7
+ 
+       - name: Generar la locale es_ES.UTF-8
+-        # ubuntu-latest trae C.UTF-8 pero no es_ES.UTF-8. Se genera explicitamente
++        # El runner trae C.UTF-8 pero no es_ES.UTF-8. Se genera explicitamente
+         # y no se deja caer a C.UTF-8 porque el orden alfabetico depende de ella:
+         # en C.UTF-8 la enie ordena despues de la Z y los indices del sitio
+         # saldrian en un orden distinto al de la maquina del equipo.
+@@ -76,9 +78,17 @@ jobs:
+           use-public-rspm: true
+ 
+       - name: Instalar paquetes de R
++        # De una fecha FIJA y no de la ultima version: un paquete que cambia de un dia
++        # a otro cambia el sitio, o lo rompe, sin que nadie haya tocado el repositorio.
++        # Para actualizarlos se cambia la fecha y se mira que las pruebas pasen.
++        # servr, chromote, dplyr, tibble y stringr solo los usan las pruebas.
+         run: |
+-          install.packages(c("pdftools", "jsonlite", "stringi", "fs", "here",
+-                             "rprojroot", "quarto"))
++          options(repos = c(CRAN = "https://packagemanager.posit.co/cran/__linux__/noble/2026-12-15"))
++          paquetes <- c("pdftools", "jsonlite", "stringi", "fs", "here", "rprojroot",
++                        "quarto", "yaml", "dplyr", "tibble", "stringr", "servr", "chromote")
++          install.packages(paquetes)
++          faltan <- paquetes[!vapply(paquetes, requireNamespace, logical(1), quietly = TRUE)]
++          if (length(faltan) > 0L) stop("no cargan: ", paste(faltan, collapse = ", "))
+         shell: Rscript {0}
+ 
+       - name: Autoprueba de la compuerta de coincidencia parcial
+@@ -93,7 +103,7 @@ jobs:
+       - name: Instalar Quarto
+         uses: quarto-dev/quarto-actions/setup@v2
+         with:
+-          # Misma razon que la version de R. 1.9.38 es la que declara CLAUDE.md 10.3 y
++          # Misma razon que la version de R. 1.9.38 es la que declara CLAUDE.md 11.3 y
+           # la que produjo el HTML del arbol local (release estable, 2026-05-25).
+           version: '1.9.38'
+ 
+@@ -122,6 +132,34 @@ jobs:
+           test -f 40_salidas/sitio/pagefind/pagefind-entry.json
+           echo "páginas HTML: $(ls -1 40_salidas/sitio/*.html | wc -l)"
+ 
++      - name: Comprobar que los datos son los del repositorio
++        # Si alguien agrega una norma y no publica los datos que salen de ella, la lista
++        # de anclas publicadas quedaria incompleta y nadie la protegeria despues.
++        # El manifiesto queda fuera: dice si un documento es nuevo, y aqui ya no lo es.
++        run: |
++          nuevos="$(git ls-files --others --exclude-standard -- 40_salidas/datos)"
++          echo "$nuevos"
++          git diff --stat --exit-code -- 40_salidas/datos ':!40_salidas/datos/manifiesto_corpus.json' && test -z "$nuevos" || {
++            echo "::error::Los datos que genera el pipeline no son los que estan en el repositorio. Corre run_all() y agrega 40_salidas/datos al commit."
++            exit 1
++          }
++
++      - name: Probar las reglas de anclas y de avisos
++        run: |
++          Rscript tests/probar_anclas.R
++          Rscript tests/probar_curaduria.R
++
++      - name: Comprobar que toda cita publicada sigue funcionando
++        run: Rscript tests/inventario_anclas.R
++
++      - name: Medir el buscador
++        # 8 de 10 es lo que resuelve desde el 2026-09-10. Menos que eso es un retroceso.
++        run: Rscript tests/medir_buscador.R --minimo 8
++
++      - name: Comprobar la interfaz en un navegador
++        # El runner trae Chrome.
++        run: Rscript tests/medir_interfaz.R
++
+       - name: Configurar Pages
+         uses: actions/configure-pages@v6
+ 

@@ -1,0 +1,832 @@
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index c31d7cbcb09e7185c48c721e746bad2ed9e42caf..d793c2cb3509eafc990e2e2720fa06d7c7de4df3 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -311,7 +311,7 @@ pagina_norma <- function(n) {
+     sprintf("<dt>%s</dt>", termino),
+     paste0("<dd>", valor,
+            if (!is.null(procedencia))
+-             sprintf(' <span class="procedencia">(de dónde sale: %s)</span>', escapar_html(con_mayuscula(procedencia))),
++             sprintf(' <span class="procedencia">De dónde sale: %s</span>', escapar_html(con_mayuscula(procedencia))),
+            "</dd>"))
+   ficha <- c(
+     "```{=html}",
+@@ -1023,7 +1023,7 @@ pagina_tema <- function(tema, normas_tema, claves) {
+     "",
+     "```{=html}",
+     '<div class="aviso" role="note">',
+-    "<p>Cada extracto es el primer párrafo de la norma que menciona el tema, sin cambios, ",
++    "<p>Cada extracto es un párrafo de la norma que menciona el tema, sin cambios, ",
+     "y enlaza al artículo completo. Las secciones siguen la jerarquía normativa. Qué norma ",
+     "entra en cada tema lo decide una lista de palabras clave, no una lectura interpretativa.</p>",
+     if (any(vapply(normas_tema, function(n) identical(n$origen_texto, "ocr_pendiente_revision"), logical(1))))
+@@ -1130,8 +1130,8 @@ pagina_acerca <- function(cat) {
+     "## De dónde sale el texto",
+     "",
+     "De los documentos oficiales publicados por la Biblioteca del Congreso Nacional, el",
+-    "Ministerio de Educación y la Superintendencia de Educación. Cada ficha enlaza el",
+-    "PDF exacto del que se extrajo el texto.",
++    "Ministerio de Educación y la Superintendencia de Educación. Cada norma enlaza el",
++    "PDF del que salió su texto.",
+     "",
+     "## Qué se le hace al texto y qué no",
+     "",
+@@ -1140,7 +1140,7 @@ pagina_acerca <- function(cat) {
+     "sus erratas de origen. El título que viene en mayúsculas se muestra en minúsculas y con",
+     "sus tildes. El oficial, tal como viene, está en la ficha de cada norma.",
+     "",
+-    "**Sí se hace**, y solo esto: quitar los encabezados y pies de página que el PDF",
++    "**Sí se hace**, y solo esto: Quitar los encabezados y pies de página que el PDF",
+     "repite en cada hoja, reunir las palabras que el PDF corta con guion al final de",
+     "línea, y reunir en un párrafo las líneas que el PDF partió por ancho de columna.",
+     "Son artefactos de maquetación, no texto de la norma.",
+@@ -1175,17 +1175,10 @@ pagina_acerca <- function(cat) {
+     "",
+     "Un programa en R lee los PDF, limpia el texto, lo separa por artículo y guarda un archivo",
+     "de datos por norma. De esos archivos salen estas páginas y el índice de búsqueda.",
+-    "Cada cambio en el repositorio dispara una reconstrucción completa: lo que se ve",
+-    "aquí siempre proviene de una corrida reproducible, nunca de una edición manual.",
++    "Cada cambio vuelve a construir el sitio completo. Lo que se ve aquí siempre sale de ese",
++    "programa, nunca de una edición a mano.",
+     "",
+-    "El código es público: <https://github.com/tomgc/slep_normativa_convivencia>.",
+-    "",
+-    "```{=html}",
+-    '<div class="aviso" role="note">',
+-    "<p>Este sitio no es asesoría jurídica ni una fuente oficial. Ante cualquier ",
+-    "diferencia, vale el texto publicado en el Diario Oficial.</p>",
+-    "</div>",
+-    "```",
++    "[El código es público](https://github.com/tomgc/slep_normativa_convivencia).",
+     "") |> paste(collapse = "\n")
+ }
+ 
+@@ -1216,6 +1209,26 @@ fs::file_copy(
+   destino
+ )
+ 
++# Las piezas firmadas se leen aqui, y no al escribir sus paginas mas abajo, porque su
++# tipo es una de las opciones del filtro.
++piezas <- cargar_piezas(anclas_disponibles(normas))
++
++# ---- Filtros del buscador ----------------------------------------------------
++# Las opciones salen de los mismos datos que los filtros que cada pagina declara
++# (`filtros`, en pagina_norma): una lista escrita a mano ofreceria opciones que no
++# encuentran nada. Cada opcion es [valor que espera Pagefind, texto que se lee].
++opcion <- function(x) lapply(x, function(v) c(v, con_mayuscula(v)))
++valores <- function(campo) unique(unlist(lapply(normas, function(n) n[[campo]])))
++filtros_buscador <- list(
++  tipo = opcion(c(
++    unname(TIPOS_NORMA[intersect(ORDEN_TIPOS, valores("tipo"))]),
++    unname(TIPOS_PIEZA[intersect(names(TIPOS_PIEZA), vapply(piezas, function(p) p[["tipo"]], character(1)))]))),
++  tema = opcion(sort(valores("tema"))),
++  anio = opcion(c(
++    as.character(sort(valores("anio"), decreasing = TRUE)),
++    if (any(vapply(normas, function(n) is.null(n[["anio"]]), logical(1)))) "sin año determinado"))
++)
++
+ # ---- Datos del buscador en la copia publicada de la plantilla ---------------
+ # La plantilla viaja con un marcador y NO con los datos: asi los alias, el tope de
+ # sub-resultados y el resto de parametros viven en un solo lugar
+@@ -1237,6 +1250,8 @@ datos_buscador <- list(
+   largo_raiz            = LARGO_RAIZ_ALIAS,
+   palabras_vacias       = PALABRAS_VACIAS_CONSULTA,
+   raices_comunes        = RAICES_COMUNES_ALIAS,
++  filtros               = filtros_buscador,
++  hay_piezas            = length(piezas) > 0L,
+   alias = unname(Map(function(e, a) c(e, a),
+                      ALIAS_CONSULTA[["entrada"]], ALIAS_CONSULTA[["alias"]]))
+ )
+@@ -1341,7 +1356,6 @@ writeLines(
+ )
+ 
+ # ---- Piezas interpretativas: solo las validadas ------------------------------
+-piezas <- cargar_piezas(anclas_disponibles(normas))
+ for (p in piezas) {
+   writeLines(pagina_pieza(p), file.path(destino, paste0(slug_pieza(p), ".qmd")))
+ }
+diff --git a/30_procesamiento/34_plantillas_sitio/busqueda.html b/30_procesamiento/34_plantillas_sitio/busqueda.html
+index 3abdef54168754cb17b4bcf36bef6f18e82943dd..e85be31d4e94ab250325257f6ce02b9c082bcfa6 100644
+--- a/30_procesamiento/34_plantillas_sitio/busqueda.html
++++ b/30_procesamiento/34_plantillas_sitio/busqueda.html
+@@ -42,7 +42,32 @@
+ <div id="buscador">
+   <label class="buscador-etiqueta" for="buscador-entrada">Buscar en la normativa</label>
+   <input id="buscador-entrada" class="buscador-campo" type="search" autocomplete="off" spellcheck="false">
++  <!-- Las opciones las pone el script, desde los datos que inyecta 34. -->
++  <div id="buscador-filtros" class="buscador-filtros" role="group" aria-label="Filtros" hidden>
++    <div>
++      <label class="buscador-etiqueta" for="filtro-tipo">Tipo de norma</label>
++      <div class="buscador-lista">
++        <select id="filtro-tipo" autocomplete="off" class="buscador-campo" data-filtro="tipo"><option value="">Todos</option></select>
++        <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>
++      </div>
++    </div>
++    <div>
++      <label class="buscador-etiqueta" for="filtro-tema">Tema</label>
++      <div class="buscador-lista">
++        <select id="filtro-tema" autocomplete="off" class="buscador-campo" data-filtro="tema"><option value="">Todos</option></select>
++        <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>
++      </div>
++    </div>
++    <div>
++      <label class="buscador-etiqueta" for="filtro-anio">Año</label>
++      <div class="buscador-lista">
++        <select id="filtro-anio" autocomplete="off" class="buscador-campo" data-filtro="anio"><option value="">Todos</option></select>
++        <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>
++      </div>
++    </div>
++  </div>
+   <p id="buscador-estado" class="buscador-estado" role="status" aria-live="polite"></p>
++  <button id="buscador-quitar" class="buscador-mas" type="button" hidden>Quitar filtros</button>
+   <ol id="buscador-resultados" class="buscador-resultados" aria-label="Resultados"></ol>
+   <button id="buscador-mas" class="buscador-mas" type="button" hidden>Ver más resultados</button>
+ </div>
+@@ -162,6 +187,16 @@
+   const estado     = document.getElementById("buscador-estado");
+   const lista      = document.getElementById("buscador-resultados");
+   const boton      = document.getElementById("buscador-mas");
++  const filtros    = document.getElementById("buscador-filtros");
++  const quitar     = document.getElementById("buscador-quitar");
++  const listas     = [...filtros.querySelectorAll("select")];
++
++  // Sin datos inyectados no hay opciones, y un filtro vacio no se muestra.
++  const hayFiltros = Boolean(DATOS && DATOS.filtros);
++  if (hayFiltros) for (const sel of listas)
++    for (const [valor, rotulo] of DATOS.filtros[sel.dataset.filtro]) sel.add(new Option(rotulo, valor));
++  const filtrosPuestos = () => Object.fromEntries(
++    listas.filter((sel) => sel.value).map((sel) => [sel.dataset.filtro, sel.value]));
+ 
+   const base = window.location.pathname.replace(/[^/]*$/, "");
+   let pagefind = null, resultados = [], mostrados = 0, corrida = 0;
+@@ -274,14 +309,19 @@
+   // Pagefind, disponible sin pedir los datos completos), conservando el mejor
+   // puntaje; el orden es piso R0 primero y puntaje despues.
+   async function buscarConExpansion(p, termino) {
+-    const original = await p.search(termino);
++    const opciones = { filters: filtrosPuestos() };
++    const original = await p.search(termino, opciones);
+     const variantes = variantesDe(termino);
+     if (!variantes.length) return original.results;
+ 
+     const mapa = new Map();
+     for (const r of original.results) mapa.set(r.id, { r, score: r.score, orig: true });
+ 
+-    const tandas = await Promise.all(variantes.map((v) => p.search(v)));
++    // Una variante busca solo en las normas: existe para llegar del lenguaje de la
++    // persona al de la ley, y una pregunta frecuente ya esta escrita en el primero. Sin
++    // esto, la primera pieza firmada ocuparia el lugar de una norma.
++    const enNormas = { filters: { ...opciones.filters, fuente: "normativa" } };
++    const tandas = await Promise.all(variantes.map((v) => p.search(v, enNormas)));
+     for (const t of tandas) {
+       // Tope por variante: un alias amplio no puede aportar media lista y empujar
+       // la respuesta correcta fuera de la primera tanda.
+@@ -304,6 +344,9 @@
+     resultados = [];
+     // Mientras hay algo escrito, la pagina muestra los resultados y nada mas.
+     document.body.classList.toggle("buscando", termino !== "");
++    filtros.hidden = !termino || !hayFiltros;
++    const filtrado = listas.some((sel) => sel.value);
++    quitar.hidden = !termino || !filtrado;
+     if (!termino) { texto(estado, ""); return; }
+     texto(estado, "Buscando…");
+     let p;
+@@ -315,10 +358,13 @@
+     if (mia !== corrida) return;   // llego una respuesta vieja: se descarta
+     resultados = encontrados;
+     if (!resultados.length) {
+-      texto(estado, "No se encontró nada para «" + termino + "». Pruebe con otras palabras.");
++      texto(estado, "No se encontró nada para «" + termino + "»" +
++        (filtrado ? " con estos filtros." : ". Pruebe con otras palabras."));
+       return;
+     }
+-    texto(estado, resultados.length === 1 ? "1 norma" : resultados.length + " normas");
++    // Con fichas o preguntas frecuentes firmadas, no todo lo que aparece es una norma.
++    const [uno, varios] = DATOS && DATOS.hay_piezas ? ["resultado", "resultados"] : ["norma", "normas"];
++    texto(estado, resultados.length + " " + (resultados.length === 1 ? uno : varios));
+     await pintarTanda();
+   }
+ 
+@@ -336,4 +382,11 @@
+     const a = ev.target.closest("a");
+     if (a && a.pathname === window.location.pathname && a.hash) { caja.value = ""; buscar(""); }
+   });
++  const repetir = () => buscar(caja.value.trim());
++  for (const sel of listas) sel.addEventListener("change", repetir);
++  quitar.addEventListener("click", () => {
++    for (const sel of listas) sel.value = "";
++    repetir();
++    listas[0].focus();
++  });
+ </script>
+diff --git a/30_procesamiento/34_plantillas_sitio/estilo.css b/30_procesamiento/34_plantillas_sitio/estilo.css
+index ac8c15841751b7a293b37a3b15eaa71aedee677b..04fc2dd636a2d15c341927312013ed0664c8238e 100644
+--- a/30_procesamiento/34_plantillas_sitio/estilo.css
++++ b/30_procesamiento/34_plantillas_sitio/estilo.css
+@@ -50,13 +50,13 @@ a:hover { color: var(--azul-profundo); }
+ .procedencia { font-size: 14px; line-height: 22px; color: var(--gris); }
+ 
+ /* --- Cabecera ------------------------------------------------------------- */
+-/* Quarto la deja dentro de la columna de lectura; estas tres líneas la extienden a
+-   todo el ancho de la ventana. */
+-body { overflow-x: clip; }
++/* Quarto la deja dentro de la columna de lectura; aquí se extiende a todo el ancho de
++   la página. 100cqw es ese ancho sin la barra de desplazamiento, que 100vw incluye. */
++#quarto-content { container-type: inline-size; }
+ .cabecera {
+-  width: 100vw;
++  width: 100cqw;
+   box-sizing: border-box;
+-  margin: 0 calc(50% - 50vw);
++  margin: 0 calc(50% - 50cqw);
+   display: flex;
+   justify-content: space-between;
+   align-items: baseline;
+@@ -104,7 +104,7 @@ body { overflow-x: clip; }
+ #TOC h2 { font-size: 14px; line-height: 20px; margin: 0 0 20px; }
+ #TOC ul { list-style: none; margin: 0; padding: 0; border: 0; }
+ #TOC li { margin: 0 0 14px; }
+-#TOC a { display: block; margin: 0; padding: 0; border: 0; color: var(--gris); text-decoration: none; }
++#TOC a { display: block; font-size: 14px; margin: 0; padding: 0; border: 0; color: var(--gris); text-decoration: none; }
+ #TOC a:hover { text-decoration: underline; }
+ #TOC a.active { color: var(--tinta) !important; font-weight: 700; }
+ 
+@@ -122,6 +122,7 @@ body { overflow-x: clip; }
+ .ficha-norma dt { font-size: 15px; line-height: 24px; font-weight: 400; color: var(--gris); margin: 0 0 4px; }
+ .ficha-norma dd { margin: 0 0 28px; }
+ .ficha-norma dd + dd { margin-top: -12px; }
++.ficha-norma .procedencia { display: block; margin: 6px 0 0; }
+ 
+ /* El título de un artículo mide lo mismo que su texto: en una norma de doscientos,
+    lo que se lee es el texto. */
+@@ -188,8 +189,9 @@ table.table > tbody > tr:nth-child(even) { background: var(--crema); }
+ 
+ /* --- Pie --------------------------------------------------------------------- */
+ .nav-footer { background: none; border: 0; padding: 40px 64px 64px; font-size: 14px; line-height: 22px; color: var(--gris); }
+-.nav-footer .nav-footer-center { flex: 1; max-width: 720px; margin: 0 auto; text-align: left; }
+-.nav-footer p { margin: 0; }
++.nav-footer .nav-footer-left, .nav-footer .nav-footer-right { display: none; }
++.nav-footer .nav-footer-center { flex: 0 1 720px; min-height: 0; margin: 0 auto; padding: 0; text-align: left; }
++.nav-footer p { margin: 0; font-size: 14px; }
+ 
+ /* --- Buscador ------------------------------------------------------------------ */
+ #buscador { width: 720px; max-width: 100%; margin: 72px auto 0; }
+@@ -210,6 +212,20 @@ table.table > tbody > tr:nth-child(even) { background: var(--crema); }
+   font-size: 16px;
+   line-height: 24px;
+ }
++.buscador-filtros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 48px 0 0; }
++.buscador-filtros[hidden] { display: none; }
++.buscador-lista { position: relative; }
++/* Espacio a la derecha para la flecha: 24 px al borde, 14 de flecha y 16 al texto. */
++.buscador-lista select { padding-right: 54px; text-overflow: ellipsis; cursor: pointer; }
++.buscador-lista svg {
++  position: absolute;
++  right: 24px;
++  top: 26px;
++  fill: none;
++  stroke: var(--gris);
++  stroke-width: 1.5;
++  pointer-events: none;
++}
+ .buscador-estado { font-size: 15px; line-height: 24px; color: var(--gris); margin: 80px 0 0; }
+ .buscador-estado:empty { display: none; }
+ .buscador-resultados { list-style: none; margin: 0; padding: 0; }
+@@ -251,9 +267,11 @@ table.table > tbody > tr:nth-child(even) { background: var(--crema); }
+   .cabecera { padding: 32px 24px; gap: 24px 32px; }
+   .cabecera-menu { gap: 16px 32px; }
+   #buscador { margin: 40px 0 0; }
++  .buscador-filtros { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+   #quarto-content { grid-template-columns: 24px minmax(0, 1fr) 24px; margin: 0 0 80px; }
+   #title-block-header { margin: 56px 0 0; }
+   .aviso { padding: 24px; }
+   body footer.footer .nav-footer { padding: 40px 24px; }
+-  table.table > :not(caption) > * > * { padding: 10px 8px; }
++  /* En un teléfono no caben las tres columnas sin partir palabras: quedan dos. */
++  table.table > :not(caption) > * > :nth-child(3) { display: none; }
+ }
+diff --git a/tests/medir_buscador.R b/tests/medir_buscador.R
+index 0f3502751643645af985d92c28e65d2669033052..ef6e29bc3c9fde378ebe9e86bafd01dedbad2bc6 100644
+--- a/tests/medir_buscador.R
++++ b/tests/medir_buscador.R
+@@ -25,6 +25,8 @@
+ #                       conjunto que tiene un ancla esperada corrompida y el
+ #                       instrumento debe bajar la cifra. Sin un argumento asi el
+ #                       control no se puede correr sin editar el arbol.
++#   --minimo <n>        termina con codigo 1 si se resuelven menos de n consultas. Es
++#                       como lo llama la publicacion (.github/workflows/publicar.yml).
+ #   --salida <dir>      directorio de trabajo. Por defecto
+ #                       50_documentacion/andamios/lab_motor_v9/salida_v11
+ # =============================================================================
+@@ -54,6 +56,7 @@ MODO      <- valor_arg("--modo", "actual")
+ CONSULTAS <- absoluta(valor_arg("--consultas", "tests/consultas_evaluacion.R"))
+ DIR_SAL   <- absoluta(valor_arg("--salida",
+                                 "50_documentacion/andamios/lab_motor_v9/salida_v11"))
++MINIMO    <- as.integer(valor_arg("--minimo", NA_character_))
+ stopifnot(MODO %in% c("actual", "replica"))
+ fs::dir_create(DIR_SAL)
+ 
+@@ -151,53 +154,12 @@ variantes_de <- function(consulta) {
+ VARIANTES <- setNames(lapply(EV[["consulta"]], variantes_de), EV[["id"]])
+ 
+ # ---- Servidor HTTP local ----------------------------------------------------
+-# Pagefind resuelve su indice por HTTP: sobre file:// el modulo no carga. Patron
+-# tomado de lab_motor_v9/a2_correcciones_fase3.R (lineas 390-430).
+-codigo_http <- function(url) {
+-  cod <- tryCatch(suppressWarnings(
+-    system2("curl", c("-s", "-o", "/dev/null", "-w", "%{http_code}", url),
+-            stdout = TRUE, stderr = FALSE)), error = function(e) "")
+-  if (length(cod) == 0L) "" else cod[[1L]]
+-}
+-puerto_libre <- function(candidatos) {
+-  for (p in candidatos) {
+-    if (!identical(codigo_http(sprintf("http://127.0.0.1:%d/index.html", p)), "200")) return(p)
+-  }
+-  stop("ningun puerto candidato esta libre: ", paste(candidatos, collapse = ", "))
+-}
+-PUERTO <- puerto_libre(8811:8830)
+-BASE   <- sprintf("http://127.0.0.1:%d/", PUERTO)
+-
+-cmd_r <- sprintf("servr::httd(%s, port = %d, daemon = FALSE, browser = FALSE, verbose = FALSE)",
+-                 deparse(SITIO), PUERTO)
+-interno <- paste0(shQuote(fs::path(R.home("bin"), "Rscript")), " -e ", shQuote(cmd_r),
+-                  " >/dev/null 2>&1 & echo $!")
+-PID <- as.integer(system2("sh", c("-c", shQuote(interno)), stdout = TRUE))
+-
+-# Sin esto un fallo de la medicion deja el servidor vivo ocupando el puerto, y la
+-# corrida siguiente mide contra un sitio que puede no ser el que le pidieron.
+-# NO se usa on.exit(): en Rscript, on.exit() en el nivel superior se asocia a la
+-# expresion de nivel superior en curso y no al fin del script, de modo que no
+-# dispara nunca al terminar (verificado: dos corridas dejaron dos servidores
+-# vivos, 8811 y 8812). tryCatch(finally=) si dispara, y tambien con error.
+-detener_servidor <- function(pid) {
+-  if (is.na(pid)) return(invisible(NULL))
+-  suppressWarnings(tools::pskill(pid))
+-  Sys.sleep(0.3)
+-  vive <- system2("ps", c("-p", pid), stdout = FALSE, stderr = FALSE) == 0L
+-  cat("\nservidor local detenido (PID ", pid, "; sigue vivo: ", vive, ")\n", sep = "")
+-}
++source(here::here("tests", "servidor_local.R"))
++SERVIDOR <- levantar_servidor(SITIO)
++BASE     <- SERVIDOR$base
+ 
+ tryCatch({
+ 
+-esperas <- 0L
+-while (!identical(codigo_http(paste0(BASE, "index.html")), "200") && esperas < 120L) {
+-  Sys.sleep(0.5); esperas <- esperas + 1L
+-}
+-if (!identical(codigo_http(paste0(BASE, "index.html")), "200")) {
+-  stop("el servidor local no respondio 200 en ", BASE, " tras ", esperas, " esperas")
+-}
+-
+ # ---- Consulta ---------------------------------------------------------------
+ sufijo  <- paste0(MODO, "_", basename(SITIO))
+ ENTRADA <- fs::path(DIR_SAL, paste0("consultas_entrada_", sufijo, ".json"))
+@@ -206,7 +168,8 @@ SALIDA  <- fs::path(DIR_SAL, paste0("pagefind_crudo_", sufijo, ".json"))
+ jsonlite::write_json(
+   c(lapply(seq_len(nrow(EV)), function(i) list(id = EV[["id"]][[i]], consulta = EV[["consulta"]][[i]])),
+     unlist(lapply(names(VARIANTES), function(id) lapply(seq_along(VARIANTES[[id]]),
+-      function(j) list(id = sprintf("%s__v%02d", id, j), consulta = VARIANTES[[id]][[j]]))),
++      function(j) list(id = sprintf("%s__v%02d", id, j), consulta = VARIANTES[[id]][[j]],
++                       filtros = list(fuente = "normativa")))),
+       recursive = FALSE, use.names = FALSE)),
+   ENTRADA, auto_unbox = TRUE, pretty = TRUE)
+ 
+@@ -386,7 +349,7 @@ cat("MEDICION DEL BUSCADOR -- modo:", MODO, "\n")
+ cat("=============================================================\n")
+ cat("sitio:      ", SITIO, "\n")
+ cat("consultas:  ", CONSULTAS, "\n")
+-cat("servidor:   ", BASE, " (PID ", PID, ", listo tras ", esperas, " esperas de 0,5 s)\n", sep = "")
++cat("servidor:   ", BASE, " (PID ", SERVIDOR$pid, ")\n", sep = "")
+ cat("node:       ", paste(salida_node, collapse = " | "), "\n")
+ cat("constantes: ",
+     if (MODO == "replica") sprintf("TOPE_REPLICA = %d", TOPE_REPLICA)
+@@ -443,4 +406,9 @@ cat(sprintf("  min %.2f | mediana %.2f | max %.2f\n",
+ 
+ cat("\nJSON crudo:", SALIDA, "\n")
+ 
+-}, finally = detener_servidor(PID))
++}, finally = detener_servidor(SERVIDOR$pid))
++
++if (!is.na(MINIMO) && n_resueltas < MINIMO) {
++  cat("\nFALLA: ", n_resueltas, " consultas resueltas y el minimo es ", MINIMO, ".\n", sep = "")
++  quit(status = 1L)
++}
+diff --git a/tests/medir_interfaz.R b/tests/medir_interfaz.R
+new file mode 100644
+index 0000000000000000000000000000000000000000..76f9b3e5d5b8c7313afe9fdfc8a09cbf881ba3d5
+--- /dev/null
++++ b/tests/medir_interfaz.R
+@@ -0,0 +1,351 @@
++# =============================================================================
++# medir_interfaz.R - comprueba en un navegador que el sitio se ve como manda la guia
++# de estilo grafico del Area y que el buscador dice lo que tiene que decir.
++# -----------------------------------------------------------------------------
++# SOLO LECTURA: sirve el sitio YA construido en un puerto local, lo abre en Chrome
++# sin ventana y mide. No regenera nada ni escribe en el repositorio.
++#
++# Que mide, y por que en un navegador: una hoja de estilo puede estar bien escrita y
++# verse mal, porque el equipo de quien mira pone lo suyo (en modo oscuro, los filtros
++# de la primera maqueta salieron negros). Por eso cada pagina se mide con el equipo en
++# modo claro y en modo oscuro, en pantalla ancha y de telefono.
++#
++# Uso, desde la raiz del repositorio:
++#   Rscript tests/medir_interfaz.R
++#   Rscript tests/medir_interfaz.R --sitio <ruta>   (control positivo: una copia rota)
++#   Rscript tests/medir_interfaz.R --fotos <dir>    (deja ademas una imagen por pagina)
++# Termina con codigo 1 si algo no se cumple.
++# =============================================================================
++
++source(here::here("10_utils", "10_utils.R"))
++instalar_si_falta(c("jsonlite", "here", "fs", "stringi", "servr", "chromote"))
++source(here::here("10_utils", "10_configuracion.R"))
++
++args <- commandArgs(trailingOnly = TRUE)
++valor_arg <- function(nombre, defecto) {
++  i <- match(nombre, args)
++  if (is.na(i) || i >= length(args)) defecto else args[[i + 1L]]
++}
++absoluta <- function(p) if (fs::is_absolute_path(p)) p else here::here(p)
++SITIO <- absoluta(valor_arg("--sitio", "40_salidas/sitio"))
++FOTOS <- valor_arg("--fotos", NA_character_)
++stopifnot(fs::file_exists(fs::path(SITIO, "pagefind", "pagefind.js")))
++if (!is.na(FOTOS)) fs::dir_create(FOTOS)
++
++fallas <- 0L
++comprobar <- function(caso, reparos) {
++  bien <- length(reparos) == 0L
++  cat(sprintf("  %-5s %s\n", if (bien) "PASA" else "FALLA", caso))
++  if (!bien) {
++    cat(paste0("          ", utils::head(unique(reparos), 8L), "\n"), sep = "")
++    fallas <<- fallas + 1L
++  }
++}
++cuando <- function(mal, texto) if (isTRUE(mal)) texto else character(0)
++
++# ---- Lo que manda la guia ----------------------------------------------------
++TAMANOS <- c(25, 22, 16, 15, 14)
++variables <- readLines(fs::path(SITIO, "variables_color.css"), warn = FALSE)
++hex <- toupper(unlist(regmatches(variables, gregexpr("#[0-9A-Fa-f]{6}", variables))))
++COLORES <- vapply(unique(hex), function(h) paste0("rgb(", paste(grDevices::col2rgb(h), collapse = ", "), ")"),
++                  character(1))
++FONDOS <- vapply(c("#FFFFFF", "#FAF6EE"), function(h)
++  paste0("rgb(", paste(grDevices::col2rgb(h), collapse = ", "), ")"), character(1))
++
++# ---- Paginas: una de cada clase ------------------------------------------------
++normas <- lapply(sort(list.files(ruta_normas(), "[.]json$", full.names = TRUE)),
++                 jsonlite::fromJSON, simplifyVector = FALSE)
++campo <- function(f) vapply(normas, f, character(1))
++slugs <- campo(function(n) n[["slug"]])
++una <- function(cond) slugs[which(vapply(normas, cond, logical(1)))[1]]
++con_articulos <- una(function(n) n[["n_articulos"]] > 20L)
++PAGINAS <- c("portada" = "index", "por tipo" = "indice-tipo", "temas" = "indice-tema",
++             "por año" = "indice-anio", "acerca" = "acerca",
++             "un tema" = slug_tema(sort(unlist(lapply(normas, function(n) n[["tema"]])))[1]),
++             "una norma con articulado" = con_articulos,
++             "una transcripción sin revisar con aviso" = una(function(n)
++               identical(n[["origen_texto"]], "ocr_pendiente_revision") && length(n[["avisos"]]) > 0L),
++             "una norma sustituida" = una(function(n) identical(n[["vigencia"]][["estado"]], "sustituido")),
++             "una pieza firmada" = sub("[.]html$", "", list.files(SITIO, "^pieza-.*[.]html$")[1]))
++# El corpus cambia: si un dia no hay una de estas clases, se dice y se mide el resto.
++if (anyNA(PAGINAS)) cat("No hay, y no se mide: ", paste(names(PAGINAS)[is.na(PAGINAS)], collapse = ", "), "\n", sep = "")
++PAGINAS <- unique(unname(PAGINAS[!is.na(PAGINAS)]))
++
++# ---- Navegador ------------------------------------------------------------------
++options(chromote.timeout = 60)
++# --no-sandbox solo cuando quien corre es el administrador (un contenedor): Chrome no
++# parte de otra forma.
++if (identical(unname(Sys.info()[["effective_user"]]), "root"))
++  chromote::set_chrome_args(c(chromote::default_chrome_args(), "--no-sandbox"))
++source(here::here("tests", "servidor_local.R"))
++servidor <- levantar_servidor(SITIO)
++b <- chromote::ChromoteSession$new(width = 1280, height = 900)
++
++js <- function(codigo) {
++  r <- b$Runtime$evaluate(codigo, returnByValue = TRUE, awaitPromise = TRUE)
++  if (!is.null(r$exceptionDetails)) stop("el navegador no pudo evaluar: ", substr(codigo, 1, 80), "\n  ",
++                                         r$exceptionDetails$exception$description)
++  r$result$value
++}
++esperar_a <- function(condicion, que, segundos = 20) {
++  fin <- Sys.time() + segundos
++  while (!isTRUE(js(condicion))) {
++    if (Sys.time() > fin) stop("se esperó ", segundos, " segundos y no pasó: ", que)
++    Sys.sleep(0.1)
++  }
++}
++pantalla <- function(ancho, esquema) {
++  b$Emulation$setDeviceMetricsOverride(width = ancho, height = 900, deviceScaleFactor = 1, mobile = FALSE)
++  b$Emulation$setEmulatedMedia(features = list(list(name = "prefers-color-scheme", value = esquema)))
++}
++abrir <- function(pagina) {
++  # Pasa por una pagina en blanco: ir a la misma pagina con otra ancla no la recarga.
++  b$Page$navigate("about:blank")
++  js("window.__vieja = true")
++  b$Page$navigate(paste0(servidor$base, pagina))
++  esperar_a("!window.__vieja && document.readyState === 'complete'", paste("cargar", pagina))
++}
++buscar <- function(consulta) {
++  js(sprintf("(() => { const c = document.getElementById('buscador-entrada'); c.value = %s; c.dispatchEvent(new Event('input')); })()",
++             jsonlite::toJSON(consulta, auto_unbox = TRUE)))
++  # Espera a que pase el retardo de escritura y la busqueda termine.
++  Sys.sleep(0.5)
++  esperar_a("/^(\\d+ (norma|resultado)s?|No se encontró)/.test(document.getElementById('buscador-estado').textContent)",
++            paste("buscar", consulta))
++  esperar_a("/^No se/.test(document.getElementById('buscador-estado').textContent) || document.querySelectorAll('.resultado').length > 0",
++            paste("mostrar resultados de", consulta))
++}
++filtrar <- function(filtro, valor) {
++  antes <- js("document.getElementById('buscador-estado').textContent")
++  js(sprintf("(() => { const s = document.getElementById('filtro-%s'); s.value = %s; if (s.value !== %s) throw new Error('esa opción no existe'); document.getElementById('buscador-estado').textContent = ''; s.dispatchEvent(new Event('change')); })()",
++             filtro, jsonlite::toJSON(valor, auto_unbox = TRUE), jsonlite::toJSON(valor, auto_unbox = TRUE)))
++  esperar_a("/^(\\d+ (norma|resultado)s?|No se encontró)/.test(document.getElementById('buscador-estado').textContent)",
++            paste("filtrar por", valor))
++  esperar_a("/^No se/.test(document.getElementById('buscador-estado').textContent) || document.querySelectorAll('.resultado').length > 0",
++            "mostrar lo filtrado")
++}
++# Cambia lo que responde la red a cada pedido de resultados. Pagefind los pide desde un
++# hilo aparte, al que la pagina no llega: al quitarlo, los pide desde la pagina.
++red <- function(respuesta) js(sprintf(
++  "(() => { window.Worker = undefined; const f = window.fetch; window.fetch = (...a) => /fragment/.test(String(a[0]?.url ?? a[0])) ? %s : f(...a); })()",
++  respuesta))
++foto <- function(nombre) if (!is.na(FOTOS)) {
++  r <- b$Page$captureScreenshot(format = "png")
++  writeBin(jsonlite::base64_dec(r$data), fs::path(FOTOS, paste0(nombre, ".png")))
++}
++
++# ---- Lo que se mira en cada pagina ------------------------------------------------
++# Recorre cada elemento visible que tiene texto propio y devuelve lo que se aparta.
++# LITERAL son los lugares con texto que no escribe el sitio sino el documento o la
++# curaduria: ahi no se corrige la redaccion.
++MIRAR <- "
++((TAMANOS, COLORES, FONDOS) => {
++  const LITERAL = '.articulo, .pieza, .transcripcion, .extracto, .norma-titulo, .ficha-norma, .resultado-extracto, .resultado-lugar, .leer-contexto, .titulo-articulo, #TOC, script, style, select';
++  const r = { tamano: [], letra: [], color: [], fondo: [], contraste: [], texto: [], fuera: [] };
++  const rgb = (c) => c.match(/[\\d.]+/g).map(Number);
++  const luz = (c) => { const [x, y, z] = rgb(c).map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * x + .7152 * y + .0722 * z; };
++  const fondoDe = (e) => { for (; e; e = e.parentElement) { const f = getComputedStyle(e).backgroundColor; if (rgb(f)[3] !== 0) return f; } return 'rgb(255, 255, 255)'; };
++  const nombre = (e) => e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/).join('.') : '') + ': ' + (e.value || e.textContent).trim().slice(0, 50);
++  for (const e of document.body.querySelectorAll('*')) {
++    if (!e.checkVisibility() || e.closest('script, style, svg, .anchorjs-link')) continue;
++    const propio = [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) || e.matches('input, select');
++    const s = getComputedStyle(e), f = fondoDe(e);
++    if (!FONDOS.includes(f)) r.fondo.push(f + ' en ' + nombre(e));
++    const caja = e.getBoundingClientRect();
++    if (caja.width > 0 && (caja.right > innerWidth + 1 || caja.left < -1)) r.fuera.push(nombre(e));
++    if (!propio) continue;
++    if (!TAMANOS.includes(parseFloat(s.fontSize))) r.tamano.push(s.fontSize + ' en ' + nombre(e));
++    if (!/^system-ui/.test(s.fontFamily)) r.letra.push(s.fontFamily + ' en ' + nombre(e));
++    if (!COLORES.includes(s.color)) r.color.push(s.color + ' en ' + nombre(e));
++    const [a, b] = [luz(s.color), luz(f)].sort((x, y) => y - x);
++    if ((a + .05) / (b + .05) < 4.5) r.contraste.push(((a + .05) / (b + .05)).toFixed(2) + ' en ' + nombre(e));
++    if (!e.closest(LITERAL)) {
++      const t = e.textContent.replace(/«[^»]*»/g, '');   // lo que va entre comillas es cita
++      if (/[·—]/.test(t)) r.texto.push('punto medio o raya en ' + nombre(e));
++      if (/: [a-záéíóúñ]/.test(t)) r.texto.push('minúscula después de dos puntos en ' + nombre(e));
++      if (/\\bN[°º]/.test(t)) r.texto.push('abreviatura N° en ' + nombre(e));
++    }
++  }
++  if (/[·–—]/.test(document.title)) r.texto.push('raya o punto medio en el título de la pestaña: ' + document.title);
++  if (document.documentElement.scrollWidth > innerWidth) r.fuera.push('la página se desplaza hacia el lado');
++  return JSON.stringify(r);
++})(%s, %s, %s)"
++arreglo <- function(x) as.character(jsonlite::toJSON(unname(x)))
++mirar <- function() jsonlite::fromJSON(js(sprintf(MIRAR, arreglo(TAMANOS), arreglo(COLORES), arreglo(FONDOS))))
++ROTULOS <- c(tamano = "solo los cinco tamaños de letra de la guía", letra = "una sola familia de letra",
++             color = "solo los colores de la guía", fondo = "todo sobre blanco o crema, también en modo oscuro",
++             contraste = "contraste de 4,5 o más en todo texto",
++             texto = "sin punto medio, raya ni abreviaturas, y con mayúscula después de dos puntos",
++             fuera = "nada se sale de la pantalla")
++
++tryCatch({
++
++cat("Aspecto (", length(PAGINAS), " páginas y los resultados, en modo claro y oscuro, a 1280 y 390 px)\n", sep = "")
++visto <- lapply(ROTULOS, function(x) character(0))
++for (esquema in c("light", "dark")) for (ancho in c(1280, 390)) {
++  pantalla(ancho, esquema)
++  for (p in c(PAGINAS, "resultados")) {
++    if (p == "resultados") { abrir("index.html"); buscar("reglamento interno") } else abrir(paste0(p, ".html"))
++    # La ficha va plegada: se mide abierta, que es como la lee quien la necesita.
++    js("document.querySelectorAll('details').forEach((d) => { d.open = true; })")
++    m <- mirar()
++    for (k in names(ROTULOS)) if (length(m[[k]]) > 0L)
++      visto[[k]] <- c(visto[[k]], paste0(p, " (", esquema, ", ", ancho, "): ", m[[k]]))
++    foto(paste(p, esquema, ancho, sep = "_"))
++  }
++}
++for (k in names(ROTULOS)) comprobar(ROTULOS[[k]], visto[[k]])
++
++plantillas <- here::here("30_procesamiento", "34_plantillas_sitio", c("estilo.css", "busqueda.html", "cabecera.html"))
++comprobar("ningún color escrito fuera de variables_color.css", unlist(lapply(plantillas, function(f) {
++  x <- grep("#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})\\b|rgba?\\(", readLines(f, warn = FALSE), ignore.case = TRUE, value = TRUE, perl = TRUE)
++  if (length(x)) paste0(basename(f), ": ", trimws(x))
++})))
++
++cat("Aire y centrado (como la maqueta aprobada, a 1280 px)\n")
++pantalla(1280, "dark"); abrir("index.html"); buscar("reglamento interno")
++d <- jsonlite::fromJSON(js("
++(() => {
++  const c = (x) => x.getBoundingClientRect(), q = (x) => document.querySelector(x);
++  const campos = [...document.querySelectorAll('.buscador-lista')].map((l) => { const s = c(l.querySelector('select')), f = c(l.querySelector('svg')); return { alto: s.height, izq: s.left, der: s.right, centro: (f.top + f.bottom - s.top - s.bottom) / 2, borde: s.right - f.right }; });
++  const res = [...document.querySelectorAll('.resultado')].map((x) => c(x));
++  const e = getComputedStyle(q('#filtro-tipo'));
++  return JSON.stringify({ campos, entrada: c(q('#buscador-entrada')).height, columna: c(q('#buscador')).width,
++    relleno: [e.paddingTop, e.paddingBottom, e.paddingLeft], esquema: getComputedStyle(document.documentElement).colorScheme,
++    conteo: c(q('#buscador-estado')).top - c(q('#buscador-filtros')).bottom,
++    entre: res.slice(1).map((x, i) => x.top - res[i].bottom) });
++})()"))
++comprobar("la columna mide 720 px", cuando(d$columna != 720, paste(d$columna, "px")))
++comprobar("el campo y los tres filtros miden 60 px de alto",
++          c(cuando(d$entrada != 60, paste("el campo mide", d$entrada)),
++            cuando(nrow(d$campos) != 3L || any(d$campos$alto != 60), paste(d$campos$alto, collapse = ", "))))
++comprobar("la flecha está al centro del filtro y a 24 px del borde",
++          cuando(any(abs(d$campos$centro) > 0.5) || any(abs(d$campos$borde - 24) > 0.5),
++                 sprintf("centro %s, borde %s", d$campos$centro, d$campos$borde)))
++comprobar("el texto del filtro está al centro y a 24 px del borde",
++          cuando(d$relleno[1] != d$relleno[2] || d$relleno[3] != "24px", paste(d$relleno, collapse = ", ")))
++comprobar("40 px entre filtros, 80 al conteo y 96 entre normas",
++          c(cuando(any(abs(d$campos$izq[-1] - d$campos$der[-3] - 40) > 1), "entre filtros"),
++            cuando(d$conteo < 80, paste("al conteo:", d$conteo)),
++            cuando(any(d$entre < 96), paste("entre normas:", min(d$entre)))))
++
++cat("Lo que dice el buscador\n")
++LEER <- "JSON.stringify([...document.querySelectorAll('.resultado')].map((x) => ({ nombre: x.querySelector('.resultado-nombre').textContent, slug: x.querySelector('.resultado-nombre a').pathname.split('/').pop().replace('.html', ''), linea: x.querySelector('.linea')?.textContent ?? '', aviso: [...x.querySelectorAll('.resultado-aviso')].map((a) => a.textContent).join(' '), articulos: [...x.querySelectorAll('.resultado-articulo')].filter((a) => a.checkVisibility()).length, todos: x.querySelectorAll('.resultado-articulo').length, boton: x.querySelector('.buscador-mas')?.textContent ?? '' })))"
++ver_todo <- function() while (isTRUE(js("!document.getElementById('buscador-mas').hidden"))) {
++  n <- js("document.querySelectorAll('.resultado').length")
++  js("document.getElementById('buscador-mas').click()")
++  esperar_a(sprintf("document.querySelectorAll('.resultado').length > %d", n), "la tanda siguiente")
++}
++ver_todo()
++r <- jsonlite::fromJSON(js(LEER))
++# Una ficha o una pregunta frecuente firmada no es una norma: dice que es una
++# interpretacion, y no tiene vigencia.
++pieza <- grepl("^Interpretación institucional: ", r$linea)
++comprobar("cada resultado dice de qué tipo de fuente viene", {
++  mal <- !pieza & !sub(",.*", "", r$linea) %in% TIPOS_NORMA
++  cuando(any(mal), paste(r$nombre, r$linea)[mal]) })
++comprobar("cada norma dice su vigencia o trae un aviso", {
++  mal <- !pieza & !grepl("Vigen", r$linea) & !nzchar(r$aviso); cuando(any(mal), r$nombre[mal]) })
++comprobar("los avisos son los de los datos", {
++  # Por la direccion de la norma y no por su nombre: dos pueden llamarse igual.
++  esperado <- vapply(match(r$slug, slugs), function(i) if (is.na(i)) "" else
++    paste(vapply(normas[[i]][["avisos"]], function(a) paste0(a[["rotulo"]], ". ", a[["corto"]]),
++                 character(1)), collapse = " "), character(1))
++  cuando(any(esperado != r$aviso), paste(r$nombre, r$aviso)[esperado != r$aviso]) })
++comprobar("un artículo a la vista por norma, y los demás tras su botón", {
++  mal <- r$articulos > 1L | (r$todos > 1L) != grepl("^Ver [0-9]+ (artículo|página|parte)s? más$", r$boton)
++  cuando(any(mal), paste(r$nombre, r$articulos, r$boton)[mal]) })
++js("document.querySelector('.resultado .buscador-mas').click()")
++comprobar("el botón muestra los demás", cuando(
++  jsonlite::fromJSON(js(LEER))$articulos[1] != r$todos[1], "siguen ocultos"))
++comprobar("con una búsqueda escrita no se ve el resto de la página",
++          cuando(js("document.querySelector('#title-block-header').checkVisibility()"), "el título de la portada sigue a la vista"))
++
++cat("Filtros\n")
++total <- nrow(r)
++filtrar("tipo", "Dictamen"); ver_todo()
++r2 <- jsonlite::fromJSON(js(LEER))
++comprobar("por tipo, solo quedan los de ese tipo", cuando(
++  nrow(r2) == 0L || nrow(r2) >= total || any(sub(",.*", "", r2$linea) != "Dictamen"), paste(r2$nombre, r2$linea)))
++filtrar("anio", "2022"); ver_todo()
++r3 <- jsonlite::fromJSON(js(LEER))
++comprobar("dos filtros a la vez se suman", cuando(
++  nrow(r3) == 0L || any(!grepl("^Dictamen, 2022", r3$linea)), paste(r3$nombre, r3$linea)))
++filtrar("tema", "formación ciudadana"); filtrar("anio", "1990")
++comprobar("sin resultados lo dice y ofrece quitar los filtros", c(
++  cuando(js("document.getElementById('buscador-estado').textContent") !=
++           "No se encontró nada para «reglamento interno» con estos filtros.",
++         js("document.getElementById('buscador-estado').textContent")),
++  cuando(js("document.getElementById('buscador-quitar').hidden"), "no aparece el botón")))
++js("document.getElementById('buscador-estado').textContent = ''; document.getElementById('buscador-quitar').click()")
++esperar_a("/^\\d+ (norma|resultado)s/.test(document.getElementById('buscador-estado').textContent)", "quitar filtros")
++comprobar("y al quitarlos vuelve todo", cuando(
++  !grepl(paste0("^", total, " "), js("document.getElementById('buscador-estado').textContent")), "el conteo no volvió"))
++# Dos cambios seguidos, con los datos llegando tarde: lo de la busqueda anterior no se
++# mezcla con lo de la ultima. El retraso se pone aqui, porque en local no lo hay.
++abrir("index.html")
++red("new Promise((r) => setTimeout(r, 800)).then(() => f(...a))")
++js("(() => { const c = document.getElementById('buscador-entrada'); c.value = 'sostenedor'; c.dispatchEvent(new Event('input')); })()")
++esperar_a("/^\\d/.test(document.getElementById('buscador-estado').textContent)", "buscar con retraso")
++js("(() => { const s = document.getElementById('filtro-tipo'); s.value = 'Dictamen'; s.dispatchEvent(new Event('change')); })()")
++Sys.sleep(3); ver_todo()
++r4 <- jsonlite::fromJSON(js(LEER))
++comprobar("si el filtro cambia antes de que lleguen los datos, queda solo lo último", c(
++  cuando(any(!grepl("^Dictamen,", r4$linea)), paste(r4$nombre, r4$linea)[!grepl("^Dictamen,", r4$linea)]),
++  cuando(anyDuplicated(r4$slug) > 0L, "hay normas repetidas"),
++  cuando(as.integer(sub(" .*", "", js("document.getElementById('buscador-estado').textContent"))) != nrow(r4), "el conteo no es el de la lista")))
++# Con el teclado: pedir mas resultados no puede dejar a la persona sin lugar.
++abrir("index.html"); buscar("estudiantes")
++antes <- js("document.querySelectorAll('.resultado').length")
++js("(() => { const m = document.getElementById('buscador-mas'); m.focus(); m.click(); })()")
++esperar_a(sprintf("document.querySelectorAll('.resultado').length > %d", antes), "ver más resultados")
++comprobar("al pedir más resultados, el teclado queda en el primero de los nuevos", cuando(
++  js("[...document.querySelectorAll('.resultado')].indexOf(document.activeElement.closest('.resultado'))") != antes,
++  "el foco quedó en otra parte"))
++# Sin conexion a medio camino.
++abrir("index.html")
++red("Promise.reject(new TypeError('sin red'))")
++js("(() => { const c = document.getElementById('buscador-entrada'); c.value = 'sostenedor'; c.dispatchEvent(new Event('input')); })()")
++esperar_a("/^No se/.test(document.getElementById('buscador-estado').textContent)", "avisar que falló la conexión")
++comprobar("si la conexión falla, lo dice", cuando(
++  !grepl("^No se pudieron cargar", js("document.getElementById('buscador-estado').textContent")), "dice otra cosa"))
++abrir("index.html"); buscar("sostenedor")
++opciones <- jsonlite::fromJSON(js("JSON.stringify(Object.fromEntries([...document.querySelectorAll('#buscador-filtros select')].map((s) => [s.dataset.filtro, [...s.options].slice(1).map((o) => o.value)])))"))
++comprobar("las opciones son los tipos, temas y años que hay", c(
++  # Los tipos de mas solo pueden ser los de las piezas firmadas, si hay alguna.
++  cuando(!all(campo(function(n) n[["tipo_etiqueta"]]) %in% opciones$tipo) ||
++           (length(opciones$tipo) > length(unique(campo(function(n) n[["tipo_etiqueta"]]))) &&
++              !fs::file_exists(fs::path(SITIO, "piezas.html"))), "tipos"),
++  cuando(!setequal(opciones$tema, unlist(lapply(normas, function(n) n[["tema"]]))), "temas"),
++  cuando(!setequal(opciones$anio, campo(function(n)
++    if (is.null(n[["anio"]])) "sin año determinado" else as.character(n[["anio"]]))), "años")))
++
++cat("Llegar por un enlace\n")
++norma <- normas[[match(con_articulos, slugs)]]
++ancla <- norma[["articulos"]][[length(norma[["articulos"]]) %/% 2L]][["id"]]
++tapados <- character(0)
++for (ancho in c(1280, 390)) {
++  pantalla(ancho, "light"); abrir(paste0(con_articulos, ".html#", ancla))
++  Sys.sleep(0.5)
++  ok <- js(sprintf("(() => { const h = document.getElementById(%s), c = h.getBoundingClientRect(); const e = document.elementFromPoint(c.left + 5, c.top + c.height / 2); return c.top >= 0 && c.bottom <= innerHeight && (e === h || h.contains(e)); })()",
++                   jsonlite::toJSON(ancla, auto_unbox = TRUE)))
++  if (!isTRUE(ok)) tapados <- c(tapados, paste0("#", ancla, " a ", ancho, " px"))
++}
++comprobar(sprintf("el título del artículo queda a la vista (%s#%s)", con_articulos, ancla), tapados)
++pantalla(390, "light"); abrir("acerca.html")
++comprobar("en un teléfono, el pie parte donde parte el texto", cuando(
++  js("Math.abs(document.querySelector('.nav-footer p').getBoundingClientRect().left - document.querySelector('main h1').getBoundingClientRect().left) > 1"),
++  "el pie quedó corrido"))
++# Un resultado de la misma pagina: la busqueda la tiene oculta y hay que llegar igual.
++pantalla(1280, "light"); abrir(paste0(con_articulos, ".html")); buscar("director")
++llego <- js(sprintf("(async () => { const a = [...document.querySelectorAll('.resultado a')].find((x) => x.pathname === location.pathname && x.hash && x.checkVisibility()); if (!a) return 'no hay un resultado de esta página'; a.click(); await new Promise((r) => setTimeout(r, 500)); const h = document.getElementById(decodeURIComponent(a.hash.slice(1))), c = h.getBoundingClientRect(); return h.checkVisibility() && c.top >= 0 && c.top < innerHeight ? '' : 'el artículo ' + a.hash + ' no queda a la vista'; })()"))
++comprobar("un resultado de la misma página lleva a su artículo", cuando(nzchar(llego), llego))
++abrir(paste0(con_articulos, ".html"))
++faltan <- setdiff(vapply(norma[["articulos"]], function(a) a[["id"]], character(1)),
++                  jsonlite::fromJSON(js("JSON.stringify([...document.querySelectorAll('#TOC a')].map((a) => decodeURIComponent(a.hash.slice(1))))")))
++comprobar("el índice de la norma lista todos sus artículos", faltan)
++
++}, finally = { b$close(); detener_servidor(servidor$pid) })
++
++cat(sprintf("\nfallas: %d\n", fallas))
++if (fallas > 0L) quit(status = 1L)
+diff --git a/tests/servidor_local.R b/tests/servidor_local.R
+new file mode 100644
+index 0000000000000000000000000000000000000000..ea520e39ede63bfb2cff186118a83e6906b25fac
+--- /dev/null
++++ b/tests/servidor_local.R
+@@ -0,0 +1,54 @@
++# =============================================================================
++# servidor_local.R - sirve el sitio construido en un puerto de esta maquina.
++# -----------------------------------------------------------------------------
++# Lo usan medir_buscador.R y medir_interfaz.R. Pagefind resuelve su indice por
++# HTTP: abierto como archivo, el buscador no carga. Corre en un proceso aparte
++# porque quien mide se queda esperando al navegador y no puede atender pedidos.
++# Uso:  servidor <- levantar_servidor(SITIO)   -> list(base =, pid =)
++#       tryCatch({ ... }, finally = detener_servidor(servidor$pid))
++# =============================================================================
++
++codigo_http <- function(url) {
++  cod <- tryCatch(suppressWarnings(
++    system2("curl", c("-s", "-o", "/dev/null", "-w", "%{http_code}", url),
++            stdout = TRUE, stderr = FALSE)), error = function(e) "")
++  if (length(cod) == 0L) "" else cod[[1L]]
++}
++
++puerto_libre <- function(candidatos) {
++  for (p in candidatos) {
++    if (!identical(codigo_http(sprintf("http://127.0.0.1:%d/index.html", p)), "200")) return(p)
++  }
++  stop("ningun puerto candidato esta libre: ", paste(candidatos, collapse = ", "))
++}
++
++levantar_servidor <- function(sitio) {
++  puerto <- puerto_libre(8811:8830)
++  base   <- sprintf("http://127.0.0.1:%d/", puerto)
++  cmd_r <- sprintf("servr::httd(%s, port = %d, daemon = FALSE, browser = FALSE, verbose = FALSE)",
++                   deparse(as.character(sitio)), puerto)
++  interno <- paste0(shQuote(fs::path(R.home("bin"), "Rscript")), " -e ", shQuote(cmd_r),
++                    " >/dev/null 2>&1 & echo $!")
++  pid <- as.integer(system2("sh", c("-c", shQuote(interno)), stdout = TRUE))
++  esperas <- 0L
++  while (!identical(codigo_http(paste0(base, "index.html")), "200")) {
++    if (esperas >= 120L) {
++      detener_servidor(pid)
++      stop("el servidor local no respondio 200 en ", base, " tras ", esperas, " esperas")
++    }
++    Sys.sleep(0.5); esperas <- esperas + 1L
++  }
++  list(base = base, pid = pid)
++}
++
++# Sin esto un fallo de la medicion deja el servidor vivo ocupando el puerto, y la
++# corrida siguiente mide contra un sitio que puede no ser el que le pidieron.
++# NO se usa on.exit(): en Rscript, on.exit() en el nivel superior se asocia a la
++# expresion de nivel superior en curso y no al fin del script, de modo que no
++# dispara nunca al terminar (verificado: dos corridas dejaron dos servidores
++# vivos, 8811 y 8812). tryCatch(finally=) si dispara, y tambien con error.
++detener_servidor <- function(pid) {
++  if (length(pid) == 0L || is.na(pid)) return(invisible(NULL))
++  suppressWarnings(tools::pskill(pid))
++  invisible(NULL)
++}

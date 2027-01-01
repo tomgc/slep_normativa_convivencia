@@ -1,0 +1,323 @@
+diff --git a/50_documentacion/activa/50_datos_versionados_autorizados.md b/50_documentacion/activa/50_datos_versionados_autorizados.md
+index 0739384d115b1474e6b36a9becd2e26bc7c51cac..2019fe5b067e1a65327ec9ac69aea665e3cf4453 100644
+--- a/50_documentacion/activa/50_datos_versionados_autorizados.md
++++ b/50_documentacion/activa/50_datos_versionados_autorizados.md
+@@ -28,6 +28,10 @@ package-lock.json                              # configuración (2026-12-25)
+ .claude/settings.json                          # configuración: quita la firma de la herramienta (2026-12-25)
+ ```
+ 
++> **Desde el 2027-01-01** hay un archivo más bajo la primera línea,
++> `40_salidas/datos/anclas_publicadas.json`: los identificadores de artículo ya
++> publicados, con las primeras letras de cada uno. Sale de las mismas normas públicas.
++>
+ > **Ampliada el 2026-12-25** (U-04 del kit) con seis archivos que ya estaban
+ > versionados y publicados, y que ninguna lista cubría. Se abrió cada uno: hablan de
+ > normas publicadas por el Estado y de herramientas, no de personas, y ninguno trae una
+@@ -115,11 +119,11 @@ corpus los tocará.
+ 
+ 1. **El proyecto no maneja datos sensibles.** `50_documentacion/activa/ESTADO.md`
+    declara `maneja_sensibles: false` en su encabezado. Es un proyecto de **Rama A**
+-   (`CLAUDE.md` §10.2): leyes, decretos, circulares y dictámenes **ya publicados**
++   (`CLAUDE.md` §11.2): leyes, decretos, circulares y dictámenes **ya publicados**
+    por el Estado. No hay RUT, ni nombres de estudiantes, ni matrícula, ni
+    asistencia, ni resultados individuales. El repositorio es público a propósito.
+ 2. **Son el entregable canónico del pipeline, no un volcado de datos.**
+-   `CLAUDE.md` §10.4 los lista como versionados por diseño:
++   `CLAUDE.md` §11.4 los lista como versionados por diseño:
+    `40_salidas/datos/catalogo.json` («catálogo maestro (versionado)») y
+    `40_salidas/datos/normas/<slug>.json` («una norma por archivo (versionado)»).
+    En su bloque local, `.gitignore` deja fuera `40_salidas/sitio_src/` y
+diff --git a/50_documentacion/activa/50_locale_utf8.md b/50_documentacion/activa/50_locale_utf8.md
+index 60e57a4a7d616540cfc271dccd554542c8ba8e13..ffcb9135d0a923a596b2d6b3e001b853b2a70eee 100644
+--- a/50_documentacion/activa/50_locale_utf8.md
++++ b/50_documentacion/activa/50_locale_utf8.md
+@@ -2,7 +2,7 @@
+ 
+ > Invariante de entorno de `POLITICA_PROYECTO.md` §5.2bis.
+ > Instalada el 2026-08-25 por el encargo
+-> `50_documentacion/andamios/20260825_encargo_bootstrap_v1.md` (T1).
++> `50_documentacion/encargos/historico/202608/andamios/20260825_encargo_bootstrap_v1.md` (T1).
+ > Este archivo es el que apaga el gatillo 4ter de
+ > `SETTINGS_Y_PROMPTS_OPERACIONALES.md` §1.2.2.
+ 
+diff --git a/50_documentacion/activa/50_ruta_desarrollo.md b/50_documentacion/activa/50_ruta_desarrollo.md
+index 4789b88505a19b3b5d3edc51b4f9e184c46ef582..b97ce66192ebc66ee7fdb3b63318b7cfb98ec520 100644
+--- a/50_documentacion/activa/50_ruta_desarrollo.md
++++ b/50_documentacion/activa/50_ruta_desarrollo.md
+@@ -51,6 +51,12 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
+ | 8 | Novedades | Cambios normativos y noticias aprobadas, en secciones separadas | Una noticia sin aprobar no se publica |
+ | 9 | Ensayo general | Teléfono, conexión lenta, lector de pantalla, situaciones ambiguas o fuera de materia | Ante algo ajeno a la convivencia, el motor lo dice y no inventa una ruta |
+ 
++**Cambio del 2026-12-31, decidido por el titular:** los encargos 1 y 2 se hacen juntos, en `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`. El mismo encargo suma la guía de estilo gráfico en todo el sitio, los filtros del buscador y las pruebas en cada publicación. El motivo: todo toca las mismas páginas, y así se revisan una sola vez.
++
++**Desde ese encargo, toda pieza de interfaz sigue la guía de estilo gráfico del Área** (`slep_guia_estilo_grafico`) y se aprueba con una maqueta antes de programarla. Vale para el motor, la página de orientación y el registro (encargos 5, 6 y 7).
++
++**Para los encargos 3 y 4:** cuando un documento se reemplaza por otra versión (un escaneo por su texto digital) o un artículo queda en otro lugar, el mismo encargo construye el traslado: La dirección antigua tiene que llevar al artículo nuevo. Sin él, la corrida se detiene, porque la lista de citas publicadas solo crece.
++
+ Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y 6 entre la tercera y la cuarta; 7, 8 y 9 en febrero, con la última semana de holgura.
+ 
+ **El encargo v12 no se vuelve a emitir.** Ordenaba los resultados del buscador actual, que el motor reemplaza. Sus reglas, ya aprobadas, entran en el encargo 5. Lo mismo ocurre con las mejoras de presentación previstas para el v13.
+diff --git a/50_documentacion/activa/backlog_acumulativo.md b/50_documentacion/activa/backlog_acumulativo.md
+index 2028b9b05984ceeeb2442dc06db219e962cc543b..75333dc52bd9fd45901ca1540b5068aa45fae5f9 100644
+--- a/50_documentacion/activa/backlog_acumulativo.md
++++ b/50_documentacion/activa/backlog_acumulativo.md
+@@ -180,7 +180,7 @@ los mantiene el cierre.
+ ### Sesión 4 — 2026-09-10
+ 
+ 43. Integración de las dos revisiones externas del motor de búsqueda (rol A y rol B): veredicto y razón para los 40 hallazgos, siete convergencias marcadas, respuesta a las seis preguntas de la especificación y cuatro decisiones del titular formuladas con recomendación (D-A a D-D). Archivo `50_documentacion/andamios/20260909_integracion_revision_externa_v1.md`.
+-44. Emisión del encargo v11 con la plantilla v1.5 (7 tareas, 3 olas, tope de 2 subagentes, 8 invariantes con comando, FASE R y FASE L transcritas). Archivo `50_documentacion/andamios/20260909_encargo_v11_indice_y_expansion_v1.md`.
++44. Emisión del encargo v11 con la plantilla v1.5 (7 tareas, 3 olas, tope de 2 subagentes, 8 invariantes con comando, FASE R y FASE L transcritas). Archivo `50_documentacion/encargos/historico/202609/andamios/20260909_encargo_v11_indice_y_expansion_v1.md`.
+ 45. Instrumento de evaluación del buscador y de anclas versionado en `tests/` (conjunto de diez consultas como código R más clase «sin respuesta», runner de Pagefind, medición de posición, MRR, cobertura y recall@K, inventario de anclas). Resuelve la zona frágil 3 y la oportunidad del traspaso v03 §11.2.
+ 46. Índice lateral poblado en las 25 páginas de norma (831 entradas; `dfl_1` con 219), con los 806 ids intactos y el texto visible idéntico. Resuelve P2 del traspaso v03.
+ 47. Expansión de la consulta del buscador con 183 alias del laboratorio del v9 (frase del alias sola, raíz de 6 caracteres, piso R0, 3 variantes y 2 páginas por variante) y diez constantes centralizadas en `10_utils/10_configuracion.R`; buscador de 3 a 8 de 10 por presencia del ancla. Avanza P1 del traspaso v03.
+diff --git a/50_documentacion/activa/decisiones/20260910_decision_precedencia_buscador.md b/50_documentacion/activa/decisiones/20260910_decision_precedencia_buscador.md
+index cc0c1d8c82d2cdd64d4c112d26d84f58ad5cf683..bb8f4b1cd4393a67bda0577b5e4015cb5646d192 100644
+--- a/50_documentacion/activa/decisiones/20260910_decision_precedencia_buscador.md
++++ b/50_documentacion/activa/decisiones/20260910_decision_precedencia_buscador.md
+@@ -2,8 +2,8 @@
+ 
+ > **Destino:** `50_documentacion/activa/decisiones/20260910_decision_precedencia_buscador.md`
+ > **Fecha:** 2026-09-10, sesión 5. **Estado:** aprobada por el titular del Área de Monitoreo en la sesión 5, punto por punto.
+-> **Origen:** principio fijado por el titular al cierre de la sesión 4 (`50_documentacion/traspasos/traspaso_cierre_v04.md` §8, decisión 1) y adopciones de las revisiones externas del motor (`50_documentacion/andamios/20260909_integracion_revision_externa_v1.md`, `20260909_revision_externa_motor_rolA_v1.md`, `20260909_revision_externa_motor_rolB_v1.md`).
+-> **Se implementa en:** `50_documentacion/andamios/20260910_encargo_v12_precedencia_v1.md`.
++> **Origen:** principio fijado por el titular al cierre de la sesión 4 (`50_documentacion/traspasos/archivo/traspaso_cierre_v04.md` §8, decisión 1) y adopciones de las revisiones externas del motor (`50_documentacion/andamios/20260909_integracion_revision_externa_v1.md`, `20260909_revision_externa_motor_rolA_v1.md`, `20260909_revision_externa_motor_rolB_v1.md`).
++> **Se implementa en:** el encargo 5 de `50_documentacion/activa/50_ruta_desarrollo.md`. El encargo v12, que la iba a implementar, no se ejecutó y quedó en `50_documentacion/encargos/historico/202610/andamios/20260910_encargo_v12_precedencia_v1.md`.
+ > **Autor:** Área de Monitoreo.
+ 
+ ---
+@@ -142,6 +142,6 @@ A-06, A-08, A-09 (solo el piso determinístico, sin niveles de reordenamiento),
+ ## 11. Hallazgos que quedan registrados y esta decisión no resuelve
+ 
+ - La Ley 21.809 sustituyó los artículos 15 y 16 A a 16 E de la LGE que había introducido la Ley 20.536; el campo `vigencia` del catálogo marca ambas leyes como vigentes y no registra reemplazos por artículo. Es insumo de la decisión D-A.
+-- `dfl_315_perdida_reconocimiento_oficial` es el Decreto 315 según su preámbulo, y el catálogo lo tipa `dfl` porque el tipo se toma del nombre del archivo. No altera el nivel; el rótulo se corrige cuando el sitio imprima el tipo (v13).
++- `dfl_315_perdida_reconocimiento_oficial` es el Decreto 315 según su preámbulo, y el catálogo lo tipa `dfl` porque el tipo se toma del nombre del archivo. No altera el nivel; el rótulo se corrige cuando el sitio imprima el tipo (v13). **Resuelto en enero de 2027:** el catálogo lo tipa `dto`, y toda norma sin comprobar, también las dos leyes de la línea anterior, figura como «Vigencia sin confirmar».
+ - `dfl_1_estatuto_asistentes_educacion` es el Estatuto de los Profesionales de la Educación; el nombre del archivo no se cambia porque es parte de las anclas públicas.
+ - `40_salidas/datos/relaciones.json` no contiene la lista de normas citadas y no incluidas: sus remisiones descartadas apuntan a normas del corpus con año distinto. La lista del estado «sin resultado firme» se deriva en el encargo v12.
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 3e3c7e66b7c019ada0d4cb3d777fcad010272450..d77c4b105fe15ce8c105620dab1ea29718da95a7 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -350,9 +350,9 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ | Capa | Herramienta |
+ |---|---|
+ | Pipeline | R 4.5, `pdftools`, `stringr`, `dplyr` (`.by=`), `jsonlite`, `here`, `fs` |
+-| Sitio | Quarto 1.9, tema por defecto, `lang: es` |
++| Sitio | Quarto 1.9 sin barra propia, con la guía de estilo gráfico del Área, `lang: es` |
+ | Búsqueda | Pagefind vía `npx`, indexación a nivel de artículo |
+-| Despliegue | GitHub Actions → GitHub Pages |
++| Despliegue | GitHub Actions → GitHub Pages, solo si pasan las pruebas de `tests/` |
+ 
+ ### 11.4 Archivos que importan
+ 
+@@ -366,12 +366,17 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ | `30_procesamiento/30_manifiesto_corpus.R` | huella por documento; decide qué se reprocesa |
+ | `30_procesamiento/31_extraer_texto.R` | PDF → texto plano limpio (incremental) |
+ | `30_procesamiento/32_segmentar_articulos.R` | texto → artículos + JSON por norma |
++| `10_utils/10_anclas.R` | conserva el identificador de cada artículo ya publicado |
++| `10_utils/10_curaduria.R` | reglas de la vigencia y los avisos que declara el equipo |
+ | `30_procesamiento/33_relaciones.R` | JSON → `relaciones.json` (sustitución, remisión, tema) |
+ | `30_procesamiento/34_generar_paginas.R` | JSON → `.qmd` en `40_salidas/sitio_src/` |
++| `30_procesamiento/34_plantillas_sitio/` | cabecera, buscador y hojas de estilo; `variables_color.css` es copia idéntica de la guía |
+ | `20_insumos/curaduria/piezas/` | 🔒 fichas, FAQ y glosario; solo se publica lo firmado |
+ | `00_generar_borradores.R` | siembra borradores de piezas; NO es paso del pipeline |
+ | `40_salidas/datos/catalogo.json` | catálogo maestro (versionado) |
+ | `40_salidas/datos/normas/<slug>.json` | una norma por archivo (versionado) |
++| `40_salidas/datos/anclas_publicadas.json` | 🔒 lista de citas ya publicadas (versionada); solo crece |
++| `tests/` | pruebas de anclas, curaduría, buscador e interfaz; las corre cada publicación |
+ | `10_utils/10_configuracion.R` | TODAS las rutas, regex y taxonomías |
+ 
+ ### 11.5 Convenciones propias
+@@ -388,6 +393,19 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ - **Los id de artículo y las anclas del HTML salen de la misma función**
+   (`slugificar()` en `10_utils/10_utils.R`). Si divergen, los resultados de
+   búsqueda apuntan a fragmentos que no existen.
++- **Un ancla publicada no cambia nunca.** `32_segmentar_articulos.R` le devuelve a cada
++  artículo el identificador con que ya se publicó (`anclas_publicadas.json`) y se
++  detiene si alguno se perdiera. No se borra una línea de esa lista para que la
++  corrida pase: se arregla lo que hizo desaparecer el artículo.
++- **Nadie dice que una norma rige sin haberlo comprobado.** Sin declaración en la
++  curaduría, el sitio publica «Vigencia sin confirmar». Los estados y lo que exige
++  cada uno están en `ESTADOS_VIGENCIA` (`10_configuracion.R`).
++- **La interfaz sigue la guía de estilo gráfico del Área.** Antes de tocar cualquier
++  cosa que se vea, se lee la guía (`slep_guia_estilo_grafico`,
++  `50_documentacion/activa/50_decisiones_linea_editorial.md`). Ningún color fuera de
++  `variables_color.css`, cinco tamaños de letra, nada apretado. La comprueba
++  `tests/medir_interfaz.R`. Los archivos de la tipografía gobCL no entran aquí: este
++  repositorio es público.
+ - **Cuatro PDF no tienen capa de texto** (escaneos): `circular_193`,
+   `circular_586`, `circular_812` y `rex_482_reglamentos_b`. Desde el 2026-08-25
+   se publican con transcripción automática en estado `ocr_pendiente_revision`.
+@@ -422,9 +440,10 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ 
+ | Fecha | Cambio |
+ |---|---|
+-| 2026-08-25 | Fase 2: compuerta que protege las correcciones de OCR, manifiesto de incorporación por huella, dictamen 78/2026 incorporado, campo `vigencia`, recomendador por metadatos (563 relaciones), 17 páginas temáticas y 22 borradores de piezas interpretativas sin publicar (encargo `50_documentacion/andamios/20260825_encargo_fase2_v1.md`) |
+-| 2026-08-26 | Dos fixes correctivos: el año de la cita se lee también en la forma `D.O. dd.mm.aaaa` de las notas marginales de la BCN (cae la remisión falsa `dto_453 → dto_215`; sus 42 citas pasan al registro de descartadas) y la curaduría gana `grupos_acto`, que declara el REX 482 como un solo acto en dos archivos (relaciones 553 → 552, remisión 47 → 44, tipo nuevo `grupo_acto`). Log: `50_documentacion/andamios/logs/20260826_fixes_remision_grupo_acto_log.md` |
++| 2026-08-25 | Fase 2: compuerta que protege las correcciones de OCR, manifiesto de incorporación por huella, dictamen 78/2026 incorporado, campo `vigencia`, recomendador por metadatos (563 relaciones), 17 páginas temáticas y 22 borradores de piezas interpretativas sin publicar (encargo `50_documentacion/encargos/historico/202608/andamios/20260825_encargo_fase2_v1.md`) |
++| 2026-08-26 | Dos fixes correctivos: el año de la cita se lee también en la forma `D.O. dd.mm.aaaa` de las notas marginales de la BCN (cae la remisión falsa `dto_453 → dto_215`; sus 42 citas pasan al registro de descartadas) y la curaduría gana `grupos_acto`, que declara el REX 482 como un solo acto en dos archivos (relaciones 553 → 552, remisión 47 → 44, tipo nuevo `grupo_acto`). Log: `50_documentacion/encargos/historico/202608/andamios/logs/20260826_fixes_remision_grupo_acto_log.md` |
+ | 2026-08-27 | Sesión 2, siete encargos autónomos (v1 a v7): restitución del DFL 1 con `anios_alternativos`, defecto sistémico de coincidencia parcial (`$` por prefijo) corregido en todo el pipeline y promovido a error con autoprueba en CI, compuerta de firma endurecida en dos rondas, ensayo general de la vía A en clon y material de validación listo para entregar. Traspaso: `50_documentacion/traspasos/archivo/traspaso_cierre_v02.md` |
+-| 2026-09-09 | Sesión 3, encargos v9 y v10: alcance del motor de búsqueda con cinco agentes (nueve documentos, sin tocar el producto) y correcciones visibles: el buscador pasó de 1 a 3 de 10 consultas de evaluación con interfaz propia sobre la API de Pagefind, primer punto de corte responsivo, y la cabecera del sitio de origen fuera del texto de 17 normas sin mover una sola ancla. Encargos `50_documentacion/andamios/20260904_alcance_motor_busqueda_sintesis_v1.md` y `20260908_encargo_correcciones_visibles_v1.md`; logs `logs/20260904_alcance_motor_busqueda_v9_log.md` y `logs/20260908_correcciones_visibles_v10_log.md` |
+-| 2026-09-10 | Sesión 4, encargo v11: el índice lateral de las 25 páginas de norma pasa de 1 entrada a una por artículo (831 en total, 219 en `dfl_1`) emitiendo el contenedor de Pagefind como HTML crudo, sin mover un solo `id`; expansión de la consulta por alias con procedencia (183 filas en `10_configuracion.R`, ninguna inventada) y piso R0 que impide retrocesos, con el buscador de 3 a 8 de 10 consultas de evaluación y las 3 previas intactas; instrumento versionado en `tests/` (evaluación del buscador e inventario de anclas); y cierre de los cuatro huecos de P7. Encargo `50_documentacion/andamios/20260909_encargo_v11_indice_y_expansion_v1.md`; log `logs/20260909_indice_y_expansion_v11_log.md` |
++| 2026-09-09 | Sesión 3, encargos v9 y v10: alcance del motor de búsqueda con cinco agentes (nueve documentos, sin tocar el producto) y correcciones visibles: el buscador pasó de 1 a 3 de 10 consultas de evaluación con interfaz propia sobre la API de Pagefind, primer punto de corte responsivo, y la cabecera del sitio de origen fuera del texto de 17 normas sin mover una sola ancla. Encargos `50_documentacion/andamios/20260904_alcance_motor_busqueda_sintesis_v1.md` y `50_documentacion/encargos/historico/202609/andamios/20260908_encargo_correcciones_visibles_v1.md`; logs en `50_documentacion/encargos/historico/202609/andamios/logs/` |
++| 2026-09-10 | Sesión 4, encargo v11: el índice lateral de las 25 páginas de norma pasa de 1 entrada a una por artículo (831 en total, 219 en `dfl_1`) emitiendo el contenedor de Pagefind como HTML crudo, sin mover un solo `id`; expansión de la consulta por alias con procedencia (183 filas en `10_configuracion.R`, ninguna inventada) y piso R0 que impide retrocesos, con el buscador de 3 a 8 de 10 consultas de evaluación y las 3 previas intactas; instrumento versionado en `tests/` (evaluación del buscador e inventario de anclas); y cierre de los cuatro huecos de P7. Encargo `50_documentacion/encargos/historico/202609/andamios/20260909_encargo_v11_indice_y_expansion_v1.md`; log en `50_documentacion/encargos/historico/202609/andamios/logs/` |
+ | 2026-12-31 | Sesión 6, sin cambios en el producto: revisión integral, propósito redefinido en entrevista, mapa de 109 fuentes, propuesta de motor sin servicios externos y ruta de nueve encargos hasta el piloto de marzo de 2027. El encargo v12 no se vuelve a emitir: sus reglas entran en el encargo 5. Las §10 y §11.2 de este archivo cambian en el encargo 1 (componente de clase 2 y raíz de datos del piloto) |
++| AAAA-MM-DD | Sesión 7, encargo `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`: 806 anclas congeladas con prueba en cada publicación; vigencia sin confirmar por defecto y avisos en seis documentos; el Decreto 315 deja de figurar como decreto con fuerza de ley (relaciones 552 → 557, remisión 46 → 51); resultados con tipo, estado y aviso; filtros por tipo, tema y año; guía de estilo gráfico en todo el sitio; y paquetes de R de fecha fija en la publicación. El buscador sigue en 8 de 10 |
+diff --git a/README.md b/README.md
+index deae69c4eae01165e67b1cacb09e90338fb3327a..93d023c94b4d29e305f126e1af52ea3b12e1ce9c 100644
+--- a/README.md
++++ b/README.md
+@@ -1,11 +1,16 @@
+ # Normativa de convivencia educativa
+ 
+-Biblioteca pública y buscable de la normativa chilena que regula la convivencia
+-escolar, para el equipo de convivencia del **SLEP Costa Central**.
+-
+-El sitio es estático y no tiene backend: la búsqueda corre íntegramente en el
+-navegador. El corpus se indexa **a nivel de artículo**, no de documento, porque
+-la unidad de recuperación que el equipo necesita es "ley X, artículo Y".
++Biblioteca pública de la normativa chilena que regula la convivencia escolar, del
++**SLEP Costa Central**. Es la base de un motor de orientación en construcción: una
++persona experta describirá una situación, sin datos de identificación, y recibirá lo
++que conviene tener presente, con su fundamento vigente. El motor complementa su
++criterio; no decide ni redacta respuestas. El propósito y sus bordes están en
++`50_documentacion/activa/decisiones/20261231_decision_proposito_alcance.md`, y la ruta
++en `50_documentacion/activa/50_ruta_desarrollo.md`.
++
++Hoy está construida la biblioteca. El sitio es estático: la búsqueda corre completa en
++el navegador. Se busca **por artículo** y no por documento, porque lo que se necesita
++encontrar es "ley X, artículo Y".
+ 
+ **Sitio publicado:** <https://tomgc.github.io/slep_normativa_convivencia/>
+ 
+@@ -22,8 +27,11 @@ cruzan lo que dicen todas las fuentes sobre una misma materia, y un bloque de
+ tema compartido), derivado de datos del pipeline y no de una lectura
+ interpretativa.
+ 
+-Las normas **sustituidas** siguen publicadas como referencia histórica, con una
+-banda visible que enlaza a la norma que las reemplazó.
++Cada norma dice qué se sabe de ella. Mientras nadie lo compruebe, aparece como
++**«Vigencia sin confirmar»**. Las que dejaron de regir, las anteriores a una ley que
++cambió su materia y los documentos que no son la norma completa llevan un aviso con su
++fuente, en su página y en los resultados. Se declara en
++`20_insumos/curaduria/metadatos_curados.json`.
+ 
+ Todos provienen de **fuentes oficiales** (Biblioteca del Congreso Nacional,
+ Ministerio de Educación, Superintendencia de Educación) y se conservan en el
+@@ -35,9 +43,10 @@ resúmenes, paráfrasis ni interpretaciones: la única limpieza que aplica el
+ pipeline es unir palabras cortadas por guion al final de línea, colapsar espacios
+ y quitar encabezados y pies repetidos de página.
+ 
+-Cuatro documentos son escaneos sin capa de texto y se publican con una
+-**transcripción automática (OCR) todavía sin revisar**, señalizada como tal en
+-todas partes. Esa transcripción no es cita textual: para citar, manda el PDF.
++Cinco documentos se publican con una **transcripción automática todavía sin revisar**,
++señalada en todas partes: cuatro son escaneos sin texto y el quinto, el Dictamen 78,
++trae un texto que ya venía de un reconocimiento automático. Esa transcripción no es
++cita textual: para citar, vale el PDF.
+ 
+ > **Este sitio no es asesoría jurídica ni una fuente oficial.** Ante cualquier
+ > discrepancia, manda el texto publicado en el Diario Oficial.
+@@ -56,6 +65,8 @@ slep_normativa_convivencia/
+ ├── 10_utils/                    utilidades y configuración
+ │   ├── 10_utils.R               bootstrapping (instalar_si_falta, log_msg)
+ │   ├── 10_configuracion.R       rutas, constantes, taxonomías
++│   ├── 10_anclas.R              conserva el identificador de cada artículo publicado
++│   ├── 10_curaduria.R           reglas de la vigencia y los avisos
+ │   └── 10_locale.R              guarda de locale UTF-8 (copia del kit)
+ ├── 20_insumos/
+ │   ├── normativa/               los 25 PDF, read-only
+@@ -69,11 +80,11 @@ slep_normativa_convivencia/
+ │   ├── sitio_src/               .qmd generados (no versionado)
+ │   └── sitio/                   HTML renderizado + índice Pagefind (no versionado)
+ ├── 50_documentacion/            política, decisiones, andamios, estructura
+-└── tests/
++└── tests/                       pruebas de anclas, curaduría, buscador e interfaz
+ ```
+ 
+ La convención de carpetas y su justificación viven en
+-`50_documentacion/activa/POLITICA_PROYECTO.md` (copia local, no versionada).
++`50_documentacion/activa/POLITICA_PROYECTO.md` (copia de la del kit del Área).
+ 
+ ---
+ 
+@@ -94,7 +105,7 @@ Etapas sueltas, solo para depurar:
+ 
+ ```bash
+ Rscript -e 'source("00_run_all.R"); run_all(only = 31)'   # solo extracción
+-Rscript -e 'source("00_run_all.R"); run_all(from = 33)'   # desde la generación de páginas
++Rscript -e 'source("00_run_all.R"); run_all(from = 34)'   # desde la generación de páginas
+ ```
+ 
+ ---
+@@ -115,7 +126,9 @@ Rscript -e 'source("00_run_all.R"); run_all(from = 33)'   # desde la generación
+    en concreto.
+ 4. Curar lo que falte en `20_insumos/curaduria/metadatos_curados.json`, siempre
+    con su campo `fuente_*`.
+-5. Volver a correr y commitear.
++5. Declarar su vigencia en el mismo archivo, si se comprobó. Si no, el sitio la publica
++   como «Vigencia sin confirmar».
++6. Volver a correr, correr las pruebas y commitear, con `40_salidas/datos/` incluido.
+ 
+ No hay más pasos manuales. El **paso 30** compara la huella de cada documento
+ contra la corrida anterior y clasifica el corpus en *sin cambio / nuevo /
+@@ -129,18 +142,44 @@ cambiar un byte, y eso no es motivo para reprocesar nada.
+ 
+ ---
+ 
++## Las citas no se rompen
++
++Cada artículo tiene una dirección (`<norma>.html#art-16-b`) que otras personas copian en
++sus documentos. `40_salidas/datos/anclas_publicadas.json` guarda las que ya se
++publicaron. En cada corrida, cada artículo recupera la suya aunque a la norma se le
++agregue otro o su texto se lea mejor; si una fuera a desaparecer, la corrida se detiene y
++dice cuál. La lista solo crece y no se edita a mano.
++
++---
++
++## Pruebas
++
++```bash
++Rscript tests/probar_anclas.R       # la regla que conserva las anclas
++Rscript tests/probar_curaduria.R    # las reglas de vigencia y avisos
++Rscript tests/inventario_anclas.R   # toda cita publicada sigue llevando a su artículo
++Rscript tests/medir_buscador.R      # diez consultas de evaluación
++Rscript tests/medir_interfaz.R      # el sitio en un navegador, claro y oscuro (usa Chrome)
++```
++
++Las tres últimas miran el sitio ya construido. Cómo se ve el sitio lo decide la guía de
++estilo gráfico del Área; lo que hay que respetar está al comienzo de
++`30_procesamiento/34_plantillas_sitio/estilo.css`.
++
++---
++
+ ## Publicación
+ 
+ Cada push a `main` dispara `.github/workflows/publicar.yml`, que corre el
+-pipeline completo en un runner limpio y publica `40_salidas/sitio/` en GitHub
+-Pages. El sitio que se ve en línea siempre sale de una corrida reproducible, no
++pipeline completo en un runner limpio, corre las pruebas y, solo si pasan todas, publica
++`40_salidas/sitio/` en GitHub Pages. El sitio que se ve en línea siempre sale de una corrida reproducible, no
+ de una carpeta subida a mano.
+ 
+ ---
+ 
+ ## Documentos escaneados: OCR y su revisión
+ 
+-Cuatro de los 24 PDF son escaneos de imagen (medido el 2026-08-25):
++Cuatro de los 25 PDF son escaneos de imagen (medido el 2026-08-25):
+ `circular_193`, `circular_586`, `circular_812` y `rex_482_reglamentos_b`. De
+ ellos se obtuvo una transcripción automática con `00_ocr_documentos.R`, que
+ **no es parte del pipeline** y se corre una sola vez por documento nuevo.
+@@ -170,9 +209,9 @@ campo `origen_texto`:
+    `fuente_origen_texto`.
+ 5. Correr `Rscript -e 'source("00_run_all.R"); run_all()'` y commitear.
+ 
+-Mientras el estado sea `ocr_pendiente_revision`, el sitio muestra el aviso
+-"Texto obtenido por OCR, en revisión; el PDF oficial es la fuente" junto al
+-enlace al PDF y sobre el texto.
++Mientras el estado sea `ocr_pendiente_revision`, el sitio lo avisa en un recuadro
++antes del texto ("Texto obtenido por OCR; el PDF oficial es la fuente") y lo repite
++en una línea bajo cada página.
+ 
+ ### Regenerar el OCR (solo macOS)
+ 
