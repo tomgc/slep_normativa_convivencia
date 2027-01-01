@@ -10,12 +10,15 @@
 # Incorporar una norma nueva es, gracias a esto, dejar el PDF con nombre canonico
 # en 20_insumos/normativa/ y correr 00_run_all.R. Nada mas manual.
 #
-# LA HUELLA NO ES SOLO EL PDF. Tiene tres componentes, y los tres pueden cambiar
+# LA HUELLA NO ES SOLO EL PDF. Tiene cuatro componentes, y los cuatro pueden cambiar
 # la salida del paso 31 sin que el PDF se mueva un byte:
 #   1. el PDF,
 #   2. la transcripcion OCR, si la hay (corregir una pagina tiene que reprocesar),
 #   3. el `origen_texto` que declara la curaduria (declarar un documento como
-#      transcripcion cambia como se extrae: por pagina y sin reflujo).
+#      transcripcion cambia como se extrae: por pagina y sin reflujo),
+#   4. el codigo que lee: 31_extraer_texto.R y los parametros que usa. Sin el,
+#      corregir la lectura no volvia a leer nada en una maquina con resultados
+#      guardados, y el sitio local seguia mostrando el texto de la version anterior.
 # Un manifiesto que solo mirara el PDF dejaria fuera del sitio tanto las
 # correcciones humanas del OCR como las decisiones de la curaduria.
 #
@@ -34,9 +37,30 @@ source(here::here("10_utils", "10_configuracion.R"))
 
 ORIGEN <- "30_manifiesto"
 
+# ---- Huella del codigo que lee -----------------------------------------------
+# Un solo valor para todo el corpus. Se resume el texto de las lineas y no el archivo:
+# asi da lo mismo en una maquina que guarda los finales de linea de otra forma.
+# PARAMETROS_LECTURA nombra lo que 31 toma de 10_configuracion.R. No se resume el
+# archivo de configuracion completo: agregar un alias del buscador obligaria a leer
+# todo de nuevo.
+PARAMETROS_LECTURA <- c("MIN_CHARS_ALFABETICOS", "SEPARADOR_PAGINA_OCR", "MAX_BLOQUES_FICHA",
+                        "REGEX_FICHA_ORIGEN", "REGEX_PIE_ORIGEN", "REGEX_ENCABEZADO_ARTICULO")
+huella_codigo <- function() {
+  lineas <- c(
+    readLines(here::here("30_procesamiento", "31_extraer_texto.R"), warn = FALSE, encoding = "UTF-8"),
+    vapply(PARAMETROS_LECTURA, function(p) paste(p, get(p), sep = "="), character(1)))
+  tmp <- tempfile()
+  on.exit(unlink(tmp), add = TRUE)
+  con <- file(tmp, open = "wb")
+  writeBin(charToRaw(paste(enc2utf8(lineas), collapse = "\n")), con)
+  close(con)
+  unname(tools::md5sum(tmp))
+}
+HUELLA_CODIGO <- huella_codigo()
+
 # ---- Huella de un documento --------------------------------------------------
-# Dos componentes: el PDF y, si existe, su transcripcion. Se combinan en una sola
-# cadena para que cualquier cambio en cualquiera de las dos mueva la huella.
+# El PDF, su transcripcion si existe, lo que declara la curaduria y el codigo que lee.
+# Se combinan en una sola cadena para que un cambio en cualquiera mueva la huella.
 huella_documento <- function(slug) {
   pdf   <- ruta_normativa(paste0(slug, ".pdf"))
   h_pdf <- unname(tools::md5sum(pdf))
@@ -70,7 +94,7 @@ huella_documento <- function(slug) {
   } else "-"
 
   list(slug = slug, md5_pdf = h_pdf, md5_ocr = h_ocr, origen_declarado = h_origen,
-       huella = paste(h_pdf, if (is.na(h_ocr)) "-" else h_ocr, h_origen, sep = ":"))
+       huella = paste(h_pdf, if (is.na(h_ocr)) "-" else h_ocr, h_origen, HUELLA_CODIGO, sep = ":"))
 }
 
 # ---- Clasificacion -----------------------------------------------------------

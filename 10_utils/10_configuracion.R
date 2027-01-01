@@ -261,6 +261,9 @@ REGEX_ENCABEZADO_NUMERAL <- "^[ \\t]*([0-9]{1,2})\\.[ \\t]+([A-Z\u00c1\u00c9\u00
 # no incluia 10_utils/, asi que quedaron fuera de su fuente canonica. El valor no
 # cambio: se movio la linea, no se retipeo.
 REGEX_FICHA_ORIGEN <- "Url\\s+Corta\\s*:\\s*https?://bcn\\.cl/[A-Za-z0-9]+\\s*$"
+# Cuantos bloques de la cabeza se miran para encontrar la ficha. La guarda evita que
+# una URL de bcn.cl citada dentro de un articulo borre ese articulo.
+MAX_BLOQUES_FICHA  <- 5L
 REGEX_PIE_ORIGEN   <- "^Biblioteca del Congreso Nacional de Chile\\s*-\\s*www\\.leychile\\.cl"
 
 # ---- Diccionario tematico ---------------------------------------------------

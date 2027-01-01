@@ -133,9 +133,8 @@ unir_a_traves_de_paginas <- function(bloques_por_pagina) {
 # Las dos expresiones regulares que identifican la ficha y el pie de la Biblioteca
 # del Congreso Nacional viven en 10_utils/10_configuracion.R (REGEX_FICHA_ORIGEN y
 # REGEX_PIE_ORIGEN), que es la fuente canonica de toda regex del proyecto
-# (POLITICA_PROYECTO.md 5.4), junto con la medicion de la que salieron. Aqui queda
-# solo el tope de busqueda, que es un parametro de ESTE paso y no una regla del
-# corpus.
+# (POLITICA_PROYECTO.md 5.4), junto con la medicion de la que salieron y con el tope
+# de busqueda (MAX_BLOQUES_FICHA).
 #
 # Tres guardas, porque una limpieza que se pase de largo altera la segmentacion y
 # con ella todas las citas ya publicadas:
@@ -143,8 +142,6 @@ unir_a_traves_de_paginas <- function(bloques_por_pagina) {
 #   2. el bloque tiene que TERMINAR en la URL corta, no solo contenerla, de modo
 #      que una cita de bcn.cl en medio de un articulo no dispare nada;
 #   3. no se quita jamas un bloque que sea encabezado de articulo.
-MAX_BLOQUES_FICHA  <- 5L
-
 quitar_metadatos_origen <- function(bloques) {
   if (length(bloques) == 0L) return(bloques)
   quitar <- rep(FALSE, length(bloques))
@@ -281,19 +278,20 @@ pdfs <- sort(fs::dir_ls(ruta_normativa(), glob = "*.pdf"))
 if (length(pdfs) == 0L) stop("No hay PDF en ", ruta_normativa())
 
 # ---- Reutilizacion de lo que no cambio --------------------------------------
-# El paso 30 clasifico cada documento por huella (PDF + transcripcion OCR). Aqui
-# se reextrae SOLO lo nuevo y lo modificado; del resto se arrastra la entrada del
-# manifiesto anterior tal cual.
+# El paso 30 midio la huella de cada documento. Aqui se reextrae SOLO aquel cuya huella
+# no es la de su ultima lectura; del resto se arrastra la entrada anterior tal cual.
 #
-# La reutilizacion exige DOS condiciones, no una: que el paso 30 lo declare sin
-# cambio Y que su texto intermedio siga en disco con su entrada en el manifiesto.
+# La reutilizacion exige DOS condiciones, no una: que el texto guardado en ESTA maquina
+# se haya leido con la misma huella que tiene hoy el documento, Y que siga en disco.
+# No se mira el estado del manifiesto: ese archivo se versiona, y al bajar del
+# repositorio una lectura nueva diria "sin_cambio" aunque el texto guardado aqui fuera
+# el de la version anterior.
 # Sin la segunda, un borrado parcial de 40_salidas/intermedios/ dejaria documentos
-# marcados como vigentes y sin texto, y el fallo apareceria recien en el paso 32,
-# lejos de su causa.
+# sin texto, y el fallo apareceria recien en el paso 32, lejos de su causa.
 RUTA_MANIFIESTO_CORPUS <- ruta_datos("manifiesto_corpus.json")
-estado_corpus <- if (fs::file_exists(RUTA_MANIFIESTO_CORPUS)) {
+huellas <- if (fs::file_exists(RUTA_MANIFIESTO_CORPUS)) {
   m <- jsonlite::fromJSON(RUTA_MANIFIESTO_CORPUS, simplifyDataFrame = FALSE)$documentos
-  setNames(vapply(m, function(d) d$estado, character(1)),
+  setNames(vapply(m, function(d) d$huella, character(1)),
            vapply(m, function(d) d$slug, character(1)))
 } else character(0)
 
@@ -304,8 +302,8 @@ previo <- if (fs::file_exists(RUTA_EXTRACCION)) {
 } else list()
 
 reutilizable <- function(slug) {
-  identical(unname(estado_corpus[slug]), "sin_cambio") &&
-    !is.null(previo[[slug]]) &&
+  !is.null(previo[[slug]][["huella_leida"]]) &&
+    identical(previo[[slug]][["huella_leida"]], unname(huellas[slug])) &&
     fs::file_exists(ruta_salidas("intermedios", "texto", paste0(slug, ".txt")))
 }
 
@@ -325,7 +323,7 @@ resultados <- unname(lapply(unname(pdfs), function(ruta_pdf) {
     n_reutilizados <<- n_reutilizados + 1L
     return(previo[[slug]])
   }
-  extraer_documento(ruta_pdf)
+  c(extraer_documento(ruta_pdf), list(huella_leida = unname(huellas[slug])))
 }))
 
 # Solo se reescribe el texto de lo que se extrajo en esta corrida: las entradas
