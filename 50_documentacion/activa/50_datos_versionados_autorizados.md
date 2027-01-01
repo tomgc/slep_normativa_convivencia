@@ -28,6 +28,10 @@ package-lock.json                              # configuración (2026-12-25)
 .claude/settings.json                          # configuración: quita la firma de la herramienta (2026-12-25)
 ```
 
+> **Desde el 2027-01-01** hay un archivo más bajo la primera línea,
+> `40_salidas/datos/anclas_publicadas.json`: los identificadores de artículo ya
+> publicados, con las primeras letras de cada uno. Sale de las mismas normas públicas.
+>
 > **Ampliada el 2026-12-25** (U-04 del kit) con seis archivos que ya estaban
 > versionados y publicados, y que ninguna lista cubría. Se abrió cada uno: hablan de
 > normas publicadas por el Estado y de herramientas, no de personas, y ninguno trae una
@@ -115,11 +119,11 @@ corpus los tocará.
 
 1. **El proyecto no maneja datos sensibles.** `50_documentacion/activa/ESTADO.md`
    declara `maneja_sensibles: false` en su encabezado. Es un proyecto de **Rama A**
-   (`CLAUDE.md` §10.2): leyes, decretos, circulares y dictámenes **ya publicados**
+   (`CLAUDE.md` §11.2): leyes, decretos, circulares y dictámenes **ya publicados**
    por el Estado. No hay RUT, ni nombres de estudiantes, ni matrícula, ni
    asistencia, ni resultados individuales. El repositorio es público a propósito.
 2. **Son el entregable canónico del pipeline, no un volcado de datos.**
-   `CLAUDE.md` §10.4 los lista como versionados por diseño:
+   `CLAUDE.md` §11.4 los lista como versionados por diseño:
    `40_salidas/datos/catalogo.json` («catálogo maestro (versionado)») y
    `40_salidas/datos/normas/<slug>.json` («una norma por archivo (versionado)»).
    En su bloque local, `.gitignore` deja fuera `40_salidas/sitio_src/` y

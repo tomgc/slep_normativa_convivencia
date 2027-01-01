@@ -2,7 +2,7 @@
 
 > Invariante de entorno de `POLITICA_PROYECTO.md` §5.2bis.
 > Instalada el 2026-08-25 por el encargo
-> `50_documentacion/andamios/20260825_encargo_bootstrap_v1.md` (T1).
+> `50_documentacion/encargos/historico/202608/andamios/20260825_encargo_bootstrap_v1.md` (T1).
 > Este archivo es el que apaga el gatillo 4ter de
 > `SETTINGS_Y_PROMPTS_OPERACIONALES.md` §1.2.2.
 

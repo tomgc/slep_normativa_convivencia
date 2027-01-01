@@ -51,6 +51,12 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
 | 8 | Novedades | Cambios normativos y noticias aprobadas, en secciones separadas | Una noticia sin aprobar no se publica |
 | 9 | Ensayo general | Teléfono, conexión lenta, lector de pantalla, situaciones ambiguas o fuera de materia | Ante algo ajeno a la convivencia, el motor lo dice y no inventa una ruta |
 
+**Cambio del 2026-12-31, decidido por el titular:** los encargos 1 y 2 se hacen juntos, en `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`. El mismo encargo suma la guía de estilo gráfico en todo el sitio, los filtros del buscador y las pruebas en cada publicación. El motivo: todo toca las mismas páginas, y así se revisan una sola vez.
+
+**Desde ese encargo, toda pieza de interfaz sigue la guía de estilo gráfico del Área** (`slep_guia_estilo_grafico`) y se aprueba con una maqueta antes de programarla. Vale para el motor, la página de orientación y el registro (encargos 5, 6 y 7).
+
+**Para los encargos 3 y 4:** cuando un documento se reemplaza por otra versión (un escaneo por su texto digital) o un artículo queda en otro lugar, el mismo encargo construye el traslado: La dirección antigua tiene que llevar al artículo nuevo. Sin él, la corrida se detiene, porque la lista de citas publicadas solo crece.
+
 Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y 6 entre la tercera y la cuarta; 7, 8 y 9 en febrero, con la última semana de holgura.
 
 **El encargo v12 no se vuelve a emitir.** Ordenaba los resultados del buscador actual, que el motor reemplaza. Sus reglas, ya aprobadas, entran en el encargo 5. Lo mismo ocurre con las mejoras de presentación previstas para el v13.

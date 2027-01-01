@@ -2,8 +2,8 @@
 
 > **Destino:** `50_documentacion/activa/decisiones/20260910_decision_precedencia_buscador.md`
 > **Fecha:** 2026-09-10, sesión 5. **Estado:** aprobada por el titular del Área de Monitoreo en la sesión 5, punto por punto.
-> **Origen:** principio fijado por el titular al cierre de la sesión 4 (`50_documentacion/traspasos/traspaso_cierre_v04.md` §8, decisión 1) y adopciones de las revisiones externas del motor (`50_documentacion/andamios/20260909_integracion_revision_externa_v1.md`, `20260909_revision_externa_motor_rolA_v1.md`, `20260909_revision_externa_motor_rolB_v1.md`).
-> **Se implementa en:** `50_documentacion/andamios/20260910_encargo_v12_precedencia_v1.md`.
+> **Origen:** principio fijado por el titular al cierre de la sesión 4 (`50_documentacion/traspasos/archivo/traspaso_cierre_v04.md` §8, decisión 1) y adopciones de las revisiones externas del motor (`50_documentacion/andamios/20260909_integracion_revision_externa_v1.md`, `20260909_revision_externa_motor_rolA_v1.md`, `20260909_revision_externa_motor_rolB_v1.md`).
+> **Se implementa en:** el encargo 5 de `50_documentacion/activa/50_ruta_desarrollo.md`. El encargo v12, que la iba a implementar, no se ejecutó y quedó en `50_documentacion/encargos/historico/202610/andamios/20260910_encargo_v12_precedencia_v1.md`.
 > **Autor:** Área de Monitoreo.
 
 ---
@@ -142,6 +142,6 @@ A-06, A-08, A-09 (solo el piso determinístico, sin niveles de reordenamiento), 
 ## 11. Hallazgos que quedan registrados y esta decisión no resuelve
 
 - La Ley 21.809 sustituyó los artículos 15 y 16 A a 16 E de la LGE que había introducido la Ley 20.536; el campo `vigencia` del catálogo marca ambas leyes como vigentes y no registra reemplazos por artículo. Es insumo de la decisión D-A.
-- `dfl_315_perdida_reconocimiento_oficial` es el Decreto 315 según su preámbulo, y el catálogo lo tipa `dfl` porque el tipo se toma del nombre del archivo. No altera el nivel; el rótulo se corrige cuando el sitio imprima el tipo (v13).
+- `dfl_315_perdida_reconocimiento_oficial` es el Decreto 315 según su preámbulo, y el catálogo lo tipa `dfl` porque el tipo se toma del nombre del archivo. No altera el nivel; el rótulo se corrige cuando el sitio imprima el tipo (v13). **Resuelto en enero de 2027:** el catálogo lo tipa `dto`, y toda norma sin comprobar, también las dos leyes de la línea anterior, figura como «Vigencia sin confirmar».
 - `dfl_1_estatuto_asistentes_educacion` es el Estatuto de los Profesionales de la Educación; el nombre del archivo no se cambia porque es parte de las anclas públicas.
 - `40_salidas/datos/relaciones.json` no contiene la lista de normas citadas y no incluidas: sus remisiones descartadas apuntan a normas del corpus con año distinto. La lista del estado «sin resultado firme» se deriva en el encargo v12.

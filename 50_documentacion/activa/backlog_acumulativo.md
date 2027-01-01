@@ -180,7 +180,7 @@ los mantiene el cierre.
 ### Sesión 4 — 2026-09-10
 
 43. Integración de las dos revisiones externas del motor de búsqueda (rol A y rol B): veredicto y razón para los 40 hallazgos, siete convergencias marcadas, respuesta a las seis preguntas de la especificación y cuatro decisiones del titular formuladas con recomendación (D-A a D-D). Archivo `50_documentacion/andamios/20260909_integracion_revision_externa_v1.md`.
-44. Emisión del encargo v11 con la plantilla v1.5 (7 tareas, 3 olas, tope de 2 subagentes, 8 invariantes con comando, FASE R y FASE L transcritas). Archivo `50_documentacion/andamios/20260909_encargo_v11_indice_y_expansion_v1.md`.
+44. Emisión del encargo v11 con la plantilla v1.5 (7 tareas, 3 olas, tope de 2 subagentes, 8 invariantes con comando, FASE R y FASE L transcritas). Archivo `50_documentacion/encargos/historico/202609/andamios/20260909_encargo_v11_indice_y_expansion_v1.md`.
 45. Instrumento de evaluación del buscador y de anclas versionado en `tests/` (conjunto de diez consultas como código R más clase «sin respuesta», runner de Pagefind, medición de posición, MRR, cobertura y recall@K, inventario de anclas). Resuelve la zona frágil 3 y la oportunidad del traspaso v03 §11.2.
 46. Índice lateral poblado en las 25 páginas de norma (831 entradas; `dfl_1` con 219), con los 806 ids intactos y el texto visible idéntico. Resuelve P2 del traspaso v03.
 47. Expansión de la consulta del buscador con 183 alias del laboratorio del v9 (frase del alias sola, raíz de 6 caracteres, piso R0, 3 variantes y 2 páginas por variante) y diez constantes centralizadas en `10_utils/10_configuracion.R`; buscador de 3 a 8 de 10 por presencia del ancla. Avanza P1 del traspaso v03.

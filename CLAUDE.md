@@ -350,9 +350,9 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | Capa | Herramienta |
 |---|---|
 | Pipeline | R 4.5, `pdftools`, `stringr`, `dplyr` (`.by=`), `jsonlite`, `here`, `fs` |
-| Sitio | Quarto 1.9, tema por defecto, `lang: es` |
+| Sitio | Quarto 1.9 sin barra propia, con la guía de estilo gráfico del Área, `lang: es` |
 | Búsqueda | Pagefind vía `npx`, indexación a nivel de artículo |
-| Despliegue | GitHub Actions → GitHub Pages |
+| Despliegue | GitHub Actions → GitHub Pages, solo si pasan las pruebas de `tests/` |
 
 ### 11.4 Archivos que importan
 
@@ -366,12 +366,17 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | `30_procesamiento/30_manifiesto_corpus.R` | huella por documento; decide qué se reprocesa |
 | `30_procesamiento/31_extraer_texto.R` | PDF → texto plano limpio (incremental) |
 | `30_procesamiento/32_segmentar_articulos.R` | texto → artículos + JSON por norma |
+| `10_utils/10_anclas.R` | conserva el identificador de cada artículo ya publicado |
+| `10_utils/10_curaduria.R` | reglas de la vigencia y los avisos que declara el equipo |
 | `30_procesamiento/33_relaciones.R` | JSON → `relaciones.json` (sustitución, remisión, tema) |
 | `30_procesamiento/34_generar_paginas.R` | JSON → `.qmd` en `40_salidas/sitio_src/` |
+| `30_procesamiento/34_plantillas_sitio/` | cabecera, buscador y hojas de estilo; `variables_color.css` es copia idéntica de la guía |
 | `20_insumos/curaduria/piezas/` | 🔒 fichas, FAQ y glosario; solo se publica lo firmado |
 | `00_generar_borradores.R` | siembra borradores de piezas; NO es paso del pipeline |
 | `40_salidas/datos/catalogo.json` | catálogo maestro (versionado) |
 | `40_salidas/datos/normas/<slug>.json` | una norma por archivo (versionado) |
+| `40_salidas/datos/anclas_publicadas.json` | 🔒 lista de citas ya publicadas (versionada); solo crece |
+| `tests/` | pruebas de anclas, curaduría, buscador e interfaz; las corre cada publicación |
 | `10_utils/10_configuracion.R` | TODAS las rutas, regex y taxonomías |
 
 ### 11.5 Convenciones propias
@@ -388,6 +393,19 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 - **Los id de artículo y las anclas del HTML salen de la misma función**
   (`slugificar()` en `10_utils/10_utils.R`). Si divergen, los resultados de
   búsqueda apuntan a fragmentos que no existen.
+- **Un ancla publicada no cambia nunca.** `32_segmentar_articulos.R` le devuelve a cada
+  artículo el identificador con que ya se publicó (`anclas_publicadas.json`) y se
+  detiene si alguno se perdiera. No se borra una línea de esa lista para que la
+  corrida pase: se arregla lo que hizo desaparecer el artículo.
+- **Nadie dice que una norma rige sin haberlo comprobado.** Sin declaración en la
+  curaduría, el sitio publica «Vigencia sin confirmar». Los estados y lo que exige
+  cada uno están en `ESTADOS_VIGENCIA` (`10_configuracion.R`).
+- **La interfaz sigue la guía de estilo gráfico del Área.** Antes de tocar cualquier
+  cosa que se vea, se lee la guía (`slep_guia_estilo_grafico`,
+  `50_documentacion/activa/50_decisiones_linea_editorial.md`). Ningún color fuera de
+  `variables_color.css`, cinco tamaños de letra, nada apretado. La comprueba
+  `tests/medir_interfaz.R`. Los archivos de la tipografía gobCL no entran aquí: este
+  repositorio es público.
 - **Cuatro PDF no tienen capa de texto** (escaneos): `circular_193`,
   `circular_586`, `circular_812` y `rex_482_reglamentos_b`. Desde el 2026-08-25
   se publican con transcripción automática en estado `ocr_pendiente_revision`.
@@ -422,9 +440,10 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 
 | Fecha | Cambio |
 |---|---|
-| 2026-08-25 | Fase 2: compuerta que protege las correcciones de OCR, manifiesto de incorporación por huella, dictamen 78/2026 incorporado, campo `vigencia`, recomendador por metadatos (563 relaciones), 17 páginas temáticas y 22 borradores de piezas interpretativas sin publicar (encargo `50_documentacion/andamios/20260825_encargo_fase2_v1.md`) |
-| 2026-08-26 | Dos fixes correctivos: el año de la cita se lee también en la forma `D.O. dd.mm.aaaa` de las notas marginales de la BCN (cae la remisión falsa `dto_453 → dto_215`; sus 42 citas pasan al registro de descartadas) y la curaduría gana `grupos_acto`, que declara el REX 482 como un solo acto en dos archivos (relaciones 553 → 552, remisión 47 → 44, tipo nuevo `grupo_acto`). Log: `50_documentacion/andamios/logs/20260826_fixes_remision_grupo_acto_log.md` |
+| 2026-08-25 | Fase 2: compuerta que protege las correcciones de OCR, manifiesto de incorporación por huella, dictamen 78/2026 incorporado, campo `vigencia`, recomendador por metadatos (563 relaciones), 17 páginas temáticas y 22 borradores de piezas interpretativas sin publicar (encargo `50_documentacion/encargos/historico/202608/andamios/20260825_encargo_fase2_v1.md`) |
+| 2026-08-26 | Dos fixes correctivos: el año de la cita se lee también en la forma `D.O. dd.mm.aaaa` de las notas marginales de la BCN (cae la remisión falsa `dto_453 → dto_215`; sus 42 citas pasan al registro de descartadas) y la curaduría gana `grupos_acto`, que declara el REX 482 como un solo acto en dos archivos (relaciones 553 → 552, remisión 47 → 44, tipo nuevo `grupo_acto`). Log: `50_documentacion/encargos/historico/202608/andamios/logs/20260826_fixes_remision_grupo_acto_log.md` |
 | 2026-08-27 | Sesión 2, siete encargos autónomos (v1 a v7): restitución del DFL 1 con `anios_alternativos`, defecto sistémico de coincidencia parcial (`$` por prefijo) corregido en todo el pipeline y promovido a error con autoprueba en CI, compuerta de firma endurecida en dos rondas, ensayo general de la vía A en clon y material de validación listo para entregar. Traspaso: `50_documentacion/traspasos/archivo/traspaso_cierre_v02.md` |
-| 2026-09-09 | Sesión 3, encargos v9 y v10: alcance del motor de búsqueda con cinco agentes (nueve documentos, sin tocar el producto) y correcciones visibles: el buscador pasó de 1 a 3 de 10 consultas de evaluación con interfaz propia sobre la API de Pagefind, primer punto de corte responsivo, y la cabecera del sitio de origen fuera del texto de 17 normas sin mover una sola ancla. Encargos `50_documentacion/andamios/20260904_alcance_motor_busqueda_sintesis_v1.md` y `20260908_encargo_correcciones_visibles_v1.md`; logs `logs/20260904_alcance_motor_busqueda_v9_log.md` y `logs/20260908_correcciones_visibles_v10_log.md` |
-| 2026-09-10 | Sesión 4, encargo v11: el índice lateral de las 25 páginas de norma pasa de 1 entrada a una por artículo (831 en total, 219 en `dfl_1`) emitiendo el contenedor de Pagefind como HTML crudo, sin mover un solo `id`; expansión de la consulta por alias con procedencia (183 filas en `10_configuracion.R`, ninguna inventada) y piso R0 que impide retrocesos, con el buscador de 3 a 8 de 10 consultas de evaluación y las 3 previas intactas; instrumento versionado en `tests/` (evaluación del buscador e inventario de anclas); y cierre de los cuatro huecos de P7. Encargo `50_documentacion/andamios/20260909_encargo_v11_indice_y_expansion_v1.md`; log `logs/20260909_indice_y_expansion_v11_log.md` |
+| 2026-09-09 | Sesión 3, encargos v9 y v10: alcance del motor de búsqueda con cinco agentes (nueve documentos, sin tocar el producto) y correcciones visibles: el buscador pasó de 1 a 3 de 10 consultas de evaluación con interfaz propia sobre la API de Pagefind, primer punto de corte responsivo, y la cabecera del sitio de origen fuera del texto de 17 normas sin mover una sola ancla. Encargos `50_documentacion/andamios/20260904_alcance_motor_busqueda_sintesis_v1.md` y `50_documentacion/encargos/historico/202609/andamios/20260908_encargo_correcciones_visibles_v1.md`; logs en `50_documentacion/encargos/historico/202609/andamios/logs/` |
+| 2026-09-10 | Sesión 4, encargo v11: el índice lateral de las 25 páginas de norma pasa de 1 entrada a una por artículo (831 en total, 219 en `dfl_1`) emitiendo el contenedor de Pagefind como HTML crudo, sin mover un solo `id`; expansión de la consulta por alias con procedencia (183 filas en `10_configuracion.R`, ninguna inventada) y piso R0 que impide retrocesos, con el buscador de 3 a 8 de 10 consultas de evaluación y las 3 previas intactas; instrumento versionado en `tests/` (evaluación del buscador e inventario de anclas); y cierre de los cuatro huecos de P7. Encargo `50_documentacion/encargos/historico/202609/andamios/20260909_encargo_v11_indice_y_expansion_v1.md`; log en `50_documentacion/encargos/historico/202609/andamios/logs/` |
 | 2026-12-31 | Sesión 6, sin cambios en el producto: revisión integral, propósito redefinido en entrevista, mapa de 109 fuentes, propuesta de motor sin servicios externos y ruta de nueve encargos hasta el piloto de marzo de 2027. El encargo v12 no se vuelve a emitir: sus reglas entran en el encargo 5. Las §10 y §11.2 de este archivo cambian en el encargo 1 (componente de clase 2 y raíz de datos del piloto) |
+| 2027-01-01 | Sesión 7, encargo `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`: 806 anclas congeladas con prueba en cada publicación; vigencia sin confirmar por defecto y avisos en seis documentos; el Decreto 315 deja de figurar como decreto con fuerza de ley (relaciones 552 → 557, remisión 46 → 51); resultados con tipo, estado y aviso; filtros por tipo, tema y año; guía de estilo gráfico en todo el sitio; y paquetes de R de fecha fija en la publicación. El buscador sigue en 8 de 10 |

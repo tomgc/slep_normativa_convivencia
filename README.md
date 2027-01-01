@@ -1,11 +1,16 @@
 # Normativa de convivencia educativa
 
-Biblioteca pública y buscable de la normativa chilena que regula la convivencia
-escolar, para el equipo de convivencia del **SLEP Costa Central**.
+Biblioteca pública de la normativa chilena que regula la convivencia escolar, del
+**SLEP Costa Central**. Es la base de un motor de orientación en construcción: una
+persona experta describirá una situación, sin datos de identificación, y recibirá lo
+que conviene tener presente, con su fundamento vigente. El motor complementa su
+criterio; no decide ni redacta respuestas. El propósito y sus bordes están en
+`50_documentacion/activa/decisiones/20261231_decision_proposito_alcance.md`, y la ruta
+en `50_documentacion/activa/50_ruta_desarrollo.md`.
 
-El sitio es estático y no tiene backend: la búsqueda corre íntegramente en el
-navegador. El corpus se indexa **a nivel de artículo**, no de documento, porque
-la unidad de recuperación que el equipo necesita es "ley X, artículo Y".
+Hoy está construida la biblioteca. El sitio es estático: la búsqueda corre completa en
+el navegador. Se busca **por artículo** y no por documento, porque lo que se necesita
+encontrar es "ley X, artículo Y".
 
 **Sitio publicado:** <https://tomgc.github.io/slep_normativa_convivencia/>
 
@@ -22,8 +27,11 @@ cruzan lo que dicen todas las fuentes sobre una misma materia, y un bloque de
 tema compartido), derivado de datos del pipeline y no de una lectura
 interpretativa.
 
-Las normas **sustituidas** siguen publicadas como referencia histórica, con una
-banda visible que enlaza a la norma que las reemplazó.
+Cada norma dice qué se sabe de ella. Mientras nadie lo compruebe, aparece como
+**«Vigencia sin confirmar»**. Las que dejaron de regir, las anteriores a una ley que
+cambió su materia y los documentos que no son la norma completa llevan un aviso con su
+fuente, en su página y en los resultados. Se declara en
+`20_insumos/curaduria/metadatos_curados.json`.
 
 Todos provienen de **fuentes oficiales** (Biblioteca del Congreso Nacional,
 Ministerio de Educación, Superintendencia de Educación) y se conservan en el
@@ -35,9 +43,10 @@ resúmenes, paráfrasis ni interpretaciones: la única limpieza que aplica el
 pipeline es unir palabras cortadas por guion al final de línea, colapsar espacios
 y quitar encabezados y pies repetidos de página.
 
-Cuatro documentos son escaneos sin capa de texto y se publican con una
-**transcripción automática (OCR) todavía sin revisar**, señalizada como tal en
-todas partes. Esa transcripción no es cita textual: para citar, manda el PDF.
+Cinco documentos se publican con una **transcripción automática todavía sin revisar**,
+señalada en todas partes: cuatro son escaneos sin texto y el quinto, el Dictamen 78,
+trae un texto que ya venía de un reconocimiento automático. Esa transcripción no es
+cita textual: para citar, vale el PDF.
 
 > **Este sitio no es asesoría jurídica ni una fuente oficial.** Ante cualquier
 > discrepancia, manda el texto publicado en el Diario Oficial.
@@ -56,6 +65,8 @@ slep_normativa_convivencia/
 ├── 10_utils/                    utilidades y configuración
 │   ├── 10_utils.R               bootstrapping (instalar_si_falta, log_msg)
 │   ├── 10_configuracion.R       rutas, constantes, taxonomías
+│   ├── 10_anclas.R              conserva el identificador de cada artículo publicado
+│   ├── 10_curaduria.R           reglas de la vigencia y los avisos
 │   └── 10_locale.R              guarda de locale UTF-8 (copia del kit)
 ├── 20_insumos/
 │   ├── normativa/               los 25 PDF, read-only
@@ -69,11 +80,11 @@ slep_normativa_convivencia/
 │   ├── sitio_src/               .qmd generados (no versionado)
 │   └── sitio/                   HTML renderizado + índice Pagefind (no versionado)
 ├── 50_documentacion/            política, decisiones, andamios, estructura
-└── tests/
+└── tests/                       pruebas de anclas, curaduría, buscador e interfaz
 ```
 
 La convención de carpetas y su justificación viven en
-`50_documentacion/activa/POLITICA_PROYECTO.md` (copia local, no versionada).
+`50_documentacion/activa/POLITICA_PROYECTO.md` (copia de la del kit del Área).
 
 ---
 
@@ -94,7 +105,7 @@ Etapas sueltas, solo para depurar:
 
 ```bash
 Rscript -e 'source("00_run_all.R"); run_all(only = 31)'   # solo extracción
-Rscript -e 'source("00_run_all.R"); run_all(from = 33)'   # desde la generación de páginas
+Rscript -e 'source("00_run_all.R"); run_all(from = 34)'   # desde la generación de páginas
 ```
 
 ---
@@ -115,7 +126,9 @@ Rscript -e 'source("00_run_all.R"); run_all(from = 33)'   # desde la generación
    en concreto.
 4. Curar lo que falte en `20_insumos/curaduria/metadatos_curados.json`, siempre
    con su campo `fuente_*`.
-5. Volver a correr y commitear.
+5. Declarar su vigencia en el mismo archivo, si se comprobó. Si no, el sitio la publica
+   como «Vigencia sin confirmar».
+6. Volver a correr, correr las pruebas y commitear, con `40_salidas/datos/` incluido.
 
 No hay más pasos manuales. El **paso 30** compara la huella de cada documento
 contra la corrida anterior y clasifica el corpus en *sin cambio / nuevo /
@@ -129,18 +142,44 @@ cambiar un byte, y eso no es motivo para reprocesar nada.
 
 ---
 
+## Las citas no se rompen
+
+Cada artículo tiene una dirección (`<norma>.html#art-16-b`) que otras personas copian en
+sus documentos. `40_salidas/datos/anclas_publicadas.json` guarda las que ya se
+publicaron. En cada corrida, cada artículo recupera la suya aunque a la norma se le
+agregue otro o su texto se lea mejor; si una fuera a desaparecer, la corrida se detiene y
+dice cuál. La lista solo crece y no se edita a mano.
+
+---
+
+## Pruebas
+
+```bash
+Rscript tests/probar_anclas.R       # la regla que conserva las anclas
+Rscript tests/probar_curaduria.R    # las reglas de vigencia y avisos
+Rscript tests/inventario_anclas.R   # toda cita publicada sigue llevando a su artículo
+Rscript tests/medir_buscador.R      # diez consultas de evaluación
+Rscript tests/medir_interfaz.R      # el sitio en un navegador, claro y oscuro (usa Chrome)
+```
+
+Las tres últimas miran el sitio ya construido. Cómo se ve el sitio lo decide la guía de
+estilo gráfico del Área; lo que hay que respetar está al comienzo de
+`30_procesamiento/34_plantillas_sitio/estilo.css`.
+
+---
+
 ## Publicación
 
 Cada push a `main` dispara `.github/workflows/publicar.yml`, que corre el
-pipeline completo en un runner limpio y publica `40_salidas/sitio/` en GitHub
-Pages. El sitio que se ve en línea siempre sale de una corrida reproducible, no
+pipeline completo en un runner limpio, corre las pruebas y, solo si pasan todas, publica
+`40_salidas/sitio/` en GitHub Pages. El sitio que se ve en línea siempre sale de una corrida reproducible, no
 de una carpeta subida a mano.
 
 ---
 
 ## Documentos escaneados: OCR y su revisión
 
-Cuatro de los 24 PDF son escaneos de imagen (medido el 2026-08-25):
+Cuatro de los 25 PDF son escaneos de imagen (medido el 2026-08-25):
 `circular_193`, `circular_586`, `circular_812` y `rex_482_reglamentos_b`. De
 ellos se obtuvo una transcripción automática con `00_ocr_documentos.R`, que
 **no es parte del pipeline** y se corre una sola vez por documento nuevo.
@@ -170,9 +209,9 @@ campo `origen_texto`:
    `fuente_origen_texto`.
 5. Correr `Rscript -e 'source("00_run_all.R"); run_all()'` y commitear.
 
-Mientras el estado sea `ocr_pendiente_revision`, el sitio muestra el aviso
-"Texto obtenido por OCR, en revisión; el PDF oficial es la fuente" junto al
-enlace al PDF y sobre el texto.
+Mientras el estado sea `ocr_pendiente_revision`, el sitio lo avisa en un recuadro
+antes del texto ("Texto obtenido por OCR; el PDF oficial es la fuente") y lo repite
+en una línea bajo cada página.
 
 ### Regenerar el OCR (solo macOS)
 
