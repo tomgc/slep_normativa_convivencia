@@ -140,6 +140,8 @@ _archivo/
 50_documentacion/andamios/lab_motor_v9/a3_presupuesto_tokens.R
 # Las normas: un PDF nuevo tiene que verse para poder publicarlo
 !20_insumos/normativa/
+# Los PDF con notas al margen, de donde sale qué ley modificó cada artículo
+!20_insumos/normativa_con_notas/
 # Los metadatos y las piezas que escribe el equipo
 !20_insumos/curaduria/
 # Las transcripciones, que una persona corrige a mano

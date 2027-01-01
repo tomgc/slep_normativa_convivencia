@@ -1,0 +1,71 @@
+# =============================================================================
+# 10_ley_chile.R - lo que Ley Chile dice de una ley, un decreto o un código
+# -----------------------------------------------------------------------------
+# Ley Chile es el sitio de la Biblioteca del Congreso Nacional de donde salen esos
+# documentos. Aquí se leen dos cosas suyas:
+#   1. la versión del documento cargado, que viene en su primera página;
+#   2. qué norma modificó cada artículo, que viene en las notas al margen y está
+#      guardado en 20_insumos/curaduria/modificaciones_ley_chile.json.
+# Los PDF que se publican van SIN notas al margen, porque al leerlos las notas se
+# mezclan con el articulado. Por eso ese dato vive en un archivo aparte, que ningún
+# script escribe.
+# Lo usan 32_segmentar_articulos.R y 33_relaciones.R; lo prueba
+# tests/probar_modificaciones.R.
+# Creado: 2027-01-01 (encargo 20270101_leyes_bien_leidas)
+# =============================================================================
+
+RUTA_MODIFICACIONES <- ruta_insumos("curaduria", "modificaciones_ley_chile.json")
+
+# ---- Fechas de la ficha -----------------------------------------------------
+MESES_LEY_CHILE <- c("ENE", "FEB", "MAR", "ABR", "MAY", "JUN",
+                     "JUL", "AGO", "SEP", "OCT", "NOV", "DIC")
+
+# La fecha de una línea de la ficha de Ley Chile, como AAAA-MM-DD, o NULL si el
+# documento no la trae. La Biblioteca ha escrito la ficha de dos formas:
+#   «Versión: Última Versión De : 01-JUL-2026» y «Tipo Versión: Única De : 12-SEP-2009».
+fecha_de_ficha <- function(cabecera, campo = c("version", "publicacion")) {
+  patron <- switch(match.arg(campo),
+    version     = "^(?:Tipo )?Versi[oó]n ?:.*De ?: ?([0-9]{2})-([A-Z]{3})-([0-9]{4})",
+    publicacion = "^(?:Fecha )?Publicaci[oó]n ?: ?([0-9]{2})-([A-Z]{3})-([0-9]{4})")
+  m <- regmatches(cabecera, regexec(patron, cabecera, perl = TRUE))
+  m <- m[lengths(m) == 4L]
+  if (length(m) == 0L) return(NULL)
+  mes <- match(m[[1]][3], MESES_LEY_CHILE)
+  if (is.na(mes)) return(NULL)
+  sprintf("%s-%02d-%s", m[[1]][4], mes, m[[1]][2])
+}
+
+# ---- Lectura del archivo de modificaciones ----------------------------------
+es_fecha_iso <- function(x) is.character(x) && length(x) == 1L &&
+  grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", x) && !is.na(as.Date(x, format = "%Y-%m-%d"))
+
+# Lee y revisa. Devuelve el contenido tal cual; se detiene si una norma nombra a otra
+# que no está en `modificatorias`, que es como se ve un nombre mal escrito.
+leer_modificaciones <- function(ruta = RUTA_MODIFICACIONES) {
+  x <- jsonlite::fromJSON(ruta, simplifyVector = FALSE)
+  reparos <- character(0)
+  if (!es_fecha_iso(x[["consultado"]])) reparos <- c(reparos, "`consultado` no es una fecha")
+  for (m in names(x[["modificatorias"]])) {
+    k <- x[["modificatorias"]][[m]]
+    if (!es_fecha_iso(k[["publicada"]])) reparos <- c(reparos, sprintf("«%s» sin fecha de publicación", m))
+    # Un decreto puede publicarse meses después de dictarse. Se cita por el año en que se
+    # dictó, y ese año no se puede deducir de la fecha que traen las notas.
+    campo <- if (startsWith(m, "Decreto")) "promulgada" else "publicada"
+    if (!identical(sub("^.*, de ", "", m), substr(paste0(k[[campo]], ""), 1L, 4L))) {
+      reparos <- c(reparos, sprintf("«%s»: el año no es el de `%s`", m, campo))
+    }
+  }
+  for (s in names(x[["normas"]])) {
+    n <- x[["normas"]][[s]]
+    if (!es_fecha_iso(n[["version"]])) reparos <- c(reparos, sprintf("%s: `version` no es una fecha", s))
+    ajenas <- setdiff(unlist(lapply(n[["articulos"]], names)), names(x[["modificatorias"]]))
+    if (length(ajenas) > 0L) {
+      reparos <- c(reparos, sprintf("%s: nombra «%s», que no está en `modificatorias`", s,
+                                    paste(ajenas, collapse = "», «")))
+    }
+  }
+  if (length(reparos) > 0L) {
+    stop(basename(ruta), ":\n  ", paste(reparos, collapse = "\n  "), call. = FALSE)
+  }
+  x
+}
