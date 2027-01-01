@@ -213,6 +213,35 @@ table.table > tbody > tr:nth-child(even) { background: var(--crema); }
 .buscador-estado { font-size: 15px; line-height: 24px; color: var(--gris); margin: 80px 0 0; }
 .buscador-estado:empty { display: none; }
 .buscador-resultados { list-style: none; margin: 0; padding: 0; }
+/* Cada norma se separa de la siguiente más que cualquiera de sus partes entre sí. */
+.resultado { margin: 56px 0 0; }
+.resultado + .resultado { margin: 96px 0 0; }
+.resultado-nombre { font-size: 22px; line-height: 30px; font-weight: 400; margin: 0; }
+.resultado-nombre a, .resultado-lugar a { text-decoration: none; }
+.resultado-nombre a:hover, .resultado-lugar a:hover { text-decoration: underline; }
+.resultado-aviso { max-width: 42em; margin: 28px 0 0; }
+.resultado-articulo { max-width: 42em; margin: 32px 0 0; }
+.resultado-lugar { margin: 0 0 6px; }
+.resultado-extracto { margin: 0; text-wrap: balance; }
+.buscador-mas {
+  display: block;
+  margin: 22px 0 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--gris);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 24px;
+  cursor: pointer;
+}
+.buscador-mas[hidden] { display: none; }
+.buscador-mas:hover { text-decoration: underline; }
+#buscador > .buscador-mas { margin: 86px 0 0; }
+
+/* Con una búsqueda escrita se ven la cabecera, el buscador y los resultados. */
+.buscando main > :not(.cabecera, #buscador),
+.buscando #quarto-margin-sidebar { display: none; }
 
 /* --- Pantalla angosta ------------------------------------------------------------ */
 @media (max-width: 1180px) {

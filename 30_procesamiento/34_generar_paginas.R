@@ -85,11 +85,20 @@ estado_en_palabras <- function(n) c(
 # "Ley, 2011. Vigencia sin confirmar." Es la insignia que pide la decision de
 # funcionalidad del 2026-08-25: toda norma declara a la vista de que tipo de fuente
 # viene, en cada lugar donde aparece. Va como texto y no sobre un color.
-linea_tipo <- function(n) {
+tras_el_tipo <- function(n) {
   anio <- if (is.null(n[["anio"]])) "sin año determinado" else as.character(n[["anio"]])
-  sprintf('<p class="linea"><span class="insignia">%s</span>, %s</p>', escapar_html(n$tipo_etiqueta),
-          escapar_html(paste(c(anio, estado_en_palabras(n)), collapse = ". ")))
+  paste(c(anio, estado_en_palabras(n)), collapse = ". ")
 }
+linea_tipo <- function(n)
+  sprintf('<p class="linea"><span class="insignia">%s</span>, %s</p>',
+          escapar_html(n$tipo_etiqueta), escapar_html(tras_el_tipo(n)))
+
+# Lo que el buscador muestra de una norma ademas de su nombre viaja en el indice, en
+# un elemento vacio por dato: el valor va en un atributo y asi no entra al texto en
+# que se busca.
+dato_buscador <- function(nombre, valor) sprintf(
+  '<span data-pagefind-meta="%s[data-valor]" data-valor="%s"></span>', nombre,
+  gsub('"', "&quot;", escapar_html(valor), fixed = TRUE))
 
 # Las normas que dejaron de regir van despues de las demas en cada listado.
 dejo_de_regir <- function(n) n$vigencia$estado %in% c("sustituido", "sin_efecto")
@@ -235,6 +244,9 @@ pagina_norma <- function(n) {
   spans_filtro <- c(
     "```{=html}",
     sprintf('<span data-pagefind-filter="%s"></span>', escapar_html(filtros)),
+    dato_buscador("linea", paste0(n$tipo_etiqueta, ", ", tras_el_tipo(n))),
+    if (length(n$avisos) > 0L) dato_buscador("avisos", as.character(jsonlite::toJSON(
+      lapply(n$avisos, function(a) c(a$rotulo, a$corto))))),
     "```",
     ""
   )
@@ -906,6 +918,7 @@ pagina_pieza <- function(p) {
     sprintf('<div class="pieza" data-pagefind-body="true" data-pagefind-meta="pieza:%s">',
             escapar_html(gsub('"', "", as.character(p[["titulo"]])))),
     sprintf('<span data-pagefind-filter="%s"></span>', escapar_html(filtros)),
+    dato_buscador("linea", paste0("Interpretación institucional: ", unname(TIPOS_PIEZA[[p[["tipo"]]]]))),
     "```",
     "",
     p[["cuerpo"]],

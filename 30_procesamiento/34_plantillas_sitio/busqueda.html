@@ -31,16 +31,20 @@
      cambiar con la UI por defecto.
 
      Lo que esta UI hace de mas, y nada mas que eso: ordena los sub-resultados
-     por relevancia, muestra hasta TOPE_SUB_RESULTADOS por norma, y rotula cada
-     uno con el identificador del ancla a la que lleva, para que se vea que
-     articulo se esta abriendo antes de abrirlo.
+     por relevancia, dice de cada norma su tipo, su anio y lo que hay que saber
+     antes de usarla (datos que 34_generar_paginas.R deja en el indice), muestra el
+     mejor articulo y guarda los demas, hasta TOPE_SUB_RESULTADOS, tras un boton.
+
+     COMO SE VE: 50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/
+     anexos/maqueta_buscador.html, aprobada por el titular el 2026-12-31. Las medidas
+     estan en estilo.css y las comprueba tests/medir_interfaz.R.
      ========================================================================== -->
 <div id="buscador">
   <label class="buscador-etiqueta" for="buscador-entrada">Buscar en la normativa</label>
   <input id="buscador-entrada" class="buscador-campo" type="search" autocomplete="off" spellcheck="false">
   <p id="buscador-estado" class="buscador-estado" role="status" aria-live="polite"></p>
-  <ol id="buscador-resultados" class="buscador-resultados"></ol>
-  <button id="buscador-mas" class="buscador-mas" type="button" hidden>Ver más normas</button>
+  <ol id="buscador-resultados" class="buscador-resultados" aria-label="Resultados"></ol>
+  <button id="buscador-mas" class="buscador-mas" type="button" hidden>Ver más resultados</button>
 </div>
 
 <!-- Datos del buscador. Los inyecta 34_generar_paginas.R en la COPIA publicada de
@@ -172,61 +176,98 @@
     return pagefind;
   }
 
-  const texto = (el, s) => { el.textContent = s; };
+  const texto = (el, s) => { el.textContent = s; return el; };
+  const crear = (etiqueta, clase, s) => {
+    const el = document.createElement(etiqueta);
+    if (clase) el.className = clase;
+    return s === undefined ? el : texto(el, s);
+  };
+  const enlace = (url, s) => { const a = crear("a", "", s); a.href = url; return a; };
+
+  // El extracto, sin palabras resaltadas y diciendo donde esta cortado. Pagefind corta
+  // por numero de palabras: si no parte como una oracion o no termina en punto, es un trozo.
+  function extracto(s) {
+    const t = crear("template"); t.innerHTML = s.excerpt || "";
+    const x = t.content.textContent.trim();
+    return (/^["“«¿(]?\p{Lu}[\p{Ll} ]/u.test(x) ? "" : "…") + x + (/[.:;]$/.test(x) ? "" : "…");
+  }
+
+  function pintarArticulo(s) {
+    const div = crear("div", "resultado-articulo");
+    const p = crear("p", "resultado-lugar");
+    p.appendChild(enlace(s.url, s.title || "(sin título)"));
+    div.append(p, crear("p", "resultado-extracto", extracto(s)));
+    return div;
+  }
+
+  // "Ver 4 artículos más". El nombre sale de lo que hay detras del boton: una ley
+  // tiene artículos, una transcripción tiene páginas y un dictamen, partes.
+  function rotuloResto(resto) {
+    const hay = (r) => resto.some((s) => r.test(s.title || ""));
+    const [uno, varios] = hay(/^art[ií]culo/i) ? ["artículo", "artículos"]
+      : hay(/^página/i) ? ["página", "páginas"] : ["parte", "partes"];
+    return "Ver " + resto.length + " " + (resto.length === 1 ? uno : varios) + " más";
+  }
 
   function pintarNorma(d) {
-    const li = document.createElement("li");
-    li.className = "buscador-norma";
-
-    const h = document.createElement("p");
-    h.className = "buscador-norma-titulo";
-    const a = document.createElement("a");
-    a.href = d.url;
-    texto(a, (d.meta && d.meta.norma) || d.meta?.title || d.url);
-    h.appendChild(a);
+    const li = crear("li", "resultado");
+    const meta = d.meta || {};
+    const h = crear("h2", "resultado-nombre");
+    h.appendChild(enlace(d.url, meta.norma || meta.pieza || meta.title || d.url));
     li.appendChild(h);
+    if (meta.linea) li.appendChild(crear("p", "linea", meta.linea));
+    for (const [rotulo, aviso] of JSON.parse(meta.avisos || "[]")) {
+      const p = crear("p", "resultado-aviso");
+      p.append(crear("strong", "", rotulo + "."), " " + aviso);
+      li.appendChild(p);
+    }
 
     // El primer sub-resultado repite la pagina cuando la coincidencia cae antes
     // del primer encabezado con id; ahi no aporta nada sobre el titulo de arriba.
     let subs = Array.isArray(d.sub_results) ? d.sub_results.slice() : [];
-    if (subs.length && subs[0].url === ((d.meta && d.meta.url) || d.url)) subs = subs.slice(1);
+    if (subs.length && subs[0].url === (meta.url || d.url)) subs = subs.slice(1);
     subs = ordenarSubResultados(subs).slice(0, TOPE_SUB_RESULTADOS);
 
-    if (subs.length) {
-      const ul = document.createElement("ul");
-      ul.className = "buscador-sub";
-      for (const s of subs) {
-        const sli = document.createElement("li");
-        const sa = document.createElement("a");
-        sa.href = s.url;
-        texto(sa, s.title || "(sin título)");
-        sli.appendChild(sa);
-        const id = s.anchor && s.anchor.id;
-        if (id) {
-          const marca = document.createElement("code");
-          marca.className = "buscador-ancla";
-          texto(marca, "#" + id);
-          sli.appendChild(marca);
-        }
-        const p = document.createElement("p");
-        p.className = "buscador-extracto";
-        // innerHTML porque el extracto trae <mark> alrededor de lo coincidente.
-        // El contenido lo genera Pagefind desde el HTML de este mismo sitio.
-        p.innerHTML = s.excerpt || "";
-        sli.appendChild(p);
-        ul.appendChild(sli);
-      }
-      li.appendChild(ul);
+    const [primero, ...resto] = subs;
+    if (primero) li.appendChild(pintarArticulo(primero));
+    if (resto.length) {
+      const caja = crear("div"); caja.hidden = true;
+      caja.append(...resto.map(pintarArticulo));
+      const mas = crear("button", "buscador-mas", rotuloResto(resto));
+      mas.type = "button";
+      mas.addEventListener("click", () => {
+        caja.hidden = false; mas.remove();
+        caja.querySelector("a").focus();
+      });
+      li.append(mas, caja);
     }
     return li;
   }
 
-  async function pintarTanda() {
+  const SIN_RED = "No se pudieron cargar los resultados. Revise la conexión y recargue la página.";
+
+  async function pintarTanda(alTeclado) {
+    // Mientras llegan los datos puede partir otra busqueda, o alguien puede volver a
+    // pedir la misma tanda: lo viejo no se pinta y el boton espera.
+    const mia = corrida;
+    boton.disabled = true;
     const hasta = Math.min(mostrados + PAGINA, resultados.length);
-    const datos = await Promise.all(resultados.slice(mostrados, hasta).map((r) => r.data()));
-    for (const d of datos) lista.appendChild(pintarNorma(d));
+    let datos = null;
+    try { datos = await Promise.all(resultados.slice(mostrados, hasta).map((r) => r.data())); }
+    catch { /* se dice abajo: Pagefind no vuelve a pedir lo que ya fallo */ }
+    if (mia !== corrida) return;
+    boton.disabled = false;
+    if (!datos) {
+      boton.hidden = true;
+      if (mostrados) lista.appendChild(crear("li", "buscador-estado", SIN_RED)); else texto(estado, SIN_RED);
+      return;
+    }
+    const nuevos = datos.map(pintarNorma);
+    lista.append(...nuevos);
     mostrados = hasta;
     boton.hidden = mostrados >= resultados.length;
+    // Quien pidio mas con el teclado sigue desde lo primero que llego.
+    if (alTeclado) nuevos[0].querySelector("a").focus();
   }
 
   // Une la consulta original con sus variantes. La union es por PAGINA (`r.id` de
@@ -261,18 +302,23 @@
     boton.hidden = true;
     mostrados = 0;
     resultados = [];
+    // Mientras hay algo escrito, la pagina muestra los resultados y nada mas.
+    document.body.classList.toggle("buscando", termino !== "");
     if (!termino) { texto(estado, ""); return; }
-    texto(estado, "Buscando " + termino + "...");
+    texto(estado, "Buscando…");
     let p;
     try { p = await motor(); }
     catch { texto(estado, "La búsqueda no está disponible en esta copia del sitio."); return; }
-    const encontrados = await buscarConExpansion(p, termino);
+    let encontrados = null;
+    try { encontrados = await buscarConExpansion(p, termino); }
+    catch { if (mia === corrida) texto(estado, SIN_RED); return; }
     if (mia !== corrida) return;   // llego una respuesta vieja: se descarta
     resultados = encontrados;
-    if (!resultados.length) { texto(estado, "Sin resultados para " + termino); return; }
-    texto(estado, resultados.length === 1
-      ? "1 norma con resultados para " + termino
-      : resultados.length + " normas con resultados para " + termino);
+    if (!resultados.length) {
+      texto(estado, "No se encontró nada para «" + termino + "». Pruebe con otras palabras.");
+      return;
+    }
+    texto(estado, resultados.length === 1 ? "1 norma" : resultados.length + " normas");
     await pintarTanda();
   }
 
@@ -281,5 +327,13 @@
     clearTimeout(reloj);
     reloj = setTimeout(() => buscar(caja.value.trim()), 300);
   });
-  boton.addEventListener("click", () => { pintarTanda(); });
+  boton.addEventListener("click", () => { pintarTanda(true); });
+  // Un resultado puede ser un articulo de esta misma pagina, que la busqueda tiene
+  // oculta: al elegirlo, la busqueda se cierra y el navegador llega a el. Si se abre en
+  // otra pestana, aqui no cambia nada.
+  lista.addEventListener("click", (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    const a = ev.target.closest("a");
+    if (a && a.pathname === window.location.pathname && a.hash) { caja.value = ""; buscar(""); }
+  });
 </script>
