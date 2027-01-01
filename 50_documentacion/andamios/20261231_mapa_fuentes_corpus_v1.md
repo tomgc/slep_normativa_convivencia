@@ -1,10 +1,12 @@
 # Mapa de fuentes para el corpus de convivencia
 
-Versión 1.1, 2026-12-31. Levantamiento pedido por el titular en la entrevista de propósito, para definir hasta dónde llega el corpus. Cubre todos los niveles, desde el jardín infantil hasta la educación de adultos. Estado: propuesta; el alcance lo decide el titular. Las cifras salen del recuento de las tablas de la sección 4 (fuente: recuento programático de esta sesión).
+**Actualización del 2027-01-01.** Este mapa definió el alcance. El estado de cada documento (si está, si se descargó, si rige, si su transcripción está aprobada) vive en la lista maestra, `50_documentacion/activa/50_lista_maestra_documentos.csv`: La columna «En el corpus» de las tablas de abajo queda como estaba al hacer el mapa.
+
+Versión 1.2, 2027-01-01 (corrige el Buscador Normativo, la Ley 21.719, el Oficio 1.189 y la lectura de la Resolución 852, y agrega la Resolución 580: De 109 a 110 fuentes). Versión 1.1, 2026-12-31. Levantamiento pedido por el titular en la entrevista de propósito, para definir hasta dónde llega el corpus. Cubre todos los niveles, desde el jardín infantil hasta la educación de adultos. Estado: propuesta; el alcance lo decide el titular. Las cifras salen del recuento de las tablas de la sección 4 (fuente: recuento programático de esta sesión).
 
 ## 1. Resultado
 
-- El mapa reúne **109 fuentes** en 12 materias. El corpus de hoy tiene 17 sin problema conocido, 3 desactualizadas, 2 incompletas y 2 derogadas o sustituidas; 84 faltan y 1 está anunciada y sin publicar.
+- El mapa reúne **110 fuentes** en 12 materias. El corpus de hoy tiene 17 sin problema conocido, 3 desactualizadas, 2 incompletas y 2 derogadas o sustituidas; 85 faltan y 1 está anunciada y sin publicar.
 - La vara más autorizada para medirse es la lista de fuentes de la nueva circular de reglamentos internos (Resolución Exenta 852, del 18 de diciembre de 2026). De sus **34 fuentes, el corpus tiene 16 y le faltan 18**, y 5 de esas 16 están desactualizadas o incompletas.
 - Hay materias casi sin cubrir. En niñez y justicia, salud, trabajo y datos personales faltan 24 de 27 fuentes; en educación parvularia y en educación de adultos faltan todas (7 y 3).
 
@@ -12,17 +14,17 @@ Versión 1.1, 2026-12-31. Levantamiento pedido por el titular en la entrevista d
 
 | Alternativa | Qué incluye | Fuentes | Por conseguir o actualizar |
 |---|---|---|---|
-| **Núcleo** | Lo que la Superintendencia exige considerar en un reglamento interno, más la circular de parvularia | 48 | 29 |
-| **Integral** | Núcleo, más niñez y justicia, trabajo, salud, datos personales, educación especial, adultos, orientaciones oficiales y una selección de jurisprudencia | 106 | 86 |
-| **Exhaustiva** | Integral, más seguimiento mensual de fallos y dictámenes y las versiones históricas de cada norma | 109 líneas, pero dos de ellas no tienen fin | Crece cada mes |
+| **Núcleo** | Lo que la Superintendencia exige considerar en un reglamento interno, más la circular de parvularia | 49 | 30 |
+| **Integral** | Núcleo, más niñez y justicia, trabajo, salud, datos personales, educación especial, adultos, orientaciones oficiales y una selección de jurisprudencia | 107 | 87 |
+| **Exhaustiva** | Integral, más seguimiento mensual de fallos y dictámenes y las versiones históricas de cada norma | 110 líneas, pero dos de ellas no tienen fin | Crece cada mes |
 
 **Recomendación:** Integral, cargada por tandas. Da la asesoría completa que se busca y se puede mantener al día; la Exhaustiva exige a una persona dedicada a leer fallos, y un seguimiento que se abandona entrega orientación vencida sin avisar.
 
-Orden propuesto: (1) las 29 del Núcleo; (2) niñez, justicia y trabajo; (3) salud, educación especial, parvularia y adultos; (4) orientaciones y jurisprudencia seleccionada.
+Orden propuesto: (1) las 30 del Núcleo; (2) niñez, justicia y trabajo; (3) salud, educación especial, parvularia y adultos; (4) orientaciones y jurisprudencia seleccionada.
 
 Dos reglas hacen viable el alcance Integral:
 
-- **Leyes transversales por artículos.** Del Código Penal o de la Ley de Drogas entran los artículos que tocan a una escuela, no el cuerpo completo. Son 35 de las 106 fuentes. La selección la firma convivencia, con apoyo jurídico.
+- **Leyes transversales por artículos.** Del Código Penal o de la Ley de Drogas entran los artículos que tocan a una escuela, no el cuerpo completo. Son 35 de las 107 fuentes. La selección la firma convivencia, con apoyo jurídico.
 - **Cada fuente declara su fuerza.** El sitio distingue a la vista entre lo que obliga, lo que interpreta, lo que orienta y lo que resolvió un caso. Una guía del Ministerio nunca aparece con el mismo peso que una ley.
 
 ## 3. Qué cambió respecto de lo que se sabía
@@ -32,8 +34,8 @@ Dos reglas hacen viable el alcance Integral:
 - **La Circular 586, sobre autismo, no está en el corpus.** Lo que el sitio publica con ese nombre es una lámina informativa de una página (fuente: `20_insumos/normativa/circular_586_tea.pdf`, leída en esta sesión). La circular tiene 26 páginas y existe con texto digital.
 - **Parvularia tiene su propia circular** (Resolución Exenta 860, de 2018), modificada en septiembre de 2026 por la 651. No está en el corpus.
 - **Falta una circular por salir**, la de medidas formativas y disciplinarias. Hay que vigilarla: cambiará las rutas sobre sanciones.
-- **Existe un Buscador Normativo de la Superintendencia** (`buscadornormativo.supereduc.cl`), que ordena las obligaciones de los establecimientos. No se pudo abrir desde esta sesión. Por lo que dicen otras fuentes, parte de la obligación y se limita a educación; este proyecto parte de la situación y suma niñez, justicia, salud y trabajo. Conviene que el equipo lo mire antes de construir.
-- **La ley de datos personales** (Ley 21.719) fija su vigencia para el 1 de diciembre de 2026, pero en septiembre se presentó un proyecto para postergarla un año. Hay que verificar cómo terminó antes de cargarla.
+- **Existe un Buscador Normativo de la Superintendencia** (`buscadornormativo.supereduc.cl`), que ordena las obligaciones de los establecimientos. Se abrió el 2027-01-01: Por cada norma lista sus obligaciones, el lugar exacto del texto y la gravedad de incumplirlas. Parte de la obligación y se limita a educación; este proyecto parte de la situación y suma niñez, justicia, salud y trabajo. Conviene que el equipo lo mire antes de construir.
+- **La ley de datos personales** (Ley 21.719) rige desde el **15 de octubre de 2027**: La postergó la Ley 21.855, del 23 de noviembre de 2026 (leído en Ley Chile el 2027-01-01). Hasta entonces vale la Ley 19.628 en su versión actual.
 
 ## 4. Mapa por materia
 
@@ -80,6 +82,7 @@ Lectura de las columnas. **Fuerza:** obliga, interpreta, orienta o caso resuelto
 | Circular anterior de reglamentos internos (Res. 482, 2018) | Solo para hechos anteriores | Obliga | Derogada | Núcleo | Completa | Citada en la Res. 852 |
 | Circular sobre revisión de mochilas (Res. 808, 2026) | Cómo revisar pertenencias | Obliga | Falta | Núcleo | Completa | Citada en la Res. 852 |
 | Circular sobre celulares (Res. 181, 2026) | Instrucciones de la Ley 21.801 | Obliga | Incompleta | Núcleo | Completa | Citada en la Res. 852 |
+| Circular sobre no pago en financiamiento compartido (Res. 580, 2025) | Acreditar un cambio de situación económica antes de no renovar la matrícula | Obliga | Falta | Núcleo | Completa | Citada en la Res. 852 |
 | Circular sobre medidas formativas y disciplinarias | Anunciada en la Res. 852, aún sin número | Obliga | Por publicar | Núcleo | Completa | Citada en la Res. 852 |
 | Circular sobre registros de información (Res. 30, 2021, y 432, 2023) | Registro de entrevistas, libro de clases, retiro | Obliga | Falta | Núcleo | Completa | Citada en la Res. 852 |
 | Circular 1, 2014, establecimientos subvencionados | Reglas que no han sido reemplazadas | Obliga | Falta | Integral | Por artículos | Vista en otra fuente |
@@ -116,7 +119,7 @@ Lectura de las columnas. **Fuerza:** obliga, interpreta, orienta o caso resuelto
 | Decreto 170, 2009, necesidades educativas especiales | Diagnóstico y programa de integración | Obliga | Falta | Integral | Por artículos | Vista en otra fuente |
 | Lineamientos técnicos del Decreto 170 (Mineduc) | Cómo se aplica el programa de integración | Orienta | Falta | Integral | Completa | Vista en otra fuente |
 | Planes de acompañamiento emocional y conductual (Mineduc, 2025) | Prevención y respuesta a desregulaciones | Orienta | Falta | Integral | Completa | Vista en otra fuente |
-| Protocolo de respuesta a desregulación (Mineduc, 2022) | Etapas de intervención | Orienta | Falta | Integral | Completa | Vista en otra fuente |
+| Protocolo de respuesta a desregulación (Mineduc, 2025, en el mismo documento que los planes de acompañamiento) | Etapas de intervención | Orienta | Falta | Integral | Completa | Vista en otra fuente |
 | Ley 21.325, migración | Derecho a educación de estudiantes migrantes | Obliga | Falta | Integral | Por artículos | Por verificar |
 | Ley 19.253, pueblos indígenas | Identidad y trato | Obliga | Falta | Integral | Por artículos | Por verificar |
 
@@ -179,7 +182,7 @@ Lectura de las columnas. **Fuerza:** obliga, interpreta, orienta o caso resuelto
 | Ley 19.880, procedimiento administrativo | Plazos y notificaciones del Servicio | Obliga | Falta | Integral | Por artículos | Por verificar |
 | Ley 18.834, Estatuto Administrativo | Sumarios en el Servicio | Obliga | Falta | Integral | Por artículos | Por verificar |
 | Dictamen 829/50, Dirección del Trabajo | Ley 21.643 y asistentes de la educación | Interpreta | Falta | Integral | Completa | Vista en otra fuente |
-| Ordinario 1.189, 2025, Superintendencia | Cruce entre reglamento escolar y Ley 21.643 | Interpreta | Falta | Integral | Completa | Vista en otra fuente |
+| Ordinario 1.189, 2024, Superintendencia | Cruce entre reglamento escolar y Ley 21.643 | Interpreta | Falta | Integral | Completa | Vista en otra fuente |
 
 ### 4.10 Datos personales
 
@@ -215,7 +218,7 @@ Rendición de cuentas y contabilidad de subvenciones, infraestructura, planes y 
 
 | Vía | Para qué | Condición |
 |---|---|---|
-| Interfaz oficial de la Biblioteca del Congreso (Ley Chile) | Leyes y decretos, con su versión vigente, leídos desde R | Hay que pedir una clave. Límite de 500 solicitudes por día; las condiciones prohíben replicar Ley Chile y exigen declarar el uso. La documentación menciona una licencia que no permite obras derivadas: hay que aclararla al pedir la clave. No se pudo comprobar qué formato entrega |
+| Interfaz oficial de la Biblioteca del Congreso (Ley Chile) | Leyes y decretos, con su versión vigente, leídos desde R | Hay que pedir una clave. Límite de 500 solicitudes por día; las condiciones prohíben replicar Ley Chile y exigen declarar el uso. La licencia que no permite obras derivadas cubre los datos complementarios, no los textos legales (condiciones de uso, sección 9, leídas el 2027-01-01). No se pudo comprobar qué formato entrega |
 | Descarga a mano | Circulares y dictámenes de la Superintendencia, guías del Ministerio, JUNJI, Integra y Minsal | La hace el equipo |
 
 La interfaz de la Biblioteca, si entrega el texto por artículos, evitaría casi todos los defectos actuales de lectura de los PDF (notas al margen mezcladas, artículos sin ancla, versiones vencidas) y avisaría cuando una ley cambie.
@@ -223,7 +226,7 @@ La interfaz de la Biblioteca, si entrega el texto por artículos, evitaría casi
 ## 7. Límites
 
 - **Corrección de la versión 1:** contaba la Circular 586 como presente sin haber abierto el archivo.
-- La lista de la Resolución 852 se leyó en una copia alojada por un tercero, no en el PDF de la Superintendencia, cuyo sitio no permitió la lectura. Al descargar el original hay que confirmarla. Esa copia es un escaneo: si el original también lo es, sus 25 páginas necesitan transcripción y revisión humana.
+- La lista de la Resolución 852 se leyó primero en una copia de un tercero y se confirmó el 2027-01-01 en el PDF oficial (capítulo II): Son 34 fuentes. El mapa había dejado fuera una, la Resolución 580, ya agregada. El original también es un escaneo: Sus 25 páginas necesitan transcripción y revisión humana.
 - Las 26 fuentes «Por verificar» vienen de conocimiento general del área y pueden tener errores de número o de vigencia.
 - Un mapa así nunca queda cerrado. Se completa de dos maneras: con las situaciones reales que el motor no sepa responder y con la revisión de convivencia y del área jurídica.
 
@@ -237,7 +240,7 @@ La interfaz de la Biblioteca, si entrega el texto por artículos, evitaría casi
 - Resolución 808: https://veredictum.cl/revision-de-mochilas-circular-imparte-instrucciones/
 - Recursos de convivencia del Ministerio: https://culturaeducativa.mineduc.gob.cl/recursos-convivencia/
 - Protocolo de Integra, marzo de 2026: https://integra.cl/wp-content/uploads/2026/03/Abordaje-ante-sospecha-de-maltrato-infantil_Marzo2026.pdf
-- Protocolo de JUNJI: https://gobiernotransparente.junji.gob.cl/portal/otros/2024/codigo-etica/Protocolo-actuacion-vulneracion-derechos.pdf
+- Protocolo de JUNJI: edición de 2025, en la fila D133 de la lista maestra (el enlace que estaba aquí llevaba a la de 2024)
 - Fallos sobre expulsión, informe de la Biblioteca del Congreso: https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F38299%2F1%2FBCN__Aula_Segura_2__Fallos_Corte_Suprema__Final.pdf
 - Educación de adultos: https://epja.mineduc.cl/fortalecimiento-de-los-establecimientos-educacionales/
 - Guía de prevención de la conducta suicida: https://www.minsal.cl/wp-content/uploads/2019/06/2019.05.15_PREVENCION-SUICIDIO-EN-ESTABLECIMIENTOS-EDUCACIONALES-web.pdf

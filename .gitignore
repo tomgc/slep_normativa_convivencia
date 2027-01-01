@@ -146,3 +146,6 @@ _archivo/
 !20_insumos/ocr/
 # Autorizado por su nombre en 50_datos_versionados_autorizados.md (U-04, 2026-12-25)
 !50_documentacion/andamios/cruce_referencia_instrumentos.csv
+# Autorizada por su nombre en 50_datos_versionados_autorizados.md (2027-01-01): la lista
+# maestra de documentos, que es el estado de la biblioteca y tiene que verse
+!50_documentacion/activa/50_lista_maestra_documentos.csv

@@ -23,7 +23,6 @@ generado_el: 2026-08-25
 - **Año de publicación:** 2023
 - **Artículos:** 30
 - **Temas:** medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, estatuto del personal
-- **Vigencia:** vigente
 
 ## Primer artículo, textual
 

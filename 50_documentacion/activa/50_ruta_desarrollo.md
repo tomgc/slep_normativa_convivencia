@@ -12,7 +12,7 @@
 | Etapa | Fechas | Qué queda hecho | Cómo se sabe que terminó |
 |---|---|---|---|
 | **1. Sitio confiable** | 4 al 15 de enero | El sitio deja de orientar mal, las citas publicadas quedan protegidas y los documentos se leen bien | Agregar una norma no mueve ninguna ancla publicada, y no queda ninguna nota al margen dentro de un texto |
-| **2. Textos de las cuatro rutas** | 11 al 22 de enero | Los 24 textos que las cuatro rutas necesitan (§5) | Cada uno declara su fuerza, su versión y a qué ley pertenece cada artículo |
+| **2. Textos de las cuatro rutas** | 11 al 22 de enero | Los 25 textos que las cuatro rutas necesitan (§5) | Cada uno declara su fuerza, su versión y a qué ley pertenece cada artículo |
 | **3. Una situación completa** | 18 al 29 de enero | El motor responde de punta a punta con la primera ruta, y convivencia lo ve funcionar | Una situación escrita por convivencia llega a su ruta y a sus artículos sin que el texto salga del computador |
 | **4. Piloto armado** | 1 al 26 de febrero | Registro y comparación de casos, módulo de novedades y ensayo general. Convivencia corrige y firma las rutas | Un ensayo con cinco casos ficticios, hecho por alguien ajeno al desarrollo, termina sin ayuda |
 | **5. Piloto** | 3 de marzo al 30 de abril | Marzo para ajustar, abril para evaluar con los casos reservados | Informe de calibración, sin omisiones graves en los casos reservados |
@@ -33,7 +33,7 @@ En paralelo corre la escritura de las rutas, que es lo que de verdad fija el pla
 - **Lo que depende de personas parte primero.** En cuatro meses no quedó registro de ninguna persona de convivencia usando el sitio (revisión integral, §7). Ahora la primera reunión ocurre en la segunda semana.
 - **Empieza por violencia y acoso.** Su base ya está en el corpus (Ley 21.809) y es estable. La de expulsión va después, porque falta por salir la circular de medidas disciplinarias.
 - **Las anclas se congelan antes de tocar la lectura de los documentos.** Al revés se romperían citas ya copiadas por otras personas.
-- **Se cargan primero los 24 textos de las cuatro rutas, no todo el Núcleo.** El resto del Núcleo no cambia ninguna respuesta del piloto.
+- **Se cargan primero los 25 textos de las cuatro rutas, no todo el Núcleo.** El resto del Núcleo no cambia ninguna respuesta del piloto.
 
 ## 3. Encargos
 
@@ -44,14 +44,14 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
 | 1 | Avisos urgentes y puerta abierta | Aviso en los dictámenes 65 y 78; rótulo verdadero en lo que es portada, lámina o texto derogado (181, 586 y 482); tipo y estado en cada resultado; archivos nuevos dejan de quedar ocultos para el repositorio; clases y raíz de datos declaradas | Las cuatro rutas de archivos nuevos dejan de estar ignoradas, y ningún resultado aparece sin tipo ni estado |
 | 2 | Anclas congeladas | Lista versionada de las anclas publicadas y pruebas en cada publicación | Con un artículo agregado a propósito, ninguna ancla cambia; con una ancla borrada a propósito, la publicación se detiene |
 | 3 | Lectura de documentos | Separa las notas al margen, recupera los artículos perdidos, marca los transitorios, lee la versión de cada norma | 0 notas dentro del texto y los 107 artículos hoy sin ancla la tienen |
-| 4 | Primera carga | Los 24 textos. Cada artículo se atribuye a la ley que lo contiene. Lo reemplazado queda como histórico, con aviso, y conserva sus anclas | La cita del acoso escolar dice «Ley General de Educación, artículo 16 B» |
+| 4 | Primera carga | Los 25 textos. Cada artículo se atribuye a la ley que lo contiene. Lo reemplazado queda como histórico, con aviso, y conserva sus anclas | La cita del acoso escolar dice «Ley General de Educación, artículo 16 B» |
 | 5 | Motor de reconocimiento | Reconoce la situación en el navegador y ordena los artículos. Incluye las reglas de orden ya aprobadas en septiembre | Tipo correcto entre los tres primeros en 9 de cada 10 situaciones escritas por convivencia; las diez consultas históricas pasan de 0 a 8 o más en primer lugar |
 | 6 | Página de orientación | Situación, tipo reconocido, ruta con sus cuatro contenidos, artículos y vacíos. Publica solo lo firmado | Después de cargar la página, escribir y consultar no genera ninguna conexión |
 | 7 | Registro y comparación | La persona escribe su respuesta, recién entonces aparece la del motor, marca diferencias y guarda el archivo. R los reúne en un informe | Un RUT, un correo o un teléfono detienen el guardado. Ningún caso puede entrar al repositorio |
 | 8 | Novedades | Cambios normativos y noticias aprobadas, en secciones separadas | Una noticia sin aprobar no se publica |
 | 9 | Ensayo general | Teléfono, conexión lenta, lector de pantalla, situaciones ambiguas o fuera de materia | Ante algo ajeno a la convivencia, el motor lo dice y no inventa una ruta |
 
-**Cambio del 2026-12-31, decidido por el titular:** los encargos 1 y 2 se hacen juntos, en `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`. El mismo encargo suma la guía de estilo gráfico en todo el sitio, los filtros del buscador y las pruebas en cada publicación. El motivo: todo toca las mismas páginas, y así se revisan una sola vez.
+**Cambio del 2026-12-31, decidido por el titular:** los encargos 1 y 2 se hacen juntos, en `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`. El mismo encargo suma la guía de estilo gráfico en todo el sitio, los filtros del buscador y las pruebas en cada publicación. El motivo: todo toca las mismas páginas, y así se revisan una sola vez. **Cumplido y publicado el 2027-01-01** (commit `c40a858`).
 
 **Desde ese encargo, toda pieza de interfaz sigue la guía de estilo gráfico del Área** (`slep_guia_estilo_grafico`) y se aprueba con una maqueta antes de programarla. Vale para el motor, la página de orientación y el registro (encargos 5, 6 y 7).
 
@@ -65,8 +65,8 @@ Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y
 
 | Cuándo | Quién | Qué |
 |---|---|---|
-| 4 al 8 de enero | Titular | Descargar los textos que faltan y pedir a la Superintendencia las versiones digitales. La lista, con enlaces y el texto de la solicitud: `50_documentacion/andamios/20270101_documentos_por_conseguir_v1.md` |
-| 4 al 8 de enero | Titular | Pedir la clave de la interfaz de Ley Chile, declarando el uso y preguntando por la licencia |
+| 4 al 8 de enero | Titular | Presentar a la Superintendencia la solicitud de versiones digitales: `50_documentacion/andamios/20270101_documentos_por_conseguir_v1.md`. Lo demás que falta conseguir está en la lista maestra (`50_documentacion/activa/50_lista_maestra_documentos.csv`) |
+| 4 al 8 de enero | Titular | Pedir la clave de la interfaz de Ley Chile, declarando el uso. El texto está en `50_documentacion/andamios/20270101_documentos_por_conseguir_v1.md`, sección 5 |
 | 4 al 8 de enero | Titular | Fijar las dos reuniones con convivencia y preguntar quién firma y quién está en febrero |
 | 4 al 8 de enero | Titular | Crear la carpeta de casos del piloto en OneDrive |
 | 13 al 15 de enero | Convivencia | Revisar el primer borrador y escribir 20 situaciones de una o dos oraciones, sin datos de identificación |
@@ -76,7 +76,7 @@ Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y
 
 Las 20 situaciones valen doble: miden el motor con ejemplos que no escribió quien lo construye, y muestran con qué palabras pregunta el equipo.
 
-## 5. Primera carga: 24 textos
+## 5. Primera carga: 25 textos
 
 | # | Texto | Para qué ruta | Dónde está |
 |---|---|---|---|
@@ -94,7 +94,7 @@ Las 20 situaciones valen doble: miden el motor con ejemplos que no escribió qui
 | 12 | Código Procesal Penal, artículos 173 a 178 | Vulneración | Ley Chile |
 | 13 | Ley 19.968, tribunales de familia | Vulneración | Ley Chile |
 | 14 | Ley 21.057, entrevistas a niños | Vulneración | Ley Chile |
-| 15 | Protocolo de vulneración de derechos | Vulneración | JUNJI |
+| 15 | Protocolo de vulneración de derechos, edición de 2025 | Vulneración | JUNJI |
 | 16 | Protocolo de detección, marzo de 2026 | Vulneración | Integra |
 | 17 | Circular 586, 2023, completa | Desregulación | Superintendencia |
 | 18 | Circular 707, 2022, no discriminación | Desregulación | Superintendencia |
@@ -104,8 +104,15 @@ Las 20 situaciones valen doble: miden el motor con ejemplos que no escribió qui
 | 22 | Circular 812, 2021, con texto digital | Reemplaza un escaneo | Su sitio solo tiene el escaneo: Se pide a la Superintendencia |
 | 23 | Decreto 315, 2010, vigente | Reemplaza una versión vencida | Ley Chile |
 | 24 | Estatuto Docente (DFL 1, 1996) vigente | Reemplaza una versión vencida | Ley Chile |
+| 25 | Protocolo ante maltrato infantil y agresiones sexuales, 2025 | Vulneración | JUNJI |
 
 **Cambio del 2027-01-01, por lo que se encontró al buscar los textos:** el Ministerio reúne los números 19 y 20 en un documento de noviembre de 2025, y las circulares y dictámenes de la Superintendencia están casi todos escaneados. Las versiones digitales se piden en enero, pero no llegan antes de la primera carga: Lo escaneado se carga transcrito, con su rótulo, y se reemplaza después.
+
+**El número 25 lo sumó el titular el 2027-01-01:** desde 2025 JUNJI tiene dos protocolos, y la ruta de vulneración de derechos necesita los dos. La delegación para escribir en `20_insumos/` lo incluye.
+
+**Desde el 2027-01-01, el estado de cada texto vive en la lista maestra** (`50_documentacion/activa/50_lista_maestra_documentos.csv`, columna «Tanda de carga» igual a 1) y no en esta tabla. Sus reglas: `50_documentacion/activa/50_biblioteca_documentos.md`.
+
+**Para el encargo 4, siete normas tienen dos versiones.** Ley Chile guarda aparte los cambios que rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 1 de julio de 2025, así que pueden regir para sus establecimientos y no para los municipales o particulares. Son la Ley General de Educación, la Ley de Subvenciones, el Estatuto Docente y las leyes 20.529, 20.248, 20.845 y 19.979. Se comparan artículo por artículo antes de cargarlas.
 
 ## 6. Qué se midió para armar esta ruta
 
@@ -132,7 +139,7 @@ Mediciones del 2026-12-31 en el entorno de la sesión, sin tocar el repositorio.
 |---|---|---|
 | Convivencia no alcanza a firmar | No hay fecha para la primera reunión el 8 de enero | El piloto parte con las rutas firmadas, aunque sea una |
 | La 852 solo existe como escaneo | No se puede seleccionar texto en el PDF oficial | Transcripción automática y una persona revisa 25 páginas antes de citarla |
-| La clave de Ley Chile tarda o su licencia no sirve | No hay respuesta el 11 de enero | Se sigue con los PDF. La clave queda para avisar cambios de las leyes |
+| La clave de Ley Chile tarda | No hay respuesta el 11 de enero | Se sigue con los PDF. La clave queda para avisar cambios de las leyes |
 | Sale la circular de medidas disciplinarias | La detecta la búsqueda mensual | La ruta de expulsión vuelve a revisión antes de publicarse |
 | El motor reconoce mal las situaciones reales | Menos de 9 de 10 entre los tres primeros | Se agregan ejemplos redactados de nuevo por cada tipo. La persona siempre puede corregir el tipo |
 
@@ -155,4 +162,4 @@ La apertura a los establecimientos se propone para el 21 de julio, al volver de 
 2. Las dos reuniones de enero con convivencia.
 3. Que el v12 y el v13 no se vuelven a emitir y sus reglas pasan al encargo 5.
 4. Las decisiones técnicas del §7.
-5. La delegación para que los encargos 1, 4 y 8 escriban en `20_insumos/`, limitada a los 24 textos, sus metadatos con fuente y las novedades aprobadas. Ningún encargo firma una ruta ni da por revisada una transcripción.
+5. La delegación para que los encargos 1, 4 y 8 escriban en `20_insumos/`, limitada a los 25 textos, sus metadatos con fuente y las novedades aprobadas. Ningún encargo firma una ruta ni da por revisada una transcripción.

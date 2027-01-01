@@ -23,7 +23,6 @@ generado_el: 2026-08-25
 - **Año de publicación:** 2015
 - **Artículos:** 37
 - **Temas:** convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, formación ciudadana, jornada escolar, estatuto del personal, reconocimiento oficial
-- **Vigencia:** vigente
 
 ## Primer artículo, textual
 

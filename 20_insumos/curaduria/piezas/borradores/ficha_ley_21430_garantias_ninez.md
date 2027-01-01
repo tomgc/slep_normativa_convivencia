@@ -23,7 +23,6 @@ generado_el: 2026-08-25
 - **Año de publicación:** 2022
 - **Artículos:** 93
 - **Temas:** violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, embarazo y maternidad
-- **Vigencia:** vigente
 
 ## Primer artículo, textual
 

@@ -23,7 +23,6 @@ generado_el: 2026-08-25
 - **Año de publicación:** 2009
 - **Artículos:** 82
 - **Temas:** convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, embarazo y maternidad, jornada escolar, estatuto del personal, reconocimiento oficial
-- **Vigencia:** vigente
 
 ## Primer artículo, textual
 

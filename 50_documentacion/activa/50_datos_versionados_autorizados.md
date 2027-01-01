@@ -23,6 +23,7 @@
 20_insumos/curaduria/metadatos_curados.json    # ficha de cada norma, escrita a mano (2026-12-25)
 20_insumos/ocr/manifiesto_ocr.json             # qué páginas se leyeron con OCR y con qué motor (2026-12-25)
 50_documentacion/andamios/cruce_referencia_instrumentos.csv    # qué instrumento cita cada norma; 25 filas (2026-12-25)
+50_documentacion/activa/50_lista_maestra_documentos.csv        # estado de cada documento de la biblioteca (2027-01-01)
 package.json                                   # configuración (2026-12-25)
 package-lock.json                              # configuración (2026-12-25)
 .claude/settings.json                          # configuración: quita la firma de la herramienta (2026-12-25)
@@ -31,6 +32,10 @@ package-lock.json                              # configuración (2026-12-25)
 > **Desde el 2027-01-01** hay un archivo más bajo la primera línea,
 > `40_salidas/datos/anclas_publicadas.json`: los identificadores de artículo ya
 > publicados, con las primeras letras de cada uno. Sale de las mismas normas públicas.
+>
+> **Y una línea más, la lista maestra de documentos:** títulos, enlaces, fechas y
+> huellas de normas publicadas. Quien aprueba una transcripción figura por su cargo,
+> nunca por su nombre.
 >
 > **Ampliada el 2026-12-25** (U-04 del kit) con seis archivos que ya estaban
 > versionados y publicados, y que ninguna lista cubría. Se abrió cada uno: hablan de

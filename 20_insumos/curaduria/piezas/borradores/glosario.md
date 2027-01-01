@@ -143,7 +143,7 @@ Definiciones legales detectadas en el corpus: **39**.
 
 ### docente idóneo al que cuente con el Rectificación 2056 títul
 
-- **Definido en:** [Decreto con fuerza de ley 315, Artículo 9º](dfl_315_perdida_reconocimiento_oficial.html#art-9)
+- **Definido en:** [Decreto supremo 315, Artículo 9º](dfl_315_perdida_reconocimiento_oficial.html#art-9)
 - **Explicación en lenguaje llano:** 
 <!-- PENDIENTE DE REDACCIÓN POR EL EQUIPO DE CONVIVENCIA -->
 
@@ -155,13 +155,13 @@ Definiciones legales detectadas en el corpus: **39**.
 
 ### docente idóneo al que cuente con el título de profesional de
 
-- **Definido en:** [Decreto con fuerza de ley 315, Artículo 12](dfl_315_perdida_reconocimiento_oficial.html#art-12)
+- **Definido en:** [Decreto supremo 315, Artículo 12](dfl_315_perdida_reconocimiento_oficial.html#art-12)
 - **Explicación en lenguaje llano:** 
 <!-- PENDIENTE DE REDACCIÓN POR EL EQUIPO DE CONVIVENCIA -->
 
 ### docente idóneo al que cuente con el título de profesional de
 
-- **Definido en:** [Decreto con fuerza de ley 315, Artículo 13](dfl_315_perdida_reconocimiento_oficial.html#art-13)
+- **Definido en:** [Decreto supremo 315, Artículo 13](dfl_315_perdida_reconocimiento_oficial.html#art-13)
 - **Explicación en lenguaje llano:** 
 <!-- PENDIENTE DE REDACCIÓN POR EL EQUIPO DE CONVIVENCIA -->
 
@@ -251,7 +251,7 @@ Definiciones legales detectadas en el corpus: **39**.
 
 ### Proyecto Educativo institucional
 
-- **Definido en:** [Decreto con fuerza de ley 315, Artículo 4º](dfl_315_perdida_reconocimiento_oficial.html#art-4)
+- **Definido en:** [Decreto supremo 315, Artículo 4º](dfl_315_perdida_reconocimiento_oficial.html#art-4)
 - **Explicación en lenguaje llano:** 
 <!-- PENDIENTE DE REDACCIÓN POR EL EQUIPO DE CONVIVENCIA -->
 

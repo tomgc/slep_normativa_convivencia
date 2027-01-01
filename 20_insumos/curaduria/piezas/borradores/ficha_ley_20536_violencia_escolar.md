@@ -23,7 +23,6 @@ generado_el: 2026-08-25
 - **Año de publicación:** 2011
 - **Artículos:** 7
 - **Temas:** convivencia escolar, violencia y acoso escolar, medidas disciplinarias, participación de la comunidad, estatuto del personal
-- **Vigencia:** vigente
 
 ## Primer artículo, textual
 

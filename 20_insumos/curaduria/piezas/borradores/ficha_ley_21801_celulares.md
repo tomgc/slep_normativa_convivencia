@@ -23,7 +23,6 @@ generado_el: 2026-08-25
 - **Año de publicación:** 2026
 - **Artículos:** 5
 - **Temas:** convivencia escolar, medidas disciplinarias, inclusión y no discriminación, uso de dispositivos móviles
-- **Vigencia:** vigente
 
 ## Primer artículo, textual
 

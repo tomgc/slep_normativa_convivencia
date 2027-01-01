@@ -23,7 +23,6 @@ generado_el: 2026-08-25
 - **Año de publicación:** 2004
 - **Artículos:** 18
 - **Temas:** medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial
-- **Vigencia:** vigente
 
 ## Primer artículo, textual
 

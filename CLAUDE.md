@@ -359,6 +359,9 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | Ruta | Qué es |
 |---|---|
 | `20_insumos/normativa/*.pdf` | 🔒 corpus, read-only, fuente legal de verdad |
+| `50_documentacion/activa/50_lista_maestra_documentos.csv` | 🔒 lista maestra: una fila por documento, con descarga, aprobación, vigencia y huella; NINGÚN script la escribe |
+| `50_documentacion/activa/50_biblioteca_documentos.md` | reglas de la biblioteca y significado de cada columna de la lista |
+| `tests/revisar_lista_maestra.R` | comprueba la lista contra el sitio y los archivos, y deja una vista en Excel |
 | `20_insumos/normativa/README.md` | tabla de equivalencias nombre original → canónico |
 | `20_insumos/ocr/<slug>/pagina_NNN.txt` | transcripción de los escaneos; la corrige el equipo a mano |
 | `20_insumos/curaduria/metadatos_curados.json` | 🔒 lo edita una persona; NINGÚN script lo escribe |
@@ -376,11 +379,23 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | `40_salidas/datos/catalogo.json` | catálogo maestro (versionado) |
 | `40_salidas/datos/normas/<slug>.json` | una norma por archivo (versionado) |
 | `40_salidas/datos/anclas_publicadas.json` | 🔒 lista de citas ya publicadas (versionada); solo crece |
-| `tests/` | pruebas de anclas, curaduría, buscador e interfaz; las corre cada publicación |
+| `tests/` | pruebas de anclas, curaduría, lista maestra, buscador e interfaz; las corre cada publicación |
 | `10_utils/10_configuracion.R` | TODAS las rutas, regex y taxonomías |
 
 ### 11.5 Convenciones propias
 
+- **Primero la lista maestra** (regla del titular, 2027-01-01). Todo documento que
+  el motor necesita tiene su fila en `50_lista_maestra_documentos.csv` antes de
+  descargarse, cargarse o citarse, y la fila se actualiza en el mismo momento en que
+  algo cambia. Es la única fuente sobre el estado de un documento.
+- **Un orden para conseguir un documento** (regla del titular, 2027-01-01): la sesión,
+  el navegador dirigido por la sesión, la consola y, si nada resulta, el titular. La
+  consola se salta si el sitio rechaza programas. Cada intento se anota en su fila. Un
+  rechazo del sitio no se rodea. El detalle y las demás reglas:
+  `50_documentacion/activa/50_biblioteca_documentos.md`.
+- **La aprobación de una transcripción es del equipo de convivencia.** Ninguna sesión
+  ni script la marca. En la lista va el cargo y la fecha, nunca el nombre. Si el
+  archivo cambia, la aprobación vuelve a «Pendiente».
 - **Fidelidad normativa, invariante duro.** El texto extraído no se corrige, no
   se resume y no se parafrasea. Limpieza permitida y nada más: guiones de corte
   de línea, saltos, encabezados y pies repetidos. Un resumen alterado en un
@@ -447,3 +462,4 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | 2026-09-10 | Sesión 4, encargo v11: el índice lateral de las 25 páginas de norma pasa de 1 entrada a una por artículo (831 en total, 219 en `dfl_1`) emitiendo el contenedor de Pagefind como HTML crudo, sin mover un solo `id`; expansión de la consulta por alias con procedencia (183 filas en `10_configuracion.R`, ninguna inventada) y piso R0 que impide retrocesos, con el buscador de 3 a 8 de 10 consultas de evaluación y las 3 previas intactas; instrumento versionado en `tests/` (evaluación del buscador e inventario de anclas); y cierre de los cuatro huecos de P7. Encargo `50_documentacion/encargos/historico/202609/andamios/20260909_encargo_v11_indice_y_expansion_v1.md`; log en `50_documentacion/encargos/historico/202609/andamios/logs/` |
 | 2026-12-31 | Sesión 6, sin cambios en el producto: revisión integral, propósito redefinido en entrevista, mapa de 109 fuentes, propuesta de motor sin servicios externos y ruta de nueve encargos hasta el piloto de marzo de 2027. El encargo v12 no se vuelve a emitir: sus reglas entran en el encargo 5. Las §10 y §11.2 de este archivo cambian en el encargo 1 (componente de clase 2 y raíz de datos del piloto) |
 | 2027-01-01 | Sesión 7, encargo `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`: 806 anclas congeladas con prueba en cada publicación; vigencia sin confirmar por defecto y avisos en seis documentos; el Decreto 315 deja de figurar como decreto con fuerza de ley (relaciones 552 → 557, remisión 46 → 51); resultados con tipo, estado y aviso; filtros por tipo, tema y año; guía de estilo gráfico en todo el sitio; y paquetes de R de fecha fija en la publicación. El buscador sigue en 8 de 10 |
+| 2027-01-01 | Sesión 7, biblioteca de documentos: lista maestra con 279 filas, sus reglas y su comprobación en cada publicación (`tests/revisar_lista_maestra.R`), orden fijo para conseguir un documento y revisión completa de los sitios de la Superintendencia, el Ministerio, la Subsecretaría de Educación Parvularia y JUNJI |

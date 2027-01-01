@@ -149,6 +149,12 @@ jobs:
           Rscript tests/probar_anclas.R
           Rscript tests/probar_curaduria.R
 
+      - name: Comprobar la lista maestra de documentos
+        # La lista dice que hay en el sitio y que esta aprobado. Si no coincide con lo
+        # que se va a publicar, se detiene aqui. Sin la vista en Excel: esa es para el
+        # equipo, en su maquina.
+        run: Rscript tests/revisar_lista_maestra.R --sin-vista
+
       - name: Comprobar que toda cita publicada sigue funcionando
         run: Rscript tests/inventario_anclas.R
 

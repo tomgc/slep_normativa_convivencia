@@ -3,7 +3,7 @@
 > **Destino:** `50_documentacion/andamios/20270101_borrador_ruta_violencia_acoso_v1.md`
 > **Fecha:** 2027-01-01, sesión 7. **Autor:** Área de Monitoreo.
 > **Estado:** borrador para la reunión del 13 al 15 de enero. Sin revisar por convivencia y sin firma: No se publica ni entra a `20_insumos/curaduria/`.
-> **Leído para escribirlo:** artículos 16 A a 16 H de la Ley General de Educación en Ley Chile, artículos 173 a 178 del Código Procesal Penal en Ley Chile, y la Resolución Exenta 852 en su PDF oficial, todo el 2027-01-01.
+> **Leído para escribirlo:** artículos 10 y 16 A a 16 H de la Ley General de Educación, artículos 173 a 178 del Código Procesal Penal y artículo 3 de la Ley 20.084, en Ley Chile, y la Resolución Exenta 852 en su PDF oficial, todo el 2027-01-01.
 
 **Cómo usar estas hojas**
 
@@ -68,7 +68,7 @@ El buscador lo diría así, sin rellenar el vacío.
 - **Medidas disciplinarias.** La Superintendencia anunció una circular propia y todavía no la dicta. Mientras tanto, valen la ley y el reglamento del establecimiento.
 - **Reglamentos en transición.** Los establecimientos tienen plazo hasta el 1 de abril de 2027 para adecuarse a la Resolución Exenta 852. Hasta entonces conviven reglamentos hechos con esa circular y con la anterior, la 482.
 - **Plazos sin número en la ley.** Cuántos días hay para evaluar si se activa un protocolo, o para avisar a las familias, lo fija cada reglamento.
-- **Agresores menores de 14 años.** Falta definir qué vía corresponde. Las leyes de responsabilidad penal adolescente y de tribunales de familia todavía no se revisan para esta ruta.
+- **Agresores menores de 14 años.** La ley de responsabilidad penal adolescente se aplica desde los 14 (Ley 20.084, artículo 3). Falta definir qué vía corresponde antes de esa edad: La ley de tribunales de familia todavía no se revisa para esta ruta.
 - **Qué hechos pueden ser delito.** Falta una lista en palabras simples, hecha con el Código Penal y con apoyo jurídico.
 - **Lesiones y seguro escolar.** No están en esta ruta. Falta cargar el decreto.
 

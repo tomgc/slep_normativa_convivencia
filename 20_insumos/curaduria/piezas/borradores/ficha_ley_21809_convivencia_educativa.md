@@ -23,7 +23,6 @@ generado_el: 2026-08-25
 - **Año de publicación:** 2026
 - **Artículos:** 46
 - **Temas:** convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, formación ciudadana, jornada escolar, estatuto del personal
-- **Vigencia:** vigente
 
 ## Primer artículo, textual
 
