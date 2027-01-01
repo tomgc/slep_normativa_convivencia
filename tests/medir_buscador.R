@@ -25,6 +25,8 @@
 #                       conjunto que tiene un ancla esperada corrompida y el
 #                       instrumento debe bajar la cifra. Sin un argumento asi el
 #                       control no se puede correr sin editar el arbol.
+#   --minimo <n>        termina con codigo 1 si se resuelven menos de n consultas. Es
+#                       como lo llama la publicacion (.github/workflows/publicar.yml).
 #   --salida <dir>      directorio de trabajo. Por defecto
 #                       50_documentacion/andamios/lab_motor_v9/salida_v11
 # =============================================================================
@@ -54,6 +56,7 @@ MODO      <- valor_arg("--modo", "actual")
 CONSULTAS <- absoluta(valor_arg("--consultas", "tests/consultas_evaluacion.R"))
 DIR_SAL   <- absoluta(valor_arg("--salida",
                                 "50_documentacion/andamios/lab_motor_v9/salida_v11"))
+MINIMO    <- as.integer(valor_arg("--minimo", NA_character_))
 stopifnot(MODO %in% c("actual", "replica"))
 fs::dir_create(DIR_SAL)
 
@@ -151,52 +154,11 @@ variantes_de <- function(consulta) {
 VARIANTES <- setNames(lapply(EV[["consulta"]], variantes_de), EV[["id"]])
 
 # ---- Servidor HTTP local ----------------------------------------------------
-# Pagefind resuelve su indice por HTTP: sobre file:// el modulo no carga. Patron
-# tomado de lab_motor_v9/a2_correcciones_fase3.R (lineas 390-430).
-codigo_http <- function(url) {
-  cod <- tryCatch(suppressWarnings(
-    system2("curl", c("-s", "-o", "/dev/null", "-w", "%{http_code}", url),
-            stdout = TRUE, stderr = FALSE)), error = function(e) "")
-  if (length(cod) == 0L) "" else cod[[1L]]
-}
-puerto_libre <- function(candidatos) {
-  for (p in candidatos) {
-    if (!identical(codigo_http(sprintf("http://127.0.0.1:%d/index.html", p)), "200")) return(p)
-  }
-  stop("ningun puerto candidato esta libre: ", paste(candidatos, collapse = ", "))
-}
-PUERTO <- puerto_libre(8811:8830)
-BASE   <- sprintf("http://127.0.0.1:%d/", PUERTO)
-
-cmd_r <- sprintf("servr::httd(%s, port = %d, daemon = FALSE, browser = FALSE, verbose = FALSE)",
-                 deparse(SITIO), PUERTO)
-interno <- paste0(shQuote(fs::path(R.home("bin"), "Rscript")), " -e ", shQuote(cmd_r),
-                  " >/dev/null 2>&1 & echo $!")
-PID <- as.integer(system2("sh", c("-c", shQuote(interno)), stdout = TRUE))
-
-# Sin esto un fallo de la medicion deja el servidor vivo ocupando el puerto, y la
-# corrida siguiente mide contra un sitio que puede no ser el que le pidieron.
-# NO se usa on.exit(): en Rscript, on.exit() en el nivel superior se asocia a la
-# expresion de nivel superior en curso y no al fin del script, de modo que no
-# dispara nunca al terminar (verificado: dos corridas dejaron dos servidores
-# vivos, 8811 y 8812). tryCatch(finally=) si dispara, y tambien con error.
-detener_servidor <- function(pid) {
-  if (is.na(pid)) return(invisible(NULL))
-  suppressWarnings(tools::pskill(pid))
-  Sys.sleep(0.3)
-  vive <- system2("ps", c("-p", pid), stdout = FALSE, stderr = FALSE) == 0L
-  cat("\nservidor local detenido (PID ", pid, "; sigue vivo: ", vive, ")\n", sep = "")
-}
+source(here::here("tests", "servidor_local.R"))
+SERVIDOR <- levantar_servidor(SITIO)
+BASE     <- SERVIDOR$base
 
 tryCatch({
-
-esperas <- 0L
-while (!identical(codigo_http(paste0(BASE, "index.html")), "200") && esperas < 120L) {
-  Sys.sleep(0.5); esperas <- esperas + 1L
-}
-if (!identical(codigo_http(paste0(BASE, "index.html")), "200")) {
-  stop("el servidor local no respondio 200 en ", BASE, " tras ", esperas, " esperas")
-}
 
 # ---- Consulta ---------------------------------------------------------------
 sufijo  <- paste0(MODO, "_", basename(SITIO))
@@ -206,7 +168,8 @@ SALIDA  <- fs::path(DIR_SAL, paste0("pagefind_crudo_", sufijo, ".json"))
 jsonlite::write_json(
   c(lapply(seq_len(nrow(EV)), function(i) list(id = EV[["id"]][[i]], consulta = EV[["consulta"]][[i]])),
     unlist(lapply(names(VARIANTES), function(id) lapply(seq_along(VARIANTES[[id]]),
-      function(j) list(id = sprintf("%s__v%02d", id, j), consulta = VARIANTES[[id]][[j]]))),
+      function(j) list(id = sprintf("%s__v%02d", id, j), consulta = VARIANTES[[id]][[j]],
+                       filtros = list(fuente = "normativa")))),
       recursive = FALSE, use.names = FALSE)),
   ENTRADA, auto_unbox = TRUE, pretty = TRUE)
 
@@ -386,7 +349,7 @@ cat("MEDICION DEL BUSCADOR -- modo:", MODO, "\n")
 cat("=============================================================\n")
 cat("sitio:      ", SITIO, "\n")
 cat("consultas:  ", CONSULTAS, "\n")
-cat("servidor:   ", BASE, " (PID ", PID, ", listo tras ", esperas, " esperas de 0,5 s)\n", sep = "")
+cat("servidor:   ", BASE, " (PID ", SERVIDOR$pid, ")\n", sep = "")
 cat("node:       ", paste(salida_node, collapse = " | "), "\n")
 cat("constantes: ",
     if (MODO == "replica") sprintf("TOPE_REPLICA = %d", TOPE_REPLICA)
@@ -443,4 +406,9 @@ cat(sprintf("  min %.2f | mediana %.2f | max %.2f\n",
 
 cat("\nJSON crudo:", SALIDA, "\n")
 
-}, finally = detener_servidor(PID))
+}, finally = detener_servidor(SERVIDOR$pid))
+
+if (!is.na(MINIMO) && n_resueltas < MINIMO) {
+  cat("\nFALLA: ", n_resueltas, " consultas resueltas y el minimo es ", MINIMO, ".\n", sep = "")
+  quit(status = 1L)
+}

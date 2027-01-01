@@ -42,7 +42,32 @@
 <div id="buscador">
   <label class="buscador-etiqueta" for="buscador-entrada">Buscar en la normativa</label>
   <input id="buscador-entrada" class="buscador-campo" type="search" autocomplete="off" spellcheck="false">
+  <!-- Las opciones las pone el script, desde los datos que inyecta 34. -->
+  <div id="buscador-filtros" class="buscador-filtros" role="group" aria-label="Filtros" hidden>
+    <div>
+      <label class="buscador-etiqueta" for="filtro-tipo">Tipo de norma</label>
+      <div class="buscador-lista">
+        <select id="filtro-tipo" autocomplete="off" class="buscador-campo" data-filtro="tipo"><option value="">Todos</option></select>
+        <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div>
+      <label class="buscador-etiqueta" for="filtro-tema">Tema</label>
+      <div class="buscador-lista">
+        <select id="filtro-tema" autocomplete="off" class="buscador-campo" data-filtro="tema"><option value="">Todos</option></select>
+        <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div>
+      <label class="buscador-etiqueta" for="filtro-anio">Año</label>
+      <div class="buscador-lista">
+        <select id="filtro-anio" autocomplete="off" class="buscador-campo" data-filtro="anio"><option value="">Todos</option></select>
+        <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>
+      </div>
+    </div>
+  </div>
   <p id="buscador-estado" class="buscador-estado" role="status" aria-live="polite"></p>
+  <button id="buscador-quitar" class="buscador-mas" type="button" hidden>Quitar filtros</button>
   <ol id="buscador-resultados" class="buscador-resultados" aria-label="Resultados"></ol>
   <button id="buscador-mas" class="buscador-mas" type="button" hidden>Ver más resultados</button>
 </div>
@@ -162,6 +187,16 @@
   const estado     = document.getElementById("buscador-estado");
   const lista      = document.getElementById("buscador-resultados");
   const boton      = document.getElementById("buscador-mas");
+  const filtros    = document.getElementById("buscador-filtros");
+  const quitar     = document.getElementById("buscador-quitar");
+  const listas     = [...filtros.querySelectorAll("select")];
+
+  // Sin datos inyectados no hay opciones, y un filtro vacio no se muestra.
+  const hayFiltros = Boolean(DATOS && DATOS.filtros);
+  if (hayFiltros) for (const sel of listas)
+    for (const [valor, rotulo] of DATOS.filtros[sel.dataset.filtro]) sel.add(new Option(rotulo, valor));
+  const filtrosPuestos = () => Object.fromEntries(
+    listas.filter((sel) => sel.value).map((sel) => [sel.dataset.filtro, sel.value]));
 
   const base = window.location.pathname.replace(/[^/]*$/, "");
   let pagefind = null, resultados = [], mostrados = 0, corrida = 0;
@@ -274,14 +309,19 @@
   // Pagefind, disponible sin pedir los datos completos), conservando el mejor
   // puntaje; el orden es piso R0 primero y puntaje despues.
   async function buscarConExpansion(p, termino) {
-    const original = await p.search(termino);
+    const opciones = { filters: filtrosPuestos() };
+    const original = await p.search(termino, opciones);
     const variantes = variantesDe(termino);
     if (!variantes.length) return original.results;
 
     const mapa = new Map();
     for (const r of original.results) mapa.set(r.id, { r, score: r.score, orig: true });
 
-    const tandas = await Promise.all(variantes.map((v) => p.search(v)));
+    // Una variante busca solo en las normas: existe para llegar del lenguaje de la
+    // persona al de la ley, y una pregunta frecuente ya esta escrita en el primero. Sin
+    // esto, la primera pieza firmada ocuparia el lugar de una norma.
+    const enNormas = { filters: { ...opciones.filters, fuente: "normativa" } };
+    const tandas = await Promise.all(variantes.map((v) => p.search(v, enNormas)));
     for (const t of tandas) {
       // Tope por variante: un alias amplio no puede aportar media lista y empujar
       // la respuesta correcta fuera de la primera tanda.
@@ -304,6 +344,9 @@
     resultados = [];
     // Mientras hay algo escrito, la pagina muestra los resultados y nada mas.
     document.body.classList.toggle("buscando", termino !== "");
+    filtros.hidden = !termino || !hayFiltros;
+    const filtrado = listas.some((sel) => sel.value);
+    quitar.hidden = !termino || !filtrado;
     if (!termino) { texto(estado, ""); return; }
     texto(estado, "Buscando…");
     let p;
@@ -315,10 +358,13 @@
     if (mia !== corrida) return;   // llego una respuesta vieja: se descarta
     resultados = encontrados;
     if (!resultados.length) {
-      texto(estado, "No se encontró nada para «" + termino + "». Pruebe con otras palabras.");
+      texto(estado, "No se encontró nada para «" + termino + "»" +
+        (filtrado ? " con estos filtros." : ". Pruebe con otras palabras."));
       return;
     }
-    texto(estado, resultados.length === 1 ? "1 norma" : resultados.length + " normas");
+    // Con fichas o preguntas frecuentes firmadas, no todo lo que aparece es una norma.
+    const [uno, varios] = DATOS && DATOS.hay_piezas ? ["resultado", "resultados"] : ["norma", "normas"];
+    texto(estado, resultados.length + " " + (resultados.length === 1 ? uno : varios));
     await pintarTanda();
   }
 
@@ -335,5 +381,12 @@
     if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
     const a = ev.target.closest("a");
     if (a && a.pathname === window.location.pathname && a.hash) { caja.value = ""; buscar(""); }
+  });
+  const repetir = () => buscar(caja.value.trim());
+  for (const sel of listas) sel.addEventListener("change", repetir);
+  quitar.addEventListener("click", () => {
+    for (const sel of listas) sel.value = "";
+    repetir();
+    listas[0].focus();
   });
 </script>

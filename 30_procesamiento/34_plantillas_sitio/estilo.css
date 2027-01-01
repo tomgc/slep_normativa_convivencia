@@ -50,13 +50,13 @@ a:hover { color: var(--azul-profundo); }
 .procedencia { font-size: 14px; line-height: 22px; color: var(--gris); }
 
 /* --- Cabecera ------------------------------------------------------------- */
-/* Quarto la deja dentro de la columna de lectura; estas tres líneas la extienden a
-   todo el ancho de la ventana. */
-body { overflow-x: clip; }
+/* Quarto la deja dentro de la columna de lectura; aquí se extiende a todo el ancho de
+   la página. 100cqw es ese ancho sin la barra de desplazamiento, que 100vw incluye. */
+#quarto-content { container-type: inline-size; }
 .cabecera {
-  width: 100vw;
+  width: 100cqw;
   box-sizing: border-box;
-  margin: 0 calc(50% - 50vw);
+  margin: 0 calc(50% - 50cqw);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -104,7 +104,7 @@ body { overflow-x: clip; }
 #TOC h2 { font-size: 14px; line-height: 20px; margin: 0 0 20px; }
 #TOC ul { list-style: none; margin: 0; padding: 0; border: 0; }
 #TOC li { margin: 0 0 14px; }
-#TOC a { display: block; margin: 0; padding: 0; border: 0; color: var(--gris); text-decoration: none; }
+#TOC a { display: block; font-size: 14px; margin: 0; padding: 0; border: 0; color: var(--gris); text-decoration: none; }
 #TOC a:hover { text-decoration: underline; }
 #TOC a.active { color: var(--tinta) !important; font-weight: 700; }
 
@@ -122,6 +122,7 @@ body { overflow-x: clip; }
 .ficha-norma dt { font-size: 15px; line-height: 24px; font-weight: 400; color: var(--gris); margin: 0 0 4px; }
 .ficha-norma dd { margin: 0 0 28px; }
 .ficha-norma dd + dd { margin-top: -12px; }
+.ficha-norma .procedencia { display: block; margin: 6px 0 0; }
 
 /* El título de un artículo mide lo mismo que su texto: en una norma de doscientos,
    lo que se lee es el texto. */
@@ -188,8 +189,9 @@ table.table > tbody > tr:nth-child(even) { background: var(--crema); }
 
 /* --- Pie --------------------------------------------------------------------- */
 .nav-footer { background: none; border: 0; padding: 40px 64px 64px; font-size: 14px; line-height: 22px; color: var(--gris); }
-.nav-footer .nav-footer-center { flex: 1; max-width: 720px; margin: 0 auto; text-align: left; }
-.nav-footer p { margin: 0; }
+.nav-footer .nav-footer-left, .nav-footer .nav-footer-right { display: none; }
+.nav-footer .nav-footer-center { flex: 0 1 720px; min-height: 0; margin: 0 auto; padding: 0; text-align: left; }
+.nav-footer p { margin: 0; font-size: 14px; }
 
 /* --- Buscador ------------------------------------------------------------------ */
 #buscador { width: 720px; max-width: 100%; margin: 72px auto 0; }
@@ -209,6 +211,20 @@ table.table > tbody > tr:nth-child(even) { background: var(--crema); }
   font-family: inherit;
   font-size: 16px;
   line-height: 24px;
+}
+.buscador-filtros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 48px 0 0; }
+.buscador-filtros[hidden] { display: none; }
+.buscador-lista { position: relative; }
+/* Espacio a la derecha para la flecha: 24 px al borde, 14 de flecha y 16 al texto. */
+.buscador-lista select { padding-right: 54px; text-overflow: ellipsis; cursor: pointer; }
+.buscador-lista svg {
+  position: absolute;
+  right: 24px;
+  top: 26px;
+  fill: none;
+  stroke: var(--gris);
+  stroke-width: 1.5;
+  pointer-events: none;
 }
 .buscador-estado { font-size: 15px; line-height: 24px; color: var(--gris); margin: 80px 0 0; }
 .buscador-estado:empty { display: none; }
@@ -251,9 +267,11 @@ table.table > tbody > tr:nth-child(even) { background: var(--crema); }
   .cabecera { padding: 32px 24px; gap: 24px 32px; }
   .cabecera-menu { gap: 16px 32px; }
   #buscador { margin: 40px 0 0; }
+  .buscador-filtros { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   #quarto-content { grid-template-columns: 24px minmax(0, 1fr) 24px; margin: 0 0 80px; }
   #title-block-header { margin: 56px 0 0; }
   .aviso { padding: 24px; }
   body footer.footer .nav-footer { padding: 40px 24px; }
-  table.table > :not(caption) > * > * { padding: 10px 8px; }
+  /* En un teléfono no caben las tres columnas sin partir palabras: quedan dos. */
+  table.table > :not(caption) > * > :nth-child(3) { display: none; }
 }

@@ -311,7 +311,7 @@ pagina_norma <- function(n) {
     sprintf("<dt>%s</dt>", termino),
     paste0("<dd>", valor,
            if (!is.null(procedencia))
-             sprintf(' <span class="procedencia">(de dónde sale: %s)</span>', escapar_html(con_mayuscula(procedencia))),
+             sprintf(' <span class="procedencia">De dónde sale: %s</span>', escapar_html(con_mayuscula(procedencia))),
            "</dd>"))
   ficha <- c(
     "```{=html}",
@@ -1023,7 +1023,7 @@ pagina_tema <- function(tema, normas_tema, claves) {
     "",
     "```{=html}",
     '<div class="aviso" role="note">',
-    "<p>Cada extracto es el primer párrafo de la norma que menciona el tema, sin cambios, ",
+    "<p>Cada extracto es un párrafo de la norma que menciona el tema, sin cambios, ",
     "y enlaza al artículo completo. Las secciones siguen la jerarquía normativa. Qué norma ",
     "entra en cada tema lo decide una lista de palabras clave, no una lectura interpretativa.</p>",
     if (any(vapply(normas_tema, function(n) identical(n$origen_texto, "ocr_pendiente_revision"), logical(1))))
@@ -1130,8 +1130,8 @@ pagina_acerca <- function(cat) {
     "## De dónde sale el texto",
     "",
     "De los documentos oficiales publicados por la Biblioteca del Congreso Nacional, el",
-    "Ministerio de Educación y la Superintendencia de Educación. Cada ficha enlaza el",
-    "PDF exacto del que se extrajo el texto.",
+    "Ministerio de Educación y la Superintendencia de Educación. Cada norma enlaza el",
+    "PDF del que salió su texto.",
     "",
     "## Qué se le hace al texto y qué no",
     "",
@@ -1140,7 +1140,7 @@ pagina_acerca <- function(cat) {
     "sus erratas de origen. El título que viene en mayúsculas se muestra en minúsculas y con",
     "sus tildes. El oficial, tal como viene, está en la ficha de cada norma.",
     "",
-    "**Sí se hace**, y solo esto: quitar los encabezados y pies de página que el PDF",
+    "**Sí se hace**, y solo esto: Quitar los encabezados y pies de página que el PDF",
     "repite en cada hoja, reunir las palabras que el PDF corta con guion al final de",
     "línea, y reunir en un párrafo las líneas que el PDF partió por ancho de columna.",
     "Son artefactos de maquetación, no texto de la norma.",
@@ -1175,17 +1175,10 @@ pagina_acerca <- function(cat) {
     "",
     "Un programa en R lee los PDF, limpia el texto, lo separa por artículo y guarda un archivo",
     "de datos por norma. De esos archivos salen estas páginas y el índice de búsqueda.",
-    "Cada cambio en el repositorio dispara una reconstrucción completa: lo que se ve",
-    "aquí siempre proviene de una corrida reproducible, nunca de una edición manual.",
+    "Cada cambio vuelve a construir el sitio completo. Lo que se ve aquí siempre sale de ese",
+    "programa, nunca de una edición a mano.",
     "",
-    "El código es público: <https://github.com/tomgc/slep_normativa_convivencia>.",
-    "",
-    "```{=html}",
-    '<div class="aviso" role="note">',
-    "<p>Este sitio no es asesoría jurídica ni una fuente oficial. Ante cualquier ",
-    "diferencia, vale el texto publicado en el Diario Oficial.</p>",
-    "</div>",
-    "```",
+    "[El código es público](https://github.com/tomgc/slep_normativa_convivencia).",
     "") |> paste(collapse = "\n")
 }
 
@@ -1216,6 +1209,26 @@ fs::file_copy(
   destino
 )
 
+# Las piezas firmadas se leen aqui, y no al escribir sus paginas mas abajo, porque su
+# tipo es una de las opciones del filtro.
+piezas <- cargar_piezas(anclas_disponibles(normas))
+
+# ---- Filtros del buscador ----------------------------------------------------
+# Las opciones salen de los mismos datos que los filtros que cada pagina declara
+# (`filtros`, en pagina_norma): una lista escrita a mano ofreceria opciones que no
+# encuentran nada. Cada opcion es [valor que espera Pagefind, texto que se lee].
+opcion <- function(x) lapply(x, function(v) c(v, con_mayuscula(v)))
+valores <- function(campo) unique(unlist(lapply(normas, function(n) n[[campo]])))
+filtros_buscador <- list(
+  tipo = opcion(c(
+    unname(TIPOS_NORMA[intersect(ORDEN_TIPOS, valores("tipo"))]),
+    unname(TIPOS_PIEZA[intersect(names(TIPOS_PIEZA), vapply(piezas, function(p) p[["tipo"]], character(1)))]))),
+  tema = opcion(sort(valores("tema"))),
+  anio = opcion(c(
+    as.character(sort(valores("anio"), decreasing = TRUE)),
+    if (any(vapply(normas, function(n) is.null(n[["anio"]]), logical(1)))) "sin año determinado"))
+)
+
 # ---- Datos del buscador en la copia publicada de la plantilla ---------------
 # La plantilla viaja con un marcador y NO con los datos: asi los alias, el tope de
 # sub-resultados y el resto de parametros viven en un solo lugar
@@ -1237,6 +1250,8 @@ datos_buscador <- list(
   largo_raiz            = LARGO_RAIZ_ALIAS,
   palabras_vacias       = PALABRAS_VACIAS_CONSULTA,
   raices_comunes        = RAICES_COMUNES_ALIAS,
+  filtros               = filtros_buscador,
+  hay_piezas            = length(piezas) > 0L,
   alias = unname(Map(function(e, a) c(e, a),
                      ALIAS_CONSULTA[["entrada"]], ALIAS_CONSULTA[["alias"]]))
 )
@@ -1341,7 +1356,6 @@ writeLines(
 )
 
 # ---- Piezas interpretativas: solo las validadas ------------------------------
-piezas <- cargar_piezas(anclas_disponibles(normas))
 for (p in piezas) {
   writeLines(pagina_pieza(p), file.path(destino, paste0(slug_pieza(p), ".qmd")))
 }
