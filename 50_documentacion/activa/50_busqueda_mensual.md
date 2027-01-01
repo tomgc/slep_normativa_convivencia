@@ -11,7 +11,7 @@
 - **Cuándo:** el día 5 de cada mes, a las 16:55, hora de Santiago. Primera corrida: 5 de enero de 2027.
 - **Qué hace:** entrega una lista para revisar. No publica ni escribe en el repositorio.
 - **Si cambia la instrucción,** se cambia en los dos lugares.
-- **Necesita el computador:** el titular activa «requiere este computador» en la tarea, desde la aplicación de escritorio.
+- **Necesita el computador:** la tarea tiene activado «requiere este computador» desde el 2027-01-01. Si se rehace, el titular lo activa otra vez desde la aplicación de escritorio.
 
 ### Instrucción
 

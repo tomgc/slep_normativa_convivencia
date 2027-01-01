@@ -2,7 +2,8 @@
 
 > **Destino:** `50_documentacion/andamios/20270101_documentos_por_conseguir_v1.md`
 > **Fecha:** 2027-01-01, sesión 7. **Autor:** Área de Monitoreo.
-> **Estado:** vigente para la solicitud. El estado de cada documento, sus enlaces y sus huellas viven desde hoy en la lista maestra: `50_documentacion/activa/50_lista_maestra_documentos.csv`. Las secciones que lo repetían se quitaron.
+> **Quién las presenta:** el titular, como persona natural y con sus palabras. Los textos de este documento son solo un punto de partida. No se escribe en nombre del Servicio ni se firma por el Área (titular, 2027-01-01).
+> **Estado:** pendientes de presentar, por decisión del titular. El estado de cada documento, sus enlaces y sus huellas viven desde hoy en la lista maestra: `50_documentacion/activa/50_lista_maestra_documentos.csv`. Las secciones que lo repetían se quitaron.
 
 ---
 
@@ -96,26 +97,21 @@ Más uno que su sitio no tiene en ninguna forma: el Ordinario Circular 1663, del
 
 ## 2. Texto de la solicitud
 
-Se presenta en el Portal de Transparencia del Estado, dirigida a la Superintendencia de Educación: https://www.portaltransparencia.cl/PortalPdT/ingreso-sai-v2?idOrg=undefined. Se puede hacer sin crear una cuenta. Las tablas de la sección 1 van en un anexo en PDF, `anexo_solicitud_superintendencia.pdf`, que se entregó en el chat.
+Se presenta en el Portal de Transparencia del Estado, dirigida a la Superintendencia de Educación: https://www.portaltransparencia.cl/PortalPdT/ingreso-sai-v2?idOrg=undefined. Se puede hacer sin crear una cuenta. Las tablas de la sección 1 van en un anexo en PDF, `anexo_solicitud_superintendencia.pdf`, que se entregó en el chat y no está en el repositorio. Si no está a mano, sirve copiar las tablas: traen lo mismo.
 
 > **Asunto:** Versión digital de circulares, resoluciones, dictámenes y oficios
 >
 > Estimadas y estimados:
 >
-> El Servicio Local de Educación Pública Costa Central mantiene una biblioteca pública de normativa de convivencia educativa. En ella, los equipos de sus establecimientos buscan cada norma y la citan con su texto oficial. Los documentos de la lista adjunta están en el sitio de la Superintendencia como imágenes escaneadas, de modo que su texto no se puede buscar ni copiar con exactitud.
+> Participo en una biblioteca web pública y gratuita de normativa de convivencia educativa. En ella, los equipos de los establecimientos buscan cada norma y la citan con su texto oficial. Los documentos de la lista adjunta están en el sitio de la Superintendencia como imágenes escaneadas, de modo que su texto no se puede buscar ni copiar con exactitud.
 >
-> Para citarlos sin errores de transcripción, solicitamos la versión digital de cada uno: el archivo original en Word, o un PDF generado desde ese archivo, con el texto seleccionable. No se necesitan firmas ni timbres.
+> Para citarlos sin errores de transcripción, solicito la versión digital de cada uno: el archivo original en Word, o un PDF generado desde ese archivo, con el texto seleccionable. No se necesitan firmas ni timbres.
 >
-> Si no es posible entregarlos todos juntos, agradeceremos recibir antes los ocho primeros, que son los que necesitamos con más urgencia.
+> Si no es posible entregarlos todos juntos, agradeceré recibir antes los ocho primeros, que son los más urgentes.
 >
-> Solicitamos también el Ordinario Circular N.º 1663, del 16 de diciembre de 2016, que contiene las Bases del Modelo de Fiscalización con Enfoque en Derechos. La Resolución Exenta N.º 137, de 2018, lo aprueba, pero no aparece en el listado de normativa del sitio.
+> Solicito también el Ordinario Circular N.º 1663, del 16 de diciembre de 2016, que contiene las Bases del Modelo de Fiscalización con Enfoque en Derechos. La Resolución Exenta N.º 137, de 2018, lo aprueba, pero no aparece en el listado de normativa del sitio.
 >
-> Agradecemos el trabajo que supone reunirlos.
->
-> Atentamente,
->
-> Área de Monitoreo y Seguimiento de Procesos y Resultados Educativos
-> Servicio Local de Educación Pública Costa Central
+> Agradezco el trabajo que supone reunirlos.
 
 ## 3. Solicitud al Ministerio de Educación
 
@@ -135,18 +131,13 @@ Son 7 documentos y 49 páginas. Ninguno detiene una ruta: se puede presentar des
 >
 > Estimadas y estimados:
 >
-> El Servicio Local de Educación Pública Costa Central mantiene una biblioteca pública de normativa de convivencia educativa. En ella, los equipos de sus establecimientos buscan cada documento y lo citan con su texto oficial. Los de la lista adjunta están en los sitios del Ministerio como imágenes escaneadas, de modo que su texto no se puede buscar ni copiar con exactitud.
+> Participo en una biblioteca web pública y gratuita de normativa de convivencia educativa. En ella, los equipos de los establecimientos buscan cada documento y lo citan con su texto oficial. Los de la lista adjunta están en los sitios del Ministerio como imágenes escaneadas, de modo que su texto no se puede buscar ni copiar con exactitud.
 >
-> Para citarlos sin errores de transcripción, solicitamos la versión digital de cada uno: el archivo original en Word, o un PDF generado desde ese archivo, con el texto seleccionable. No se necesitan firmas ni timbres.
+> Para citarlos sin errores de transcripción, solicito la versión digital de cada uno: el archivo original en Word, o un PDF generado desde ese archivo, con el texto seleccionable. No se necesitan firmas ni timbres.
 >
-> Del Oficio 894, de 2016, sobre estudiantes migrantes, solo encontramos cuatro páginas. Solicitamos el oficio completo.
+> Del Oficio 894, de 2016, sobre estudiantes migrantes, solo encontré cuatro páginas. Solicito el oficio completo.
 >
-> Agradecemos el trabajo que supone reunirlos.
->
-> Atentamente,
->
-> Área de Monitoreo y Seguimiento de Procesos y Resultados Educativos
-> Servicio Local de Educación Pública Costa Central
+> Agradezco el trabajo que supone reunirlos.
 
 ## 4. Correcciones a documentos anteriores
 
@@ -164,8 +155,8 @@ Sirve para que un programa avise cuando cambia una norma de la lista. Se pide en
 
 Texto para declarar el uso:
 
-> El Servicio Local de Educación Pública Costa Central, organismo público, mantiene una biblioteca web gratuita de normativa de convivencia educativa para los equipos de sus establecimientos. Usaremos la interfaz para consultar cerca de 70 leyes y decretos ya identificados, comprobar cada semana si cambió su versión vigente y actualizar el texto que mostramos.
+> Participo en una biblioteca web pública y gratuita de normativa de convivencia educativa, para equipos de establecimientos educacionales. Usaré la interfaz para consultar cerca de 70 leyes y decretos ya identificados, comprobar cada semana si cambió su versión vigente y actualizar el texto que se muestra.
 >
-> Cada norma se publica con la mención «Ley Chile, Biblioteca del Congreso Nacional», la fecha de obtención y el enlace a la página oficial. El uso es sin fines de lucro, muy inferior a 500 solicitudes diarias, y no busca replicar Ley Chile. No se usará para entrenar modelos de inteligencia artificial.
+> Cada norma se publicará con la mención «Ley Chile, Biblioteca del Congreso Nacional», la fecha de obtención y el enlace a la página oficial. El uso es sin fines de lucro, muy inferior a 500 solicitudes diarias, y no busca replicar Ley Chile. No se usará para entrenar modelos de inteligencia artificial.
 
 Condiciones que conviene recordar (versión 1.1, leídas el 2027-01-01): 500 solicitudes por día, prohibido replicar la base, y los textos legales están fuera del derecho de autor.

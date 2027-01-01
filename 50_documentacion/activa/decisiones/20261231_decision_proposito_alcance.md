@@ -46,7 +46,7 @@ Las cuatro primeras rutas: violencia y acoso entre estudiantes; expulsión y med
 
 ## 5. Corpus
 
-Alcance **Integral**, cargado por tandas: 106 fuentes, de las que 86 hay que conseguir o actualizar (fuente: mapa de fuentes §2). Las leyes transversales entran por artículos. Toda fuente declara su fuerza: obliga, interpreta, orienta o resolvió un caso. Los tratados entran por el decreto que los promulgó en Chile, de modo que el invariante de derecho chileno se mantiene.
+Alcance **Integral**, cargado por tandas: 106 fuentes, de las que 86 hay que conseguir o actualizar (fuente: mapa de fuentes §2; desde el 2027-01-01 son 107, al sumar la Resolución Exenta 580, de 2025). Las leyes transversales entran por artículos. Toda fuente declara su fuerza: obliga, interpreta, orienta o resolvió un caso. Los tratados entran por el decreto que los promulgó en Chile, de modo que el invariante de derecho chileno se mantiene.
 
 ## 6. Invariantes
 

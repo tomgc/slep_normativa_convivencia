@@ -43,7 +43,7 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
 |---|---|---|---|
 | 1 | Avisos urgentes y puerta abierta | Aviso en los dictámenes 65 y 78; rótulo verdadero en lo que es portada, lámina o texto derogado (181, 586 y 482); tipo y estado en cada resultado; archivos nuevos dejan de quedar ocultos para el repositorio; clases y raíz de datos declaradas | Las cuatro rutas de archivos nuevos dejan de estar ignoradas, y ningún resultado aparece sin tipo ni estado |
 | 2 | Anclas congeladas | Lista versionada de las anclas publicadas y pruebas en cada publicación | Con un artículo agregado a propósito, ninguna ancla cambia; con una ancla borrada a propósito, la publicación se detiene |
-| 3 | Lectura de documentos | Separa las notas al margen, recupera los artículos perdidos, marca los transitorios, lee la versión de cada norma | 0 notas dentro del texto y los 107 artículos hoy sin ancla la tienen |
+| 3 | Lectura de documentos | Cambia las leyes y los decretos por su archivo sin notas al margen, guarda como dato qué ley modificó cada artículo, recupera los artículos perdidos, marca los transitorios, lee la versión de cada norma | 0 notas dentro del texto y los 107 artículos hoy sin ancla la tienen |
 | 4 | Primera carga | Los 25 textos. Cada artículo se atribuye a la ley que lo contiene. Lo reemplazado queda como histórico, con aviso, y conserva sus anclas | La cita del acoso escolar dice «Ley General de Educación, artículo 16 B» |
 | 5 | Motor de reconocimiento | Reconoce la situación en el navegador y ordena los artículos. Incluye las reglas de orden ya aprobadas en septiembre | Tipo correcto entre los tres primeros en 9 de cada 10 situaciones escritas por convivencia; las diez consultas históricas pasan de 0 a 8 o más en primer lugar |
 | 6 | Página de orientación | Situación, tipo reconocido, ruta con sus cuatro contenidos, artículos y vacíos. Publica solo lo firmado | Después de cargar la página, escribir y consultar no genera ninguna conexión |
@@ -55,7 +55,18 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
 
 **Desde ese encargo, toda pieza de interfaz sigue la guía de estilo gráfico del Área** (`slep_guia_estilo_grafico`) y se aprueba con una maqueta antes de programarla. Vale para el motor, la página de orientación y el registro (encargos 5, 6 y 7).
 
-**Para los encargos 3 y 4:** cuando un documento se reemplaza por otra versión (un escaneo por su texto digital) o un artículo queda en otro lugar, el mismo encargo construye el traslado: La dirección antigua tiene que llevar al artículo nuevo. Sin él, la corrida se detiene, porque la lista de citas publicadas solo crece.
+**Para los encargos 3 y 4:** cuando un documento se reemplaza por otra versión (un escaneo por su texto digital) o un artículo queda en otro lugar, el mismo encargo construye el traslado: la dirección antigua tiene que llevar al artículo nuevo. Sin él, la corrida se detiene, porque la lista de citas publicadas solo crece.
+
+**Para el encargo 3, medido el 2027-01-01 en una copia:** Ley Chile entrega cada ley y cada decreto sin notas al margen, y los archivos ya están descargados (lista maestra, columna `archivo`). Se cambiaron 14 de los 15 que hoy tiene el sitio (12 con la misma versión y 2 con una más nueva; la Ley 20.370 queda fuera porque el encargo 4 la reemplaza) y se corrió el proceso hasta las relaciones:
+
+- **Ninguna ancla se mueve,** y entran 8 artículos que faltaban: 7 del Decreto 315 y 1 del Estatuto Docente.
+- **No queda ninguna nota dentro del texto** de esas normas. Antes eran 535.
+- **Se pierden 3 relaciones verdaderas,** porque solo las decía una nota: la Ley 19.979 con las leyes 20.845 y 21.809, que la modificaron, y el Estatuto Docente con la Ley 19.979, que lo modificó. Antes de cambiar el archivo, el encargo lee las notas y guarda como dato qué ley modificó cada artículo y cuándo.
+- **El Decreto 453 pierde además sus notas explicativas.** Dos dicen que donde se lee «reo» corresponde hoy otra palabra. Van en la ficha de la norma.
+
+Falta probar cómo se ven las páginas y el buscador con esos archivos. Las cifras se vuelven a contar en R al redactar el encargo.
+
+**Antes del encargo 4:** confirmar que siguen vigentes el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022. Son de la primera carga y la lista maestra los tiene «Sin confirmar».
 
 Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y 6 entre la tercera y la cuarta; 7, 8 y 9 en febrero, con la última semana de holgura.
 
@@ -68,7 +79,7 @@ Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y
 | 4 al 8 de enero | Titular | Presentar a la Superintendencia la solicitud de versiones digitales: `50_documentacion/andamios/20270101_documentos_por_conseguir_v1.md`. Lo demás que falta conseguir está en la lista maestra (`50_documentacion/activa/50_lista_maestra_documentos.csv`) |
 | 4 al 8 de enero | Titular | Pedir la clave de la interfaz de Ley Chile, declarando el uso. El texto está en `50_documentacion/andamios/20270101_documentos_por_conseguir_v1.md`, sección 5 |
 | 4 al 8 de enero | Titular | Fijar las dos reuniones con convivencia y preguntar quién firma y quién está en febrero |
-| 4 al 8 de enero | Titular | Crear la carpeta de casos del piloto en OneDrive |
+| Hecho el 1 de enero | Titular | Crear la carpeta de casos del piloto en OneDrive |
 | 13 al 15 de enero | Convivencia | Revisar el primer borrador y escribir 20 situaciones de una o dos oraciones, sin datos de identificación |
 | 25 al 29 de enero | Convivencia | Probar el motor y recibir los cuatro borradores |
 | Hasta el 24 de febrero | Convivencia | Corregir y firmar |
@@ -100,13 +111,13 @@ Las 20 situaciones valen doble: miden el motor con ejemplos que no escribió qui
 | 18 | Circular 707, 2022, no discriminación | Desregulación | Superintendencia |
 | 19 | Protocolo de respuesta a desregulación, 2025 | Desregulación | Ministerio de Educación, en un solo documento con el 20 |
 | 20 | Planes de acompañamiento emocional y conductual, 2025 | Desregulación | Ministerio de Educación |
-| 21 | Circular 193, 2018, con texto digital | Reemplaza un escaneo | Su sitio solo tiene el escaneo: Se pide a la Superintendencia |
-| 22 | Circular 812, 2021, con texto digital | Reemplaza un escaneo | Su sitio solo tiene el escaneo: Se pide a la Superintendencia |
+| 21 | Circular 193, 2018, con texto digital | Reemplaza un escaneo | Su sitio solo tiene el escaneo: se pide a la Superintendencia |
+| 22 | Circular 812, 2021, con texto digital | Reemplaza un escaneo | Su sitio solo tiene el escaneo: se pide a la Superintendencia |
 | 23 | Decreto 315, 2010, vigente | Reemplaza una versión vencida | Ley Chile |
 | 24 | Estatuto Docente (DFL 1, 1996) vigente | Reemplaza una versión vencida | Ley Chile |
 | 25 | Protocolo ante maltrato infantil y agresiones sexuales, 2025 | Vulneración | JUNJI |
 
-**Cambio del 2027-01-01, por lo que se encontró al buscar los textos:** el Ministerio reúne los números 19 y 20 en un documento de noviembre de 2025, y las circulares y dictámenes de la Superintendencia están casi todos escaneados. Las versiones digitales se piden en enero, pero no llegan antes de la primera carga: Lo escaneado se carga transcrito, con su rótulo, y se reemplaza después.
+**Cambio del 2027-01-01, por lo que se encontró al buscar los textos:** el Ministerio reúne los números 19 y 20 en un documento de noviembre de 2025, y las circulares y dictámenes de la Superintendencia están casi todos escaneados. Las versiones digitales se piden en enero, pero no llegan antes de la primera carga: lo escaneado se carga transcrito, con su rótulo, y se reemplaza después.
 
 **El número 25 lo sumó el titular el 2027-01-01:** desde 2025 JUNJI tiene dos protocolos, y la ruta de vulneración de derechos necesita los dos. La delegación para escribir en `20_insumos/` lo incluye.
 
