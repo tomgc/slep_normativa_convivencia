@@ -1,7 +1,7 @@
 # Revisión integral del proyecto `slep_normativa_convivencia`
 
 > **Destino:** `50_documentacion/andamios/20261231_escaneo_integral_v1.md`. Reemplaza al borrador del mismo nombre entregado antes de `/apertura`.
-> **Fecha:** 2026-12-31, sesión 6. **Autor:** Área de Monitoreo, con asistencia del asistente de chat.
+> **Fecha:** 2026-12-31, sesión 6. **Autor:** Área de Monitoreo.
 > **Árbol revisado:** `main` en `427404a` (fuente: `git log -1`, esta sesión). Se leyó el código completo de `30_procesamiento/`, `10_utils/` y `tests/`, se corrió el pipeline en una copia limpia y se probó el sitio publicado en el navegador. No se modificó nada del producto.
 > **Qué es:** el estado del proyecto al abrir la sesión 6. El propósito y la ruta se decidieron después y viven en su propia decisión.
 

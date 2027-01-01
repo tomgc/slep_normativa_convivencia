@@ -1,8 +1,8 @@
 # Decisión: propósito y bordes del proyecto
 
 > **Destino:** `50_documentacion/activa/decisiones/20261231_decision_proposito_alcance.md`
-> **Fecha:** 2026-12-31, sesión 6. **Autor:** Área de Monitoreo, con asistencia del asistente de chat.
-> **Origen:** definición del titular y entrevista de cuatro rondas del mismo día. Lo marcado **(propuesto)** no se preguntó: espera aprobación.
+> **Fecha:** 2026-12-31, sesión 6. **Autor:** Área de Monitoreo.
+> **Origen:** definición del titular y entrevista de cuatro rondas del mismo día. Lo que la entrevista no preguntó se propuso aparte, y el titular lo aprobó en bloque el mismo día.
 > **Relación con lo anterior:** amplía `20260825_decision_funcionalidad_sitio.md` y manda sobre ella donde difieran (§10).
 > **Respaldo:** `50_documentacion/andamios/20261231_propuesta_motor_sin_ia_externa_v1.md` y `50_documentacion/andamios/20261231_mapa_fuentes_corpus_v1.md`.
 
@@ -18,7 +18,7 @@ Complementa la experiencia del equipo. No decide por él ni corrige su criterio:
 
 | Etapa | Quiénes | Acceso |
 |---|---|---|
-| Piloto | Equipo de convivencia del SLEP Costa Central | Sitio abierto, con rótulo «en calibración» (propuesto) |
+| Piloto | Equipo de convivencia del SLEP Costa Central | Sitio abierto, con rótulo «en calibración» |
 | Después | Se suman los equipos de convivencia de los establecimientos | Abierto, sin cuentas |
 
 ## 3. Bordes
@@ -32,7 +32,7 @@ Complementa la experiencia del equipo. No decide por él ni corrige su criterio:
 | Responde con la norma de hoy y avisa si antes regía otra | Reconstruye el derecho vigente en cualquier fecha pasada |
 | Cubre todos los niveles, desde el jardín infantil hasta la educación de adultos | Cubre contabilidad, infraestructura, planes de estudio ni educación superior |
 
-Comparar los reglamentos internos de los establecimientos con la normativa (backlog, entrada 32) queda fuera hasta terminar el piloto (propuesto).
+Comparar los reglamentos internos de los establecimientos con la normativa (backlog, entrada 32) queda fuera hasta terminar el piloto.
 
 ## 4. Cómo responde
 
@@ -46,7 +46,7 @@ Las cuatro primeras rutas: violencia y acoso entre estudiantes; expulsión y med
 
 ## 5. Corpus
 
-Alcance **Integral**, cargado por tandas: 106 fuentes, de las que 85 hay que conseguir o actualizar (fuente: mapa de fuentes §2). Las leyes transversales entran por artículos. Toda fuente declara su fuerza: obliga, interpreta, orienta o resolvió un caso. Los tratados entran por el decreto que los promulgó en Chile, de modo que el invariante de derecho chileno se mantiene.
+Alcance **Integral**, cargado por tandas: 106 fuentes, de las que 86 hay que conseguir o actualizar (fuente: mapa de fuentes §2). Las leyes transversales entran por artículos. Toda fuente declara su fuerza: obliga, interpreta, orienta o resolvió un caso. Los tratados entran por el decreto que los promulgó en Chile, de modo que el invariante de derecho chileno se mantiene.
 
 ## 6. Invariantes
 
@@ -58,12 +58,12 @@ Siguen vigentes los cuatro de 2026-08-25 (fuente visible, cita literal, solo der
 
 ## 7. Piloto y calibración
 
-- **Registro.** En el piloto se guarda todo: la situación, lo que respondió el motor y la respuesta del equipo. La página genera un archivo, que se guarda en la carpeta institucional de OneDrive del proyecto y que R lee desde ahí. El titular se hace responsable de que no lleve datos personales. Un filtro detiene RUT, correos y teléfonos antes de guardar (propuesto).
+- **Registro.** En el piloto se guarda todo: la situación, lo que respondió el motor y la respuesta del equipo. La página genera un archivo, que se guarda en la carpeta institucional de OneDrive del proyecto y que R lee desde ahí. El titular se hace responsable de que no lleve datos personales. Un filtro detiene RUT, correos y teléfonos antes de guardar.
 - **Comparación.** El equipo responde primero, sin ver el motor; después se comparan las dos respuestas. Mandan los expertos: el motor se ajusta a su criterio.
-- **Qué se anota de cada diferencia** (propuesto): el motor omitió algo, agregó algo útil, se equivocó, o hay diferencia de criterio. Esta última no se corrige.
+- **Qué se anota de cada diferencia**: el motor omitió algo, agregó algo útil, se equivocó, o hay diferencia de criterio. Esta última no se corrige.
 - **Qué aporta cada caso:** formas reales de describir una situación, rutas que faltan y fuentes que faltan.
-- **Reserva** (propuesto): uno de cada cuatro casos se guarda sin usar para ajustar y sirve solo para evaluar. Si se ajusta y se evalúa con los mismos casos, el motor parece mejor de lo que es.
-- **Salida del piloto** (propuesto): en los casos reservados, ninguna omisión grave (un plazo legal o un deber de denuncia).
+- **Reserva**: uno de cada cuatro casos se guarda sin usar para ajustar y sirve solo para evaluar. Si se ajusta y se evalúa con los mismos casos, el motor parece mejor de lo que es.
+- **Salida del piloto**: en los casos reservados, ninguna omisión grave (un plazo legal o un deber de denuncia).
 - Los registros calibran el motor. No evalúan a las personas.
 
 ## 8. Vigencia y novedades
@@ -71,7 +71,7 @@ Siguen vigentes los cuatro de 2026-08-25 (fuente visible, cita literal, solo der
 - **Dos vías de aviso:** un cambio puede detectarlo el Área de Monitoreo o el equipo de convivencia.
 - **Búsqueda mensual programada** de documentos oficiales y noticias, el día 5 de cada mes. Entrega una lista para revisar; no publica ni escribe en el repositorio.
 - **Módulo de novedades** en el sitio, con dos secciones separadas: cambios normativos (qué cambió, desde cuándo y qué rutas toca) y noticias.
-- **Reglas del módulo** (propuesto): cada noticia lleva título, medio, fecha, enlace y una frase propia, sin copiar texto ni imágenes; no entran casos donde se pueda reconocer a un estudiante; una persona aprueba antes de publicar.
+- **Reglas del módulo**: cada noticia lleva título, medio, fecha, enlace y una frase propia, sin copiar texto ni imágenes; no entran casos donde se pueda reconocer a un estudiante; una persona aprueba antes de publicar.
 - Cuando cambia una norma citada en una ruta, la ruta queda marcada «en revisión» hasta que convivencia la confirme.
 
 ## 9. Responsables
@@ -88,7 +88,7 @@ Siguen vigentes los cuatro de 2026-08-25 (fuente visible, cita literal, solo der
 
 | Antes | Ahora |
 |---|---|
-| D-A, versión del texto por ancla: sin tomar | Se adopta la opción 1, sin la cual no se puede marcar una ruta «en revisión» (propuesto) |
+| D-A, versión del texto por ancla: sin tomar | Se adopta la opción 1, sin la cual no se puede marcar una ruta «en revisión» |
 | D-B, búsqueda por significado: diferida hasta tener 100 consultas reales | Se construye ahora: el propósito es recibir situaciones escritas en oraciones |
 | D-C, captura de consultas: formulario y dueño por nombrar | La reemplaza el registro del piloto |
 | D-D, firma: unidad y forma por definir | Firma convivencia. Falta definir si firma una persona o el equipo con acta |
@@ -97,21 +97,16 @@ Siguen vigentes los cuatro de 2026-08-25 (fuente visible, cita literal, solo der
 | `CLAUDE.md` §11.2: rama A, sin datos privados | El sitio sigue en rama A; los casos del piloto siguen la rama B, con raíz de datos propia |
 | Orden de resultados por precedencia (2026-09-10) | Sigue vigente para quien busca una norma por nombre o por tema. Se revisan las filas afectadas por las normas nuevas |
 
-## 11. Ruta a marzo de 2027
+## 11. Ruta
 
-| Etapa | Cuándo | Qué | Necesita del equipo |
-|---|---|---|---|
-| 1. Base | Primera quincena de enero | Permitir que entren archivos nuevos al repositorio, congelar las anclas publicadas, reparar la lectura de los PDF, declarar las clases y la raíz de datos del piloto | Nada |
-| 2. Núcleo | Enero | Las 28 fuentes del Núcleo y los artículos de denuncia y protección que usan las cuatro rutas | Descargar los textos |
-| 3. Rutas y motor | Segunda quincena de enero y febrero | Cuatro rutas en borrador, motor de reconocimiento, página del piloto y módulo de novedades | **Convivencia corrige y firma** |
-| 4. Piloto | Desde el inicio del año escolar | Comparación con casos reales y ajuste | Casos y respuestas del equipo |
-| 5. Integral | Desde el segundo trimestre | Resto del corpus, más rutas, apertura a los establecimientos | Descargar y firmar |
+El piloto parte con el año escolar 2027. La ruta, con fechas, pruebas de término y lo que necesita de cada persona, está en `50_documentacion/activa/50_ruta_desarrollo.md`.
 
-El plazo depende de la firma, no del código: si convivencia toma vacaciones en febrero, los borradores tienen que estar en sus manos en enero.
+El plazo depende de la firma, no del código.
 
 ## 12. Riesgos aceptados y puntos abiertos
 
 - **Firma solo convivencia**, también en la ruta de vulneración y denuncia, que tiene plazos y deberes penales. Se recomienda pedir una lectura al área jurídica, aunque no firme.
 - **Un relato sin nombres puede permitir reconocer a alguien** en una comunidad pequeña. Por eso los casos quedan en la raíz privada.
 - **La circular de medidas formativas y disciplinarias está por salir** y cambiará la ruta de expulsión.
-- **Abiertos:** quién firma por convivencia y con qué forma; aprobación de lo marcado como propuesto.
+- **Abierto:** quién firma por convivencia y con qué forma.
+- **Abierto:** quién autoriza en el Servicio que se publiquen orientaciones firmadas, y en qué dirección web (hoy el sitio cuelga de una cuenta personal). Se resuelve antes del 3 de marzo.

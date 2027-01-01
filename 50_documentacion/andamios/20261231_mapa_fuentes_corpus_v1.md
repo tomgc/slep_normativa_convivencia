@@ -1,24 +1,24 @@
 # Mapa de fuentes para el corpus de convivencia
 
-Versión 1, 2026-12-31. Levantamiento pedido por el titular en la entrevista de propósito, para definir hasta dónde llega el corpus. Cubre todos los niveles, desde el jardín infantil hasta la educación de adultos. Estado: propuesta; el alcance lo decide el titular. Las cifras salen del recuento de las tablas de la sección 4 (fuente: recuento programático de esta sesión).
+Versión 1.1, 2026-12-31. Levantamiento pedido por el titular en la entrevista de propósito, para definir hasta dónde llega el corpus. Cubre todos los niveles, desde el jardín infantil hasta la educación de adultos. Estado: propuesta; el alcance lo decide el titular. Las cifras salen del recuento de las tablas de la sección 4 (fuente: recuento programático de esta sesión).
 
 ## 1. Resultado
 
-- El mapa reúne **109 fuentes** en 12 materias. El corpus de hoy tiene 18 sin problema conocido, 3 desactualizadas, 1 incompleta y 2 derogadas o sustituidas; 84 faltan y 1 está anunciada y sin publicar.
-- La vara más autorizada para medirse es la lista de fuentes de la nueva circular de reglamentos internos (Resolución Exenta 852, del 18 de diciembre de 2026). De sus **34 fuentes, el corpus tiene 16 y le faltan 18**, y 4 de esas 16 están desactualizadas o incompletas.
+- El mapa reúne **109 fuentes** en 12 materias. El corpus de hoy tiene 17 sin problema conocido, 3 desactualizadas, 2 incompletas y 2 derogadas o sustituidas; 84 faltan y 1 está anunciada y sin publicar.
+- La vara más autorizada para medirse es la lista de fuentes de la nueva circular de reglamentos internos (Resolución Exenta 852, del 18 de diciembre de 2026). De sus **34 fuentes, el corpus tiene 16 y le faltan 18**, y 5 de esas 16 están desactualizadas o incompletas.
 - Hay materias casi sin cubrir. En niñez y justicia, salud, trabajo y datos personales faltan 24 de 27 fuentes; en educación parvularia y en educación de adultos faltan todas (7 y 3).
 
 ## 2. Alternativas de alcance
 
 | Alternativa | Qué incluye | Fuentes | Por conseguir o actualizar |
 |---|---|---|---|
-| **Núcleo** | Lo que la Superintendencia exige considerar en un reglamento interno, más la circular de parvularia | 48 | 28 |
-| **Integral** | Núcleo, más niñez y justicia, trabajo, salud, datos personales, educación especial, adultos, orientaciones oficiales y una selección de jurisprudencia | 106 | 85 |
+| **Núcleo** | Lo que la Superintendencia exige considerar en un reglamento interno, más la circular de parvularia | 48 | 29 |
+| **Integral** | Núcleo, más niñez y justicia, trabajo, salud, datos personales, educación especial, adultos, orientaciones oficiales y una selección de jurisprudencia | 106 | 86 |
 | **Exhaustiva** | Integral, más seguimiento mensual de fallos y dictámenes y las versiones históricas de cada norma | 109 líneas, pero dos de ellas no tienen fin | Crece cada mes |
 
 **Recomendación:** Integral, cargada por tandas. Da la asesoría completa que se busca y se puede mantener al día; la Exhaustiva exige a una persona dedicada a leer fallos, y un seguimiento que se abandona entrega orientación vencida sin avisar.
 
-Orden propuesto: (1) las 28 del Núcleo; (2) niñez, justicia y trabajo; (3) salud, educación especial, parvularia y adultos; (4) orientaciones y jurisprudencia seleccionada.
+Orden propuesto: (1) las 29 del Núcleo; (2) niñez, justicia y trabajo; (3) salud, educación especial, parvularia y adultos; (4) orientaciones y jurisprudencia seleccionada.
 
 Dos reglas hacen viable el alcance Integral:
 
@@ -29,6 +29,7 @@ Dos reglas hacen viable el alcance Integral:
 
 - **La Resolución 482 quedó sin efecto.** La 852 la reemplaza y da plazo hasta el 1 de abril de 2027 para adecuar los reglamentos. Conviene **no revisar a mano** las páginas transcritas de la 482 que estaban pendientes: pasa a ser texto histórico.
 - **La revisión de mochilas tiene circular propia** (Resolución Exenta 808, del 1 de diciembre de 2026), que aplica la Ley 21.827. El corpus todavía responde con los dictámenes 65 y 78, anteriores a esa ley.
+- **La Circular 586, sobre autismo, no está en el corpus.** Lo que el sitio publica con ese nombre es una lámina informativa de una página (fuente: `20_insumos/normativa/circular_586_tea.pdf`, leída en esta sesión). La circular tiene 26 páginas y existe con texto digital.
 - **Parvularia tiene su propia circular** (Resolución Exenta 860, de 2018), modificada en septiembre de 2026 por la 651. No está en el corpus.
 - **Falta una circular por salir**, la de medidas formativas y disciplinarias. Hay que vigilarla: cambiará las rutas sobre sanciones.
 - **Existe un Buscador Normativo de la Superintendencia** (`buscadornormativo.supereduc.cl`), que ordena las obligaciones de los establecimientos. No se pudo abrir desde esta sesión. Por lo que dicen otras fuentes, parte de la obligación y se limita a educación; este proyecto parte de la situación y suma niñez, justicia, salud y trabajo. Conviene que el equipo lo mire antes de construir.
@@ -106,7 +107,7 @@ Lectura de las columnas. **Fuerza:** obliga, interpreta, orienta o caso resuelto
 | Circular sobre no discriminación (Res. 707, 2022) | Igualdad de trato en el ámbito educativo | Obliga | Falta | Núcleo | Completa | Citada en la Res. 781 (derogada) |
 | Circular sobre identidad de género (Res. 812, 2021) | Nombre social, baños, acompañamiento | Obliga | Está | Núcleo | Completa | Citada en la Res. 852 |
 | Circular sobre embarazo, maternidad y paternidad (Res. 193, 2018) | Retención y facilidades | Obliga | Está | Núcleo | Completa | Citada en la Res. 852 |
-| Circular sobre autismo (Res. 586, 2023) | Inclusión y desregulación | Obliga | Está | Núcleo | Completa | Citada en la Res. 852 |
+| Circular sobre autismo (Res. 586, 2023) | Inclusión y desregulación | Obliga | Incompleta | Núcleo | Completa | Citada en la Res. 852 |
 | Ley 21.545, autismo | Derechos y deberes en educación | Obliga | Está | Núcleo | Completa | Citada en la Res. 852 |
 | Ley 21.675, violencia contra las mujeres | Prevención y deberes de los establecimientos | Obliga | Falta | Núcleo | Por artículos | Citada en la Res. 852 |
 | Ley 21.120, identidad de género | Cambio de nombre y sexo registral | Obliga | Falta | Integral | Por artículos | Por verificar |
@@ -221,7 +222,8 @@ La interfaz de la Biblioteca, si entrega el texto por artículos, evitaría casi
 
 ## 7. Límites
 
-- La lista de la Resolución 852 se leyó en una copia alojada por un tercero, no en el PDF de la Superintendencia, cuyo sitio no permitió la lectura. Al descargar el original hay que confirmarla.
+- **Corrección de la versión 1:** contaba la Circular 586 como presente sin haber abierto el archivo.
+- La lista de la Resolución 852 se leyó en una copia alojada por un tercero, no en el PDF de la Superintendencia, cuyo sitio no permitió la lectura. Al descargar el original hay que confirmarla. Esa copia es un escaneo: si el original también lo es, sus 25 páginas necesitan transcripción y revisión humana.
 - Las 26 fuentes «Por verificar» vienen de conocimiento general del área y pueden tener errores de número o de vigencia.
 - Un mapa así nunca queda cerrado. Se completa de dos maneras: con las situaciones reales que el motor no sepa responder y con la revisión de convivencia y del área jurídica.
 

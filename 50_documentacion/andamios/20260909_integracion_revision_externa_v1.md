@@ -2,7 +2,7 @@
 
 > **Destino:** `50_documentacion/andamios/20260909_integracion_revision_externa_v1.md`
 > **Insumos:** `20260909_revision_externa_motor_rolA_v1.md` (20 hallazgos), `20260909_revision_externa_motor_rolB_v1.md` (20 hallazgos), `20260908_especificacion_motor_busqueda_v1.md` (§ citadas), `traspaso_cierre_v03.md`, `CLAUDE.md`.
-> **Fecha:** 2026-09-09, sesión 4. **Autor:** Área de Monitoreo, con asistencia del asistente de chat.
+> **Fecha:** 2026-09-09, sesión 4. **Autor:** Área de Monitoreo.
 > **Qué es:** el veredicto del proyecto sobre cada hallazgo, con su destino. Es el equivalente de la sección de adopciones y rechazos que el encargo v9 aplicó al diseño externo del titular. Ningún hallazgo queda sin fila.
 
 ---
