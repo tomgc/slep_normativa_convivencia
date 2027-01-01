@@ -302,10 +302,16 @@ escribir su primera línea.
 
 ### 11.1 Descripción
 
-Biblioteca pública y buscable de la normativa chilena de convivencia escolar
-para el equipo de convivencia del SLEP Costa Central: 25 PDF oficiales →
-JSON por artículo → sitio Quarto estático en GitHub Pages con búsqueda Pagefind
-a nivel de artículo.
+Motor de búsqueda para la asesoría en convivencia educativa: una persona experta
+describe una situación, sin datos de identificación, y recibe lo que conviene
+tener presente, con su fundamento vigente. Complementa su criterio; no decide ni
+redacta respuestas. Propósito y bordes:
+`50_documentacion/activa/decisiones/20261231_decision_proposito_alcance.md`.
+Ruta vigente, con sus encargos: `50_documentacion/activa/50_ruta_desarrollo.md`.
+
+**Lo construido hoy** es la base: 25 PDF → JSON por artículo → sitio Quarto
+estático en GitHub Pages con búsqueda Pagefind a nivel de artículo. El motor de
+reconocimiento, las rutas y el registro del piloto todavía no existen.
 
 ### 11.2 Sensibilidad de datos: Rama A
 
@@ -403,3 +409,4 @@ publicar nada.
 | 2026-08-27 | Sesión 2, siete encargos autónomos (v1 a v7): restitución del DFL 1 con `anios_alternativos`, defecto sistémico de coincidencia parcial (`$` por prefijo) corregido en todo el pipeline y promovido a error con autoprueba en CI, compuerta de firma endurecida en dos rondas, ensayo general de la vía A en clon y material de validación listo para entregar. Traspaso: `50_documentacion/traspasos/archivo/traspaso_cierre_v02.md` |
 | 2026-09-09 | Sesión 3, encargos v9 y v10: alcance del motor de búsqueda con cinco agentes (nueve documentos, sin tocar el producto) y correcciones visibles: el buscador pasó de 1 a 3 de 10 consultas de evaluación con interfaz propia sobre la API de Pagefind, primer punto de corte responsivo, y la cabecera del sitio de origen fuera del texto de 17 normas sin mover una sola ancla. Encargos `50_documentacion/andamios/20260904_alcance_motor_busqueda_sintesis_v1.md` y `20260908_encargo_correcciones_visibles_v1.md`; logs `logs/20260904_alcance_motor_busqueda_v9_log.md` y `logs/20260908_correcciones_visibles_v10_log.md` |
 | 2026-09-10 | Sesión 4, encargo v11: el índice lateral de las 25 páginas de norma pasa de 1 entrada a una por artículo (831 en total, 219 en `dfl_1`) emitiendo el contenedor de Pagefind como HTML crudo, sin mover un solo `id`; expansión de la consulta por alias con procedencia (183 filas en `10_configuracion.R`, ninguna inventada) y piso R0 que impide retrocesos, con el buscador de 3 a 8 de 10 consultas de evaluación y las 3 previas intactas; instrumento versionado en `tests/` (evaluación del buscador e inventario de anclas); y cierre de los cuatro huecos de P7. Encargo `50_documentacion/andamios/20260909_encargo_v11_indice_y_expansion_v1.md`; log `logs/20260909_indice_y_expansion_v11_log.md` |
+| 2026-12-31 | Sesión 6, sin cambios en el producto: revisión integral, propósito redefinido en entrevista, mapa de 109 fuentes, propuesta de motor sin servicios externos y ruta de nueve encargos hasta el piloto de marzo de 2027. El encargo v12 no se vuelve a emitir: sus reglas entran en el encargo 5. Las §10 y §11.2 de este archivo cambian en el encargo 1 (componente de clase 2 y raíz de datos del piloto) |

@@ -1,7 +1,7 @@
 # Decisión: precedencia determinística en el orden de resultados del buscador
 
 > **Destino:** `50_documentacion/activa/decisiones/20260910_decision_precedencia_buscador.md`
-> **Fecha:** 2026-09-10, sesión 5. **Estado:** aprobada por el titular del Área de Monitoreo en la sesión 5, punto por punto, con las recomendaciones del asistente de chat.
+> **Fecha:** 2026-09-10, sesión 5. **Estado:** aprobada por el titular del Área de Monitoreo en la sesión 5, punto por punto.
 > **Origen:** principio fijado por el titular al cierre de la sesión 4 (`50_documentacion/traspasos/traspaso_cierre_v04.md` §8, decisión 1) y adopciones de las revisiones externas del motor (`50_documentacion/andamios/20260909_integracion_revision_externa_v1.md`, `20260909_revision_externa_motor_rolA_v1.md`, `20260909_revision_externa_motor_rolB_v1.md`).
 > **Se implementa en:** `50_documentacion/andamios/20260910_encargo_v12_precedencia_v1.md`.
 > **Autor:** Área de Monitoreo.

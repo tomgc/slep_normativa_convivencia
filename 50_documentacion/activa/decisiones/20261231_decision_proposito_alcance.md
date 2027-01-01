@@ -109,4 +109,4 @@ El plazo depende de la firma, no del código.
 - **Un relato sin nombres puede permitir reconocer a alguien** en una comunidad pequeña. Por eso los casos quedan en la raíz privada.
 - **La circular de medidas formativas y disciplinarias está por salir** y cambiará la ruta de expulsión.
 - **Abierto:** quién firma por convivencia y con qué forma.
-- **Abierto:** quién autoriza en el Servicio que se publiquen orientaciones firmadas, y en qué dirección web (hoy el sitio cuelga de una cuenta personal). Se resuelve antes del 3 de marzo.
+- **Dirección del sitio:** sigue en la actual hasta que el Servicio tenga servidor propio. El titular avisa cuando exista; mientras tanto no se vuelve a plantear.
