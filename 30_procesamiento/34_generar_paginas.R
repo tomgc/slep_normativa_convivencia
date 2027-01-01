@@ -60,6 +60,13 @@ parrafos_html <- function(texto) {
   paste0("<p>", escapar_html(trimws(bloques)), "</p>", collapse = "\n")
 }
 
+# El nombre de un articulo como encabezado. La palabra «transitorio» se ve y sale en los
+# resultados, pero no pesa en la busqueda: Pagefind busca por comienzo de palabra, y con
+# ella en decenas de encabezados la consulta «un alumno trans pide que lo llamen por su
+# nombre social» dejaba de encontrar la Circular 812. Medido el 2027-01-01 (de 8 a 7 de 10).
+encabezado_articulo <- function(a) sprintf("## %s {#%s .titulo-articulo}",
+  sub("(?i) (transitorio)$", ' [\\1]{data-pagefind-weight="0"}', a$etiqueta, perl = TRUE), a$id)
+
 # ---- Como se nombra y se presenta una norma ----------------------------------
 # El titulo para leer: en minusculas cuando el documento lo trae en mayusculas
 # sostenidas (REEMPLAZOS_TITULO, 10_configuracion.R). El literal queda en la ficha.
@@ -422,7 +429,7 @@ pagina_norma <- function(n) {
   # encuentre dentro: por eso cada articulo lleva su "## etiqueta {#id}" y por eso
   # el ancla del HTML es exactamente el id que escribio el segmentador.
   secciones <- unlist(lapply(n$articulos, function(a) {
-    c(sprintf("## %s {#%s .titulo-articulo}", a$etiqueta, a$id),
+    c(encabezado_articulo(a),
       "",
       "```{=html}",
       sprintf('<div class="articulo" id="cuerpo-%s">', a$id),

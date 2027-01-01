@@ -162,6 +162,12 @@ ORDINALES_ARTICULO <- c(
   "decimonoveno" = 19L, "vigesimo" = 20L
 )
 
+# Las decenas que forman un ordinal de dos palabras: "vigésimo primero" es 21. La Ley
+# 20.845 llega a "trigésimo octavo". Sin ellas, esos artículos quedaban dentro del
+# anterior y no se podían citar.
+DECENAS_ARTICULO <- c("decimo" = 10L, "vigesimo" = 20L, "trigesimo" = 30L,
+                      "cuadragesimo" = 40L, "quincuagesimo" = 50L)
+
 # Los ordinales se escriben sin tilde en la tabla de arriba, pero el corpus los
 # trae CON tilde ("Articulo unico" es en realidad "Art\u00edculo \u00fanico"). En vez de
 # duplicar cada entrada a mano, cada vocal se convierte en una clase que acepta
@@ -173,10 +179,23 @@ ORDINALES_ARTICULO <- c(
   x <- gsub("o", "[o\u00f3]", x, fixed = TRUE)
   gsub("u", "[u\u00fa]", x, fixed = TRUE)
 }
-.alternativa_ordinales <- paste(
-  .tolerar_tildes(c(names(ORDINALES_ARTICULO), "transitorio", "final")),
-  collapse = "|"
+.una_de <- function(x) paste(.tolerar_tildes(x), collapse = "|")
+.alternativa_ordinales <- paste0(
+  "(?i:(?:(?:", .una_de(names(DECENAS_ARTICULO)), ")[ \\t]+)?",
+  "(?:", .una_de(c(names(ORDINALES_ARTICULO), names(DECENAS_ARTICULO))), ")|transitorio|final)"
 )
+
+# El número que nombra un ordinal, o NA si no es uno: "séptimo" es 7 y "trigésimo
+# octavo", 38. "Único", "transitorio" y "final" no son números.
+numero_de_ordinal <- function(x) {
+  clave <- strsplit(tolower(stringi::stri_trans_general(trimws(x), "Latin-ASCII")), "[ \t]+")[[1]]
+  valores <- c(ORDINALES_ARTICULO[setdiff(names(ORDINALES_ARTICULO), "unico")], DECENAS_ARTICULO)
+  valores <- valores[!duplicated(names(valores))]
+  if (length(clave) == 2L && clave[1] %in% names(DECENAS_ARTICULO) && clave[2] %in% names(valores)) {
+    return(DECENAS_ARTICULO[[clave[1]]] + valores[[clave[2]]])
+  }
+  if (length(clave) == 1L && clave %in% names(valores)) valores[[clave]] else NA_integer_
+}
 
 # Encabezado de articulo. Se ancla en inicio de bloque (perl, multiline) para no
 # capturar las CITAS a articulos de otras normas que abundan en dictamenes y
@@ -189,30 +208,56 @@ ORDINALES_ARTICULO <- c(
 # comodin \w+ el patron capturaria "Articulo anterior" o "Articulo siguiente",
 # que son referencias internas, no encabezados.
 #
-# El sufijo cubre las tres formas reales del corpus: "bis"/"ter" (ley 21430),
-# la letra suelta ("Articulo 16 A" de la ley 20536, que es como el legislador
-# intercala articulos nuevos sin renumerar la ley entera) y "transitorio".
+# El sufijo cubre las formas reales del corpus: "bis", "quáter" o "sexies"; la letra
+# suelta ("Articulo 16 A" de la ley 20536, que es como el legislador intercala
+# articulos nuevos sin renumerar la ley entera), tambien la Ñ y con guion ("ART.
+# 161-C", "54-1"); las dos juntas ("18 Z bis", "211-B bis", "368 bis A"); y
+# "transitorio".
+#
+# El encabezado termina en un signo: punto, dos puntos o raya. La raya no cuenta si
+# sigue una minuscula ("Artículo 134 -en cuanto se refiere..."): ahi abre un inciso.
+# Sin signo se acepta en tres casos. Solo si sigue una mayuscula: "Artículo 1° Este
+# Reglamento" (123 articulos del Decreto 453) y "Artículo transitorio La primera"; sin
+# esa condicion, "el Artículo 5° de la ley" pasaria por encabezado. Y los del Código
+# Penal, que se reconocen por su abreviatura en mayusculas: "ART. 260 Para los efectos"
+# y "ART. 401 BIS", solo en su linea. Tambien "313° c Las penas", con la letra en
+# minuscula.
 # La comilla inicial opcional NO es cosmetica: en las leyes modificatorias el
 # articulado va entre comillas porque es texto que se inserta en otra norma
 # ("Articulo unico.- Introducense las siguientes modificaciones..."). Sin ella,
 # el patron se saltaba justo el articulo propio de la ley 20536 y de la 20911 y
 # publicaba las dos con su articulado incompleto.
+.SUFIJO_LATINO <- "(?i:bis|ter|qu[a\u00e1]ter|quinquies|sexies|septies|octies|nonies|decies)"
+.MAYUSCULA     <- "[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1]"
 REGEX_ENCABEZADO_ARTICULO <- paste0(
   "^[ \\t]*[\"\u201c\u00ab(]?[ \\t]*",
-  "(?:ART[I\u00cd]CULO|Art[i\u00ed]culo|ARTICULO|Art\\.)",
-  "[ \\t]+",
+  "(?:(?:ART[I\u00cd]CULO|Art[i\u00ed]culo|ARTICULO)[ \\t]+|A(?:rt|RT)\\.[ \\t]*|A(?:rt|RT)[ \\t]+(?=\\d+\\.))",
   "(\\d+|", .alternativa_ordinales, ")",
   "[ \\t]*(?:\u00b0|\u00ba)?",
-  "[ \\t]*(bis|ter|quater|quinquies|[A-Z])?",
-  "[ \\t]*(transitorio)?",
-  "[ \\t]*(?=[.:\\-\u2013\u2014])"
+  "(?:\\.[ \\t]*(?=BIS\\b))?",
+  "[ \\t]*(", .MAYUSCULA, "[ \\t]+", .SUFIJO_LATINO, "\\b",
+    "|", .SUFIJO_LATINO, "\\b(?:[ \\t]+[A-Z](?=[ \\t]*[.:]))?",
+    "|", .MAYUSCULA, "(?![[:alpha:]])",
+    "|(?<=[\u00b0\u00ba] )[a-d](?=\\.|[ \\t]+", .MAYUSCULA, ")",
+    "|-[ \\t]*(?:[A-Z](?:[ \\t]+", .SUFIJO_LATINO, ")?|\\d{1,2})(?=[ \\t]*\\.))?",
+  "[ \\t]*(?i:(transitorio))?",
+  "[ \\t]*(?:(?=[.:]|[\\-\u2013\u2014](?![[:lower:]]))",
+    "|(?:(?<=[\u00b0\u00ba][ \\t])|(?<=transitorio[ \\t]))(?=", .MAYUSCULA, ")",
+    "|(?<=^ART\\. \\d\\d\\d )(?=", .MAYUSCULA, ")",
+    "|(?<=[\u00b0\u00ba] [a-d][ \\t])(?=", .MAYUSCULA, ")",
+    "|(?<=BIS[ \\t])(?=", .MAYUSCULA, ")|(?<=BIS)$|(?<=^ART\\. \\d\\d\\d)$)"
 )
 
 # Marca de inicio de las disposiciones transitorias. Se detecta aparte del
 # encabezado porque en muchas normas la palabra "transitorio" no viaja en cada
 # articulo, sino una sola vez en el titulo de la seccion, y desde ahi TODO lo que
 # sigue es transitorio.
-REGEX_SECCION_TRANSITORIA <- "^[ \\t]*(DISPOSICIONES\\s+TRANSITORIAS|ART[I\u00cd]CULOS?\\s+TRANSITORIOS?)"
+# En la Ley General de Educación y en las leyes desde 2022 el titulo viene en
+# minusculas. Va en plural o solo en su bloque: «Artículo transitorio.- Los...» es un
+# articulo, no el titulo de una seccion.
+REGEX_SECCION_TRANSITORIA <- paste0(
+  "(?i)^[ \\t]*(?:(?:disposiciones|art[i\u00ed]culos|normas)[ \\t]+transitori[oa]s\\b",
+  "|disposici[o\u00f3]n[ \\t]+transitoria[ \\t]*$)")
 
 # Encabezado de seccion para documentos SIN articulado (dictamenes, circulares,
 # resoluciones). Etiqueta en versalitas terminada en dos puntos: "MATERIA:",

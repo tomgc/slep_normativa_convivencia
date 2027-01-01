@@ -154,22 +154,34 @@ asignar_temas <- function(texto) {
 
 # ---- Identificador de articulo ----------------------------------------------
 # El id sale de las capturas del encabezado, no del texto libre, y pasa por
-# slugificar(): la MISMA funcion que 33_generar_paginas.R usa para el ancla del
+# slugificar(): la MISMA funcion que 34_generar_paginas.R usa para el ancla del
 # HTML. Si los dos lados no comparten funcion, un resultado de busqueda apunta a
 # un fragmento que no existe y el error no se ve hasta que alguien hace clic.
 id_de_encabezado <- function(captura, transitorio) {
   numero  <- captura[2]
-  sufijo  <- captura[3]
+  # La Ñ es otra letra: sin esto, el articulo 18 Ñ tomaria el identificador del 18 N.
+  sufijo  <- gsub("\u00d1", "nn", sub("^-[ \t]*", "", captura[3]), fixed = TRUE)
   marca_t <- captura[4]
-  clave <- tolower(stringi::stri_trans_general(numero, "Latin-ASCII"))
-  if (clave %in% names(ORDINALES_ARTICULO) && clave != "unico") {
-    numero <- as.character(ORDINALES_ARTICULO[[clave]])
-  } else {
-    numero <- clave
-  }
-  piezas <- c("art", numero, tolower(sufijo))
+  ordinal <- numero_de_ordinal(numero)
+  if (!is.na(ordinal)) numero <- as.character(ordinal)
+  piezas <- c("art", tolower(numero), tolower(sufijo))
   if (nzchar(marca_t) || transitorio) piezas <- c(piezas, "transitorio")
   slugificar(paste(piezas[nzchar(piezas)], collapse = "-"))
+}
+
+# ---- Nombre de un articulo ---------------------------------------------------
+# Lo que el sitio imprime como titulo del articulo. No es texto legal: ese va entero
+# debajo. La comilla de apertura viaja en la captura porque el patron la admite para
+# llegar al articulado entrecomillado de las leyes modificatorias, y no es parte del
+# nombre. La abreviatura se escribe completa, y un articulo transitorio lo dice: en la
+# Ley General de Educación hay dos articulos 1.
+nombre_de_articulo <- function(encabezado, transitorio) {
+  x <- trimws(sub("^[\"\u201c\u00ab(]\\s*", "", trimws(encabezado)))
+  x <- sub("^(?:ART|Art)[. ]\\s*", "Art\u00edculo ", x, perl = TRUE)
+  x <- sub("\\.?\\s*\\b(BIS|TER|QU[A\u00c1]TER|QUINQUIES|SEXIES|SEPTIES|OCTIES)\\b", " \\L\\1", x, perl = TRUE)
+  x <- sub("\\s*-\\s*(?=[A-Z0-9])", "-", x, perl = TRUE)
+  if (transitorio && !grepl("transitori", x, ignore.case = TRUE)) x <- paste(x, "transitorio")
+  x
 }
 
 # ---- Segmentacion ------------------------------------------------------------
@@ -180,6 +192,10 @@ segmentar <- function(texto) {
 
   cap <- regmatches(bloques, regexec(REGEX_ENCABEZADO_ARTICULO, bloques, perl = TRUE))
   es_encabezado <- lengths(cap) > 0L
+  # Despues de la firma, una ley puede traer el control del Tribunal Constitucional,
+  # que enumera articulos («Artículo 129.») sin ser ninguno.
+  control <- grep("^[ \t]*Tribunal Constitucional", bloques)
+  if (length(control) > 0L) es_encabezado[seq_along(bloques) > control[1]] <- FALSE
 
   if (any(es_encabezado)) return(segmentar_por_articulos(bloques, cap, es_encabezado))
 
@@ -232,19 +248,14 @@ segmentar_por_articulos <- function(bloques, cap, es_encabezado) {
     # anclas publicadas (10_utils/10_anclas.R), que usa `base` para buscarlo.
     base <- id
     if (id %in% vistos) {
-      n <- sum(startsWith(vistos, id)) + 1L
-      id <- paste0(id, "-", n)
+      id <- paste0(base, "-", sum(vistos == base) + 1L)
     }
-    vistos <- c(vistos, id)
+    vistos <- c(vistos, base)
 
     segs[[length(segs) + 1L]] <- list(
       id = id,
       base = base,
-      # La comilla de apertura viaja en la captura porque el patron la admite para
-      # llegar al articulado entrecomillado de las leyes modificatorias. Es parte
-      # del texto del articulo, que se conserva intacto, pero no de su nombre:
-      # la etiqueta es lo que el sitio imprime como titulo del bloque.
-      etiqueta = trimws(sub("^[\"\u201c\u00ab(]\\s*", "", trimws(cap[[i]][1]))),
+      etiqueta = nombre_de_articulo(cap[[i]][1], transitorio),
       es_articulo = TRUE,
       texto = paste(bloques[i:fin], collapse = "\n\n")
     )

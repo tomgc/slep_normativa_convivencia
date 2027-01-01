@@ -33,8 +33,8 @@ como_segmentador <- function(articulos, base) {
   vistos <- character(0)
   lapply(seq_along(articulos), function(k) {
     id <- base[k]
-    if (id %in% vistos) id <- paste0(id, "-", sum(startsWith(vistos, id)) + 1L)
-    vistos <<- c(vistos, id)
+    if (id %in% vistos) id <- paste0(id, "-", sum(vistos == id) + 1L)
+    vistos <<- c(vistos, base[k])
     list(id = id, base = base[k], texto = articulos[[k]][["texto"]])
   })
 }

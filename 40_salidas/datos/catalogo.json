@@ -1,7 +1,7 @@
 {
   "generado_por": "30_procesamiento/32_segmentar_articulos.R",
   "n_normas": 25,
-  "n_articulos": 682,
+  "n_articulos": 848,
   "normas": [
     {
       "slug": "ley_19979_jornada_escolar_completa",
@@ -23,15 +23,15 @@
       },
       "avisos": [],
       "grupo_acto": null,
-      "paginas": 22,
+      "paginas": 17,
       "pdf": "ley_19979_jornada_escolar_completa.pdf",
       "sin_capa_texto": false,
       "origen_texto": "capa_texto_pdf",
       "fuente_origen_texto": null,
       "notas_ficha": [],
       "marca_revisar": [],
-      "n_articulos": 18,
-      "n_segmentos": 19
+      "n_articulos": 20,
+      "n_segmentos": 21
     },
     {
       "slug": "ley_20370_general_educacion",
@@ -113,15 +113,15 @@
       },
       "avisos": [],
       "grupo_acto": null,
-      "paginas": 56,
+      "paginas": 41,
       "pdf": "ley_20845_inclusion_escolar.pdf",
       "sin_capa_texto": false,
       "origen_texto": "capa_texto_pdf",
       "fuente_origen_texto": null,
       "notas_ficha": [],
       "marca_revisar": [],
-      "n_articulos": 37,
-      "n_segmentos": 38
+      "n_articulos": 55,
+      "n_segmentos": 56
     },
     {
       "slug": "ley_20911_formacion_ciudadana",
@@ -270,8 +270,8 @@
       "fuente_origen_texto": null,
       "notas_ficha": [],
       "marca_revisar": [],
-      "n_articulos": 46,
-      "n_segmentos": 47
+      "n_articulos": 51,
+      "n_segmentos": 52
     },
     {
       "slug": "dfl_1_estatuto_asistentes_educacion",
@@ -293,15 +293,15 @@
       },
       "avisos": [],
       "grupo_acto": null,
-      "paginas": 96,
+      "paginas": 66,
       "pdf": "dfl_1_estatuto_asistentes_educacion.pdf",
       "sin_capa_texto": false,
       "origen_texto": "capa_texto_pdf",
       "fuente_origen_texto": null,
       "notas_ficha": [],
       "marca_revisar": [],
-      "n_articulos": 217,
-      "n_segmentos": 218
+      "n_articulos": 226,
+      "n_segmentos": 227
     },
     {
       "slug": "dto_24_consejos_escolares",
@@ -323,7 +323,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
-      "paginas": 6,
+      "paginas": 5,
       "pdf": "dto_24_consejos_escolares.pdf",
       "sin_capa_texto": false,
       "origen_texto": "capa_texto_pdf",
@@ -383,15 +383,15 @@
       },
       "avisos": [],
       "grupo_acto": null,
-      "paginas": 28,
+      "paginas": 20,
       "pdf": "dfl_315_perdida_reconocimiento_oficial.pdf",
       "sin_capa_texto": false,
       "origen_texto": "capa_texto_pdf",
       "fuente_origen_texto": null,
       "notas_ficha": [],
       "marca_revisar": [],
-      "n_articulos": 38,
-      "n_segmentos": 39
+      "n_articulos": 47,
+      "n_segmentos": 48
     },
     {
       "slug": "dto_453_estatuto_docente",
@@ -413,15 +413,15 @@
       },
       "avisos": [],
       "grupo_acto": null,
-      "paginas": 56,
+      "paginas": 41,
       "pdf": "dto_453_estatuto_docente.pdf",
       "sin_capa_texto": false,
       "origen_texto": "capa_texto_pdf",
       "fuente_origen_texto": null,
       "notas_ficha": [],
       "marca_revisar": [],
-      "n_articulos": 64,
-      "n_segmentos": 65
+      "n_articulos": 187,
+      "n_segmentos": 188
     },
     {
       "slug": "dto_565_centros_padres_apoderados",
@@ -443,7 +443,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
-      "paginas": 7,
+      "paginas": 6,
       "pdf": "dto_565_centros_padres_apoderados.pdf",
       "sin_capa_texto": false,
       "origen_texto": "capa_texto_pdf",

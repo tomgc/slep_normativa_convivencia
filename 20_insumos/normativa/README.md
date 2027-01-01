@@ -66,6 +66,38 @@ movimiento del 2026-08-25.
 
 ---
 
+## Documentos reemplazados el 2027-01-01
+
+Catorce documentos de Ley Chile se cambiaron por su versión **sin notas al margen**: al
+leer el PDF, las notas se mezclaban con el articulado. En doce es la misma versión de la
+norma; en el Decreto 315 y en el Estatuto Docente, además, es una más nueva. El nombre
+no cambia, porque es la dirección de una página ya publicada. Los siete archivos que
+traían notas quedan en `20_insumos/normativa_con_notas/`. Los md5 de la tabla de arriba son
+los de la carga original; los vigentes están aquí y en la lista maestra
+(`50_documentacion/activa/50_lista_maestra_documentos.csv`).
+
+| Documento | Versión | Págs. | md5 vigente |
+|---|---|---:|---|
+| `dfl_1_estatuto_asistentes_educacion.pdf` | 2026-07-01 | 66 | `379c0c8bc98fd08e9173a44d5753f88e` |
+| `dfl_315_perdida_reconocimiento_oficial.pdf` | 2026-03-03 | 20 | `bfbe0468770ac17d9947d3c1478a4281` |
+| `dto_215_uniforme_escolar.pdf` | 2009-10-08 | 4 | `e8077145a42fe44f2e42c60ed0a82b64` |
+| `dto_24_consejos_escolares.pdf` | 2016-03-29 | 5 | `d512c4f052045530c434a0c68ea923d4` |
+| `dto_453_estatuto_docente.pdf` | 2022-03-07 | 41 | `bdccfe8087415cca3cb66c0bd39f2c39` |
+| `dto_565_centros_padres_apoderados.pdf` | 1996-01-19 | 6 | `c7a12584c6f4ab09e4b0149c65c88e96` |
+| `ley_19979_jornada_escolar_completa.pdf` | 2026-07-01 | 17 | `30b6918d15d757dbb9eea372fb6a3789` |
+| `ley_20536_violencia_escolar.pdf` | 2011-09-17 | 3 | `04f519c5137751c158ab84abce04eed1` |
+| `ley_20845_inclusion_escolar.pdf` | 2019-04-25 | 41 | `aa33bda83bec788a19e656c308740192` |
+| `ley_20911_formacion_ciudadana.pdf` | 2016-03-03 | 3 | `43ce1c47dc3513c4dbec6c19e9995ef0` |
+| `ley_21430_garantias_ninez.pdf` | 2022-03-15 | 41 | `6c36e186f637276082320fa25092319a` |
+| `ley_21545_tea.pdf` | 2023-03-10 | 9 | `cda7d5adf93687886c6531d4dd66a824` |
+| `ley_21801_celulares.pdf` | 2026-02-11 | 4 | `fb68fa782738d9f61b95769c322fbe05` |
+| `ley_21809_convivencia_educativa.pdf` | 2026-07-01 | 30 | `391ac32794fbcd8f03b8b3f488763d09` |
+
+La fecha de la Ley 20.911 es la que trae su PDF, y es un error de Ley Chile: la ley se
+promulgó el 28 de marzo de 2016 y se publicó el 2 de abril.
+
+---
+
 ## Documentos sin capa de texto (4 de 24)
 
 Cuatro PDF son escaneos de imagen: `pdftools::pdf_text()` devuelve **cero**

@@ -1,7 +1,7 @@
 {
   "generado_por": "30_procesamiento/33_relaciones.R",
   "min_temas_compartidos": 2,
-  "remisiones_descartadas_por_anio": 67,
+  "remisiones_descartadas_por_anio": 27,
   "descartadas": [
     {
       "desde": "ley_20370_general_educacion",
@@ -46,7 +46,7 @@
       "anio_cita": 2005,
       "forma_anio": "de_aaaa",
       "anios_norma": [1997, 1996],
-      "articulo": "art-20-transitorio"
+      "articulo": "art-32-transitorio"
     },
     {
       "desde": "ley_21430_garantias_ninez",
@@ -157,6 +157,15 @@
       "articulo": "art-12-2"
     },
     {
+      "desde": "ley_21809_convivencia_educativa",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "cita": "decreto con fuerza de ley N° 1",
+      "anio_cita": 2005,
+      "forma_anio": "de_aaaa",
+      "anios_norma": [1997, 1996],
+      "articulo": "art-17-transitorio"
+    },
+    {
       "desde": "dfl_315_perdida_reconocimiento_oficial",
       "hacia": "dfl_1_estatuto_asistentes_educacion",
       "cita": "decreto con fuerza de ley Nº 1",
@@ -177,6 +186,15 @@
     {
       "desde": "dto_453_estatuto_docente",
       "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "cita": "DFL. N° 1",
+      "anio_cita": 1980,
+      "forma_anio": "de_aaaa",
+      "anios_norma": [1997, 1996],
+      "articulo": "art-61"
+    },
+    {
+      "desde": "dto_453_estatuto_docente",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
       "cita": "decreto con fuerza de ley Nº 1",
       "anio_cita": 2000,
       "forma_anio": "de_aaaa",
@@ -190,385 +208,7 @@
       "anio_cita": 1980,
       "forma_anio": "de_aaaa",
       "anios_norma": [1997, 1996],
-      "articulo": "art-124"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "preambulo"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-18-bis"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-42-a"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-65"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-66"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-67"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-68"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-71"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-72"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-73"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-76"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-77"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-80"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-80-bis"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-81"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-81-bis"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-82"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-83"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-84"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-85"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-86"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-86-bis"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-87"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-87-bis"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-88"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-88-bis"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-89"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-89-bis"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-90"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-90-bis"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-91"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-91-bis"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-91-ter"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-120"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-121"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-122"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-124"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-129"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-144"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-145"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-147"
-    },
-    {
-      "desde": "dto_453_estatuto_docente",
-      "hacia": "dto_215_uniforme_escolar",
-      "cita": "Decreto 215",
-      "anio_cita": 2012,
-      "forma_anio": "d_o",
-      "anios_norma": [2009],
-      "articulo": "art-147-bis"
+      "articulo": "art-127"
     },
     {
       "desde": "circular_193_estudiantes_embarazadas",
@@ -626,11 +266,11 @@
       "explicacion": "Comparten 2 temas: Medidas disciplinarias, reconocimiento oficial."
     }
   ],
-  "n_relaciones": 557,
+  "n_relaciones": 554,
   "por_tipo": {
     "sustitucion": 2,
     "grupo_acto": 2,
-    "remision": 51,
+    "remision": 48,
     "tema": 502
   },
   "relaciones": [
@@ -661,26 +301,6 @@
       "tipo": "grupo_acto",
       "explicacion": "Es la resolución del mismo acto administrativo.",
       "fuente": "indagación del 2026-08-25 (50_documentacion/andamios/20260825_indagacion_pre_cierre.md, §1.3): los dos PDF son el mismo acto administrativo, la Resolución Exenta N° 482, de 22 de junio de 2018, de la Superintendencia de Educación. rex_482_instrucciones_reglamentos_internos es la resolución propiamente tal (1 página, con capa de texto) y rex_482_reglamentos_b es el cuerpo de la circular que ella aprueba (48 páginas, escaneadas). Declarado por el equipo el 2026-08-26."
-    },
-    {
-      "desde": "ley_19979_jornada_escolar_completa",
-      "hacia": "ley_20845_inclusion_escolar",
-      "tipo": "remision",
-      "articulo": "art-7-bis",
-      "etiqueta_articulo": "Artículo 7º bis",
-      "cita_literal": "Ley 20845",
-      "n_citas": 2,
-      "explicacion": "Cita «Ley 20845» en Artículo 7º bis y en otro fragmento."
-    },
-    {
-      "desde": "ley_19979_jornada_escolar_completa",
-      "hacia": "ley_21809_convivencia_educativa",
-      "tipo": "remision",
-      "articulo": "art-7",
-      "etiqueta_articulo": "Artículo 7º",
-      "cita_literal": "Ley 21809",
-      "n_citas": 1,
-      "explicacion": "Cita «Ley 21809» en Artículo 7º."
     },
     {
       "desde": "ley_19979_jornada_escolar_completa",
@@ -789,8 +409,8 @@
       "articulo": "art-1",
       "etiqueta_articulo": "Artículo 1",
       "cita_literal": "ley Nº 20.370",
-      "n_citas": 6,
-      "explicacion": "Cita «ley Nº 20.370» en Artículo 1 y en otros 5 fragmentos."
+      "n_citas": 7,
+      "explicacion": "Cita «ley Nº 20.370» en Artículo 1 y en otros 6 fragmentos."
     },
     {
       "desde": "ley_21809_convivencia_educativa",
@@ -821,16 +441,6 @@
       "cita_literal": "decreto con fuerza de ley N° 1",
       "n_citas": 2,
       "explicacion": "Cita «decreto con fuerza de ley N° 1» en Artículo 16 E y en otro fragmento."
-    },
-    {
-      "desde": "dfl_1_estatuto_asistentes_educacion",
-      "hacia": "ley_19979_jornada_escolar_completa",
-      "tipo": "remision",
-      "articulo": "art-7",
-      "etiqueta_articulo": "Artículo 7º",
-      "cita_literal": "LEY 19979",
-      "n_citas": 5,
-      "explicacion": "Cita «LEY 19979» en Artículo 7º y en otros 4 fragmentos."
     },
     {
       "desde": "dto_24_consejos_escolares",
@@ -886,11 +496,11 @@
       "desde": "dto_453_estatuto_docente",
       "hacia": "dfl_1_estatuto_asistentes_educacion",
       "tipo": "remision",
-      "articulo": "preambulo",
-      "etiqueta_articulo": "Encabezado y promulgación",
+      "articulo": "art-2",
+      "etiqueta_articulo": "Artículo 2°",
       "cita_literal": "decreto con fuerza de ley Nº 1",
-      "n_citas": 18,
-      "explicacion": "Cita «decreto con fuerza de ley Nº 1» en Encabezado y promulgación y en otros 17 fragmentos."
+      "n_citas": 32,
+      "explicacion": "Cita «decreto con fuerza de ley Nº 1» en Artículo 2° y en otros 31 fragmentos."
     },
     {
       "desde": "circular_193_estudiantes_embarazadas",
