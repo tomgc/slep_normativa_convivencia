@@ -1,8 +1,8 @@
 # Estructura del proyecto
 
 - **Raíz:** `slep_normativa_convivencia`
-- **Fecha:** 2026-12-08 13:46:58
-- **Total:** 36 carpetas, 309 archivos
+- **Fecha:** 2026-12-31 22:33:03
+- **Total:** 39 carpetas, 317 archivos
 - **Fuente:** `git ls-files -c -o --exclude-standard` (escaner v6)
 
 ## Árbol
@@ -195,14 +195,20 @@
 │   ├── activa/
 │   │   ├── decisiones/
 │   │   │   ├── 20260825_decision_funcionalidad_sitio.md    [6.16K]
-│   │   │   ├── 20260910_decision_precedencia_buscador.md    [13.37K]
-│   │   ├── 50_datos_versionados_autorizados.md    [6.68K]
+│   │   │   ├── 20260910_decision_precedencia_buscador.md    [13.29K]
+│   │   │   ├── 20261231_decision_proposito_alcance.md    [8.31K]
+│   │   ├── 50_busqueda_mensual.md    [2.67K]
+│   │   ├── 50_datos_versionados_autorizados.md    [7.60K]
 │   │   ├── 50_locale_utf8.md    [5.56K]
-│   │   ├── backlog_acumulativo.md    [18.73K]
-│   │   ├── ESTADO.md    [1.49K]
-│   │   ├── POLITICA_PROYECTO.md    [42.75K]
-│   │   ├── SETTINGS_Y_PROMPTS_OPERACIONALES.md    [119.79K]
+│   │   ├── 50_ruta_desarrollo.md    [12.89K]
+│   │   ├── backlog_acumulativo.md    [18.62K]
+│   │   ├── ESTADO.md    [1.52K]
+│   │   ├── POLITICA_PROYECTO.md    [77.68K]
+│   │   ├── SETTINGS_Y_PROMPTS_OPERACIONALES.md    [159.47K]
 │   ├── andamios/
+│   │   ├── diseno/
+│   │   │   ├── 20261231_respuesta_motor/
+│   │   │   │   ├── maqueta.html    [3.34K]
 │   │   ├── lab_motor_v9/
 │   │   │   ├── a1_explora_alias.R    [3.86K]
 │   │   │   ├── a1_explora_contextos.R    [1.87K]
@@ -277,17 +283,24 @@
 │   │   ├── 20260908_especificacion_motor_busqueda_v1.md    [19.31K]
 │   │   ├── 20260908_medicion_correcciones_v1.md    [69.53K]
 │   │   ├── 20260908_pendientes_firma_humana_v1.md    [25.81K]
-│   │   ├── 20260909_integracion_revision_externa_v1.md    [31.07K]
+│   │   ├── 20260909_integracion_revision_externa_v1.md    [31.03K]
 │   │   ├── 20260909_revision_externa_motor_rolA_v1.md    [28.50K]
 │   │   ├── 20260909_revision_externa_motor_rolB_v1.md    [30.41K]
+│   │   ├── 20261231_escaneo_integral_v1.md    [13.54K]
+│   │   ├── 20261231_mapa_fuentes_corpus_v1.md    [26.20K]
+│   │   ├── 20261231_propuesta_motor_sin_ia_externa_v1.md    [7.39K]
 │   │   ├── cruce_referencia_instrumentos.csv    [4.88K]
+│   │   ├── paquete_cierre_v05.md    [34.32K]
+│   │   ├── registro_errores_sesion06.md    [3.17K]
+│   ├── decisiones/
+│   │   ├── 50_equivalencia_firma.txt    [10.96K]
 │   ├── encargos/
 │   │   ├── historico/
 │   │   │   ├── 202608/
 │   │   │   │   ├── andamios/
 │   │   │   │   │   ├── logs/
 │   │   │   │   │   │   ├── 20260825_bootstrap_log.md    [27.88K]
-│   │   │   │   │   │   ├── 20260825_fase2_log.md    [22.66K]
+│   │   │   │   │   │   ├── 20260825_fase2_log.md    [22.65K]
 │   │   │   │   │   │   ├── 20260825_ocr_curaduria_log.md    [10.29K]
 │   │   │   │   │   │   ├── 20260825_resolucion_dudas_fase2_log.md    [7.89K]
 │   │   │   │   │   │   ├── 20260826_auditoria_y_cierre_v3_log.md    [27.53K]
@@ -298,7 +311,7 @@
 │   │   │   │   │   │   ├── 20260826_fixes_remision_grupo_acto_log.md    [7.95K]
 │   │   │   │   │   │   ├── 20260827_cierre_calidad_v7_log.md    [20.86K]
 │   │   │   │   │   │   ├── 20260827_ensayo_general_v6_log.md    [37.27K]
-│   │   │   │   │   ├── 20260825_encargo_bootstrap_v1.md    [18.83K]
+│   │   │   │   │   ├── 20260825_encargo_bootstrap_v1.md    [18.81K]
 │   │   │   │   │   ├── 20260825_encargo_fase2_v1.md    [17.29K]
 │   │   │   │   │   ├── 20260826_encargo_auditoria_y_cierre_v3.md    [16.03K]
 │   │   │   │   │   ├── 20260826_encargo_avance_maquina_v1.md    [14.12K]
@@ -324,16 +337,14 @@
 │   │   │   │   │   ├── 20260910_encargo_v12_precedencia_v1.md    [59.92K]
 │   │   │   ├── 50_migracion_rutas.md    [6.22K]
 │   ├── estructura/
-│   │   ├── 20260909_072723_estructura.md    [41.91K]
-│   │   ├── 20260909_072723_estructura.txt    [42.11K]
-│   │   ├── 20260910_090735_estructura.md    [43.12K]
-│   │   ├── 20260910_090735_estructura.txt    [43.33K]
+│   │   ├── 20261208_134657_estructura.md    [21.17K]
 │   │   ├── 20261208_134657_estructura.txt    [21.32K]
-│   │   ├── estructura_actual.md    [43.12K]
-│   │   ├── estructura_actual.txt    [21.32K]
+│   │   ├── 20261231_223303_estructura.txt    [21.93K]
+│   │   ├── estructura_actual.md    [21.17K]
+│   │   ├── estructura_actual.txt    [21.93K]
 │   ├── traspasos/
 │   │   ├── archivo/
-│   │   │   ├── traspaso_cierre_v01.md    [17.87K]
+│   │   │   ├── traspaso_cierre_v01.md    [17.84K]
 │   │   │   ├── traspaso_cierre_v02.md    [19.95K]
 │   │   │   ├── traspaso_cierre_v03.md    [44.31K]
 │   │   ├── traspaso_cierre_v04.md    [47.26K]
@@ -348,7 +359,7 @@
 ├── 00_ocr_documentos.R    [16.78K]
 ├── 00_ocr_vision.swift    [2.34K]
 ├── 00_run_all.R    [10.12K]
-├── CLAUDE.md    [23.90K]
+├── CLAUDE.md    [24.72K]
 ├── LICENSE    [1.63K]
 ├── package-lock.json    [3.83K]
 ├── package.json    [56.00B]
@@ -359,15 +370,15 @@
 
 | Extensión | Cantidad |
 |-----------|----------|
-| `.md` | 113 |
+| `.md` | 120 |
 | `.txt` | 79 |
 | `.R` | 53 |
 | `.json` | 32 |
 | `.pdf` | 25 |
+| `.html` | 2 |
 | `.(sin extensión)` | 1 |
 | `.css` | 1 |
 | `.csv` | 1 |
-| `.html` | 1 |
 | `.mjs` | 1 |
 | `.swift` | 1 |
 | `.yml` | 1 |

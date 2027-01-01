@@ -42,8 +42,9 @@ los mantiene el cierre.
 | 2 | traspaso_cierre_v02.md | 15 | Opus 5 y Fable 5 | Sesión íntegra de máquina: siete encargos autónomos, auditoría contra producto, endurecimiento de la compuerta de firma y ensayo general de la vía A; el material de validación humana quedó completo. |
 | 3 | traspaso_cierre_v03.md | 10 | Opus 5 y Fable 5 | Diseño completo del motor de búsqueda por encargo de alcance, y primeras correcciones que sí cambian el producto publicado. |
 | 4 | traspaso_cierre_v04.md | 10 | Opus 5 y Fable 5 | Integrar las revisiones externas del motor, emitir y ejecutar el encargo v11 (índice lateral, expansión de consulta, P7, instrumento) y fijar el principio de precedencia que reformula el v12. |
+| 6 | traspaso_cierre_v05.md | 10 | Opus 5.6 | Revisión integral, propósito redefinido en entrevista, mapa de fuentes y ruta aprobada hasta el piloto. |
 | Refinamientos menores no atribuibles | — | 0 | — | — |
-| **Total** | 4 | 52 | | |
+| **Total** | 5 | 62 | | |
 
 ## Detalle cronológico
 
@@ -189,6 +190,19 @@ los mantiene el cierre.
 51. Principio de diseño fijado por el titular tras probar tres consultas en producción: en un corpus de 25 normas el mejor resultado se conoce y el orden lo dictan reglas explícitas sobre metadatos; con el criterio de posición 1 el buscador resuelve 0 de 10. Bug activo P1 y reformulación del v12 como capa de precedencia determinística.
 52. Evaluación del log del v11 con recomendación para cada una de las once dudas del ejecutor y registro de diez errores del asistente, entre ellos la tercera reincidencia del hueco de autorizaciones con reformulación propuesta como chequeo programático.
 
+### Sesión 6 — 2026-12-31
+
+53. Decisión de precedencia del buscador (sesión 5, 2026-09-10): cuatro reglas en orden fijo, 17 filas por tema y 6 por alias, niveles de fuente y tres respuestas esperadas nuevas. Archivo `50_documentacion/activa/decisiones/20260910_decision_precedencia_buscador.md`.
+54. Redacción del encargo v12, que implementaba esa decisión (sesión 5). Nunca se ejecutó, y la migración de octubre lo dejó en `50_documentacion/encargos/historico/202610/andamios/`. Lo retira la entrada 61.
+55. Mantenimiento de la cartera sin sesión del proyecto, entre el 7 de octubre y el 31 de diciembre de 2026: migración del legado de encargos, `CLAUDE.md` v7, `.gitignore` común, archivos autorizados, equivalencia de commits y campo `marco_estrategico`. Diez commits; el producto no cambió.
+56. Revisión integral del proyecto pedida por el titular: estructura, código, documentación, itinerario y nueve hallazgos, con el pipeline corrido en copia limpia. Archivo `50_documentacion/andamios/20261231_escaneo_integral_v1.md`.
+57. Propósito y bordes redefinidos en entrevista: motor que recibe una situación y orienta a equipos expertos, con rutas firmadas por convivencia y piloto en marzo de 2027. Reemplaza el objetivo que abre este archivo y resuelve las decisiones D-A a D-D. Archivo `50_documentacion/activa/decisiones/20261231_decision_proposito_alcance.md`.
+58. Propuesta y medición de un motor sin servicios externos, a pedido del titular: el reconocimiento corre en el navegador y el texto de la situación no sale del computador. Archivo `50_documentacion/andamios/20261231_propuesta_motor_sin_ia_externa_v1.md`.
+59. Mapa de 109 fuentes en 12 materias con tres alternativas de alcance; el titular eligió Integral, por tandas. Destapó que la Circular 586 publicada es una lámina de una página. Archivo `50_documentacion/andamios/20261231_mapa_fuentes_corpus_v1.md`.
+60. Búsqueda mensual programada de documentos oficiales y noticias, y módulo de novedades para el sitio, pedidos por el titular. La tarea corre desde el 5 de enero de 2027; el módulo es el encargo 8. Archivo `50_documentacion/activa/50_busqueda_mensual.md`.
+61. Ruta de desarrollo aprobada: seis etapas, nueve encargos, primera carga de 24 textos y delegación limitada para escribir en `20_insumos/`. Retira el v12 y el v13, cuyas reglas pasan al encargo 5. Archivo `50_documentacion/activa/50_ruta_desarrollo.md`.
+62. Retiro de la atribución a la herramienta en los encabezados de cuatro documentos, señalado por la consola al publicar. El historial no se reescribe.
+
 ## Delta del backlog
 
 | Versión | Entradas nuevas | Taxonomía | Lectura |
@@ -197,3 +211,4 @@ los mantiene el cierre.
 | v02 | 15 (tramo 18→32) | sin cambios | El movimiento de la sesión fue de construcción a garantía: lo nuevo no es contenido sino evidencia (auditoría, controles calibrados, ensayo en clon, autoprueba en CI) y la frontera máquina/humano quedó operacionalizada con delegaciones registradas en gate. |
 | v03 | 10 (tramo 33→42) | sin cambios; recuento diferido, reparto archivado: 33:sitio_navegacion; 34:sitio_navegacion; 35:infraestructura_pipeline; 36:gobernanza_docs; 37:sitio_navegacion; 38:diseno_visual; 39:corpus_insumos; 40:ocr_curaduria; 41:infraestructura_pipeline; 42:gobernanza_docs | El movimiento de la sesión fue de garantía a producto: la sesión 2 acumuló evidencia sin tocar el sitio, y esta volvió a cambiarlo, con la diferencia de que ahora cada cambio se expresa contra una medición previa. La entrada de `diseno_visual` es la primera desde el brief de la sesión 1 y cierra una categoría que llevaba dos sesiones vacía. `sitio_navegacion` concentra tres entradas porque el diseño y la corrección del buscador son la misma materia vista desde dos distancias. |
 | v04 | 10 (tramo 43→52) | sin cambios; recuento diferido, reparto archivado: 43:gobernanza_docs; 44:gobernanza_docs; 45:infraestructura_pipeline; 46:sitio_navegacion; 47:sitio_navegacion; 48:infraestructura_pipeline; 49:infraestructura_pipeline; 50:gobernanza_docs; 51:sitio_navegacion; 52:gobernanza_docs | La sesión reparte entre gobernanza_docs (integración, encargo, evaluación) y el par sitio_navegacion / infraestructura_pipeline que el encargo v11 movió; la entrada 51 es la única de esta sesión que abre trabajo nuevo en vez de cerrarlo. |
+| v05 | 10 (tramo 53→62) | sin cambios; recuento diferido, reparto archivado: 53:gobernanza_docs; 54:sitio_navegacion; 55:gobernanza_docs; 56:gobernanza_docs; 57:gobernanza_docs; 58:sitio_navegacion; 59:corpus_insumos; 60:corpus_insumos; 61:gobernanza_docs; 62:gobernanza_docs | La sesión fue de definición, no de construcción: el proyecto pasa de biblioteca con buscador a motor de orientación. El peso se mueve del buscador al corpus y a la firma de convivencia. |
