@@ -6,6 +6,11 @@
 #            (tipo, tema, anio) y la pagina institucional. Copia ademas
 #            _quarto.yml y las plantillas de 34_plantillas_sitio/.
 #
+# COMO SE VE lo deciden la guia de estilo grafico del Area y
+# 34_plantillas_sitio/estilo.css. Aqui se escriben palabras completas, sin punto
+# medio ni raya como separador, y con mayuscula despues de dos puntos. Lo comprueba
+# tests/medir_interfaz.R.
+#
 # LOS .qmd NO SE EDITAN A MANO. Este script los reescribe enteros en cada
 # corrida y 40_salidas/sitio_src/ esta en .gitignore. Editar uno es trabajo que
 # el siguiente run_all() borra sin avisar.
@@ -43,6 +48,11 @@ enlace_norma <- function(slug) {
 # el front matter. Escribirlos a mano con paste0('"', x, '"') si lo rompe.
 escalar_yaml <- function(x) as.character(jsonlite::toJSON(x, auto_unbox = TRUE))
 
+# El titulo de la pestana del navegador. Se escribe completo porque el que arma Quarto
+# une las partes con una raya, que la guia de estilo no admite.
+titulo_pestana <- function(x)
+  paste("pagetitle:", escalar_yaml(sprintf("%s (%s)", x, SITIO_TITULO)))
+
 # Convierte el texto de un segmento en parrafos HTML, uno por bloque.
 parrafos_html <- function(texto) {
   bloques <- strsplit(texto, "\n\n", fixed = TRUE)[[1]]
@@ -50,13 +60,36 @@ parrafos_html <- function(texto) {
   paste0("<p>", escapar_html(trimws(bloques)), "</p>", collapse = "\n")
 }
 
-# ---- Estado y avisos de una norma --------------------------------------------
+# ---- Como se nombra y se presenta una norma ----------------------------------
+# El titulo para leer: en minusculas cuando el documento lo trae en mayusculas
+# sostenidas (REEMPLAZOS_TITULO, 10_configuracion.R). El literal queda en la ficha.
+en_mayusculas <- function(x) identical(x, toupper(x))
+titulo_para_leer <- function(titulo) {
+  x <- gsub("\\s+", " ", trimws(titulo))
+  if (!en_mayusculas(x)) return(x)
+  x <- tolower(x)
+  for (k in seq_along(REEMPLAZOS_TITULO))
+    x <- gsub(names(REEMPLAZOS_TITULO)[k], REEMPLAZOS_TITULO[[k]], x, perl = TRUE)
+  # Mayuscula al comienzo, aunque antes venga un numero ("3. Expulsión"), y despues
+  # de un punto seguido.
+  gsub("(^[^[:alpha:]]*|[.] +)([[:alpha:]])", "\\1\\U\\2", x, perl = TRUE)
+}
+
 # Que se sabe de la vigencia y del texto, en palabras. Cuando la norma trae un aviso
 # de vigencia, el aviso lo dice y aqui no se repite.
 estado_en_palabras <- function(n) c(
   if (!n$vigencia$estado %in% ESTADOS_CON_AVISO) n$vigencia$rotulo,
   if (identical(n$origen_texto, "ocr_pendiente_revision")) "Transcripción sin revisar"
 )
+
+# "Ley, 2011. Vigencia sin confirmar." Es la insignia que pide la decision de
+# funcionalidad del 2026-08-25: toda norma declara a la vista de que tipo de fuente
+# viene, en cada lugar donde aparece. Va como texto y no sobre un color.
+linea_tipo <- function(n) {
+  anio <- if (is.null(n[["anio"]])) "sin año determinado" else as.character(n[["anio"]])
+  sprintf('<p class="linea"><span class="insignia">%s</span>, %s</p>', escapar_html(n$tipo_etiqueta),
+          escapar_html(paste(c(anio, estado_en_palabras(n)), collapse = ". ")))
+}
 
 # Las normas que dejaron de regir van despues de las demas en cada listado.
 dejo_de_regir <- function(n) n$vigencia$estado %in% c("sustituido", "sin_efecto")
@@ -92,8 +125,20 @@ bloque_avisos <- function(n) {
 
 # Aviso corto, en los listados.
 avisos_cortos <- function(n) vapply(n$avisos, function(a)
-  sprintf("<strong>%s.</strong> %s", escapar_html(a$rotulo), con_enlace_a_sustituta(a$corto, n)),
-  character(1))
+  sprintf('<p class="norma-aviso"><strong>%s.</strong> %s</p>', escapar_html(a$rotulo),
+          con_enlace_a_sustituta(a$corto, n)), character(1))
+
+# Una norma dentro de un listado: nombre, tipo, titulo y avisos. Es la misma en los
+# indices, en las paginas de tema y, desde el navegador, en los resultados.
+norma_en_listado <- function(n, ademas = NULL) c(
+  '<div class="norma">',
+  sprintf('<p class="norma-nombre">%s</p>', enlace_norma(n$slug)),
+  linea_tipo(n),
+  if (!is.null(n$titulo))
+    sprintf('<p class="norma-titulo">%s</p>', escapar_html(titulo_para_leer(n$titulo))),
+  avisos_cortos(n),
+  ademas,
+  "</div>")
 
 # ---- Bloque de relacionados --------------------------------------------------
 # Va DESPUES del articulado y FUERA del contenedor indexado por Pagefind. Fuera a
@@ -109,6 +154,8 @@ avisos_cortos <- function(n) vapply(n$avisos, function(a)
 TOPE_RELACIONES_TEMA <- 5L
 
 RELACIONES <- NULL
+# slug -> rotulo de las normas que dejaron de regir o quedaron anteriores a una ley.
+ESTADO_CON_AVISO <- new.env(parent = emptyenv())
 
 bloque_relacionados <- function(n) {
   propias <- Filter(function(r) identical(r$desde, n$slug), RELACIONES)
@@ -126,32 +173,34 @@ bloque_relacionados <- function(n) {
 
   # La nota solo la traen las remisiones colapsadas hacia un grupo de acto: el
   # enlace apunta a la resolucion pero representa al acto entero, y sin decirlo
-  # se lee como si el cuerpo aprobado no estuviera incluido.
-  item <- function(r, clase) sprintf(
-    '<li class="rel rel-%s"><span class="badge-fuente badge-rel-%s">%s</span> %s <span class="rel-por">%s</span></li>',
-    clase, clase,
-    switch(clase, sustitucion = "vigencia", grupo_acto = "mismo acto",
-           remision = "remisión", tema = "tema"),
-    enlace_norma(r$hacia),
-    escapar_html(paste0(r$explicacion,
-                        if (!is.null(r$nota)) paste0(" El enlace ", r$nota, ".") else "")))
+  # se lee como si el cuerpo aprobado no estuviera incluido. La explicacion ya dice
+  # que clase de vinculo es, asi que no lleva una etiqueta aparte.
+  #
+  # Una norma aparece una sola vez, con todos sus vinculos, y si dejo de regir o quedo
+  # anterior a una ley, eso va primero: nadie deberia enterarse despues de abrirla.
+  vinculos <- c(sus, gru, rem, tem)
+  hacia <- vapply(vinculos, function(r) r$hacia, character(1))
+  item <- function(destino) sprintf(
+    '<li><p class="norma-nombre">%s</p><p class="linea">%s</p></li>',
+    enlace_norma(destino),
+    escapar_html(paste(c(
+      if (!is.null(ESTADO_CON_AVISO[[destino]])) paste0(ESTADO_CON_AVISO[[destino]], "."),
+      vapply(vinculos[hacia == destino], function(r) paste0(r$explicacion,
+        if (!is.null(r$nota)) paste0(" El enlace ", r$nota, ".") else ""), character(1))), collapse = " ")))
 
   c("",
     "## Normas relacionadas {#relacionadas}",
     "",
     "```{=html}",
-    '<ul class="lista-relaciones">',
-    vapply(sus, item, character(1), clase = "sustitucion"),
-    vapply(gru, item, character(1), clase = "grupo_acto"),
-    vapply(rem, item, character(1), clase = "remision"),
-    vapply(tem, item, character(1), clase = "tema"),
+    '<ul class="relacionadas">',
+    vapply(unique(hacia), item, character(1)),
     "</ul>",
     # Los topes se declaran, no se aplican en silencio: si el lector no sabe que
     # la lista esta recortada, la lee como si fuera completa.
     if (omitidas > 0L)
-      sprintf('<p class="procedencia">Se muestran los %d vínculos temáticos más fuertes; hay %d más con menos temas en común.</p>',
+      sprintf('<p class="procedencia">Se muestran las %d normas con más temas en común. Hay %d más con menos.</p>',
               TOPE_RELACIONES_TEMA, omitidas) else NULL,
-    '<p class="procedencia">Los vínculos se derivan de datos del pipeline (campo de vigencia, declaración de acto administrativo común, cita del número de la norma en el texto, temas compartidos), no de una lectura interpretativa.</p>',
+    '<p class="procedencia">Estos vínculos los calcula un programa a partir de la vigencia declarada, las citas y los temas de cada norma. No son una lectura interpretativa.</p>',
     "```",
     "")
 }
@@ -159,7 +208,7 @@ bloque_relacionados <- function(n) {
 # ---- Pagina de una norma ----------------------------------------------------
 pagina_norma <- function(n) {
   corto <- nombre_corto(n)
-  titulo_mostrado <- if (is.null(n$titulo)) corto else paste0(corto, ": ", n$titulo)
+  titulo <- if (is.null(n$titulo)) NULL else titulo_para_leer(n$titulo)
   es_ocr <- n$origen_texto %in% c("ocr_pendiente_revision", "ocr_revisado")
   ocr_sin_revisar <- identical(n$origen_texto, "ocr_pendiente_revision")
 
@@ -193,31 +242,52 @@ pagina_norma <- function(n) {
   cab <- c(
     "---",
     paste("title:", escalar_yaml(corto)),
-    paste("subtitle:", escalar_yaml(if (is.null(n$titulo)) "Título pendiente de revisión" else n$titulo)),
-    paste("pagetitle:", escalar_yaml(titulo_mostrado)),
+    titulo_pestana(paste(c(corto, titulo), collapse = ": ")),
     "toc: true",
     paste("toc-title:", escalar_yaml(if (es_ocr) "Páginas" else "Articulado")),
     "---",
     ""
   )
 
-  # Los avisos van ARRIBA DE TODO, antes incluso de la ficha: si un documento dejo de
-  # regir o no es la norma completa, esa es la primera cosa que necesita saber quien
-  # lo consulta, y saberla despues de haber leido el articulado es tarde.
+  # Encabezado: que es, como se llama y donde esta el documento oficial. El enlace va
+  # siempre a la vista, no dentro de la ficha.
+  encabezado <- c(
+    "```{=html}",
+    linea_tipo(n),
+    sprintf('<p class="norma-titulo">%s</p>',
+            if (is.null(titulo)) "Título pendiente de revisión" else escapar_html(titulo)),
+    sprintf('<p class="documento"><a href="pdf/%s">Ver el documento oficial (PDF)</a></p>', n$pdf),
+    "```",
+    "")
+
+  # Los avisos van antes que la ficha y que el texto: si un documento dejo de regir o
+  # no es la norma completa, esa es la primera cosa que necesita saber quien lo
+  # consulta, y saberla despues de haber leido el articulado es tarde.
   avisos <- bloque_avisos(n)
 
-  # Aviso de texto reconocido, JUNTO AL ENLACE AL PDF, tal como lo fijo el equipo
-  # el 2026-08-25. La condicion completa es que el texto reconocido no se publica
-  # como cita textual hasta que una persona lo revise: de ahi que la ficha lo
-  # declare aqui y el cuerpo lo repita donde se lee.
-  linea_pdf <- if (ocr_sin_revisar) {
-    sprintf('<dt>Documento oficial</dt><dd><a href="%s">%s</a> (PDF) <span class="marca-ocr">%s</span></dd>',
-            paste0("pdf/", n$pdf), escapar_html(n$pdf), escapar_html(AVISO_OCR_PENDIENTE))
-  } else {
-    sprintf('<dt>Documento oficial</dt><dd><a href="%s">%s</a> (PDF)</dd>',
-            paste0("pdf/", n$pdf), escapar_html(n$pdf))
-  }
+  # Aviso de texto reconocido. La condicion que fijo el equipo el 2026-08-25 es que
+  # el texto reconocido no se publica como cita textual hasta que una persona lo
+  # revise: aqui lo dice completo y cada pagina lo repite en una linea.
+  #
+  # Va DENTRO del cuerpo que indexa Pagefind, donde siempre estuvo. Medido el
+  # 2027-01-01: al sacarlo, la palabra «transcripción» deja de contar como «trans...»,
+  # cambian los puntajes de las diez consultas de evaluacion y la del nombre social de
+  # un alumno trans deja de encontrar la Circular 812 (de 8 a 7 de 10).
+  aviso_ocr <- if (!es_ocr) character(0) else c(
+    "```{=html}",
+    '<div class="aviso" role="note">',
+    if (ocr_sin_revisar) c(
+      sprintf("<p><strong>Transcripción sin revisar.</strong> %s.</p>", escapar_html(AVISO_OCR_PENDIENTE)),
+      "<p>No es una cita textual y puede tener errores de lectura. Sirve para encontrar el documento y ubicarse en él. Para citar, use el PDF.</p>"
+    ) else
+      "<p><strong>Transcripción revisada</strong> por el equipo de convivencia. La fuente oficial sigue siendo el PDF.</p>",
+    "</div>",
+    "```",
+    "")
 
+  # Ficha del documento: lo que alguien revisa una vez, plegado para que no se
+  # interponga entre la persona y el texto.
+  #
   # El anio curado viaja con su procedencia a la vista. Un metadato aportado por
   # una persona sin decir de donde salio es indistinguible de uno inventado.
   #
@@ -225,63 +295,43 @@ pagina_norma <- function(n) {
   # `fuente_anios_alternativos`, `fuente_anio` es prefijo de otra clave del mismo
   # objeto, y `anio` lo es de `anios_alternativos`. Hoy el escritor emite las dos
   # claves siempre, asi que $ acertaria; el acceso exacto no depende de eso.
-  linea_anio <- if (is.null(n[["anio"]])) {
-    "<dt>Año de publicación</dt><dd><em>No consta en el documento. Pendiente de revisión del equipo.</em></dd>"
-  } else if (!is.null(n[["fuente_anio"]])) {
-    sprintf("<dt>Año de publicación</dt><dd>%d <span class=\"procedencia\">(dato curado — %s)</span></dd>",
-            n[["anio"]], escapar_html(n[["fuente_anio"]]))
-  } else {
-    sprintf("<dt>Año de publicación</dt><dd>%d</dd>", n[["anio"]])
-  }
-
-  # Anios de cita reconocidos. Solo aparece cuando la curaduria declaro alguno:
-  # es el dato que explica por que una cita "de 1996" a un documento que el
-  # catalogo ubica en 1997 se acepta como remision y no se descarta.
-  linea_anios_cita <- if (length(n[["anios_alternativos"]]) == 0L) NULL else {
-    todos <- unique(c(n[["anio"]], unlist(n[["anios_alternativos"]])))
-    lista <- paste(todos[!is.na(todos)], collapse = ", ")
-    if (!is.null(n[["fuente_anios_alternativos"]])) {
-      sprintf("<dt>Años de cita reconocidos</dt><dd>%s <span class=\"procedencia\">(dato curado — %s)</span></dd>",
-              lista, escapar_html(n[["fuente_anios_alternativos"]]))
-    } else {
-      sprintf("<dt>Años de cita reconocidos</dt><dd>%s</dd>", lista)
-    }
-  }
-
-  linea_extension <- if (es_ocr) {
-    sprintf("<dt>Extensión</dt><dd>%d páginas · transcripción automática</dd>", n$paginas)
-  } else {
-    sprintf("<dt>Extensión</dt><dd>%d páginas · %d artículos</dd>", n$paginas, n$n_articulos)
-  }
-
+  fila <- function(termino, valor, procedencia = NULL) c(
+    sprintf("<dt>%s</dt>", termino),
+    paste0("<dd>", valor,
+           if (!is.null(procedencia))
+             sprintf(' <span class="procedencia">(de dónde sale: %s)</span>', escapar_html(con_mayuscula(procedencia))),
+           "</dd>"))
   ficha <- c(
     "```{=html}",
-    '<div class="ficha-norma">',
-    sprintf('<p><span class="badge-fuente badge-%s">%s</span><span class="badge-fuente badge-tipo">%s</span>%s</p>',
-            n$tipo_fuente, n$tipo_fuente, escapar_html(n$tipo_etiqueta),
-            paste0(
-              if (ocr_sin_revisar) '<span class="badge-fuente badge-ocr">OCR sin revisar</span>' else "",
-              sprintf('<span class="badge-fuente badge-tipo">%s</span>', escapar_html(n$vigencia$rotulo)))),
+    # En una transcripcion la ficha queda dentro del cuerpo indexado, y es
+    # procedencia, no contenido: se le dice a Pagefind que no la lea.
+    '<details class="ficha-norma" data-pagefind-ignore>',
+    "<summary>Ficha del documento</summary>",
     "<dl>",
-    sprintf("<dt>Título oficial</dt><dd>%s</dd>",
-            if (is.null(n$titulo)) "<em>No fue posible extraerlo del documento. Pendiente de revisión del equipo.</em>"
-            else escapar_html(n$titulo)),
-    linea_anio,
-    linea_anios_cita,
-    linea_extension,
-    sprintf("<dt>Temas</dt><dd>%s</dd>",
-            if (length(n$tema) == 0L) "<em>sin tema asignado</em>"
-            else paste0('<span class="badge-fuente badge-tema">', escapar_html(n$tema), "</span>", collapse = " ")),
-    linea_pdf,
-    if (length(n$notas_ficha) > 0L)
-      sprintf("<dt>Notas</dt><dd>%s</dd>",
-              paste0(escapar_html(n$notas_ficha), collapse = "</dd><dd>")) else NULL,
+    if (!is.null(n$titulo) && !identical(titulo, n$titulo)) fila("Título oficial", escapar_html(n$titulo)),
+    fila("Tipo de fuente", sprintf("Normativa: %s", escapar_html(n$tipo_etiqueta)), n[["fuente_tipo"]]),
+    fila("Año de publicación",
+         if (is.null(n[["anio"]])) "Sin dato. No se pudo leer en el documento." else n[["anio"]],
+         n[["fuente_anio"]]),
+    if (!is.null(n$vigencia[["fuente"]]))
+      fila("Vigencia", escapar_html(n$vigencia$rotulo), n$vigencia[["fuente"]]),
+    # Solo aparece cuando la curaduria declaro alguno: explica por que una cita "de
+    # 1996" a un documento que el catalogo ubica en 1997 lleva hasta aqui.
+    if (length(n[["anios_alternativos"]]) > 0L)
+      fila("También se cita con el año", paste(unlist(n[["anios_alternativos"]]), collapse = ", "),
+           n[["fuente_anios_alternativos"]]),
+    fila("Extensión", paste0(
+      n$paginas, if (n$paginas == 1L) " página" else " páginas",
+      if (n$n_articulos > 0L) sprintf(" y %d %s", n$n_articulos, if (n$n_articulos == 1L) "artículo" else "artículos"))),
+    fila("Temas", if (length(n$tema) == 0L) "Sin tema asignado" else
+      paste(sprintf('<a href="%s.html">%s</a>', slug_tema(unlist(n$tema)),
+                    escapar_html(con_mayuscula(unlist(n$tema)))), collapse = ", ")),
+    if (length(n$notas_ficha) > 0L) c("<dt>Notas</dt>", paste0("<dd>", escapar_html(unlist(n$notas_ficha)), "</dd>")),
     "</dl>",
-    "</div>",
+    "</details>",
     "```",
     ""
   )
-  ficha <- ficha[!vapply(ficha, is.null, logical(1))]
 
   # Contenedor indexable de Pagefind, emitido como HTML CRUDO y no como Div
   # cercado (`:::`). El cambio no es de estilo: es lo que pone los articulos en el
@@ -319,58 +369,37 @@ pagina_norma <- function(n) {
   if (identical(n$origen_texto, "sin_texto")) {
     cuerpo <- c(
       "```{=html}",
-      '<div class="aviso aviso-fuerte">',
-      "<p><strong>Este documento no tiene capa de texto ni transcripción disponible.</strong> ",
-      "Está disponible completo en el enlace al PDF de la ficha.</p>",
+      '<div class="aviso" role="note">',
+      "<p><strong>Sin texto.</strong> Este documento todavía no tiene una transcripción. ",
+      "Está completo en el documento oficial.</p>",
       "</div>",
       "```",
       ""
     )
-    return(paste(c(cab, avisos, ficha, abre, "", spans_filtro, cuerpo, cierra,
+    return(paste(c(cab, encabezado, avisos, ficha, abre, "", spans_filtro, cuerpo, cierra,
                    bloque_relacionados(n), ""),
                  collapse = "\n"))
   }
 
   # --- Transcripcion automatica ---
   if (es_ocr) {
-    encabezado_ocr <- if (ocr_sin_revisar) c(
-      "```{=html}",
-      '<div class="aviso aviso-ocr" role="note">',
-      sprintf("<p><strong>%s.</strong></p>", escapar_html(AVISO_OCR_PENDIENTE)),
-      "<p>Lo que sigue es una transcripción hecha por reconocimiento óptico de ",
-      "caracteres sobre un documento escaneado. <strong>No es una cita textual</strong> ",
-      "y todavía no ha sido revisada por el equipo de convivencia: puede contener ",
-      "errores de lectura. Se publica para poder encontrar el documento y ubicarse ",
-      "dentro de él; para citar, use el PDF.</p>",
-      "</div>",
-      "```",
-      ""
-    ) else c(
-      "```{=html}",
-      '<div class="aviso" role="note">',
-      "<p>Transcripción obtenida por reconocimiento óptico y <strong>revisada por el ",
-      "equipo de convivencia</strong>. La fuente oficial sigue siendo el PDF.</p>",
-      "</div>",
-      "```",
-      ""
-    )
-
     # Los saltos de linea se conservan tal cual (pre-wrap en la hoja de estilo).
     # No se refluye: a un texto sin revisar no se le adivina ademas la estructura
     # de parrafos, y revisarlo es mucho mas facil si lo que se ve en el sitio es
     # exactamente lo que hay en el archivo que se corrige.
     secciones <- unlist(lapply(n$articulos, function(a) {
-      c(sprintf("## %s {#%s}", a$etiqueta, a$id),
+      c(sprintf("## %s {#%s .titulo-articulo}", a$etiqueta, a$id),
         "",
         "```{=html}",
-        sprintf('<div class="transcripcion-ocr" id="cuerpo-%s">', a$id),
+        if (ocr_sin_revisar) '<p class="linea" data-pagefind-ignore>Transcripción sin revisar</p>',
+        sprintf('<div class="transcripcion" id="cuerpo-%s">', a$id),
         paste0("<pre>", escapar_html(a$texto), "</pre>"),
         "</div>",
         "```",
         "")
     }))
 
-    return(paste(c(cab, avisos, ficha, abre, "", spans_filtro, encabezado_ocr,
+    return(paste(c(cab, encabezado, avisos, abre, "", spans_filtro, aviso_ocr, ficha,
                    secciones, cierra, bloque_relacionados(n), ""),
                  collapse = "\n"))
   }
@@ -381,17 +410,17 @@ pagina_norma <- function(n) {
   # encuentre dentro: por eso cada articulo lleva su "## etiqueta {#id}" y por eso
   # el ancla del HTML es exactamente el id que escribio el segmentador.
   secciones <- unlist(lapply(n$articulos, function(a) {
-    c(sprintf("## %s {#%s}", a$etiqueta, a$id),
+    c(sprintf("## %s {#%s .titulo-articulo}", a$etiqueta, a$id),
       "",
       "```{=html}",
-      sprintf('<div class="articulo texto-legal" id="cuerpo-%s">', a$id),
+      sprintf('<div class="articulo" id="cuerpo-%s">', a$id),
       parrafos_html(a$texto),
       "</div>",
       "```",
       "")
   }))
 
-  paste(c(cab, avisos, ficha, abre, "", spans_filtro, secciones, cierra,
+  paste(c(cab, encabezado, avisos, ficha, abre, "", spans_filtro, secciones, cierra,
           bloque_relacionados(n), ""),
         collapse = "\n")
 }
@@ -416,7 +445,7 @@ pagina_norma <- function(n) {
 #     este vacio.
 #   - `validado_por: []` hacia que la comprobacion valiera NA, y `Filter` descarta
 #     los NA de los DOS lados: la pieza ni abortaba ni se publicaba. Desaparecia,
-#     que es exactamente lo que 10.5 prohibe.
+#     que es exactamente lo que CLAUDE.md 11.5 prohibe.
 #   - un front matter que declarara `archivo:` o `cuerpo:` dejaba el objeto con
 #     nombres duplicados, y `[[ ]]` devuelve el primero, que es el del YAML: el
 #     texto publicado dejaba de ser el cuerpo revisado. No pasa por `$`, asi que
@@ -538,6 +567,13 @@ es_fecha_plausible <- function(x) {
   v <- normalizar_espacios(x)
   grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", v) &&
     !is.na(suppressWarnings(as.Date(v, format = "%Y-%m-%d")))
+}
+
+MESES <- c("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+           "septiembre", "octubre", "noviembre", "diciembre")
+fecha_en_palabras <- function(x) {
+  f <- as.POSIXlt(as.Date(normalizar_espacios(as.character(x)), format = "%Y-%m-%d"))
+  sprintf("%d de %s de %d", f$mday, MESES[f$mon + 1L], f$year + 1900L)
 }
 
 # Las anclas que el sitio puede resolver de verdad: los `id` que 32 escribio en
@@ -849,6 +885,7 @@ pagina_pieza <- function(p) {
 
   c("---",
     paste("title:", escalar_yaml(p[["titulo"]])),
+    titulo_pestana(p[["titulo"]]),
     paste("subtitle:", escalar_yaml(unname(TIPOS_PIEZA[[p[["tipo"]]]]))),
     "toc: true",
     "---",
@@ -856,24 +893,24 @@ pagina_pieza <- function(p) {
     # La cabecera de firma queda FUERA del cuerpo indexado, igual que la ficha de
     # la pagina de norma: es procedencia, no contenido.
     "```{=html}",
-    '<div class="ficha-norma">',
-    sprintf('<p><span class="badge-fuente badge-interpretacion">interpretación institucional</span></p>'),
-    sprintf("<p>Pieza <strong>validada por %s</strong>%s. No es texto normativo: es una lectura del equipo de convivencia, y cada afirmación enlaza al artículo que la respalda.</p>",
+    '<div class="aviso" role="note">',
+    sprintf("<p><strong>Interpretación institucional.</strong> La validó %s%s. No es texto normativo, sino una lectura del equipo de convivencia. Cada afirmación enlaza al artículo que la respalda.</p>",
             escapar_html(as.character(p[["validado_por"]])),
-            if (!is.null(p[["fecha_validacion"]])) paste0(" el ", escapar_html(as.character(p[["fecha_validacion"]]))) else ""),
+            if (!is.null(p[["fecha_validacion"]])) paste0(" el ", fecha_en_palabras(p[["fecha_validacion"]])) else ""),
     "</div>",
     "```",
     "",
-    sprintf('::: {data-pagefind-body="true" data-pagefind-meta="pieza:%s"}',
-            gsub('"', "", as.character(p[["titulo"]]))),
-    "",
+    # HTML crudo y no `:::`, por lo mismo que en pagina_norma(): con `:::` los
+    # encabezados de la pieza no entran al indice lateral.
     "```{=html}",
+    sprintf('<div class="pieza" data-pagefind-body="true" data-pagefind-meta="pieza:%s">',
+            escapar_html(gsub('"', "", as.character(p[["titulo"]])))),
     sprintf('<span data-pagefind-filter="%s"></span>', escapar_html(filtros)),
     "```",
     "",
     p[["cuerpo"]],
     "",
-    ":::",
+    "```{=html}", "</div>", "```",
     "",
     # La lista de fuentes queda FUERA del indice, por el mismo motivo por el que
     # el bloque de relacionados de la pagina de norma tambien lo esta: son slugs y
@@ -937,29 +974,13 @@ extracto_tematico <- function(n, claves) {
 
 ficha_tematica <- function(n, claves) {
   ex <- extracto_tematico(n, claves)
-  corto <- nombre_corto(n)
-  ocr <- identical(n$origen_texto, "ocr_pendiente_revision")
-
-  encabezado <- sprintf(
-    '<p class="tema-norma"><span class="badge-fuente badge-%s">%s</span><span class="badge-fuente badge-tipo">%s</span>%s%s <a href="%s.html"><strong>%s</strong></a>%s</p>',
-    n$tipo_fuente, n$tipo_fuente, escapar_html(n$tipo_etiqueta),
-    sprintf('<span class="badge-fuente badge-tipo">%s</span>', escapar_html(n$vigencia$rotulo)),
-    if (ocr) '<span class="badge-fuente badge-ocr">OCR sin revisar</span>' else "",
-    n$slug, escapar_html(corto),
-    if (is.null(n$titulo)) "" else paste0(" — ", escapar_html(n$titulo)))
-  if (length(n$avisos) > 0L) encabezado <- c(encabezado, paste0("<p>", avisos_cortos(n), "</p>"))
-
-  if (is.null(ex)) {
-    return(c(encabezado,
-             '<p class="procedencia">Trata el tema, pero no fue posible aislar un extracto: el término aparece repartido en el documento. Abrir la norma para leerlo en contexto.</p>'))
-  }
-
-  c(encabezado,
-    sprintf('<blockquote class="%s"><p>%s%s</p></blockquote>',
-            if (ocr) "transcripcion-ocr" else "texto-legal",
+  norma_en_listado(n, ademas = if (is.null(ex)) {
+    '<p class="linea">Trata el tema en varias partes del documento. Para leerlo en contexto, abra la norma.</p>'
+  } else c(
+    sprintf('<blockquote class="extracto"><p>%s%s</p></blockquote>',
             escapar_html(ex$texto), if (ex$cortado) " […]" else ""),
     sprintf('<p class="leer-contexto"><a href="%s.html#%s">Leer en contexto: %s</a></p>',
-            n$slug, ex$id, escapar_html(ex$etiqueta)))
+            n$slug, ex$id, escapar_html(titulo_para_leer(ex$etiqueta)))))
 }
 
 pagina_tema <- function(tema, normas_tema, claves) {
@@ -979,20 +1000,21 @@ pagina_tema <- function(tema, normas_tema, claves) {
   }))
 
   c("---",
-    paste("title:", escalar_yaml(tema)),
-    paste("subtitle:", escalar_yaml(sprintf(
-      "%d norma%s del corpus tratan este tema", length(normas_tema),
-      if (length(normas_tema) == 1L) "" else "s"))),
+    paste("title:", escalar_yaml(con_mayuscula(tema))),
+    titulo_pestana(con_mayuscula(tema)),
+    paste("subtitle:", escalar_yaml(if (length(normas_tema) == 1L) "1 norma trata este tema" else
+      sprintf("%d normas tratan este tema", length(normas_tema)))),
     "toc: true",
-    'toc-title: "Capas de fuente"',
+    'toc-title: "Tipos de fuente"',
     "---",
     "",
     "```{=html}",
     '<div class="aviso" role="note">',
-    "<p>Cada extracto es <strong>texto literal</strong> de la norma y enlaza al ",
-    "artículo completo. El orden de las secciones sigue la jerarquía normativa. ",
-    "La pertenencia al tema se deriva de un diccionario de palabras clave ",
-    "declarado en el código, no de una lectura interpretativa.</p>",
+    "<p>Cada extracto es el primer párrafo de la norma que menciona el tema, sin cambios, ",
+    "y enlaza al artículo completo. Las secciones siguen la jerarquía normativa. Qué norma ",
+    "entra en cada tema lo decide una lista de palabras clave, no una lectura interpretativa.</p>",
+    if (any(vapply(normas_tema, function(n) identical(n$origen_texto, "ocr_pendiente_revision"), logical(1))))
+      "<p>En una transcripción sin revisar, el extracto puede traer errores de lectura. Para citar, use el PDF.</p>",
     "</div>",
     "```",
     "",
@@ -1005,64 +1027,52 @@ pagina_home <- function(cat) {
   n_arts   <- cat$n_articulos
   n_ocr    <- sum(vapply(cat$normas, function(x)
     identical(x$origen_texto, "ocr_pendiente_revision"), logical(1)))
+  n_sin    <- sum(vapply(cat$normas, function(x)
+    identical(x$vigencia$estado, "sin_confirmar"), logical(1)))
 
-  ejemplos <- c("revisión de mochilas", "cancelación de matrícula", "uso de celulares",
-                "encargado de convivencia", "expulsión", "identidad de género")
+  ejemplos <- c("Revisión de mochilas", "Cancelación de matrícula", "Uso de celulares",
+                "Encargado de convivencia", "Expulsión", "Identidad de género")
 
   c("---",
     'title: "Normativa de convivencia educativa"',
-    'subtitle: "Busque por artículo, no por documento."',
+    'subtitle: "La normativa chilena que regula la convivencia escolar, artículo por artículo."',
     "toc: false",
     "---",
     "",
-    "Esta es la normativa chilena que regula la convivencia escolar, reunida y",
-    "buscable **artículo por artículo**. Está pensada para resolver rápido preguntas",
-    "concretas de un equipo de convivencia, con el texto legal literal a la vista y",
-    "un enlace al documento oficial en cada ficha.",
-    "",
-    "Escriba en el buscador de arriba. Por ejemplo:",
+    "Escriba arriba lo que busca, con sus palabras. Cada resultado lleva al artículo, y la",
+    "página de la norma enlaza el documento oficial. Por ejemplo:",
     "",
     paste0("- ", ejemplos),
     "",
-    "```{=html}",
-    '<div class="ficha-norma">',
-    sprintf("<p><strong>%d normas · %d artículos indexados · %d documentos con transcripción automática en revisión.</strong></p>",
-            n_normas, n_arts, n_ocr),
-    "<p>Todo el contenido proviene de fuentes oficiales y se reproduce sin editar.</p>",
-    "</div>",
-    "```",
+    "## Recorrer la biblioteca",
     "",
-    "## Navegar el corpus",
+    "[Por tipo de norma](indice-tipo.qmd), desde las leyes hasta los dictámenes.",
     "",
-    "- [Por tipo de norma](indice-tipo.qmd) — leyes, decretos, circulares, resoluciones y dictámenes.",
-    "- [Por tema](indice-tema.qmd) — violencia escolar, expulsiones, inclusión, celulares y otros.",
-    "- [Por año](indice-anio.qmd) — de la norma más reciente a la más antigua.",
+    "[Por tema](indice-tema.qmd), como violencia escolar, expulsiones o inclusión.",
     "",
-    "```{=html}",
-    '<div class="aviso">',
-    "<p><strong>Este sitio no es asesoría jurídica ni una fuente oficial.</strong> ",
-    "Reproduce el texto publicado, sin resumirlo ni interpretarlo. Ante cualquier ",
-    "discrepancia manda el texto del Diario Oficial.</p>",
-    "</div>",
-    "```",
-    "") |> paste(collapse = "\n")
+    "[Por año](indice-anio.qmd), desde la norma más reciente.",
+    "",
+    "## Qué contiene",
+    "",
+    sprintf("%d normas y %d artículos. El texto de las normas se reproduce sin editar.", n_normas, n_arts),
+    if (n_ocr > 0L) sprintf(
+      "El texto de %d documentos es una transcripción automática que nadie ha revisado todavía, y cada uno lo dice en su página.", n_ocr),
+    "",
+    if (n_sin > 0L) c(sprintf(
+      "De %d normas todavía no se ha comprobado si siguen vigentes. Aparecen como «%s».",
+      n_sin, ESTADOS_VIGENCIA[["sin_confirmar"]]), "")) |> paste(collapse = "\n")
 }
 
 # ---- Indices ----------------------------------------------------------------
-item_norma <- function(n) {
-  corto <- nombre_corto(n)
-  marcas <- c(estado_en_palabras(n), avisos_cortos(n))
-  sprintf('- [%s](%s.qmd)%s%s',
-          corto, n$slug,
-          if (is.null(n$titulo)) "" else paste0(" — ", n$titulo),
-          paste0(". ", paste(marcas, collapse = ". ")))
+# Las normas de un grupo, las que dejaron de regir al final.
+lista_normas <- function(ns) {
+  fuera <- vapply(ns, dejo_de_regir, logical(1))
+  c("```{=html}", unlist(lapply(c(ns[!fuera], ns[fuera]), norma_en_listado)), "```", "")
 }
 
 pagina_indice <- function(titulo, subtitulo, grupos) {
-  cuerpo <- unlist(lapply(names(grupos), function(g) {
-    c(paste("##", g), "", vapply(grupos[[g]], item_norma, character(1)), "")
-  }))
-  c("---", paste("title:", escalar_yaml(titulo)),
+  cuerpo <- unlist(lapply(names(grupos), function(g) c(paste("##", g), "", lista_normas(grupos[[g]]))))
+  c("---", paste("title:", escalar_yaml(titulo)), titulo_pestana(titulo),
     paste("subtitle:", escalar_yaml(subtitulo)),
     "toc: true", "---", "", cuerpo) |> paste(collapse = "\n")
 }
@@ -1071,18 +1081,38 @@ pagina_indice <- function(titulo, subtitulo, grupos) {
 pagina_acerca <- function(cat) {
   n_ocr <- Filter(function(x)
     identical(x$origen_texto, "ocr_pendiente_revision"), cat$normas)
+  n_escaneos <- sum(vapply(n_ocr, function(x) isTRUE(x$sin_capa_texto), logical(1)))
   c("---",
     'title: "Acerca de este sitio"',
+    titulo_pestana("Acerca de este sitio"),
     "toc: true",
     "---",
     "",
     "## Qué es",
     "",
-    "Una biblioteca pública y buscable de la normativa chilena de convivencia escolar,",
-    "mantenida por el equipo de convivencia del Servicio Local de Educación Pública",
-    "Costa Central. El corpus se indexa a nivel de **artículo**, porque la unidad que",
-    "un equipo de convivencia necesita recuperar es \"ley X, artículo Y\", no un PDF de",
-    "cincuenta páginas.",
+    "Una biblioteca pública de la normativa chilena de convivencia escolar, del Servicio",
+    "Local de Educación Pública Costa Central. Se busca por **artículo** y no por",
+    "documento, porque lo que se necesita encontrar es qué artículo de qué norma responde,",
+    "no un PDF de cincuenta páginas.",
+    "",
+    "## Qué significa cada aviso",
+    "",
+    "**Vigencia sin confirmar:** Nadie ha comprobado todavía si la norma sigue vigente, o si el",
+    "texto cargado es su última versión. Antes de usarla, revísela en",
+    "[Ley Chile](https://www.bcn.cl/leychile) o en la",
+    "[Superintendencia de Educación](https://www.supereduc.cl).",
+    "",
+    "**Sustituido:** Otra norma ocupó su lugar. Se conserva como referencia histórica.",
+    "",
+    "**Sin efecto:** Una norma posterior la dejó sin efecto. También se conserva como referencia.",
+    "",
+    "**Anterior a una ley:** Sigue citándose, pero una ley posterior cambió aquello de lo que",
+    "habla. El aviso nombra esa ley.",
+    "",
+    "**Solo el extracto** o **Lámina informativa:** Lo que está cargado no es la norma completa.",
+    "",
+    "**Transcripción sin revisar:** El texto lo leyó un programa a partir de un escaneo. No es una",
+    "cita textual.",
     "",
     "## De dónde sale el texto",
     "",
@@ -1092,9 +1122,10 @@ pagina_acerca <- function(cat) {
     "",
     "## Qué se le hace al texto y qué no",
     "",
-    "**No se hace:** resumir, parafrasear, interpretar, corregir erratas, actualizar",
+    "**No se hace:** Resumir, parafrasear, interpretar, corregir erratas, actualizar",
     "redacciones ni reordenar. Lo que se lee aquí es lo que dice el documento, incluidas",
-    "sus erratas de origen.",
+    "sus erratas de origen. El título que viene en mayúsculas se muestra en minúsculas y con",
+    "sus tildes. El oficial, tal como viene, está en la ficha de cada norma.",
     "",
     "**Sí se hace**, y solo esto: quitar los encabezados y pies de página que el PDF",
     "repite en cada hoja, reunir las palabras que el PDF corta con guion al final de",
@@ -1103,48 +1134,43 @@ pagina_acerca <- function(cat) {
     "",
     "## Documentos escaneados y transcripción automática",
     "",
-    sprintf("%d de los documentos del corpus son escaneos de imagen: el PDF no contiene",
-            length(n_ocr)),
-    "texto seleccionable, solo la fotografía de las páginas. De ellos se obtuvo una",
-    "**transcripción automática** por reconocimiento óptico de caracteres:",
+    sprintf("Hay %d documentos cuyo texto no se puede citar. %s",
+            length(n_ocr), paste(c(
+              sprintf("De ellos, %d son escaneos: El PDF trae la fotografía de las páginas.", n_escaneos),
+              if (length(n_ocr) > n_escaneos)
+                paste(if (length(n_ocr) - n_escaneos == 1L) "El otro trae" else "Los demás traen",
+                      "un texto que ya venía de un reconocimiento automático.")), collapse = " ")),
+    "Lo que se lee de todos es una **transcripción automática** que nadie ha revisado todavía:",
     "",
-    vapply(n_ocr, item_norma, character(1)),
+    "```{=html}",
+    "<ul>",
+    vapply(n_ocr, function(n) sprintf("<li>%s</li>", enlace_norma(n$slug)), character(1)),
+    "</ul>",
+    "```",
     "",
-    "Esa transcripción **no es una cita textual y no ha sido revisada**. Se publica",
-    "señalizada como tal, con el aviso a la vista tanto en la ficha como sobre el texto,",
-    "para que el documento se pueda encontrar y recorrer; para citar, manda el PDF.",
+    "Se publica con su aviso para que el documento se pueda encontrar y recorrer. Para citar,",
+    "vale el PDF. Una transcripción pasa a revisada solo cuando una persona la lee página por",
+    "página contra el PDF. Ningún programa puede hacer ese cambio.",
     "",
-    "El estado de cada documento se declara en el campo `origen_texto` de sus datos:",
-    "",
-    "- `capa_texto_pdf` — el PDF trae texto seleccionable. Es cita textual.",
-    "- `ocr_pendiente_revision` — transcripción automática sin revisar. No es cita textual.",
-    "- `ocr_revisado` — transcripción revisada y validada por el equipo de convivencia.",
-    "",
-    "El paso de `ocr_pendiente_revision` a `ocr_revisado` no lo hace ningún programa: lo",
-    "hace una persona del equipo, leyendo la transcripción página por página contra el",
-    "PDF y editando el archivo de curaduría. Mientras eso no ocurra, el aviso queda.",
-    "",
-    "## Metadatos pendientes de revisión",
+    "## Cuando falta un dato",
     "",
     "Cuando el título o el año de una norma no se pueden derivar del documento sin",
-    "adivinar, el sitio lo declara en la ficha en vez de rellenarlo con un valor",
-    "plausible. Un año inventado en una biblioteca normativa institucional es peor que",
-    "un campo vacío.",
+    "adivinar, el sitio lo dice en la ficha en vez de rellenarlo. Un año inventado es peor",
+    "que un campo vacío.",
     "",
     "## Cómo se construye",
     "",
-    "Un pipeline en R lee los PDF, extrae y limpia el texto, lo segmenta por artículo y",
-    "escribe un JSON por norma. De ese JSON salen estas páginas y el índice de búsqueda.",
+    "Un programa en R lee los PDF, limpia el texto, lo separa por artículo y guarda un archivo",
+    "de datos por norma. De esos archivos salen estas páginas y el índice de búsqueda.",
     "Cada cambio en el repositorio dispara una reconstrucción completa: lo que se ve",
     "aquí siempre proviene de una corrida reproducible, nunca de una edición manual.",
     "",
     "El código es público: <https://github.com/tomgc/slep_normativa_convivencia>.",
     "",
     "```{=html}",
-    '<div class="aviso">',
-    "<p><strong>Advertencia.</strong> Este sitio no constituye asesoría jurídica ni es ",
-    "una fuente oficial. Ante cualquier discrepancia manda el texto publicado en el ",
-    "Diario Oficial.</p>",
+    '<div class="aviso" role="note">',
+    "<p>Este sitio no es asesoría jurídica ni una fuente oficial. Ante cualquier ",
+    "diferencia, vale el texto publicado en el Diario Oficial.</p>",
     "</div>",
     "```",
     "") |> paste(collapse = "\n")
@@ -1159,6 +1185,8 @@ RELACIONES <- jsonlite::fromJSON(ruta_datos("relaciones.json"),
                                  simplifyDataFrame = FALSE)$relaciones
 
 for (n in normas) assign(n$slug, nombre_corto(n), envir = NOMBRES)
+for (n in normas) if (n$vigencia$estado %in% ESTADOS_CON_AVISO)
+  assign(n$slug, n$vigencia$rotulo, envir = ESTADO_CON_AVISO)
 
 destino <- ruta_sitio_src()
 if (fs::dir_exists(destino)) fs::dir_delete(destino)
@@ -1226,7 +1254,7 @@ por_tipo <- por_tipo[intersect(ORDEN_TIPOS, names(por_tipo))]
 names(por_tipo) <- unname(TIPOS_NORMA[names(por_tipo)])
 writeLines(
   pagina_indice("Por tipo de norma",
-                "El orden refleja la jerarquía normativa: primero la ley, después el reglamento que la ejecuta y por último la interpretación administrativa.",
+                "En el orden de la jerarquía normativa, desde la ley hasta la interpretación administrativa.",
                 por_tipo),
   file.path(destino, "indice-tipo.qmd")
 )
@@ -1241,7 +1269,7 @@ por_anio <- split(con_anio[orden], as.character(anios[!is.na(anios)][orden]))
 por_anio <- por_anio[order(as.integer(names(por_anio)), decreasing = TRUE)]
 if (any(is.na(anios))) por_anio[["Sin año determinado"]] <- normas[is.na(anios)]
 writeLines(
-  pagina_indice("Por año", "Año de publicación en el Diario Oficial.", por_anio),
+  pagina_indice("Por año", "Año de publicación. El de los dictámenes lo declara el equipo, con su fuente en la ficha de cada uno.", por_anio),
   file.path(destino, "indice-anio.qmd")
 )
 
@@ -1268,7 +1296,7 @@ for (t in temas) {
 # muestra mejor.
 filas_tema <- vapply(temas, function(t) {
   ns <- por_tema[[t]]
-  sprintf("| [%s](%s.qmd) | %d | %s |", t, slug_tema(t), length(ns),
+  sprintf("| [%s](%s.qmd) | %d | %s |", con_mayuscula(t), slug_tema(t), length(ns),
           paste(sort(unique(vapply(ns, function(n) n$tipo_etiqueta, character(1)))), collapse = ", "))
 }, character(1))
 
@@ -1276,28 +1304,24 @@ sin_tema <- Filter(function(n) length(n$tema) == 0L, normas)
 writeLines(
   c("---",
     'title: "Temas"',
-    'subtitle: "Qué dice el corpus completo sobre cada materia, cruzando todas las fuentes."',
+    titulo_pestana("Temas"),
+    'subtitle: "Qué dice cada norma de la biblioteca sobre una misma materia."',
     "toc: false",
     "---",
     "",
-    "Cada página temática reúne lo que dicen las leyes, los reglamentos, las",
-    "circulares y los dictámenes sobre una misma materia, con extractos textuales",
-    "y enlace al artículo completo.",
-    "",
     "| Tema | Normas | Tipos de fuente |",
-    "|---|---:|---|",
+    "|:---|:---:|:---|",
     filas_tema,
     "",
     if (length(sin_tema) > 0L) c(
       "## Sin tema asignado",
       "",
-      vapply(sin_tema, item_norma, character(1)),
-      "",
+      lista_normas(sin_tema),
       "Un documento sin tema es casi siempre un documento sin texto disponible.",
       "") else NULL,
     "",
     "```{=html}",
-    '<p class="procedencia">Los temas se asignan por coincidencia de palabras clave sobre el texto extraído, con un diccionario declarado en <code>10_utils/10_configuracion.R</code>. Una norma puede estar en varios temas.</p>',
+    '<p class="procedencia">Los temas los asigna un programa con una lista de palabras clave. Una norma puede estar en varios.</p>',
     "```",
     ""),
   file.path(destino, "indice-tema.qmd")
@@ -1316,15 +1340,16 @@ if (n_piezas > 0L) {
   writeLines(
     c("---",
       'title: "Fichas, preguntas frecuentes y glosario"',
+      titulo_pestana("Fichas, preguntas frecuentes y glosario"),
       'subtitle: "Piezas interpretativas validadas por el equipo de convivencia."',
       "toc: true",
       "---",
       "",
       "```{=html}",
       '<div class="aviso" role="note">',
-      "<p>Lo que sigue <strong>no es texto normativo</strong>. Son lecturas del equipo ",
-      "de convivencia, y cada una está firmada por quien la validó. El texto legal ",
-      "literal está en las páginas de cada norma.</p>",
+      "<p><strong>Interpretación institucional.</strong> Lo que sigue no es texto normativo. ",
+      "Son lecturas del equipo de convivencia, cada una firmada por quien la validó. El texto ",
+      "legal está en la página de cada norma.</p>",
       "</div>",
       "```",
       "",
@@ -1332,20 +1357,20 @@ if (n_piezas > 0L) {
         paste("##", TIPOS_PIEZA[[t]]),
         "",
         vapply(por_tipo_pieza[[t]], function(p)
-          sprintf("- [%s](%s.qmd) — validada por %s", p[["titulo"]], slug_pieza(p),
+          sprintf("- [%s](%s.qmd), validada por %s", p[["titulo"]], slug_pieza(p),
                   as.character(p[["validado_por"]])), character(1)),
         ""))),
       ""),
     file.path(destino, "piezas.qmd"))
 
-  # El navbar gana la entrada SOLO si hay algo que enlazar. Un enlace a una
+  # El menu gana la entrada SOLO si hay algo que enlazar. Un enlace a una
   # seccion vacia le dice al usuario que existe contenido que no existe.
-  yml <- readLines(file.path(destino, "_quarto.yml"), warn = FALSE)
-  i <- grep("^      - href: acerca\\.qmd", yml)
-  if (length(i) == 1L) {
-    yml <- append(yml, c("      - href: piezas.qmd", "        text: Fichas y FAQ"), after = i[1] - 1L)
-    writeLines(yml, file.path(destino, "_quarto.yml"))
-  }
+  ruta_cabecera <- file.path(destino, "cabecera.html")
+  cabecera <- readLines(ruta_cabecera, warn = FALSE)
+  i <- grep('<a href="acerca.html">', cabecera, fixed = TRUE)
+  stopifnot(length(i) == 1L)
+  writeLines(append(cabecera, '    <a href="piezas.html">Fichas y preguntas frecuentes</a>', after = i - 1L),
+             ruta_cabecera)
 }
 
 n_qmd <- length(fs::dir_ls(destino, glob = "*.qmd"))

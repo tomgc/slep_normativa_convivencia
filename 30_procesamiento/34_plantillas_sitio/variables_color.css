@@ -1,0 +1,28 @@
+/* Variables de color de la línea editorial, versión 6.0.0 (planilla, COL-08 y COL-09). */
+/* Las escribe 30_procesamiento/33_derivados_paleta.R desde 10_utils/10_paleta.R. */
+:root {
+  --tinta: #1C1212;
+  --gris: #6E6A66;
+  --linea: #E6E0D4;
+  --crema: #FAF6EE;
+  --papel: #FFFFFF;
+  --contexto: #B9B3AA;
+  --azul: #0062A0;
+  --azul-profundo: #0A3A5C;
+  --celeste: #8DB6D9;
+  --grafito: #5A4A52;
+  --coral: #E88663;
+  --beige: #BCA493;
+  --oliva: #75924E;
+  --terracota: #B0502E;
+  --secuencial-0: #F1F4F8;
+  --secuencial-1: #E3EAF2;
+  --secuencial-2: #A3BAD3;
+  --secuencial-3: #335A80;
+  --secuencial-4: #0A2E4F;
+  --crema-divergente: #F5F2EF;
+  --sin-dato: #C8C8C8;
+  --tramo-reiterada: #FFFCCB;
+  --tramo-grave: #EBC49A;
+  --tramo-critica: #E8B4B4;
+}

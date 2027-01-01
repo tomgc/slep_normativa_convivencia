@@ -1,220 +1,230 @@
 /* ===========================================================================
-   estilo.css - hoja minima del sitio
+   estilo.css - hoja de estilo del sitio
    ---------------------------------------------------------------------------
-   Alcance deliberadamente acotado: legibilidad del texto legal y distincion
-   visual de la capa de fuente. El diseno visual del sitio es una tarea aparte
-   (llega de otra sesión) y esta declarado FUERA del encargo de bootstrap.
-   Lo que hay aqui es lo que un texto normativo necesita para poder leerse, no
-   una identidad grafica.
+   Sigue la guía de estilo gráfico del Área (repositorio slep_guia_estilo_grafico,
+   línea 6.0.0). Lo que hay que respetar al tocarla:
+     - Ningún color escrito aquí: todos salen de variables_color.css, que es copia
+       idéntica de la guía. Ni rojo, ni verde, ni semáforo.
+     - Cinco tamaños de letra y ninguno más: 25, 22, 16, 15 y 14 px.
+     - El énfasis cambia el peso, no el color. Ningún texto sobre un fondo de color.
+     - Los recuadros son crema, sin borde y con las esquinas rectas.
+     - Aire: entre dos cosas distintas hay 40 px o más. La pantalla tiene que dar paz.
+   La comprueba tests/medir_interfaz.R en un navegador, con el equipo en modo claro
+   y en modo oscuro.
    =========================================================================== */
 
-/* --- Lectura larga de texto legal ---------------------------------------- */
-/* Ancho de columna acotado a ~70 caracteres: por encima de eso el ojo pierde
-   el inicio de la linea siguiente, y estos documentos se leen en parrafos de
-   varias lineas sin subtitulos que den descanso. */
-.texto-legal {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.02rem;
-  line-height: 1.75;
-  max-width: 70ch;
-  text-align: left;
-}
-.texto-legal p { margin-bottom: 1.1em; }
+:root { color-scheme: light; }
 
-/* --- Bloque de articulo --------------------------------------------------- */
-.articulo {
-  border-left: 3px solid #dee2e6;
-  padding-left: 1.1rem;
-  margin-bottom: 2.4rem;
-}
-.articulo:target { border-left-color: #0d6efd; background: #f8f9ff; }
+html { scroll-padding-top: 40px; }
 
-/* --- Insignias de fuente -------------------------------------------------- */
-/* Invariante 1 de la decision de funcionalidad del 2026-08-25: toda pieza
-   declara visiblemente de que clase de fuente proviene. La insignia es la
-   materializacion visual de ese campo. */
-.badge-fuente {
-  display: inline-block;
-  padding: 0.18em 0.6em;
-  border-radius: 0.3rem;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-right: 0.4rem;
-}
-.badge-normativa    { background: #0d3b66; color: #fff; }
-.badge-orientacion  { background: #7a5195; color: #fff; }
-.badge-evidencia    { background: #2f6b4f; color: #fff; }
-.badge-tipo         { background: #e9ecef; color: #212529; }
-.badge-tema         { background: #f1f3f5; color: #495057; font-weight: 500; text-transform: none; }
-
-/* --- Ficha de metadatos de la norma --------------------------------------- */
-.ficha-norma {
-  background: #f8f9fa;
-  border: 1px solid #e9ecef;
-  border-radius: 0.5rem;
-  padding: 1rem 1.2rem;
-  margin-bottom: 2rem;
-}
-.ficha-norma dl { margin-bottom: 0; }
-.ficha-norma dt { font-size: 0.85rem; text-transform: uppercase; color: #495057; letter-spacing: 0.05em; }
-.ficha-norma dd { margin-bottom: 0.7rem; }
-
-/* --- Avisos --------------------------------------------------------------- */
-.aviso {
-  border-left: 4px solid #f0ad4e;
-  background: #fff9ec;
-  padding: 0.8rem 1rem;
-  border-radius: 0.3rem;
-  margin: 1.2rem 0;
-}
-.aviso-fuerte { border-left-color: #d9534f; background: #fdf2f2; }
-
-/* --- Buscador ------------------------------------------------------------- */
-#buscador { max-width: 46rem; margin: 1.2rem auto 2rem auto; }
-.pagefind-ui__search-input { font-size: 1.05rem; }
-
-/* --- Listados de indice --------------------------------------------------- */
-.lista-normas { list-style: none; padding-left: 0; }
-.lista-normas li { padding: 0.55rem 0; border-bottom: 1px solid #f1f3f5; }
-.lista-normas .titulo-norma { color: #495057; }
-
-/* --- Transcripción automática (OCR) --------------------------------------- */
-/* Tipográficamente DISTINTA del texto legal verificado, y a propósito. El texto
-   reconocido y sin revisar no puede parecerse a una cita textual: si se ve igual,
-   el aviso que dice que no lo es queda desmentido por la propia página.
-   Monoespaciada, sin serif, con el fondo levemente marcado. */
-.transcripcion-ocr {
-  border-left: 3px dashed #b58900;
-  background: #fffdf5;
-  padding: 0.9rem 1.1rem;
-  margin-bottom: 2.2rem;
-}
-.transcripcion-ocr pre {
-  /* pre-wrap conserva los saltos de línea del reconocedor y aun así ajusta al
-     ancho. No se refluye el texto: lo que se lee aquí es exactamente lo que hay
-     en el archivo que el equipo va a corregir. */
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.87rem;
-  line-height: 1.55;
-  background: none;
-  border: none;
-  padding: 0;
+body {
   margin: 0;
-  color: #3d3d3d;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
-.aviso-ocr { border-left-color: #b58900; background: #fffbe9; }
+h1, h2, p, li, dd, dt { text-wrap: pretty; overflow-wrap: break-word; }
 
-/* Insignia de estado del texto y marca junto al enlace al PDF. */
-.badge-ocr { background: #b58900; color: #fff; }
-.marca-ocr {
-  display: inline-block;
-  margin-left: 0.5rem;
-  padding: 0.1em 0.5em;
-  border: 1px solid #b58900;
-  border-radius: 0.25rem;
-  background: #fffbe9;
-  color: #6b5200;
-  font-size: 0.8rem;
+h1, h2, h3 { color: var(--tinta); font-family: inherit; font-weight: 700; border: 0; opacity: 1; }
+h1, h1.title { font-size: 25px; line-height: 34px; margin: 0; }
+h2 { font-size: 22px; line-height: 30px; margin: 80px 0 24px; padding: 0; }
+h3 { font-size: 16px; line-height: 26px; margin: 56px 0 16px; padding: 0; }
+
+p { margin: 0 0 20px; }
+ul { margin: 0 0 20px; padding-left: 20px; }
+/* Una cita dentro de una ficha o de una pregunta frecuente: se distingue por su margen. */
+.pieza blockquote { margin: 24px 0; padding: 0 0 0 24px; border: 0; font-size: 16px; color: var(--tinta); }
+li { margin: 0 0 12px; }
+strong { font-weight: 700; }
+code { font-family: inherit; font-size: inherit; color: inherit; background: none !important; padding: 0; }
+
+a { color: var(--azul); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { color: var(--azul-profundo); }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 4px; }
+
+/* Texto de apoyo: tipo, año, estado, procedencia. */
+.linea, .subtitle { font-size: 15px; line-height: 24px; color: var(--gris); font-weight: 400; margin: 10px 0 0; }
+.procedencia { font-size: 14px; line-height: 22px; color: var(--gris); }
+
+/* --- Cabecera ------------------------------------------------------------- */
+/* Quarto la deja dentro de la columna de lectura; estas tres líneas la extienden a
+   todo el ancho de la ventana. */
+body { overflow-x: clip; }
+.cabecera {
+  width: 100vw;
+  box-sizing: border-box;
+  margin: 0 calc(50% - 50vw);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  padding: 40px 64px;
+  font-size: 15px;
+  line-height: 24px;
+}
+.cabecera a { text-decoration: none; }
+.cabecera a:hover { text-decoration: underline; }
+.cabecera-nombre { color: var(--tinta); }
+.cabecera-menu { display: flex; flex-wrap: wrap; gap: 16px 40px; }
+.cabecera-menu a { color: var(--gris); }
+
+/* --- Columna de lectura --------------------------------------------------- */
+/* Una sola columna de 720 px al centro, la misma para el buscador y la página. El
+   índice va a su derecha y solo cuando cabe. */
+#quarto-content {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 720px) 1fr;
+  padding: 0;
+  margin: 0 0 120px;
+}
+#quarto-content > main { grid-column: 2; grid-row: 1; margin: 0; padding: 0; }
+#title-block-header { margin: 72px 0 0; }
+#title-block-header .subtitle { margin: 10px 0 0; }
+#title-block-header + p:not(.linea), #title-block-header + .aviso { margin-top: 40px; }
+#quarto-margin-sidebar {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  top: 40px;
+  max-height: calc(100vh - 80px);
+  max-width: 240px;
+  overflow-y: auto;
+  /* Parte a la altura del título de la página, bajo la cabecera y el buscador. */
+  margin: 340px 24px 0 64px;
+  padding: 0;
 }
 
-/* Procedencia de un metadato curado: visible pero subordinada al dato. */
-.procedencia { color: #495057; font-size: 0.82rem; }
+/* --- Índice de la página --------------------------------------------------- */
+#TOC { padding: 0; margin: 0; font-size: 14px; line-height: 20px; }
+#TOC h2 { font-size: 14px; line-height: 20px; margin: 0 0 20px; }
+#TOC ul { list-style: none; margin: 0; padding: 0; border: 0; }
+#TOC li { margin: 0 0 14px; }
+#TOC a { display: block; margin: 0; padding: 0; border: 0; color: var(--gris); text-decoration: none; }
+#TOC a:hover { text-decoration: underline; }
+#TOC a.active { color: var(--tinta) !important; font-weight: 700; }
 
-/* --- Vigencia -------------------------------------------------------------- */
-/* Una norma sustituida sigue publicada (es referencia histórica y puede seguir
-   citándose en procesos en curso), pero quien llega a ella tiene que saberlo
-   antes de leer el articulado, no después. De ahí la banda roja arriba de todo
-   y la insignia en la ficha. */
-.badge-sustituida { background: #a4243b; color: #fff; }
+/* --- Avisos ---------------------------------------------------------------- */
+.aviso { background: var(--crema); padding: 28px 32px; margin: 40px 0; }
+.aviso p { margin: 0 0 16px; }
+.aviso p:last-child { margin: 0; }
 
-/* --- Relacionados ---------------------------------------------------------- */
-.lista-relaciones { list-style: none; padding-left: 0; }
-.lista-relaciones .rel { padding: 0.5rem 0; border-bottom: 1px solid #f1f3f5; }
-.lista-relaciones .rel-por { color: #6c757d; font-size: 0.88rem; }
-.badge-rel-sustitucion { background: #a4243b; color: #fff; }
-/* Mismo acto administrativo: dos archivos que son un solo acto. Verde oscuro,
-   distinto del rojo de sustitucion (no cambia que norma aplica) y del azul de
-   remision (no es una cita, es identidad). */
-.badge-rel-grupo_acto  { background: #2d6a4f; color: #fff; }
-.badge-rel-remision    { background: #0d3b66; color: #fff; }
-.badge-rel-tema        { background: #e9ecef; color: #212529; }
+/* --- Página de una norma --------------------------------------------------- */
+.norma-titulo { margin: 28px 0 0; }
+.documento { margin: 28px 0 0; }
+.ficha-norma { margin: 40px 0 0; }
+.ficha-norma summary { font-size: 15px; line-height: 24px; color: var(--gris); cursor: pointer; }
+.ficha-norma dl { margin: 32px 0 0; }
+.ficha-norma dt { font-size: 15px; line-height: 24px; font-weight: 400; color: var(--gris); margin: 0 0 4px; }
+.ficha-norma dd { margin: 0 0 28px; }
+.ficha-norma dd + dd { margin-top: -12px; }
 
-/* --- Páginas temáticas ----------------------------------------------------- */
-.tema-norma { margin-bottom: 0.35rem; }
-blockquote.texto-legal, blockquote.transcripcion-ocr {
-  border-left: 3px solid #dee2e6;
-  margin: 0 0 0.4rem 0;
-  padding: 0.6rem 1rem;
-  background: #fbfbfc;
-}
-blockquote.transcripcion-ocr { border-left-color: #b58900; background: #fffdf5; }
-.leer-contexto { margin-bottom: 2rem; font-size: 0.9rem; }
+/* El título de un artículo mide lo mismo que su texto: en una norma de doscientos,
+   lo que se lee es el texto. */
+h2.titulo-articulo { font-size: 16px; line-height: 26px; margin: 64px 0 16px; }
+/* Al llegar por un enlace, se ve a qué artículo se llegó. */
+h2.titulo-articulo:target { background: var(--crema); box-shadow: -16px 0 0 var(--crema), 16px 0 0 var(--crema); }
 
-/* --- Piezas interpretativas ------------------------------------------------ */
-/* Color distinto del azul de la capa normativa: lo que se lee aquí es una
-   lectura del equipo, no la norma. La distinción es un invariante del proyecto,
-   no una preferencia estética. */
-.badge-interpretacion { background: #7a5195; color: #fff; }
-
-/* --- Buscador en las páginas que no son de búsqueda ------------------------ */
-/* El bloque de búsqueda se incluye al inicio del body de TODAS las páginas
-   (`include-before-body` de `_quarto.yml`), y en una página de norma eso empuja
-   el articulado hacia abajo con algo que ahí no es la tarea principal: quien
-   abre la ley 21.809 viene a leerla, no a buscar otra cosa.
-
-   Se compacta, no se oculta: buscar desde una norma es legítimo y quitarlo
-   obligaría a volver a la portada. El selector `:has()` distingue la página de
-   norma por su ficha y la temática por sus extractos, sin necesidad de que el
-   generador marque nada. Si el navegador no soporta `:has()` la regla se ignora
-   entera y el buscador queda como estaba: la degradación es al estado anterior,
-   no a uno roto. Para ocultarlo del todo, cambiar el bloque por `display: none`
-   sobre el mismo selector.
-
-   Espacio vertical reservado por delante del contenido: 3,2 rem de margen más la
-   etiqueta pasan a 1,2 rem sin etiqueta. */
-body:has(.ficha-norma dl) #buscador,
-body:has(.tema-norma) #buscador {
-  margin: 0.4rem auto 0.8rem auto;
-}
-body:has(.ficha-norma dl) .buscador-label,
-body:has(.tema-norma) .buscador-label {
-  /* Fuera de la vista pero disponible para el lector de pantalla: el campo no
-     puede quedarse sin etiqueta accesible por un ajuste de espacio. */
-  position: absolute;
-  width: 1px; height: 1px;
-  margin: -1px; padding: 0; border: 0;
-  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+/* Transcripción automática: conserva los saltos de línea del original, porque es lo
+   que el equipo compara con el escaneo. Lo que la distingue de una cita textual es la
+   línea que lleva cada página, no el tipo de letra. */
+.titulo-articulo + .linea { margin: -12px 0 16px; }
+.transcripcion pre {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--tinta);
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
 }
 
-/* --- Pantalla angosta ------------------------------------------------------ */
-/* La hoja no tenía una sola regla responsiva: el teléfono heredaba íntegro el
-   diseño de escritorio. El punto de corte es el `sm` de Bootstrap 5 (575,98 px),
-   el mismo marco que ya usa el tema del sitio, y no uno inventado aquí.
+/* --- Listados de normas ---------------------------------------------------- */
+.norma { margin: 0 0 56px; }
+.norma-nombre { font-size: 16px; line-height: 26px; margin: 0; }
+.norma-nombre a { text-decoration: none; }
+.norma-nombre a:hover { text-decoration: underline; }
+.norma .linea { margin: 4px 0 0; }
+.norma-aviso { margin: 16px 0 0; }
+.norma .norma-titulo { font-size: 15px; line-height: 24px; color: var(--gris); margin: 4px 0 0; }
+.extracto { margin: 24px 0 0; padding: 0; border: 0; font-size: 16px; color: var(--tinta); }
+.extracto p { margin: 0; }
+.leer-contexto { font-size: 15px; line-height: 24px; margin: 16px 0 0; }
+.relacionadas { list-style: none; padding: 0; }
+.relacionadas li { margin: 0 0 32px; }
 
-   Lo que se corrige es el ancho que se pierde en decoración: en una pantalla de
-   390 px, los 1,2 rem de relleno de la ficha más los 1,1 rem del filete del
-   artículo se comen cerca del 15 % de la línea de lectura. El cuerpo del texto
-   legal NO se toca: es lo que hay que leer. */
-@media (max-width: 575.98px) {
-  .ficha-norma { padding: 0.8rem 0.85rem; }
-  .ficha-norma dd { margin-bottom: 0.5rem; }
-  .articulo { padding-left: 0.7rem; margin-bottom: 1.8rem; }
-  .aviso { padding: 0.7rem 0.8rem; }
-  .transcripcion-ocr { padding: 0.7rem 0.75rem; }
-  blockquote.texto-legal, blockquote.transcripcion-ocr { padding: 0.5rem 0.75rem; }
+/* --- Tablas ----------------------------------------------------------------- */
+table.table {
+  width: 100%;
+  margin: 48px 0;
+  border-collapse: collapse;
+  border-top: 2px solid var(--tinta);
+  border-bottom: 2px solid var(--tinta);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--tinta);
+}
+table.table > :not(caption) > * > * {
+  height: 48px;
+  padding: 10px 16px;
+  vertical-align: middle;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+table.table > thead { border: 0; }
+table.table > thead > tr { border-bottom: 1px solid var(--tinta); }
+table.table > thead > tr > th { font-weight: 700; }
+table.table > tbody { border: 0; }
+table.table > tbody > tr:nth-child(even) { background: var(--crema); }
 
-  /* La transcripción automática se achica, no se reflueye: `pre-wrap` conserva
-     los saltos del reconocedor y bajar el cuerpo mete más caracteres por línea,
-     que es justo lo que evita que el texto quede picado en una columna estrecha.
-     Lo que se muestra sigue siendo exactamente lo que el equipo va a corregir. */
-  .transcripcion-ocr pre { font-size: 0.8rem; line-height: 1.5; }
+/* --- Pie --------------------------------------------------------------------- */
+.nav-footer { background: none; border: 0; padding: 40px 64px 64px; font-size: 14px; line-height: 22px; color: var(--gris); }
+.nav-footer .nav-footer-center { flex: 1; max-width: 720px; margin: 0 auto; text-align: left; }
+.nav-footer p { margin: 0; }
 
-  /* Con hasta 48 insignias en una página temática, el margen entre ellas importa
-     más que su tamaño cuando cada una cae en su propia línea. */
-  .badge-fuente { margin-right: 0.3rem; margin-bottom: 0.25rem; }
+/* --- Buscador ------------------------------------------------------------------ */
+#buscador { width: 720px; max-width: 100%; margin: 72px auto 0; }
+.buscador-etiqueta { display: block; font-size: 14px; line-height: 20px; color: var(--gris); margin: 0 0 10px; }
+.buscador-campo {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 60px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+}
+.buscador-estado { font-size: 15px; line-height: 24px; color: var(--gris); margin: 80px 0 0; }
+.buscador-estado:empty { display: none; }
+.buscador-resultados { list-style: none; margin: 0; padding: 0; }
+
+/* --- Pantalla angosta ------------------------------------------------------------ */
+@media (max-width: 1180px) {
+  #quarto-margin-sidebar { display: none; }
+}
+@media (max-width: 800px) {
+  .cabecera { padding: 32px 24px; gap: 24px 32px; }
+  .cabecera-menu { gap: 16px 32px; }
+  #buscador { margin: 40px 0 0; }
+  #quarto-content { grid-template-columns: 24px minmax(0, 1fr) 24px; margin: 0 0 80px; }
+  #title-block-header { margin: 56px 0 0; }
+  .aviso { padding: 24px; }
+  body footer.footer .nav-footer { padding: 40px 24px; }
+  table.table > :not(caption) > * > * { padding: 10px 8px; }
 }

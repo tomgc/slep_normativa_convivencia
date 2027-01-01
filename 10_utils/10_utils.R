@@ -72,6 +72,10 @@ slugificar <- function(x) {
 # anclas (que la busca).
 slug_tema <- function(tema) paste0("tema-", slugificar(tema))
 
+# Primera letra en mayuscula, para el nombre de un tema al comienzo de una linea o
+# despues de dos puntos. El nombre del tema en los datos no cambia.
+con_mayuscula <- function(x) paste0(toupper(substr(x, 1L, 1L)), substr(x, 2L, nchar(x)))
+
 # ---- Escape de texto legal para HTML ----------------------------------------
 # El texto normativo se inyecta en los .qmd generados dentro de bloques HTML
 # crudos, no como Markdown. Motivo: en Markdown un "*" de nota al pie, un "_" o

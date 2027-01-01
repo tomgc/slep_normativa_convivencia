@@ -68,6 +68,23 @@ TIPOS_EN_NOMBRE <- c(
   dictamen = "Dictamen"
 )
 
+# ---- Títulos que vienen en mayúsculas ----------------------------------------
+# La Biblioteca del Congreso escribe los títulos en mayúsculas sostenidas y a veces
+# sin tilde. Para los listados, 34 los pasa a minúsculas y repone lo de esta lista. El
+# título oficial, tal como viene, queda en la ficha de cada norma y en los datos.
+# Es una lista de reemplazos en orden, no un corrector: si entra un título con otra
+# palabra sin tilde, se agrega aquí.
+REEMPLAZOS_TITULO <- c(
+  "\\beducacion\\b"            = "educación",
+  "\\bregimen\\b"              = "régimen",
+  "\\baprobo\\b"               = "aprobó",
+  "\\bley general de educación" = "Ley General de Educación",
+  "\\bministerio de educación"  = "Ministerio de Educación",
+  "\\bestado\\b"               = "Estado",
+  "\\bley (?=n[°º])"           = "Ley ",
+  "\\bn(?=[°º])"               = "N"
+)
+
 # ---- Vigencia ---------------------------------------------------------------
 # Dominio cerrado. Una norma sin vigencia declarada queda `sin_confirmar`: el
 # sitio no afirma que algo rige si nadie lo comprobó. Salir de ese estado exige
@@ -118,9 +135,10 @@ OCR_DPI <- 300L
 ORIGENES_TEXTO <- c("capa_texto_pdf", "ocr_pendiente_revision",
                     "ocr_revisado", "sin_texto")
 
-# Aviso que el sitio muestra junto al enlace al PDF mientras el texto reconocido
-# no este validado. Literal fijado por el equipo el 2026-08-25.
-AVISO_OCR_PENDIENTE <- "Texto obtenido por OCR, en revisión; el PDF oficial es la fuente"
+# Aviso que el sitio muestra antes del texto mientras la transcripcion no este
+# validada. Literal fijado por el equipo el 2026-08-25, sin su «en revisión» desde el
+# 2027-01-01: nadie la esta revisando, y el sitio lo dice al lado.
+AVISO_OCR_PENDIENTE <- "Texto obtenido por OCR; el PDF oficial es la fuente"
 
 # Separador con el que 31 une las paginas reconocidas y 32 las vuelve a separar.
 # Se elige una secuencia que no puede aparecer en un texto legal reconocido: dos

@@ -36,70 +36,12 @@
      articulo se esta abriendo antes de abrirlo.
      ========================================================================== -->
 <div id="buscador">
-  <label class="buscador-label" for="buscador-entrada">Buscar en la normativa</label>
-  <input id="buscador-entrada" type="search" autocomplete="off" spellcheck="false"
-         placeholder="Buscar en la normativa (por ejemplo: revisión de mochilas)">
+  <label class="buscador-etiqueta" for="buscador-entrada">Buscar en la normativa</label>
+  <input id="buscador-entrada" class="buscador-campo" type="search" autocomplete="off" spellcheck="false">
   <p id="buscador-estado" class="buscador-estado" role="status" aria-live="polite"></p>
   <ol id="buscador-resultados" class="buscador-resultados"></ol>
-  <button id="buscador-mas" class="buscador-mas" type="button" hidden>Ver más resultados</button>
+  <button id="buscador-mas" class="buscador-mas" type="button" hidden>Ver más normas</button>
 </div>
-
-<style>
-/* Estilos del buscador, aqui y no en estilo.css, porque el encargo v10 acota
-   este bloque a este archivo. Sin tipografias ni colores nuevos: los grises y
-   el azul son los que ya usa la hoja del sitio. */
-#buscador { max-width: 46rem; margin: 1.2rem auto 2rem auto; }
-.buscador-label {
-  display: block;
-  font-size: 0.82rem;
-  color: #495057;
-  margin-bottom: 0.25rem;
-}
-#buscador-entrada {
-  width: 100%;
-  box-sizing: border-box;
-  font-size: 1.05rem;
-  padding: 0.5rem 0.7rem;
-  border: 1px solid #dee2e6;
-  border-radius: 0.35rem;
-  background: #fff;
-  color: #212529;
-}
-#buscador-entrada:focus { outline: 2px solid #0d3b66; outline-offset: 1px; border-color: #0d3b66; }
-.buscador-estado { font-size: 0.88rem; color: #495057; margin: 0.5rem 0 0 0; }
-.buscador-estado:empty { display: none; }
-.buscador-resultados { list-style: none; padding-left: 0; margin: 0.6rem 0 0 0; }
-.buscador-norma { padding: 0.7rem 0; border-bottom: 1px solid #e9ecef; }
-.buscador-norma-titulo { font-weight: 600; }
-.buscador-norma-titulo a { color: #0d3b66; }
-.buscador-sub { list-style: none; padding-left: 0.9rem; margin: 0.4rem 0 0 0; border-left: 2px solid #e9ecef; }
-.buscador-sub li { margin: 0.35rem 0; }
-.buscador-sub a { color: #0d3b66; }
-/* El identificador del ancla, junto al titulo del articulo: es lo que dice a
-   donde lleva el enlace. Monoespaciado porque es un identificador, no prosa. */
-.buscador-ancla {
-  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.78rem;
-  color: #495057;
-  background: #f1f3f5;
-  border-radius: 0.25rem;
-  padding: 0.05em 0.4em;
-  margin-left: 0.4rem;
-}
-.buscador-extracto { font-size: 0.9rem; color: #212529; margin: 0.15rem 0 0 0; }
-.buscador-extracto mark { background: #fff3bf; padding: 0 0.1em; }
-.buscador-mas {
-  margin-top: 0.8rem;
-  font-size: 0.92rem;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid #dee2e6;
-  border-radius: 0.35rem;
-  background: #f8f9fa;
-  color: #212529;
-  cursor: pointer;
-}
-.buscador-mas:hover { background: #e9ecef; }
-</style>
 
 <!-- Datos del buscador. Los inyecta 34_generar_paginas.R en la COPIA publicada de
      esta plantilla, desde las constantes de 10_utils/10_configuracion.R. En el

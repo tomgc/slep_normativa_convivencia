@@ -271,7 +271,9 @@ for (a in normas) {
       cita_literal = literal, n_citas = n_citas,
       explicacion = sprintf("Cita «%s» en %s%s.",
                             literal, encontrado$etiqueta,
-                            if (n_citas > 1L) sprintf(" y en otros %d fragmentos", n_citas - 1L) else "")
+                            if (n_citas == 2L) " y en otro fragmento"
+                            else if (n_citas > 2L) sprintf(" y en otros %d fragmentos", n_citas - 1L)
+                            else "")
     )
     # El campo se AGREGA, no se asigna NULL: asignarlo lo escribe como {} en
     # todas las demas remisiones, y un objeto vacio en los datos es una promesa
@@ -297,7 +299,7 @@ for (a in normas) {
       desde = a$slug, hacia = b$slug, tipo = "tema",
       temas = I(comunes), n_temas = length(comunes),
       explicacion = sprintf("Comparten %d temas: %s.",
-                            length(comunes), paste(comunes, collapse = ", "))
+                            length(comunes), con_mayuscula(paste(comunes, collapse = ", ")))
     )
   }
 }

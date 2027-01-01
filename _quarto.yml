@@ -22,32 +22,25 @@ project:
 lang: es
 
 website:
-  title: "Normativa de convivencia educativa"
+  # Sin `title`: Quarto lo agregaría al título de cada pestaña después de una raya. El
+  # título completo lo escribe 34_generar_paginas.R en cada página.
   description: "Biblioteca buscable de la normativa chilena de convivencia escolar, artículo por artículo."
   site-url: "https://tomgc.github.io/slep_normativa_convivencia/"
-  navbar:
-    background: primary
-    search: false
-    left:
-      - href: index.qmd
-        text: Inicio
-      - href: indice-tipo.qmd
-        text: Por tipo de norma
-      - href: indice-tema.qmd
-        text: Temas
-      - href: indice-anio.qmd
-        text: Por año
-      - href: acerca.qmd
-        text: Acerca de
+  # Sin la barra de Quarto: la cabecera es 34_plantillas_sitio/cabecera.html.
+  search: false
   page-footer:
     center: |
-      Textos normativos reproducidos literalmente desde fuentes oficiales.
-      Este sitio no es asesoría jurídica ni fuente oficial.
+      Este sitio reproduce documentos oficiales. No es asesoría jurídica ni una
+      fuente oficial. Ante cualquier diferencia, vale el documento publicado.
 
 format:
   html:
-    theme: cosmo
-    css: estilo.css
+    # El tema base de Bootstrap, sin colores ni letras propias: los pone estilo.css.
+    # variables_color.css es copia idéntica de la guía de estilo gráfico del Área.
+    theme: default
+    css:
+      - variables_color.css
+      - estilo.css
     toc: true
     toc-title: "En esta página"
     toc-depth: 2
@@ -59,7 +52,9 @@ format:
     # encontraria la norma pero no el articulo, que es justamente la unidad de
     # recuperacion que este sitio existe para dar.
     section-divs: false
-    include-before-body: busqueda.html
+    include-before-body:
+      - cabecera.html
+      - busqueda.html
     link-external-newwindow: true
 
 execute:
