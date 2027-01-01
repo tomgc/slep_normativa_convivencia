@@ -7,7 +7,7 @@ sesion_actual: v05
 ultima_actividad: 2026-12-31
 maneja_sensibles: false
 tipo_pendiente: bug
-sesion_abierta: false
+sesion_abierta: true
 maquina: estacion_macos
 commit_cierre: aefe6c4
 traspaso_vigente: traspaso_cierre_v05.md
