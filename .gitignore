@@ -123,9 +123,13 @@ _archivo/
 /diagnostico_*.md
 /verificar_*.R
 /listar_*.R
-40_salidas/sitio_src/
-40_salidas/sitio/
-40_salidas/intermedios/
+# N1 y N5, reabiertas (2027-01-01): lo que el proyecto publica tiene que aparecer
+# como pendiente cuando es nuevo. Son las cuatro rutas por donde entra una norma,
+# una pieza, una transcripcion o un JSON. Las extensiones de datos de N1 (csv, xlsx
+# y las demas) siguen ignoradas tambien aqui adentro.
+!40_salidas/
+40_salidas/*
+!40_salidas/datos/
 # Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/POLITICA_PROYECTO.md (ignoraba copias mecánicas)
 # Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md (ignoraba copias mecánicas)
 50_documentacion/andamios/lab_motor_v9/**
@@ -134,11 +138,11 @@ _archivo/
 !50_documentacion/andamios/lab_motor_v9/**/*.md
 50_documentacion/andamios/lab_motor_v9/salida_v11/
 50_documentacion/andamios/lab_motor_v9/a3_presupuesto_tokens.R
-# N1, reabiertos por estar en 50_datos_versionados_autorizados.md (U-04, 2026-12-25): solo estos tres, por su nombre
+# Las normas: un PDF nuevo tiene que verse para poder publicarlo
+!20_insumos/normativa/
+# Los metadatos y las piezas que escribe el equipo
 !20_insumos/curaduria/
-20_insumos/curaduria/*
-!20_insumos/curaduria/metadatos_curados.json
+# Las transcripciones, que una persona corrige a mano
 !20_insumos/ocr/
-20_insumos/ocr/*
-!20_insumos/ocr/manifiesto_ocr.json
+# Autorizado por su nombre en 50_datos_versionados_autorizados.md (U-04, 2026-12-25)
 !50_documentacion/andamios/cruce_referencia_instrumentos.csv

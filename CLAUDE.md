@@ -288,9 +288,19 @@ El escáner nunca toca el data root de OneDrive.
 
 ## 10. Frontera de clases del proyecto
 
-Todo el proyecto es clase 1 (R). Si aparece un componente de clase 2, se
-declara aquí (componente, ruta, clase, lenguaje y convenciones) antes de
-escribir su primera línea.
+Todo el proyecto es clase 1 (R), salvo lo que declara esta tabla. Un componente
+de clase 2 que no esté aquí se agrega (componente, ruta, clase, lenguaje y
+convenciones) antes de escribir su primera línea.
+
+| Componente | Ruta | Clase | Lenguaje y convenciones |
+|---|---|---|---|
+| Motor de reconocimiento de situaciones y su índice (encargo 5 de la ruta; todavía no existe) | La fija el encargo 5 en esta fila, antes de su primera línea | 2 | JavaScript, sin servicios externos: el texto de la situación no sale del navegador. Un paso del pipeline en R lo llama para construir el índice, igual que hoy llama a Pagefind, para que el índice y la consulta salgan del mismo código |
+| Página de registro del piloto (encargo 7; todavía no existe) | La fija el encargo 7 en esta fila, antes de su primera línea | 2 | HTML y JavaScript en el navegador. Genera un archivo que R lee desde la raíz de datos (§11.2) |
+
+Siguen siendo clase 1, como auxiliares de R: las plantillas de
+`30_procesamiento/34_plantillas_sitio/` (HTML, CSS y JavaScript que consume un
+render de Quarto lanzado desde R) y el `.mjs` de `tests/`, que solo consulta
+Pagefind y devuelve datos a una prueba escrita en R.
 
 ---
 
@@ -298,7 +308,7 @@ escribir su primera línea.
 
 > Bloque específico del proyecto. Todo lo anterior es el contrato canónico del
 > kit (`herramientas_dev/gobernanza/CLAUDE.md`) y se actualiza por copia desde
-> ahí; esta sección es lo único que se edita aquí.
+> ahí; esta sección y la tabla de la §10 son lo único que se edita aquí.
 
 ### 11.1 Descripción
 
@@ -326,6 +336,14 @@ la máquina del titular no entran al repo, que además es **público**.
 Si algún día un PDF resultara contener datos de una persona natural (no se
 espera: son normas publicadas), congelar su procesamiento y avisar antes de
 publicar nada.
+
+**Única excepción, los casos del piloto (Rama B).** Desde el encargo 7 se
+guardan relatos de situaciones y respuestas del equipo. Viven fuera del
+repositorio, en la carpeta institucional de OneDrive del proyecto, que se
+resuelve con la variable de entorno `SLEP_NORMATIVA_CONVIVENCIA_DATA_ROOT` (en
+`~/.Renviron`). Para ellos la sección 3 sí aplica completa. Ningún caso entra al
+repositorio, tampoco sus vectores, porque de ellos se puede recuperar parte del
+texto. Al sitio llegan solo ejemplos redactados de nuevo.
 
 ### 11.3 Stack
 
