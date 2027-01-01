@@ -1,0 +1,87 @@
+# Violencia y acoso entre estudiantes
+
+> **Destino:** `50_documentacion/andamios/20270101_borrador_ruta_violencia_acoso_v1.md`
+> **Fecha:** 2027-01-01, sesión 7. **Autor:** Área de Monitoreo.
+> **Estado:** borrador para la reunión del 13 al 15 de enero. Sin revisar por convivencia y sin firma: No se publica ni entra a `20_insumos/curaduria/`.
+> **Leído para escribirlo:** artículos 16 A a 16 H de la Ley General de Educación en Ley Chile, artículos 173 a 178 del Código Procesal Penal en Ley Chile, y la Resolución Exenta 852 en su PDF oficial, todo el 2027-01-01.
+
+**Cómo usar estas hojas**
+
+- Es lo que mostraría el buscador de normativa cuando alguien describa una situación de este tipo. No decide ni reemplaza el criterio del equipo.
+- Se escribió desde la normativa, sin haber visto cómo trabaja el equipo. Lo que no calce con la práctica se corrige aquí, a mano: Tachen, agreguen y marquen.
+- Nada de esto se publica sin la firma de convivencia.
+
+## 1. Pasos obligatorios y plazos
+
+Valen para el acoso y para otras agresiones entre estudiantes. Lo que solo vale para el acoso está dicho.
+
+| Paso | Plazo | Fundamento |
+|---|---|---|
+| **Reportar.** Todo adulto del establecimiento que se entera lo informa al equipo directivo, o a quien diga el reglamento. | El del reglamento | Ley General de Educación, artículo 16 E letra f |
+| **Proteger a la persona afectada.** La suspensión de quien agredió procede solo si no hay otra forma de protegerla, y con seguimiento pedagógico. | Desde que se conoce el hecho. Suspensión: Hasta 15 días hábiles | Ley General de Educación, artículo 16 E letra j |
+| **Denunciar, si puede ser delito.** Obliga a la dirección, a inspectores y a docentes. Cuando una persona obligada denuncia, las demás quedan liberadas. | 24 horas desde que se conoce el hecho | Código Procesal Penal, artículos 175 y 176 |
+| **Decidir el protocolo.** Si es acoso, se activa siempre. Si es otra agresión, se evalúa y se registra el motivo. Si no se activa, las familias pueden pedir las razones por escrito. | El del reglamento | Ley General de Educación, artículo 16 B. Resolución Exenta 852 de 2026, V.9.5 |
+| **Informar a las familias** que el protocolo se activó, que terminó y qué medidas se tomaron con su hija o hijo. | El del reglamento | Resolución Exenta 852 de 2026, V.9.5 y Anexo 3 |
+| **Investigar.** Se oye a los involucrados y se reciben sus antecedentes. Sin careos y sin repetir relatos de manera innecesaria. | Hasta dos meses | Ley General de Educación, artículo 16 E letra g. Resolución Exenta 852 de 2026, V.9.5 |
+| **Decidir las medidas,** formativas o disciplinarias, en proporción a la falta y a la edad. Una medida disciplinaria exige un procedimiento previo, con derecho a ser oído, a presentar descargos y a pedir que se reconsidere. | El del reglamento | Ley General de Educación, artículos 16 B y 16 E letra i |
+| **Si se expulsa o se cancela la matrícula,** que es excepcional, se informa a la Superintendencia y a la Secretaría Regional Ministerial. | Cinco días hábiles | Ley General de Educación, artículo 16 E letra i |
+| **Apoyar y registrar.** Medidas pedagógicas o psicosociales para los estudiantes involucrados, y registro de lo evaluado, lo hecho y lo decidido. | Durante todo el proceso | Resolución Exenta 852 de 2026, Anexo 3 |
+
+**Además**
+
+- Mientras el hecho ocurre, la autoridad que señala el reglamento puede tomar medidas inmediatas, proporcionales y fundadas para contenerlo (Ley General de Educación, artículo 10; Resolución Exenta 852, V.7.5).
+- La gestión colaborativa (por ejemplo, una mediación) es voluntaria, y no se usa si el hecho puede ser delito o vulneración de derechos fundamentales (Ley General de Educación, artículo 16 E letra k).
+- En educación parvularia no hay medidas disciplinarias por faltas a la convivencia: Solo pedagógicas o formativas (artículo 16 E letra i).
+- Ninguna medida disciplinaria puede fundarse en una discapacidad o en necesidades educativas especiales (artículo 16 E letra i).
+
+## 2. Qué averiguar antes de responder
+
+Son las preguntas que cambian la respuesta.
+
+| Pregunta | Por qué importa |
+|---|---|
+| ¿Es la primera vez o se repite? | La repetición separa el acoso de otra agresión. Si es acoso, el protocolo se activa sin evaluarlo (Ley General de Educación, artículo 16 B). |
+| ¿Quiénes participan? | Si agrede un adulto, es de especial gravedad. Si la persona afectada trabaja en el establecimiento, es violencia en el trabajo y se suma otro procedimiento (artículo 16 B). |
+| ¿Qué edad tienen y en qué nivel están? | Las medidas dependen de la edad. En parvularia no hay disciplinarias (artículo 16 E letra i). |
+| ¿Hubo lesiones, amenazas, armas o un hecho de connotación sexual? | Puede ser delito, y corre el plazo de 24 horas. Lo de connotación sexual tiene su propio protocolo, que se activa con la sola sospecha (Resolución Exenta 852, V.9.6). |
+| ¿Pasó fuera del establecimiento o por medios digitales? | La ley lo incluye igual (artículo 16 B). |
+| ¿Hay una motivación discriminatoria? | Se agregan medidas formativas sobre igualdad y no discriminación (artículo 16 B). |
+| ¿Alguno tiene una discapacidad, es autista o requiere apoyos? | Cambia qué medidas se pueden tomar, y puede corresponder el protocolo de desregulación (artículo 16 E letra i; Resolución Exenta 852, V.7.4). |
+| ¿Hay señales de riesgo fuera de la escuela? | Puede haber una vulneración de derechos, que tiene su propio protocolo (Resolución Exenta 852, V.9.6). |
+| ¿Qué ha hecho ya el establecimiento, y desde cuándo lo sabe? | La protección y la denuncia se cuentan desde ese momento. |
+| ¿Qué dice su reglamento? ¿Ya se adecuó a la Resolución Exenta 852? | Ahí están los plazos que la ley no fija. |
+
+## 3. A quién avisar o derivar
+
+| Cuándo | A quién | Plazo |
+|---|---|---|
+| Se activa un protocolo | A las familias de los estudiantes involucrados (Resolución Exenta 852, V.9.5) | El del reglamento |
+| Puede ser delito | Al Ministerio Público, a Carabineros, a la Policía de Investigaciones o a un tribunal con competencia penal (Código Procesal Penal, artículos 175 y 176) | 24 horas |
+| Hay derechos amenazados o vulnerados | A la Oficina Local de la Niñez o, donde aún no existe, a la Oficina de Protección de Derechos, previo análisis (Resolución Exenta 852, Anexo 3) | El del reglamento |
+| Se expulsa o se cancela la matrícula | A la Dirección Regional de la Superintendencia de Educación y a la Secretaría Regional Ministerial de Educación (Ley General de Educación, artículo 16 E letra i) | Cinco días hábiles |
+| La persona afectada trabaja en el establecimiento | A quien aplica el Reglamento Interno de Orden, Higiene y Seguridad, para coordinar los dos procedimientos (Ley General de Educación, artículo 16 B) | El de ese reglamento |
+
+## 4. Qué no está resuelto
+
+El buscador lo diría así, sin rellenar el vacío.
+
+- **Medidas disciplinarias.** La Superintendencia anunció una circular propia y todavía no la dicta. Mientras tanto, valen la ley y el reglamento del establecimiento.
+- **Reglamentos en transición.** Los establecimientos tienen plazo hasta el 1 de abril de 2027 para adecuarse a la Resolución Exenta 852. Hasta entonces conviven reglamentos hechos con esa circular y con la anterior, la 482.
+- **Plazos sin número en la ley.** Cuántos días hay para evaluar si se activa un protocolo, o para avisar a las familias, lo fija cada reglamento.
+- **Agresores menores de 14 años.** Falta definir qué vía corresponde. Las leyes de responsabilidad penal adolescente y de tribunales de familia todavía no se revisan para esta ruta.
+- **Qué hechos pueden ser delito.** Falta una lista en palabras simples, hecha con el Código Penal y con apoyo jurídico.
+- **Lesiones y seguro escolar.** No están en esta ruta. Falta cargar el decreto.
+
+## 5. Para conversar en la reunión
+
+1. ¿Qué paso falta, sobra o no ocurre así en la práctica?
+2. ¿Qué preguntan siempre antes de responder y no está en la sección 2?
+3. ¿Este orden les sirve cuando están al teléfono con un establecimiento?
+4. ¿Qué plazo recomiendan cuando el reglamento no lo fija?
+5. ¿Quién firma la ruta: Una persona o el equipo, con un acta?
+
+## 6. Veinte situaciones
+
+Escriban situaciones como las que reciben, de cualquier tema de convivencia, en una o dos oraciones y con sus palabras. Sin nombres, sin curso y sin establecimiento. Con ellas se prueba si el buscador entiende cómo preguntan ustedes.
+
+(Veinte líneas numeradas en la versión impresa.)

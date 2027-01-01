@@ -65,7 +65,7 @@ Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y
 
 | Cuándo | Quién | Qué |
 |---|---|---|
-| 4 al 8 de enero | Titular | Descargar los 24 textos (§5) y probar en cada uno si se puede seleccionar una frase. Si no se puede, es un escaneo |
+| 4 al 8 de enero | Titular | Descargar los textos que faltan y pedir a la Superintendencia las versiones digitales. La lista, con enlaces y el texto de la solicitud: `50_documentacion/andamios/20270101_documentos_por_conseguir_v1.md` |
 | 4 al 8 de enero | Titular | Pedir la clave de la interfaz de Ley Chile, declarando el uso y preguntando por la licencia |
 | 4 al 8 de enero | Titular | Fijar las dos reuniones con convivencia y preguntar quién firma y quién está en febrero |
 | 4 al 8 de enero | Titular | Crear la carpeta de casos del piloto en OneDrive |
@@ -98,12 +98,14 @@ Las 20 situaciones valen doble: miden el motor con ejemplos que no escribió qui
 | 16 | Protocolo de detección, marzo de 2026 | Vulneración | Integra |
 | 17 | Circular 586, 2023, completa | Desregulación | Superintendencia |
 | 18 | Circular 707, 2022, no discriminación | Desregulación | Superintendencia |
-| 19 | Protocolo de respuesta a desregulación, 2022 | Desregulación | Ministerio de Educación |
+| 19 | Protocolo de respuesta a desregulación, 2025 | Desregulación | Ministerio de Educación, en un solo documento con el 20 |
 | 20 | Planes de acompañamiento emocional y conductual, 2025 | Desregulación | Ministerio de Educación |
-| 21 | Circular 193, 2018, con texto digital | Reemplaza un escaneo | Superintendencia |
-| 22 | Circular 812, 2021, con texto digital | Reemplaza un escaneo | Superintendencia |
+| 21 | Circular 193, 2018, con texto digital | Reemplaza un escaneo | Su sitio solo tiene el escaneo: Se pide a la Superintendencia |
+| 22 | Circular 812, 2021, con texto digital | Reemplaza un escaneo | Su sitio solo tiene el escaneo: Se pide a la Superintendencia |
 | 23 | Decreto 315, 2010, vigente | Reemplaza una versión vencida | Ley Chile |
 | 24 | Estatuto Docente (DFL 1, 1996) vigente | Reemplaza una versión vencida | Ley Chile |
+
+**Cambio del 2027-01-01, por lo que se encontró al buscar los textos:** el Ministerio reúne los números 19 y 20 en un documento de noviembre de 2025, y las circulares y dictámenes de la Superintendencia están casi todos escaneados. Las versiones digitales se piden en enero, pero no llegan antes de la primera carga: Lo escaneado se carga transcrito, con su rótulo, y se reemplaza después.
 
 ## 6. Qué se midió para armar esta ruta
 
@@ -115,7 +117,7 @@ Mediciones del 2026-12-31 en el entorno de la sesión, sin tocar el repositorio.
 | ¿Cuánto pesa la primera visita? | El modelo bajó de 118 a 33 MB al dejar solo el vocabulario en español, sin cambiar los resultados (similitud de 1,0 en el índice completo). Sin comprimir, un equipo lento con 10 Mbps demoró 56 segundos | Se comprime, se carga mientras la persona lee y queda guardado |
 | ¿Un modelo o dos? | Con las palabras clave actuales, dos juntos reconocen 11 de 13 tipos; por separado, 9 y 6 | Lo deciden las 20 situaciones de convivencia, no estas 13 |
 | ¿Basta el significado para ordenar los artículos? | No. Deja el artículo esperado primero en 4 de 10 consultas históricas (hoy es 0) | Se combina con las reglas de orden ya aprobadas |
-| ¿Las circulares traen texto? | La copia disponible de la 852 es un escaneo de 25 páginas. La 586 existe con texto digital y tiene 26 páginas; el sitio publica en su lugar una lámina de una | Pedir a la Superintendencia la versión digital de la 852 antes de transcribirla |
+| ¿Las circulares traen texto? | La 852 es un escaneo de 25 páginas, también en el sitio oficial (comprobado el 2027-01-01). La 586 existe con texto digital y tiene 26 páginas; el sitio publica en su lugar una lámina de una | Pedir a la Superintendencia la versión digital de la 852 antes de transcribirla |
 
 ## 7. Decisiones técnicas incluidas
 
