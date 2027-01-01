@@ -1226,7 +1226,6 @@ por_tema <- setNames(
   lapply(temas, function(t) Filter(function(n) t %in% n$tema, normas)),
   temas
 )
-slug_tema <- function(t) paste0("tema-", slugificar(t))
 
 for (t in temas) {
   claves <- TEMAS_PALABRAS_CLAVE[[t]]

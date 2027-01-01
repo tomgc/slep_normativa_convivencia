@@ -67,6 +67,11 @@ slugificar <- function(x) {
     gsub(pattern = "^-+|-+$",    replacement = "")
 }
 
+# Pagina de un tema. Vive aqui porque la usan tres: el segmentador (que congela
+# la lista de paginas publicadas), el generador (que la escribe) y la prueba de
+# anclas (que la busca).
+slug_tema <- function(tema) paste0("tema-", slugificar(tema))
+
 # ---- Escape de texto legal para HTML ----------------------------------------
 # El texto normativo se inyecta en los .qmd generados dentro de bloques HTML
 # crudos, no como Markdown. Motivo: en Markdown un "*" de nota al pie, un "_" o

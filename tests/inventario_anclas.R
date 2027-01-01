@@ -47,6 +47,7 @@
 source(here::here("10_utils", "10_utils.R"))
 instalar_si_falta(c("jsonlite", "dplyr", "tibble", "stringr", "here", "fs"))
 source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_anclas.R"))
 
 suppressPackageStartupMessages({
   library(dplyr); library(tibble); library(stringr)
@@ -67,10 +68,6 @@ DIR_SAL <- absoluta(valor_arg("--salida",
 fs::dir_create(DIR_SAL)
 stopifnot(fs::dir_exists(SITIO))
 
-# Validez de lectura: si el sitio deja de tener las paginas que se midieron, toda
-# cifra de abajo cambia de denominador sin avisar. Se prefiere fallar ruidoso.
-N_PAGINAS_ESPERADAS <- 47L   # REVISAR: subir si el sitio gana paginas (T3 del v11)
-
 # ---- Lectura del sitio ------------------------------------------------------
 leer <- function(p) paste(readLines(p, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 
@@ -78,7 +75,6 @@ htmls   <- sort(list.files(SITIO, pattern = "[.]html$", full.names = TRUE))
 nombres <- basename(htmls)
 cont    <- lapply(htmls, leer)
 names(cont) <- nombres
-stopifnot(length(htmls) == N_PAGINAS_ESPERADAS)
 
 tiene_id <- function(archivo, id) {
   if (!(archivo %in% names(cont))) return(FALSE)
@@ -108,10 +104,8 @@ seg[["presente"]] <- mapply(tiene_id, seg[["archivo"]], seg[["id"]])
 # (union de los `tema` de los JSON, luego slugificar()), y no listando el propio
 # sitio: un inventario que lee sus destinos del artefacto que verifica no puede
 # fallar nunca.
-# REVISAR: `slug_tema()` vive hoy dentro de 34_generar_paginas.R; si T2 la sube a
-# 10_utils, borrar esta copia y llamarla.
+# `slug_tema()` viene de 10_utils/10_utils.R.
 temas <- sort(unique(unlist(lapply(normas, function(j) j[["tema"]]))))
-slug_tema <- function(t) paste0("tema-", slugificar(t))
 
 destinos <- bind_rows(
   tibble(clase = "ancla de segmento", archivo = seg[["archivo"]], ancla = seg[["id"]]),
@@ -126,6 +120,37 @@ destinos[["resuelve"]] <- mapply(function(a, k) {
   if (is.na(k)) return(TRUE)
   tiene_id(a, k)
 }, destinos[["archivo"]], destinos[["ancla"]])
+
+# ---- Anclas ya publicadas ----------------------------------------------------
+# La lista congelada (40_salidas/datos/anclas_publicadas.json) contra el HTML: es
+# la comprobacion que no depende de los JSON de esta corrida. Si un articulo se
+# perdiera a la vez del JSON y del sitio, las cuentas de arriba seguirian en cero
+# ausentes y esta lo nombraria.
+publicadas <- leer_anclas_publicadas(ruta_datos("anclas_publicadas.json"))
+pub <- bind_rows(
+  tibble(archivo = paste0(publicadas[["paginas"]], ".html"), ancla = NA_character_),
+  bind_rows(lapply(names(publicadas[["normas"]]), function(s) tibble(
+    archivo = paste0(s, ".html"),
+    ancla = vapply(publicadas[["normas"]][[s]], function(a) a[["id"]], character(1)))))
+)
+pub[["resuelve"]] <- mapply(function(a, k) {
+  if (!(a %in% names(cont))) return(FALSE)
+  if (is.na(k)) return(TRUE)
+  tiene_id(a, k)
+}, pub[["archivo"]], pub[["ancla"]])
+
+# Validez de lectura: si al sitio le falta o le sobra una pagina, toda cifra de abajo
+# cambia de denominador sin avisar. Lo esperado sale de los datos y no de un numero
+# escrito aqui, que habria que corregir cada vez que entra una norma.
+FIJAS <- c("index", "acerca", "indice-tipo", "indice-tema", "indice-anio")
+quiere <- paste0(c(vapply(normas, function(j) as.character(j[["slug"]]), character(1)),
+                   slug_tema(temas), FIJAS), ".html")
+hay <- nombres[!grepl("^pieza(-.*|s)[.]html$", nombres)]   # las firmadas, aparte
+if (!setequal(hay, quiere)) {
+  stop("el sitio no tiene las paginas que dicen los datos.\n  Faltan: ",
+       paste(setdiff(quiere, hay), collapse = ", "), "\n  Sobran: ",
+       paste(setdiff(hay, quiere), collapse = ", "))
+}
 
 # ---- Volcado de id por pagina (comparable byte a byte con diff) -------------
 # Una linea por id, "<pagina>.html<TAB><id>", paginas ordenadas e id ordenados
@@ -164,5 +189,18 @@ if (any(!destinos[["resuelve"]])) {
         row.names = FALSE)
 }
 
+cat("\npublicadas_que_resuelven: ", sum(pub[["resuelve"]]), " de ", nrow(pub), "\n", sep = "")
+if (any(!pub[["resuelve"]])) {
+  cat("\n  Ya publicadas que hoy NO llevan a nada:\n")
+  print(as.data.frame(pub[!pub[["resuelve"]], c("archivo", "ancla")]), row.names = FALSE)
+}
+
 cat("\nid de encabezado en todo el sitio: ", length(lineas), "\n", sep = "")
 cat("volcado: ", ARCHIVO_IDS, "\n", sep = "")
+
+# Un destino que no resuelve es una cita rota: la prueba falla, no solo lo cuenta.
+rotas <- sum(!destinos[["resuelve"]]) + sum(!pub[["resuelve"]])
+if (rotas > 0L) {
+  cat("\nFALLA: ", rotas, " destinos no resuelven.\n", sep = "")
+  quit(status = 1L)
+}

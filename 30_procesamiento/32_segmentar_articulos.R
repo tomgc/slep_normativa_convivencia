@@ -4,6 +4,8 @@
 # Proposito: texto plano -> estructura por articulo.
 #            Escribe 40_salidas/datos/normas/<slug>.json (una norma por archivo)
 #            y 40_salidas/datos/catalogo.json (catalogo maestro).
+#            Lee 40_salidas/datos/anclas_publicadas.json, le da a cada articulo el
+#            identificador con que ya se publico y agrega a la lista los nuevos.
 #
 # REGLA DE ORO: nada se inventa. `tipo`, `numero` y `slug` se DERIVAN del nombre
 # canonico del archivo, que es la fuente que los gobierna desde T2. `titulo` y
@@ -16,6 +18,7 @@
 source(here::here("10_utils", "10_utils.R"))
 instalar_si_falta(c("jsonlite", "fs", "stringi", "here"))
 source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_anclas.R"))
 
 ORIGEN <- "32_segmentar"
 
@@ -180,7 +183,7 @@ segmentar <- function(texto) {
 
   # Sin articulado ni secciones: documento unico. Es el caso de las resoluciones
   # exentas de una pagina, que son un acto administrativo continuo.
-  list(list(id = "documento", etiqueta = "Documento completo",
+  list(list(id = "documento", base = "documento", etiqueta = "Documento completo",
             es_articulo = FALSE, texto = paste(bloques, collapse = "\n\n")))
 }
 
@@ -190,7 +193,8 @@ segmentar_por_articulos <- function(bloques, cap, es_encabezado) {
   transitorio <- FALSE
 
   if (cortes[1] > 1L) {
-    segs[[1]] <- list(id = "preambulo", etiqueta = "Encabezado y promulgación",
+    segs[[1]] <- list(id = "preambulo", base = "preambulo",
+                      etiqueta = "Encabezado y promulgación",
                       es_articulo = FALSE,
                       texto = paste(bloques[seq_len(cortes[1] - 1L)], collapse = "\n\n"))
   }
@@ -212,6 +216,11 @@ segmentar_por_articulos <- function(bloques, cap, es_encabezado) {
     # Desambiguacion de colisiones: una ley modificatoria cita articulos de la
     # norma que modifica y el mismo numero puede aparecer dos veces. Dos anclas
     # iguales en un HTML hacen que la segunda sea inalcanzable.
+    #
+    # El sufijo es solo una PROPUESTA: depende de cuantos hay antes, asi que por si
+    # solo no es estable. El identificador definitivo lo fija mas abajo la lista de
+    # anclas publicadas (10_utils/10_anclas.R), que usa `base` para buscarlo.
+    base <- id
     if (id %in% vistos) {
       n <- sum(startsWith(vistos, id)) + 1L
       id <- paste0(id, "-", n)
@@ -220,6 +229,7 @@ segmentar_por_articulos <- function(bloques, cap, es_encabezado) {
 
     segs[[length(segs) + 1L]] <- list(
       id = id,
+      base = base,
       # La comilla de apertura viaja en la captura porque el patron la admite para
       # llegar al articulado entrecomillado de las leyes modificatorias. Es parte
       # del texto del articulo, que se conserva intacto, pero no de su nombre:
@@ -236,7 +246,7 @@ segmentar_por_secciones <- function(bloques, es_seccion) {
   cortes <- which(es_seccion)
   segs <- list()
   if (cortes[1] > 1L) {
-    segs[[1]] <- list(id = "preambulo", etiqueta = "Encabezado",
+    segs[[1]] <- list(id = "preambulo", base = "preambulo", etiqueta = "Encabezado",
                       es_articulo = FALSE,
                       texto = paste(bloques[seq_len(cortes[1] - 1L)], collapse = "\n\n"))
   }
@@ -256,10 +266,11 @@ segmentar_por_secciones <- function(bloques, es_seccion) {
       etiqueta <- trimws(sub("^[ \t]*([^:]{4,44}):.*$", "\\1", bloques[i]))
       id <- slugificar(etiqueta)
     }
+    base <- id
     if (id %in% vistos) id <- paste0(id, "-", sum(vistos == id) + 1L)
     vistos <- c(vistos, id)
     segs[[length(segs) + 1L]] <- list(
-      id = id, etiqueta = etiqueta, es_articulo = FALSE,
+      id = id, base = base, etiqueta = etiqueta, es_articulo = FALSE,
       texto = paste(bloques[i:fin], collapse = "\n\n")
     )
   }
@@ -276,6 +287,7 @@ segmentar_ocr <- function(texto) {
   paginas <- strsplit(texto, SEPARADOR_PAGINA_OCR, fixed = TRUE)[[1]]
   lapply(seq_along(paginas), function(i) {
     list(id = sprintf("ocr-pagina-%03d", i),
+         base = sprintf("ocr-pagina-%03d", i),
          etiqueta = sprintf("Página %d", i),
          es_articulo = FALSE,
          texto = paginas[i])
@@ -512,6 +524,20 @@ log_msg(sprintf("Segmentando %d documentos.", length(manifiesto)), origen = ORIG
 fs::dir_create(ruta_normas())
 normas <- derivar_sustituciones(unname(lapply(manifiesto, construir_norma)))
 
+# ---- Anclas publicadas ------------------------------------------------------
+# Antes de escribir un solo JSON: si una cita ya publicada se fuera a perder, la
+# corrida se detiene aqui y no deja nada a medias.
+paginas_sitio <- c(
+  vapply(normas, function(n) n[["slug"]], character(1)),
+  slug_tema(sort(unique(unlist(lapply(normas, function(n) n[["tema"]])))))
+)
+congeladas <- aplicar_anclas_publicadas(
+  normas, paginas_sitio, leer_anclas_publicadas(ruta_datos("anclas_publicadas.json")))
+normas <- congeladas[["normas"]]
+log_msg(sprintf("Anclas publicadas: %d de norma, todas conservadas; %d nuevas y %d páginas nuevas.",
+                sum(lengths(congeladas[["lista"]][["normas"]])), congeladas[["nuevas"]],
+                congeladas[["paginas_nuevas"]]), origen = ORIGEN)
+
 for (n in normas) {
   escribir_atomico(n, ruta_normas(paste0(n$slug, ".json")),
                    function(o, p) jsonlite::write_json(o, p, auto_unbox = TRUE,
@@ -523,6 +549,12 @@ for (n in normas) {
                   if (length(n$marca_revisar)) paste0(MARCA_REVISAR, " ",
                                                       paste(n$marca_revisar, collapse = ",")) else ""),
           origen = ORIGEN)
+}
+
+# La lista crece despues de escribir los JSON, no antes: asi no nombra un articulo
+# que una corrida interrumpida no alcanzo a dejar escrito.
+if (congeladas[["nuevas"]] + congeladas[["movidas"]] + congeladas[["paginas_nuevas"]] > 0L) {
+  escribir_anclas_publicadas(congeladas[["lista"]], ruta_datos("anclas_publicadas.json"))
 }
 
 # ---- Catalogo maestro -------------------------------------------------------
