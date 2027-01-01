@@ -709,3 +709,117 @@ Ninguno al abrir (solo el paquete, excluido por regla) y ninguno al terminar.
   hash). Queda en `ESTADO.md` y en el eco de F10.
 - **Push:** `por publicar` — `push_autorizado: si`, los tres commits del cierre
   viajan juntos al final de F9.
+
+## v05 — 2026-12-31
+
+**Instrumento:** `cierre_sesion_autonomo_cc_v21.md` | kit `bb43131`.
+**Sesión cerrada:** 6. **Traspaso:** v05. **Tramo del backlog:** 53→62.
+
+### F0.0 — Kit y normativos
+
+- **Kit:** sincronizado en el PASO A, sin cambios locales y con
+  `rev-list --left-right --count @{u}...HEAD` = `0 0`.
+- **Normativos: al día.** POLITICA `Versión 6.9` y SETTINGS `Versión 57`, con los
+  archivos de `50_documentacion/activa/` idénticos a los de `gobernanza/` del kit.
+
+### Severidades
+
+| condicion | severidad | resultado |
+|---|---|---|
+| F0.0a kit sincronizado y limpio | BLOQUEA | pasa |
+| F0.0b normativos al día | REPARA | pasa |
+| F0.1 repositorio, `traspasos/` y alias de estación | BLOQUEA | pasa |
+| F0.2 paquete único, front matter, delimitadores y placeholders | BLOQUEA | pasa |
+| F0.2 campos derivados con valor o `raiz_proyecto` | ADVIERTE | pasa |
+| F0.3 guardia de repositorio | BLOQUEA | pasa |
+| F0.4 correlativo triple v05 | BLOQUEA | pasa |
+| F0.5 entradas contadas = declaradas (10) | BLOQUEA | pasa |
+| F0.5 numeración provisional contigua | BLOQUEA | pasa |
+| F0.5 desplazamiento `k` = 0 | REPARA | pasa |
+| F0.5 `sesion_nueva` | ADVIERTE | advertencia: declara 6 y la última sesión en disco es la 4; la sesión 5 no tuvo traspaso y el traspaso v05 §1 la cubre |
+| F0.5 `fecha_cierre` | ADVIERTE | pasa |
+| F0.5bis reparto contra disco | BLOQUEA | pasa |
+| F0.5ter `recuento_tematico: diferido` | REPARA | pasa |
+| F0.6 `settings_version` | BLOQUEA | pasa |
+| F0.6 `compuerta_dudas` (9) | BLOQUEA | pasa |
+| F0.6 `fuera_del_repositorio` (5) | BLOQUEA | pasa |
+| F0.7 destinos del cierre limpios | BLOQUEA | pasa |
+| F0.7bis archivos que no deben entrar a git | BLOQUEA | pasa |
+| F0.8 marcadores del bloque ESTADO | BLOQUEA | pasa |
+| F2 encabezados estructurales únicos | BLOQUEA | pasa |
+| F2 formato de la fila del resumen | REPARA | reparada: foco sin punto final → foco con punto final |
+| F2 columna Modelo de la fila del resumen | ADVIERTE | advertencia: el paquete no declara el modelo; se escribió `Opus 5.6`, el que ejecutó el cierre |
+| F3 catálogo aplicable sin disparo | ADVIERTE | pasa |
+| F3 cifras sin rótulo | ADVIERTE | advertencia: celdas de conteo del Resumen y del Delta sin rótulo en el catálogo, quinta aparición (R14 a R16 propuestos en el log v03) |
+| I1 numeración contigua 1→62 | BLOQUEA | pasa |
+| I2 cuadratura | BLOQUEA | pasa |
+| I2ter recuento diferido intacto | BLOQUEA | pasa |
+| I3 filas del resumen | BLOQUEA | pasa |
+| I4 magnitudes viejas | ADVIERTE | advertencia: 4 apariciones en el backlog, las 4 históricas legítimas |
+| I5 autorreferencias | ADVIERTE | advertencia: 1, en el traspaso v05 §5 («agrega diez entradas») |
+| I6 gobernanza | BLOQUEA | pasa |
+| I7 un solo traspaso vigente | BLOQUEA | pasa |
+| IE1 encargos fuera de un expediente | ADVIERTE | pasa |
+| IE2 fichas válidas | — | informativo: 0 |
+| IE3 índice de encargos | — | informativo: no aplica, sin expedientes |
+| IE4 raíz de `andamios/` sin encargos | ADVIERTE | pasa |
+| F7.1 rutas excluidas en el staging | BLOQUEA | pasa |
+| F8 distribución idéntica | BLOQUEA | pasa |
+
+### Renumeración
+
+`renumeracion: sin desplazamiento`. Última entrada en disco 52, primera
+provisional 53. Patrón de entrada: `^[0-9]+\. `.
+
+`reparacion: foco de la fila del resumen — sin punto final → con punto final`.
+
+### F3 — Disparos por rótulo del catálogo
+
+Catálogo aplicable heredado del v04: {R2, R5, R6}. Los tres disparan, con el
+mismo criterio de conteo del v04.
+
+| ID | Rótulo | Disparos |
+|---|---|---:|
+| R2 | Mapa de tramos (celdas `tramo N→M` del Delta) | 5 |
+| R5 | Encabezado del Detalle cronológico | 1 |
+| R6 | Cabecera del Resumen estadístico por sesión | 1 |
+| — | Cero disparos: R1, R3, R4, R7, R8, R9, R10, R11 | 0 |
+| — | Fuera del catálogo por declaración (`diferido`): R12, R13 | — |
+
+**Catálogo aplicable para el cierre siguiente: {R2, R5, R6}.**
+
+### F4 — Invariantes
+
+- **I1:** 62 entradas contiguas. **I2:** 17 + 15 + 10 + 10 + 10 = 62, igual al
+  Total. **I3:** 4 → 5 filas de sesión.
+- **I2ter:** la tabla de Clasificación temática queda idéntica. Sigue sin columna
+  N, así que no hay suma que comparar y el recuento diferido es legítimo.
+- **Reparto archivado:** 53 gobernanza_docs; 54 sitio_navegacion;
+  55 gobernanza_docs; 56 gobernanza_docs; 57 gobernanza_docs;
+  58 sitio_navegacion; 59 corpus_insumos; 60 corpus_insumos;
+  61 gobernanza_docs; 62 gobernanza_docs.
+- **I4, las 4 apariciones:** `52/77` en la entrada 6 (números de dictámenes), el
+  encabezado de la sesión 4, el número de la entrada 52 y el `tramo 43→52` de la
+  fila v04 del Delta.
+- **IE1 a IE4:** sin expedientes numerados y 0 archivos de encargo fuera de
+  `encargos/`.
+
+### Desviaciones declaradas
+
+1. La fila del resumen se insertó tras la última fila de sesión y se recalculó el
+   pie Total (4 → 5 y 52 → 62), como en los tres cierres anteriores: la tabla
+   termina en dos filas que no son de sesión.
+2. El renombrado del traspaso v04 se retiró del staging antes de F7.1 y se volvió
+   a agregar en F7.2, para que el commit de trabajo no lo arrastrara.
+
+### Commits y push
+
+- **Hash de trabajo (F7.1):** `e5fabd1`, 6 rutas:
+  `50_documentacion/activa/50_busqueda_mensual.md`,
+  `50_documentacion/activa/decisiones/20260910_decision_precedencia_buscador.md`,
+  `50_documentacion/activa/decisiones/20261231_decision_proposito_alcance.md`,
+  `50_documentacion/andamios/diseno/20261231_respuesta_motor/maqueta.html`,
+  `50_documentacion/andamios/registro_errores_sesion06.md` y `CLAUDE.md`.
+- **Hash de documentación (F7.2):** `3ceea11`, 7 rutas: traspaso v05, traspaso v04
+  archivado, backlog y 4 salidas del escáner.
+- **Push:** `por publicar` (`push_autorizado: si`).
