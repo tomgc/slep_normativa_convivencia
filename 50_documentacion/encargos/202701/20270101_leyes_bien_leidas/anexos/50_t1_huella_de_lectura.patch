@@ -1,0 +1,153 @@
+diff --git a/10_utils/10_configuracion.R b/10_utils/10_configuracion.R
+index e6a642b1e47b9458b1f27a495365f8a0ef97c189..46bfe19ac6b303401e1adbad8f79253723aa30fb 100644
+--- a/10_utils/10_configuracion.R
++++ b/10_utils/10_configuracion.R
+@@ -261,6 +261,9 @@ REGEX_ENCABEZADO_NUMERAL <- "^[ \\t]*([0-9]{1,2})\\.[ \\t]+([A-Z\u00c1\u00c9\u00
+ # no incluia 10_utils/, asi que quedaron fuera de su fuente canonica. El valor no
+ # cambio: se movio la linea, no se retipeo.
+ REGEX_FICHA_ORIGEN <- "Url\\s+Corta\\s*:\\s*https?://bcn\\.cl/[A-Za-z0-9]+\\s*$"
++# Cuantos bloques de la cabeza se miran para encontrar la ficha. La guarda evita que
++# una URL de bcn.cl citada dentro de un articulo borre ese articulo.
++MAX_BLOQUES_FICHA  <- 5L
+ REGEX_PIE_ORIGEN   <- "^Biblioteca del Congreso Nacional de Chile\\s*-\\s*www\\.leychile\\.cl"
+ 
+ # ---- Diccionario tematico ---------------------------------------------------
+diff --git a/30_procesamiento/30_manifiesto_corpus.R b/30_procesamiento/30_manifiesto_corpus.R
+index d69e8ba6c1c7457a835e141249c16885e171f36b..346e6894fa96027ec16674d43d4060e795811343 100644
+--- a/30_procesamiento/30_manifiesto_corpus.R
++++ b/30_procesamiento/30_manifiesto_corpus.R
+@@ -10,12 +10,15 @@
+ # Incorporar una norma nueva es, gracias a esto, dejar el PDF con nombre canonico
+ # en 20_insumos/normativa/ y correr 00_run_all.R. Nada mas manual.
+ #
+-# LA HUELLA NO ES SOLO EL PDF. Tiene tres componentes, y los tres pueden cambiar
++# LA HUELLA NO ES SOLO EL PDF. Tiene cuatro componentes, y los cuatro pueden cambiar
+ # la salida del paso 31 sin que el PDF se mueva un byte:
+ #   1. el PDF,
+ #   2. la transcripcion OCR, si la hay (corregir una pagina tiene que reprocesar),
+ #   3. el `origen_texto` que declara la curaduria (declarar un documento como
+-#      transcripcion cambia como se extrae: por pagina y sin reflujo).
++#      transcripcion cambia como se extrae: por pagina y sin reflujo),
++#   4. el codigo que lee: 31_extraer_texto.R y los parametros que usa. Sin el,
++#      corregir la lectura no volvia a leer nada en una maquina con resultados
++#      guardados, y el sitio local seguia mostrando el texto de la version anterior.
+ # Un manifiesto que solo mirara el PDF dejaria fuera del sitio tanto las
+ # correcciones humanas del OCR como las decisiones de la curaduria.
+ #
+@@ -34,9 +37,30 @@ source(here::here("10_utils", "10_configuracion.R"))
+ 
+ ORIGEN <- "30_manifiesto"
+ 
++# ---- Huella del codigo que lee -----------------------------------------------
++# Un solo valor para todo el corpus. Se resume el texto de las lineas y no el archivo:
++# asi da lo mismo en una maquina que guarda los finales de linea de otra forma.
++# PARAMETROS_LECTURA nombra lo que 31 toma de 10_configuracion.R. No se resume el
++# archivo de configuracion completo: agregar un alias del buscador obligaria a leer
++# todo de nuevo.
++PARAMETROS_LECTURA <- c("MIN_CHARS_ALFABETICOS", "SEPARADOR_PAGINA_OCR", "MAX_BLOQUES_FICHA",
++                        "REGEX_FICHA_ORIGEN", "REGEX_PIE_ORIGEN", "REGEX_ENCABEZADO_ARTICULO")
++huella_codigo <- function() {
++  lineas <- c(
++    readLines(here::here("30_procesamiento", "31_extraer_texto.R"), warn = FALSE, encoding = "UTF-8"),
++    vapply(PARAMETROS_LECTURA, function(p) paste(p, get(p), sep = "="), character(1)))
++  tmp <- tempfile()
++  on.exit(unlink(tmp), add = TRUE)
++  con <- file(tmp, open = "wb")
++  writeBin(charToRaw(paste(enc2utf8(lineas), collapse = "\n")), con)
++  close(con)
++  unname(tools::md5sum(tmp))
++}
++HUELLA_CODIGO <- huella_codigo()
++
+ # ---- Huella de un documento --------------------------------------------------
+-# Dos componentes: el PDF y, si existe, su transcripcion. Se combinan en una sola
+-# cadena para que cualquier cambio en cualquiera de las dos mueva la huella.
++# El PDF, su transcripcion si existe, lo que declara la curaduria y el codigo que lee.
++# Se combinan en una sola cadena para que un cambio en cualquiera mueva la huella.
+ huella_documento <- function(slug) {
+   pdf   <- ruta_normativa(paste0(slug, ".pdf"))
+   h_pdf <- unname(tools::md5sum(pdf))
+@@ -70,7 +94,7 @@ huella_documento <- function(slug) {
+   } else "-"
+ 
+   list(slug = slug, md5_pdf = h_pdf, md5_ocr = h_ocr, origen_declarado = h_origen,
+-       huella = paste(h_pdf, if (is.na(h_ocr)) "-" else h_ocr, h_origen, sep = ":"))
++       huella = paste(h_pdf, if (is.na(h_ocr)) "-" else h_ocr, h_origen, HUELLA_CODIGO, sep = ":"))
+ }
+ 
+ # ---- Clasificacion -----------------------------------------------------------
+diff --git a/30_procesamiento/31_extraer_texto.R b/30_procesamiento/31_extraer_texto.R
+index 7b84b7399cf74159950c8732370b8b3ebc503c3c..0bd284c53ac00587668c2a721bf037884c5e9af8 100644
+--- a/30_procesamiento/31_extraer_texto.R
++++ b/30_procesamiento/31_extraer_texto.R
+@@ -133,9 +133,8 @@ unir_a_traves_de_paginas <- function(bloques_por_pagina) {
+ # Las dos expresiones regulares que identifican la ficha y el pie de la Biblioteca
+ # del Congreso Nacional viven en 10_utils/10_configuracion.R (REGEX_FICHA_ORIGEN y
+ # REGEX_PIE_ORIGEN), que es la fuente canonica de toda regex del proyecto
+-# (POLITICA_PROYECTO.md 5.4), junto con la medicion de la que salieron. Aqui queda
+-# solo el tope de busqueda, que es un parametro de ESTE paso y no una regla del
+-# corpus.
++# (POLITICA_PROYECTO.md 5.4), junto con la medicion de la que salieron y con el tope
++# de busqueda (MAX_BLOQUES_FICHA).
+ #
+ # Tres guardas, porque una limpieza que se pase de largo altera la segmentacion y
+ # con ella todas las citas ya publicadas:
+@@ -143,8 +142,6 @@ unir_a_traves_de_paginas <- function(bloques_por_pagina) {
+ #   2. el bloque tiene que TERMINAR en la URL corta, no solo contenerla, de modo
+ #      que una cita de bcn.cl en medio de un articulo no dispare nada;
+ #   3. no se quita jamas un bloque que sea encabezado de articulo.
+-MAX_BLOQUES_FICHA  <- 5L
+-
+ quitar_metadatos_origen <- function(bloques) {
+   if (length(bloques) == 0L) return(bloques)
+   quitar <- rep(FALSE, length(bloques))
+@@ -281,19 +278,20 @@ pdfs <- sort(fs::dir_ls(ruta_normativa(), glob = "*.pdf"))
+ if (length(pdfs) == 0L) stop("No hay PDF en ", ruta_normativa())
+ 
+ # ---- Reutilizacion de lo que no cambio --------------------------------------
+-# El paso 30 clasifico cada documento por huella (PDF + transcripcion OCR). Aqui
+-# se reextrae SOLO lo nuevo y lo modificado; del resto se arrastra la entrada del
+-# manifiesto anterior tal cual.
++# El paso 30 midio la huella de cada documento. Aqui se reextrae SOLO aquel cuya huella
++# no es la de su ultima lectura; del resto se arrastra la entrada anterior tal cual.
+ #
+-# La reutilizacion exige DOS condiciones, no una: que el paso 30 lo declare sin
+-# cambio Y que su texto intermedio siga en disco con su entrada en el manifiesto.
++# La reutilizacion exige DOS condiciones, no una: que el texto guardado en ESTA maquina
++# se haya leido con la misma huella que tiene hoy el documento, Y que siga en disco.
++# No se mira el estado del manifiesto: ese archivo se versiona, y al bajar del
++# repositorio una lectura nueva diria "sin_cambio" aunque el texto guardado aqui fuera
++# el de la version anterior.
+ # Sin la segunda, un borrado parcial de 40_salidas/intermedios/ dejaria documentos
+-# marcados como vigentes y sin texto, y el fallo apareceria recien en el paso 32,
+-# lejos de su causa.
++# sin texto, y el fallo apareceria recien en el paso 32, lejos de su causa.
+ RUTA_MANIFIESTO_CORPUS <- ruta_datos("manifiesto_corpus.json")
+-estado_corpus <- if (fs::file_exists(RUTA_MANIFIESTO_CORPUS)) {
++huellas <- if (fs::file_exists(RUTA_MANIFIESTO_CORPUS)) {
+   m <- jsonlite::fromJSON(RUTA_MANIFIESTO_CORPUS, simplifyDataFrame = FALSE)$documentos
+-  setNames(vapply(m, function(d) d$estado, character(1)),
++  setNames(vapply(m, function(d) d$huella, character(1)),
+            vapply(m, function(d) d$slug, character(1)))
+ } else character(0)
+ 
+@@ -304,8 +302,8 @@ previo <- if (fs::file_exists(RUTA_EXTRACCION)) {
+ } else list()
+ 
+ reutilizable <- function(slug) {
+-  identical(unname(estado_corpus[slug]), "sin_cambio") &&
+-    !is.null(previo[[slug]]) &&
++  !is.null(previo[[slug]][["huella_leida"]]) &&
++    identical(previo[[slug]][["huella_leida"]], unname(huellas[slug])) &&
+     fs::file_exists(ruta_salidas("intermedios", "texto", paste0(slug, ".txt")))
+ }
+ 
+@@ -325,7 +323,7 @@ resultados <- unname(lapply(unname(pdfs), function(ruta_pdf) {
+     n_reutilizados <<- n_reutilizados + 1L
+     return(previo[[slug]])
+   }
+-  extraer_documento(ruta_pdf)
++  c(extraer_documento(ruta_pdf), list(huella_leida = unname(huellas[slug])))
+ }))
+ 
+ # Solo se reescribe el texto de lo que se extrajo en esta corrida: las entradas

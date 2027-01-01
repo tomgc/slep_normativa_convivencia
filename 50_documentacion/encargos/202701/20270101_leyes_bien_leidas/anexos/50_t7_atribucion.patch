@@ -1,0 +1,436 @@
+diff --git a/.github/workflows/publicar.yml b/.github/workflows/publicar.yml
+index 701d59fa0ac9524e3c5f2419ffefcfaa0e2008d3..88fed86d3d0f7f1abcfc0df582be002c5a8eddc5 100644
+--- a/.github/workflows/publicar.yml
++++ b/.github/workflows/publicar.yml
+@@ -144,12 +144,13 @@ jobs:
+             exit 1
+           }
+ 
+-      - name: Probar las reglas de anclas, avisos, modificaciones y encabezados
++      - name: Probar las reglas de anclas, avisos, modificaciones, encabezados y atribución
+         run: |
+           Rscript tests/probar_anclas.R
+           Rscript tests/probar_curaduria.R
+           Rscript tests/probar_modificaciones.R
+           Rscript tests/probar_encabezados.R
++          Rscript tests/probar_atribucion.R
+ 
+       - name: Comprobar la lista maestra de documentos
+         # La lista dice que hay en el sitio y que esta aprobado. Si no coincide con lo
+diff --git a/10_utils/10_atribucion.R b/10_utils/10_atribucion.R
+new file mode 100644
+index 0000000000000000000000000000000000000000..c11bca800e36d906a5a8b51fb29738d93ec4e7bd
+--- /dev/null
++++ b/10_utils/10_atribucion.R
+@@ -0,0 +1,158 @@
++# =============================================================================
++# 10_atribucion.R - de qué norma es cada artículo transcrito dentro de una ley
++# -----------------------------------------------------------------------------
++# Una ley que modifica a otra transcribe los artículos nuevos: la Ley 21.809 trae el
++# artículo 16 B, pero ese artículo es de la Ley General de Educación y así se cita. Aquí
++# se reconoce cuáles son ajenos, a qué norma pertenecen y si lo que esta ley escribió
++# sigue siendo lo que rige. El nombre del artículo pasa a decirlo.
++# No toca el texto ni los identificadores.
++# Lo usa 32_segmentar_articulos.R y lo prueba tests/probar_atribucion.R.
++# Creado: 2027-01-01 (encargo 20270101_leyes_bien_leidas)
++# =============================================================================
++
++# ---- Cuáles son ajenos -------------------------------------------------------
++# Los artículos de la propia ley van uno detrás de otro: 1, 2, 3. Un artículo transcrito
++# rompe esa cuenta, o abre con comillas. El primero de la ley también abre con comillas
++# («Proyecto de ley: "Artículo 1.-»), y por eso no se mira. Devuelve, para cada segmento,
++# el lugar del artículo propio que lo trae, o NA si no es ajeno.
++REGEX_ABRE_COMILLAS <- "^[ \t]*[\"\u201c\u00ab]"
++
++articulos_ajenos <- function(articulos) {
++  trae <- rep(NA_integer_, length(articulos))
++  ultimo <- 0L; propio <- NA_integer_
++  for (i in seq_along(articulos)) {
++    a <- articulos[[i]]
++    if (!isTRUE(a[["es_articulo"]])) next
++    m <- regmatches(a[["texto"]], regexec(REGEX_ENCABEZADO_ARTICULO, a[["texto"]], perl = TRUE))[[1]]
++    if (length(m) == 0L) next
++    numero <- if (grepl("^[0-9]+$", m[2])) as.integer(m[2]) else numero_de_ordinal(m[2])
++    comillas <- grepl(REGEX_ABRE_COMILLAS, a[["texto"]], perl = TRUE)
++    # Los transitorios de la ley vuelven a contar desde 1 y no transcriben a nadie.
++    transitorio <- grepl("transitori", a[["etiqueta"]], ignore.case = TRUE)
++    sigue <- is.na(numero) || numero == ultimo + 1L || (numero == ultimo && nzchar(m[3]))
++    if (is.na(propio) || transitorio || (sigue && !comillas)) {
++      propio <- i
++      if (!is.na(numero) && !transitorio) ultimo <- numero
++    } else {
++      trae[i] <- propio
++    }
++  }
++  trae
++}
++
++# ---- Hasta dónde llega lo transcrito -----------------------------------------
++# Después del artículo ajeno, y antes del encabezado que sigue, la ley continúa con lo suyo:
++# «4) Modifícase el artículo 5º en el siguiente sentido». Lo transcrito termina en la comilla
++# que cierra, al final de un párrafo. Devuelve los dos trozos; `sigue` es NULL si no hay nada
++# después, o si las comillas se cierran en un artículo siguiente.
++REGEX_CIERRA_COMILLAS <- "[\"\u201d\u00bb]\\s*[.;,]+[\"\u201d\u00bb.;,]*(?=\n\n)"
++
++partes_ajeno <- function(texto) {
++  cierre <- regexpr(REGEX_CIERRA_COMILLAS, texto, perl = TRUE)
++  if (cierre == -1L) return(list(transcrito = texto, sigue = NULL))
++  fin <- cierre + attr(cierre, "match.length") - 1L
++  list(transcrito = substr(texto, 1L, fin), sigue = trimws(substring(texto, fin + 1L)))
++}
++
++# ---- A qué norma pertenecen --------------------------------------------------
++# La que nombra primero el artículo propio: «Introdúcense las siguientes modificaciones en
++# la ley N° 20.529». Si está en el sitio, se devuelve su slug y el nombre con que se la
++# conoce aquí; si no, su nombre tal como lo escribe la ley.
++REGEX_NORMA_NOMBRADA <- paste0(
++  "(?:(?i:ley|decreto con fuerza de ley|decreto ley)\\s*(?i:n\\s*[\u00b0\u00ba]|n[\u00fau]mero)\\s*[0-9]+(?:\\.[0-9]{3})*",
++  "|C[o\u00f3]digo(?:\\s+(?:de(?:l)?\\s+)?[A-Z\u00c1\u00c9\u00cd\u00d3\u00da][a-z\u00e1\u00e9\u00ed\u00f3\u00fa]+)+)")
++
++norma_modificada <- function(texto, formas, nombres) {
++  pos <- regexpr(REGEX_NORMA_NOMBRADA, texto, perl = TRUE)
++  primera <- if (pos[1] == -1L) Inf else as.integer(pos)
++  desde <- vapply(formas, function(f) {
++    cita <- cita_de(texto, f)
++    if (is.null(cita) || !cita$aceptada) Inf else cita$desde
++  }, numeric(1))
++  literal <- if (is.finite(primera)) gsub("\\s+", " ", regmatches(texto, pos))
++  # «en el decreto con fuerza de ley N° 2, del Ministerio de Educación [...] ley N° 20.370»:
++  # el primer número lo comparten dos normas del sitio y no trae su año. Dice cuál es la
++  # primera mención inequívoca de una de las dos.
++  comparten <- !is.null(literal) & vapply(formas, function(f)
++    isTRUE(f$homonima) && grepl(f$numero, literal, perl = TRUE), logical(1))
++  vale <- desde <= primera | (comparten & desde <= primera + 400)
++  if (any(vale & is.finite(desde))) {
++    s <- names(formas)[vale][which.min(desde[vale])]
++    return(list(slug = s, nombre = nombres[[s]]))
++  }
++  if (is.null(literal)) return(NULL)
++  numero <- sub("^.*?([0-9][0-9.]*)$", "\\1", literal, perl = TRUE)
++  nombre <- if (identical(numero, literal)) literal else paste(
++    if (grepl("fuerza", literal, ignore.case = TRUE)) "Decreto con Fuerza de Ley"
++    else if (grepl("^decreto", literal, ignore.case = TRUE)) "Decreto Ley" else "Ley",
++    formatear_numero(gsub(".", "", numero, fixed = TRUE)))
++  list(slug = NULL, nombre = nombre)
++}
++
++# Lo que la ley ordena hacer con el artículo que transcribe, leído en la última orden que
++# viene antes: «Reemplázase el artículo 16 B por el siguiente:».
++VERBOS_LEY <- c(
++  reemplaza = "(?i)(?:reempl[a\u00e1]za(?:se|nse)|sustit[u\u00fa]ye(?:se|nse))",
++  agrega    = "(?i)(?:agr[e\u00e9]ga(?:se|nse)|incorp[o\u00f3]ra(?:se|nse)|introd[u\u00fa]ce(?:se|nse)|interc[a\u00e1]la(?:se|nse))")
++
++que_ordena <- function(antes) {
++  donde <- vapply(VERBOS_LEY, function(v) max(gregexpr(v, antes, perl = TRUE)[[1]]), integer(1))
++  if (max(donde) == -1L) return(NULL)
++  orden <- substr(antes, max(donde), max(donde) + 200L)
++  # Si cambia un solo inciso, el artículo no es nuevo.
++  if (grepl("\\binciso", orden, ignore.case = TRUE)) "modifica" else names(which.max(donde))
++}
++
++# ---- Todo junto --------------------------------------------------------------
++sin_grado <- function(x) gsub("[\u00b0\u00ba]", "", x)
++# «Artículo 16 B» + «Ley General de Educación»: «... de la Ley...», «... del Código...».
++articulo_de <- function(etiqueta, nombre)
++  paste(etiqueta, if (grepl("^Ley", nombre)) "de la" else "del", nombre)
++
++atribuir <- function(normas) {
++  slugs <- vapply(normas, function(n) n[["slug"]], character(1))
++  nombres <- setNames(vapply(normas, nombre_corto, character(1)), slugs)
++  formas <- formas_de_cita(normas)
++  lapply(normas, function(n) {
++    # Un texto refundido o un código no transcriben a otros: solo las leyes.
++    if (!identical(n[["tipo"]], "ley")) return(n)
++    arts <- n[["articulos"]]
++    trae <- articulos_ajenos(arts)
++    ordena <- NULL
++    for (i in which(!is.na(trae))) {
++      propio <- arts[[trae[i]]]
++      destino <- norma_modificada(propio[["texto"]], formas[setdiff(names(formas), n[["slug"]])], nombres)
++      if (is.null(destino)) next
++      # «Agréganse los siguientes artículos 16 J y 16 K»: el segundo no trae su orden, y
++      # vale la del primero. Salvo que el artículo anterior termine con una orden nueva.
++      antes <- arts[[i - 1L]][["texto"]]
++      if (!is.null(ordena) && !grepl(REGEX_ABRE_COMILLAS, arts[[i]][["texto"]], perl = TRUE))
++        antes <- substr(antes, nchar(antes) - 200L, nchar(antes))
++      nueva <- que_ordena(antes)
++      if (!is.null(nueva)) ordena <- nueva
++      etiqueta <- arts[[i]][["etiqueta"]]
++      # «Incorpórase el siguiente artículo 12 transitorio», y adentro dice «Artículo 12».
++      anterior <- arts[[i - 1L]][["texto"]]
++      if (grepl("art[i\u00ed]culo \\S+ transitorio:?\\s*$", anterior, perl = TRUE))
++        etiqueta <- paste(etiqueta, "transitorio")
++      ajeno <- list(norma = destino$nombre, articulo = etiqueta, ordena = ordena,
++                    lo_trae = propio[["etiqueta"]])
++      if (!is.null(destino$slug)) {
++        otra <- normas[[match(destino$slug, slugs)]]
++        suyo <- Filter(function(a) identical(tolower(sin_grado(a[["etiqueta"]])), tolower(sin_grado(etiqueta))),
++                       otra[["articulos"]])
++        ajeno$slug <- destino$slug
++        if (length(suyo) == 1L) {
++          ajeno$id <- suyo[[1]][["id"]]
++          # Lo que esta ley escribió rige todavía si nadie lo cambió después.
++          despues <- Filter(function(m) m[["publicada"]] > n[["publicada"]], suyo[[1]][["modificaciones"]])
++          ajeno$cambio_despues <- length(despues) > 0L
++        }
++      }
++      arts[[i]][["ajeno"]] <- ajeno
++      arts[[i]][["etiqueta"]] <- articulo_de(etiqueta, destino$nombre)
++    }
++    n[["articulos"]] <- arts
++    n
++  })
++}
+diff --git a/30_procesamiento/32_segmentar_articulos.R b/30_procesamiento/32_segmentar_articulos.R
+index 1bd33d82581af274cc9d19f1a784515ede786992..5dfcc8d97a8ac607cfd6db06e3bf984f11d9eab2 100644
+--- a/30_procesamiento/32_segmentar_articulos.R
++++ b/30_procesamiento/32_segmentar_articulos.R
+@@ -21,6 +21,8 @@ source(here::here("10_utils", "10_configuracion.R"))
+ source(here::here("10_utils", "10_curaduria.R"))
+ source(here::here("10_utils", "10_anclas.R"))
+ source(here::here("10_utils", "10_ley_chile.R"))
++source(here::here("10_utils", "10_citas.R"))
++source(here::here("10_utils", "10_atribucion.R"))
+ 
+ ORIGEN <- "32_segmentar"
+ 
+@@ -567,6 +569,9 @@ normas <- congeladas[["normas"]]
+ # Que norma modifico cada articulo. Va despues de las anclas porque se declara con ellas.
+ MODIFICACIONES <- leer_modificaciones()
+ normas <- lapply(normas, con_modificaciones, datos = MODIFICACIONES)
++# Y de que norma es cada articulo que una ley transcribe. Usa las modificaciones, que dicen
++# si el texto cambio despues.
++normas <- atribuir(normas)
+ log_msg(sprintf("Anclas publicadas: %d de norma, todas conservadas; %d nuevas y %d páginas nuevas.",
+                 sum(lengths(congeladas[["lista"]][["normas"]])), congeladas[["nuevas"]],
+                 congeladas[["paginas_nuevas"]]), origen = ORIGEN)
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index c57f28d25f86f34cef12b4e8137059116eb6b506..4b92330a5402081aef6d9e75741633b47d3e74fb 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -27,6 +27,7 @@ source(here::here("10_utils", "10_utils.R"))
+ instalar_si_falta(c("jsonlite", "fs", "here", "stringi", "yaml"))
+ source(here::here("10_utils", "10_configuracion.R"))
+ source(here::here("10_utils", "10_ley_chile.R"))
++source(here::here("10_utils", "10_atribucion.R"))
+ 
+ ORIGEN <- "34_generar_paginas"
+ 
+@@ -61,12 +62,18 @@ parrafos_html <- function(texto) {
+   paste0("<p>", escapar_html(trimws(bloques)), "</p>", collapse = "\n")
+ }
+ 
+-# El nombre de un articulo como encabezado. La palabra «transitorio» se ve y sale en los
+-# resultados, pero no pesa en la busqueda: Pagefind busca por comienzo de palabra, y con
+-# ella en decenas de encabezados la consulta «un alumno trans pide que lo llamen por su
+-# nombre social» dejaba de encontrar la Circular 812. Medido el 2027-01-01 (de 8 a 7 de 10).
+-encabezado_articulo <- function(a) sprintf("## %s {#%s .titulo-articulo}",
+-  sub("(?i) (transitorio)$", ' [\\1]{data-pagefind-weight="0"}', a$etiqueta, perl = TRUE), a$id)
++# El nombre de un articulo como encabezado. Lo que va despues del numero («transitorio»,
++# «de la Ley General de Educación») se ve y sale en los resultados, pero no pesa en la
++# busqueda. Pagefind busca por comienzo de palabra, y con «transitorio» en decenas de
++# encabezados la consulta «un alumno trans pide que lo llamen por su nombre social» dejaba
++# de encontrar la Circular 812. Medido el 2027-01-01 (de 8 a 7 de 10).
++# El «de la…» se quita solo en los articulos de otra norma: los titulos de un dictamen
++# tambien lo traen, y ahi es lo que se busca.
++encabezado_articulo <- function(a) {
++  cola <- if (is.null(a$ajeno)) "(?i) (transitorio)$" else "(?i) (transitorio\\b.*|del? .*)$"
++  sprintf("## %s {#%s .titulo-articulo}",
++          sub(cola, ' [\\1]{data-pagefind-weight="0"}', a$etiqueta, perl = TRUE), a$id)
++}
+ 
+ # ---- Como se nombra y se presenta una norma ----------------------------------
+ # El titulo para leer: en minusculas cuando el documento lo trae en mayusculas
+@@ -261,6 +268,36 @@ linea_modificacion <- function(a) {
+           paste(vapply(m, enlace_modificatoria, character(1)), collapse = " y "))
+ }
+ 
++# Un articulo que esta ley transcribe y que es de otra norma (10_utils/10_atribucion.R):
++# quien lo trae, como se cita y, si despues cambio, donde esta el que rige.
++VERBO_PRESENTE <- c(reemplaza = "Lo reemplaza", agrega = "Lo agrega", modifica = "Lo modifica")
++VERBO_PASADO   <- c(reemplaza = "Lo reemplazó", agrega = "Lo agregó", modifica = "Lo modificó")
++linea_ajeno <- function(a) {
++  j <- a[["ajeno"]]
++  if (is.null(j)) return(NULL)
++  en_minuscula <- function(x) sin_grado(sub("^A", "a", x))
++  cita <- escapar_html(sprintf("%s, %s", j$norma, en_minuscula(j$articulo)))
++  enlace <- if (!is.null(j$id)) sprintf('<a href="%s.html#%s">%s</a>', j$slug, j$id, cita)
++  quien <- paste("el", en_minuscula(j$lo_trae), "de esta ley")
++  sprintf('<p class="linea" data-pagefind-ignore>%s</p>',
++    if (is.null(enlace)) sprintf("%s %s. Se cita como %s, que no está en esta biblioteca.",
++                                 VERBO_PRESENTE[[j$ordena]], quien, cita)
++    else if (isTRUE(j$cambio_despues)) sprintf("%s %s y después cambió. El que rige es %s.",
++                                               VERBO_PASADO[[j$ordena]], quien, enlace)
++    else sprintf("%s %s. Se cita como %s.", VERBO_PRESENTE[[j$ordena]], quien, enlace))
++}
++
++# Los parrafos de un articulo. Si es ajeno y la ley sigue con lo suyo antes del encabezado
++# siguiente, una linea lo dice: sin ella, esas ordenes se leerian como parte del otro.
++LINEA_SIGUE_LA_LEY <- "Hasta aquí el artículo transcrito. Lo que sigue es de esta ley."
++cuerpo_articulo <- function(a) {
++  if (is.null(a[["ajeno"]])) return(parrafos_html(a$texto))
++  partes <- partes_ajeno(a$texto)
++  c(parrafos_html(partes$transcrito),
++    if (!is.null(partes$sigue)) c(sprintf('<p class="linea" data-pagefind-ignore>%s</p>', LINEA_SIGUE_LA_LEY),
++                                  parrafos_html(partes$sigue)))
++}
++
+ # ---- Pagina de una norma ----------------------------------------------------
+ pagina_norma <- function(n) {
+   corto <- nombre_corto(n)
+@@ -478,9 +515,10 @@ pagina_norma <- function(n) {
+     c(encabezado_articulo(a),
+       "",
+       "```{=html}",
++      linea_ajeno(a),
+       linea_modificacion(a),
+       sprintf('<div class="articulo" id="cuerpo-%s">', a$id),
+-      parrafos_html(a$texto),
++      cuerpo_articulo(a),
+       "</div>",
+       "```",
+       "")
+@@ -1023,7 +1061,9 @@ extracto_tematico <- function(n, claves) {
+   segmentos <- c(Filter(function(x) isTRUE(x$es_articulo), n$articulos),
+                  Filter(function(x) !isTRUE(x$es_articulo), n$articulos))
+   for (seg in segmentos) {
+-    for (bloque in strsplit(seg$texto, "\n\n", fixed = TRUE)[[1]]) {
++    # De un articulo transcrito, solo lo suyo: lo que sigue es de la ley que lo trae.
++    suyo <- if (is.null(seg$ajeno)) seg$texto else partes_ajeno(seg$texto)$transcrito
++    for (bloque in strsplit(suyo, "\n\n", fixed = TRUE)[[1]]) {
+       if (!nzchar(trimws(bloque))) next
+       if (!grepl(patron, plano_de(bloque), perl = TRUE)) next
+       texto <- trimws(bloque)
+diff --git a/30_procesamiento/34_plantillas_sitio/estilo.css b/30_procesamiento/34_plantillas_sitio/estilo.css
+index 04fc2dd636a2d15c341927312013ed0664c8238e..473d99975f6094a495bf889659f52d9fd4ca157a 100644
+--- a/30_procesamiento/34_plantillas_sitio/estilo.css
++++ b/30_procesamiento/34_plantillas_sitio/estilo.css
+@@ -134,6 +134,8 @@ h2.titulo-articulo:target { background: var(--crema); box-shadow: -16px 0 0 var(
+    que el equipo compara con el escaneo. Lo que la distingue de una cita textual es la
+    línea que lleva cada página, no el tipo de letra. */
+ .titulo-articulo + .linea { margin: -12px 0 16px; }
++/* Donde termina un artículo transcrito y la ley sigue con lo suyo. */
++.articulo > .linea { margin: 32px 0 16px; }
+ .transcripcion pre {
+   white-space: pre-wrap;
+   overflow-wrap: break-word;
+diff --git a/tests/probar_atribucion.R b/tests/probar_atribucion.R
+new file mode 100644
+index 0000000000000000000000000000000000000000..66bd96cc4fd936b69d9518f11eca9017de6f7b5c
+--- /dev/null
++++ b/tests/probar_atribucion.R
+@@ -0,0 +1,114 @@
++# =============================================================================
++# probar_atribucion.R - prueba de a qué norma se atribuye cada artículo transcrito.
++# -----------------------------------------------------------------------------
++# Primero con una ley armada en memoria; después con el corpus y con el sitio construido.
++# No escribe nada.
++# Uso, desde la raiz del repositorio:  Rscript tests/probar_atribucion.R
++# =============================================================================
++
++source(here::here("10_utils", "10_utils.R"))
++instalar_si_falta(c("jsonlite", "stringi", "fs", "here"))
++source(here::here("10_utils", "10_configuracion.R"))
++source(here::here("10_utils", "10_citas.R"))
++source(here::here("10_utils", "10_atribucion.R"))
++
++fallas <- 0L
++comprobar <- function(caso, bien) {
++  cat(sprintf("  %-5s %s\n", if (isTRUE(bien)) "PASA" else "FALLA", caso))
++  if (!isTRUE(bien)) fallas <<- fallas + 1L
++}
++
++cat("Una ley armada\n")
++art <- function(etiqueta, texto) list(id = slugificar(sub("culo", "", etiqueta)), etiqueta = etiqueta,
++                                      es_articulo = TRUE, texto = texto)
++ley <- list(slug = "ley_9", tipo = "ley", numero = "9", anio = 2020L, publicada = "2020-01-01", articulos = list(
++  art("Artículo 1", "\"Artículo 1.- Introdúcense las siguientes modificaciones en la ley N° 20.000:\n\n1. Reemplázase el artículo 7 por el siguiente:"),
++  art("Artículo 7", "\"Artículo 7.- Texto nuevo.\".\n\n2. Agréganse los siguientes artículos 8 y 9:"),
++  art("Artículo 8", "\"Artículo 8.- Otro."),
++  art("Artículo 9", "Artículo 9.- Otro más.\".\n\n3. Reemplázase el inciso primero del artículo 10 por el siguiente:"),
++  art("Artículo 10", "\"Artículo 10.- Empieza distinto.\"."),
++  art("Artículo 2", "Artículo 2.- Introdúcense las siguientes modificaciones al Código del Trabajo: 1. Agrégase el siguiente artículo 3:"),
++  art("Artículo 3", "\"Artículo 3.- Del código.\"."),
++  art("Artículo 3", "Artículo 3.- Esta ley regirá desde su publicación."),
++  art("Artículo primero transitorio", "Artículo primero.- Lo transitorio.")))
++otra <- list(slug = "ley_20000", tipo = "ley", numero = "20000", anio = 2005L, publicada = "2005-01-01",
++  articulos = list(
++    c(art("Artículo 7", "Artículo 7.- Texto nuevo."), list(modificaciones = list(list(publicada = "2020-01-01")))),
++    c(art("Artículo 8", "Artículo 8.- Cambiado."), list(modificaciones = list(list(publicada = "2024-01-01"))))))
++comprobar("separa los propios de los ajenos",
++          identical(articulos_ajenos(ley[["articulos"]]), c(NA, 1L, 1L, 1L, 1L, NA, 6L, NA, NA)))
++r <- atribuir(list(ley, otra))[[1]][["articulos"]]
++nombres <- vapply(r, function(a) a[["etiqueta"]], character(1))
++comprobar("el nombre dice de qué norma es", identical(nombres[2:5], paste(
++  paste("Artículo", 7:10), "de la Ley 20.000")))
++comprobar("de un código que no está en el sitio, también", identical(nombres[7], "Artículo 3 del Código del Trabajo"))
++comprobar("los propios y los transitorios no cambian",
++          identical(nombres[c(1, 6, 8, 9)], c("Artículo 1", "Artículo 2", "Artículo 3", "Artículo primero transitorio")))
++comprobar("lee qué ordena la ley", identical(
++  vapply(r[c(2:5, 7)], function(a) a[["ajeno"]][["ordena"]], character(1)),
++  c("reemplaza", "agrega", "agrega", "modifica", "agrega")))
++comprobar("sabe si después cambió",
++          identical(r[[2]][["ajeno"]][["cambio_despues"]], FALSE) && identical(r[[3]][["ajeno"]][["cambio_despues"]], TRUE))
++
++sigue <- lapply(r[2:5], function(a) partes_ajeno(a[["texto"]])[["sigue"]])
++comprobar("sabe dónde termina lo transcrito y vuelve a hablar la ley", identical(sigue, list(
++  "2. Agréganse los siguientes artículos 8 y 9:", NULL,
++  "3. Reemplázase el inciso primero del artículo 10 por el siguiente:", NULL)))
++
++cat("El corpus\n")
++normas <- lapply(fs::dir_ls(ruta_normas(), glob = "*.json"), jsonlite::fromJSON, simplifyVector = FALSE)
++names(normas) <- vapply(normas, function(n) n[["slug"]], character(1))
++de <- function(slug, id) Filter(function(a) a[["id"]] == id, normas[[slug]][["articulos"]])[[1]]
++comprobar("el acoso escolar de la Ley 21.809 se cita como Ley General de Educación, artículo 16 B",
++          identical(de("ley_21809_convivencia_educativa", "art-16-b")[["etiqueta"]],
++                    "Artículo 16 B de la Ley General de Educación"))
++comprobar("el mismo artículo, en la Ley 20.536 de 2011, avisa que después cambió",
++          isTRUE(de("ley_20536_violencia_escolar", "art-16-b")[["ajeno"]][["cambio_despues"]]))
++comprobar("un artículo sin comillas lleva la orden que lo antecede",
++          identical(Filter(function(a) identical(a[["ajeno"]][["articulo"]], "Artículo 457"),
++                           normas[["ley_19968_tribunales_familia"]][["articulos"]])[[1]][["ajeno"]][["ordena"]], "reemplaza"))
++ajenos <- unlist(lapply(normas, function(n) lapply(n[["articulos"]], function(a) a[["ajeno"]])), recursive = FALSE)
++ajenos <- Filter(Negate(is.null), ajenos)
++comprobar(sprintf("todo artículo ajeno dice qué se ordena con él (%d)", length(ajenos)),
++          length(ajenos) > 0L && all(vapply(ajenos, function(j) is.character(j[["ordena"]]), logical(1))))
++# Lo que abre con comillas y no quedó atribuido, salvo el primer artículo de cada ley.
++sin_norma <- unlist(lapply(Filter(function(n) identical(n[["tipo"]], "ley"), normas), function(n) {
++  a <- Filter(function(a) isTRUE(a[["es_articulo"]]), n[["articulos"]])[-1]
++  malos <- Filter(function(x) grepl(REGEX_ABRE_COMILLAS, x[["texto"]], perl = TRUE) && is.null(x[["ajeno"]]), a)
++  if (length(malos)) paste(n[["slug"]], vapply(malos, function(x) x[["id"]], character(1)))
++}))
++comprobar(sprintf("ningún artículo entre comillas quedó sin su norma (%d)", length(sin_norma)), length(sin_norma) == 0L)
++if (length(sin_norma)) cat(paste0("        ", sin_norma), sep = "\n")
++# Un número que comparten dos normas del sitio no puede quedar como si fuera de otra.
++en_sitio <- vapply(Filter(function(n) !is.null(n[["numero"]]), normas), function(n)
++  paste(TIPOS_EN_NOMBRE[[n[["tipo"]]]], formatear_numero(n[["numero"]])), character(1))
++perdidos <- Filter(function(j) is.null(j[["slug"]]) && j[["norma"]] %in% en_sitio, ajenos)
++comprobar(sprintf("ninguno apunta fuera teniendo su norma aquí (%d)", length(perdidos)), length(perdidos) == 0L)
++
++# Donde la ley vuelve a hablar empieza una orden numerada, sus disposiciones transitorias o
++# la promulgación. Y dentro de lo transcrito no queda ninguna orden.
++partes <- unlist(lapply(normas, function(n) lapply(
++  Filter(function(a) !is.null(a[["ajeno"]]), n[["articulos"]]), function(a) partes_ajeno(a[["texto"]]))), recursive = FALSE)
++con_mas <- Filter(function(p) !is.null(p[["sigue"]]), partes)
++ORDEN <- "(?:[0-9]+|[a-z])[ ]?[.)]-? *[A-ZÁÉÍÓÚ][a-záéíóú]+(?:se|nse)\\b"
++comprobar(sprintf("lo que sigue a lo transcrito es de la ley (%d de %d)", length(con_mas), length(partes)),
++          length(con_mas) > 0L && all(grepl(paste0("^(?:", ORDEN, "|Disposiciones transitorias|Habiéndose cumplido)"),
++                                            vapply(con_mas, function(p) p[["sigue"]], character(1)), perl = TRUE)))
++comprobar("lo transcrito no trae órdenes de la ley",
++          !any(grepl(paste0("\n\n", ORDEN), vapply(partes, function(p) p[["transcrito"]], character(1)), perl = TRUE)))
++
++cat("Las páginas\n")
++titulos <- unlist(lapply(fs::dir_ls(ruta_salidas("sitio"), glob = "*.html"), function(f)
++  grep("<h2 class=\"titulo-articulo", readLines(f, encoding = "UTF-8", warn = FALSE), value = TRUE, fixed = TRUE)))
++sin_peso <- grep("data-pagefind-weight=\"0\"", titulos, value = TRUE, fixed = TRUE)
++otros <- sin_peso[!grepl("^[^>]*>art[íi]culo ", sub("^[[:space:]]*", "", sin_peso), ignore.case = TRUE)]
++comprobar(sprintf("solo pierde peso en la búsqueda lo que sigue al número de un artículo (%d de %d)",
++                  length(sin_peso), length(titulos)), length(sin_peso) > 0L && length(otros) == 0L)
++if (length(otros)) cat(paste0("        ", trimws(otros)), sep = "\n")
++
++lineas <- sum(vapply(fs::dir_ls(ruta_salidas("sitio"), glob = "*.html"), function(f)
++  length(grep("Hasta aquí el artículo transcrito", readLines(f, encoding = "UTF-8", warn = FALSE), fixed = TRUE)), integer(1)))
++comprobar(sprintf("cada vez que la ley vuelve a hablar, la página lo dice (%d)", lineas), lineas == length(con_mas))
++
++cat("\nfallas: ", fallas, "\n", sep = "")
++if (fallas > 0L) quit(status = 1L)

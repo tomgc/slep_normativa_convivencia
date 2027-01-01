@@ -1,0 +1,404 @@
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index 03f6b9b09bd8510d65efb9a4db3f805ae82059d7..73f5a48a99466db8873f06e8d730473df8b4e4b9 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -1237,6 +1237,9 @@ pagina_acerca <- function(cat) {
+     "",
+     "## Qué significa cada aviso",
+     "",
++    "**Vigente, versión del:** Se comprobó en Ley Chile que la norma rige. La fecha es la que da",
++    "Ley Chile para el texto que se muestra. La ficha de cada norma dice qué día se comprobó.",
++    "",
+     "**Vigencia sin confirmar:** Nadie ha comprobado todavía si la norma sigue vigente, o si el",
+     "texto cargado es su última versión. Antes de usarla, revísela en",
+     "[Ley Chile](https://www.bcn.cl/leychile) o en la",
+@@ -1251,14 +1254,30 @@ pagina_acerca <- function(cat) {
+     "",
+     "**Solo el extracto** o **Lámina informativa:** Lo que está cargado no es la norma completa.",
+     "",
++    "**Selección de artículos:** De un código se muestran solo los artículos que pueden aparecer en",
++    "una situación de convivencia. El aviso enlaza el código completo.",
++    "",
+     "**Transcripción sin revisar:** El texto lo leyó un programa a partir de un escaneo. No es una",
+     "cita textual.",
+     "",
++    "## Qué dice la línea bajo un artículo",
++    "",
++    "**Última modificación:** La norma más reciente que cambió ese artículo, según Ley Chile.",
++    "",
++    "**Se cita como:** Una ley que modifica a otra transcribe los artículos nuevos. Ese artículo es",
++    "de la otra norma, y ahí se cita. Si después cambió, la línea lleva al que rige. Donde termina",
++    "lo transcrito, otra línea avisa que sigue la ley.",
++    "",
++    "**En los establecimientos de los Servicios Locales rige otro:** Unos pocos artículos tienen dos",
++    "textos. El general vale para los demás establecimientos. El otro, que está debajo, rige desde",
++    "que el establecimiento pasó a un Servicio Local. Si un artículo solo existe para ellos, lo dice.",
++    "",
+     "## De dónde sale el texto",
+     "",
+     "De los documentos oficiales publicados por la Biblioteca del Congreso Nacional, el",
+     "Ministerio de Educación y la Superintendencia de Educación. Cada norma enlaza el",
+-    "PDF del que salió su texto.",
++    "PDF del que salió su texto. Las leyes, los decretos y los códigos se usan en la versión de",
++    "Ley Chile sin notas al margen, para que no se mezclen con el articulado.",
+     "",
+     "## Qué se le hace al texto y qué no",
+     "",
+diff --git a/50_documentacion/activa/50_biblioteca_documentos.md b/50_documentacion/activa/50_biblioteca_documentos.md
+index 31838d937f2d44016f20d36b9fe2daff96794a7e..9a7adf20e38f5630bc1d6937340bdee9e2979062 100644
+--- a/50_documentacion/activa/50_biblioteca_documentos.md
++++ b/50_documentacion/activa/50_biblioteca_documentos.md
+@@ -19,7 +19,8 @@
+ 6. **La aprobación es del equipo de convivencia.** Solo ese equipo aprueba una transcripción. Ningún script ni sesión la marca por su cuenta.
+ 7. **Se aprueba por orden de uso:** primero lo que citan las cuatro rutas del piloto, después el resto por tanda de carga.
+ 8. **Si cambia el archivo, la aprobación vuelve a «Pendiente».** Lo que se aprobó era otro texto. Al reemplazar un archivo se actualizan su huella y su fecha de descarga.
+-9. **La lista se comprueba en cada publicación.** Si se contradice o no coincide con el sitio, no se publica (sección 5).
++9. **Al cambiar una ley, un decreto o un código por su versión nueva se actualizan tres cosas a la vez:** el PDF, su fila en la lista y sus modificaciones en `20_insumos/curaduria/modificaciones_ley_chile.json`, que se leen de las notas al margen de Ley Chile. Si la versión no coincide, la corrida se detiene. (Se suma con el encargo de las leyes al día, que es el que agrega ese archivo.)
++10. **La lista se comprueba en cada publicación.** Si se contradice o no coincide con el sitio, no se publica (sección 5).
+ 
+ ## 2. Cómo se consigue un documento
+ 
+@@ -37,7 +38,7 @@
+ - Los archivos quedan en `40_salidas/intermedios/textos_por_cargar/`, en la máquina con macOS, hasta que un encargo los carga. Esa carpeta no se publica. El enlace y la huella permiten volver a obtenerlos.
+ - **La sesión necesita el computador conectado.** La Superintendencia y los sitios del Ministerio cierran la conexión a lo que corre en la nube. Desde el computador del titular responden.
+ - **JUNJI:** su sitio de transparencia rechaza programas, pero la misma página enlaza un almacén de documentos que los acepta. Se mira ahí primero.
+-- **Ley Chile:** se descarga sin notas al margen y se registra la fecha de la versión. Se mira siempre si hay otra versión que espera una fecha o un evento.
++- **Ley Chile:** se descarga sin notas al margen y se registra la fecha de la versión. Las notas se leen en la misma página, antes de descargar: dicen qué ley cambió cada artículo. Se mira siempre si hay otra versión que espera una fecha o un evento.
+ 
+ ## 3. Qué dice cada fila
+ 
+@@ -65,6 +66,8 @@ En «Aprobada por» va el cargo, no el nombre: el repositorio es público. Para
+ 
+ **Fecha de incorporación:** el día en que el documento quedó en el sitio. Mientras no esté, va vacía.
+ 
++**Incorporado en otra ficha:** el documento no tiene página propia. El sitio muestra de él unos pocos artículos dentro de otra norma, y la observación dice cuáles. Es el caso de los textos que rigen solo en los Servicios Locales.
++
+ **Reglas de la tabla:** no se borra una fila ni se reutiliza un identificador. Una edición nueva del mismo documento conserva su fila. Lo que se descarta queda como «No se incorpora», con el motivo. Las fechas van como año, mes y día (2027-01-31). El separador es el punto y coma.
+ 
+ ## 4. Revisiones
+diff --git a/50_documentacion/activa/50_ruta_desarrollo.md b/50_documentacion/activa/50_ruta_desarrollo.md
+index d9dd44c90a09cbd398a7c529e2af9774b93c9705..36bdd8f5c01fcacdf741fe65659f4b5314962f95 100644
+--- a/50_documentacion/activa/50_ruta_desarrollo.md
++++ b/50_documentacion/activa/50_ruta_desarrollo.md
+@@ -43,7 +43,7 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
+ |---|---|---|---|
+ | 1 | Avisos urgentes y puerta abierta | Aviso en los dictámenes 65 y 78; rótulo verdadero en lo que es portada, lámina o texto derogado (181, 586 y 482); tipo y estado en cada resultado; archivos nuevos dejan de quedar ocultos para el repositorio; clases y raíz de datos declaradas | Las cuatro rutas de archivos nuevos dejan de estar ignoradas, y ningún resultado aparece sin tipo ni estado |
+ | 2 | Anclas congeladas | Lista versionada de las anclas publicadas y pruebas en cada publicación | Con un artículo agregado a propósito, ninguna ancla cambia; con una ancla borrada a propósito, la publicación se detiene |
+-| 3 | Lectura de documentos | Cambia las leyes y los decretos por su archivo sin notas al margen, guarda como dato qué ley modificó cada artículo, recupera los artículos perdidos, marca los transitorios, lee la versión de cada norma | 0 notas dentro del texto y los 107 artículos hoy sin ancla la tienen |
++| 3 | Lectura de documentos | Cambia las leyes y los decretos por su archivo sin notas al margen, guarda como dato qué ley modificó cada artículo, recupera los artículos perdidos, marca los transitorios, lee la versión de cada norma | 0 notas dentro del texto y ningún encabezado de artículo sin ancla (se corrigió el 2027-01-01: decía 107, y eran 166). Los que una ley transcribe a mitad de un párrafo siguen dentro del artículo que los trae |
+ | 4 | Primera carga | Los 25 textos. Cada artículo se atribuye a la ley que lo contiene. Lo reemplazado queda como histórico, con aviso, y conserva sus anclas | La cita del acoso escolar dice «Ley General de Educación, artículo 16 B» |
+ | 5 | Motor de reconocimiento | Reconoce la situación en el navegador y ordena los artículos. Incluye las reglas de orden ya aprobadas en septiembre | Tipo correcto entre los tres primeros en 9 de cada 10 situaciones escritas por convivencia; las diez consultas históricas pasan de 0 a 8 o más en primer lugar |
+ | 6 | Página de orientación | Situación, tipo reconocido, ruta con sus cuatro contenidos, artículos y vacíos. Publica solo lo firmado | Después de cargar la página, escribir y consultar no genera ninguna conexión |
+@@ -66,7 +66,11 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
+ 
+ Falta probar cómo se ven las páginas y el buscador con esos archivos. Las cifras se vuelven a contar en R al redactar el encargo.
+ 
+-**Antes del encargo 4:** confirmar que siguen vigentes el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022. Son de la primera carga y la lista maestra los tiene «Sin confirmar».
++**Cambio del 2027-01-01, decidido por el titular en la sesión 8:** el encargo 3 se hace junto con la parte del 4 que viene de Ley Chile, en `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`. Son 11 de los 25 textos de la §5: los números 1, 5, 7, 8, 9, 10, 12, 13, 14, 23 y 24. El resto del encargo 4 (las circulares, los dictámenes y los protocolos de las cuatro rutas) va después, cuando este se haya evaluado. Las tres decisiones que tomó el titular están en `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`.
++
++**Lo que se midió al preparar ese encargo** corrige dos frases de arriba: eran 166 los artículos sin ancla, no 107 (158 por encabezados que no se reconocían y 8 por las notas), y las tres relaciones que se perdían vuelven, ahora como «Modificó los artículos 7 bis y 8 de esta norma».
++
++**Antes de lo que queda del encargo 4:** confirmar que siguen vigentes el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022. Son de la primera carga y la lista maestra los tiene «Sin confirmar».
+ 
+ Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y 6 entre la tercera y la cuarta; 7, 8 y 9 en febrero, con la última semana de holgura.
+ 
+@@ -123,7 +127,7 @@ Las 20 situaciones valen doble: miden el motor con ejemplos que no escribió qui
+ 
+ **Desde el 2027-01-01, el estado de cada texto vive en la lista maestra** (`50_documentacion/activa/50_lista_maestra_documentos.csv`, columna «Tanda de carga» igual a 1) y no en esta tabla. Sus reglas: `50_documentacion/activa/50_biblioteca_documentos.md`.
+ 
+-**Para el encargo 4, siete normas tienen dos versiones.** Ley Chile guarda aparte los cambios que rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 1 de julio de 2025, así que pueden regir para sus establecimientos y no para los municipales o particulares. Son la Ley General de Educación, la Ley de Subvenciones, el Estatuto Docente y las leyes 20.529, 20.248, 20.845 y 19.979. Se comparan artículo por artículo antes de cargarlas.
++**Para el encargo 4, siete normas tienen dos versiones.** Ley Chile guarda aparte los cambios que rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 1 de julio de 2025, así que pueden regir para sus establecimientos y no para los municipales o particulares. Son la Ley General de Educación, la Ley de Subvenciones, el Estatuto Docente y las leyes 20.529, 20.248, 20.845 y 19.979. Se comparan artículo por artículo antes de cargarlas. **Resuelto el 2027-01-01 para las que están en el sitio:** cambian seis artículos de cuatro normas, y se muestran los dos textos, salvo en el 4 bis de la Ley de Subvenciones, que solo existe para los Servicios Locales. El Estatuto Docente lleva solo un aviso, porque ninguno de sus dos textos sirve completo. Las leyes 20.529 y 20.248 se comparan cuando se carguen.
+ 
+ ## 6. Qué se midió para armar esta ruta
+ 
+diff --git a/50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md b/50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..0825be28a89ad8a4bdd478702a95b36452cd4744
+--- /dev/null
++++ b/50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md
+@@ -0,0 +1,55 @@
++# Decisión: las leyes al día, y a quién se aplica cada texto
++
++> **Destino:** `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`
++> **Fecha:** 2027-01-01, sesión 8. **Autor:** Área de Monitoreo.
++> **Origen:** tres decisiones del titular, tomadas de a una, con alternativas y maqueta.
++> **Se construyó en:** `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`.
++
++---
++
++## 1. Un artículo con dos textos muestra los dos
++
++Ley Chile guarda aparte lo que cambia con el traspaso a cada Servicio Local. En los
++establecimientos de Costa Central rige ese otro texto desde el 1 de julio de 2025
++(Resolución Exenta 7.343, de 2025); en los municipales y particulares, el general.
++
++**Se decidió** mostrar el general y, debajo, el otro, con un rótulo que dice a quién se
++aplica. Son cinco artículos: 46 y 89 de la Ley General de Educación, 7 y 8 de la Ley 19.979
++y trigésimo séptimo transitorio de la Ley 20.845. Un sexto, el 4 bis de la Ley de
++Subvenciones, solo existe para los Servicios Locales, y la página lo dice.
++
++**Por qué importa:** en el texto general el Consejo Escolar es consultivo; en un Servicio
++Local resuelve sobre el calendario y el reglamento interno.
++
++**El Estatuto Docente lleva solo un aviso.** El texto del traspaso conserva artículos que
++una ley posterior derogó, y el general no trae los cambios del traspaso: ninguno sirve
++solo. Cotejarlos es trabajo de convivencia y del área jurídica.
++
++**Se descartó** mostrar solo el texto de los Servicios Locales: el sitio es público y lo
++usarán también establecimientos que no lo son.
++
++## 2. De los códigos, una selección que se declara
++
++**Se decidió** publicar 73 artículos del Código Penal, los que pueden aparecer en una
++situación de convivencia, y los artículos 173 a 178 del Código Procesal Penal. La página lo
++dice y enlaza el código completo. Convivencia puede agregar otros en la primera reunión:
++se suman a `seleccion`, en `20_insumos/curaduria/metadatos_curados.json`.
++
++| Materia | Artículos del Código Penal |
++|---|---|
++| Amenazas, lesiones, maltrato, armas y desórdenes | 268 bis, 288 bis, 296, 297, 297 bis, 298, 397 a 401, 401 bis, 402, 403, 403 bis a 403 septies, 494 |
++| Menores: sustracción, abandono, entrega | 142, 346 a 352, 355, 357 |
++| Delitos sexuales | 361, 362, 363, 365 bis, 366, 366 bis, 366 ter, 366 quáter, 367, 367 ter a 367 octies, 368, 368 bis, 368 bis A, 368 ter, 369, 369 bis A, 369 ter, 369 quinquies, 370, 370 bis, 371, 372, 372 bis, 372 ter |
++| Intimidad y acoso en lugares públicos | 161-A, 161-B, 161-C, 161-D, 494 ter |
++| Responsabilidad, inhabilidades, suicidio y trata | 10, 39 bis, 39 ter, 393, 393 bis, 411 bis, 411 ter, 411 quáter |
++
++## 3. Las leyes dicen que rigen, y con qué versión
++
++**Se decidió** que las leyes, los decretos y los códigos comprobados en Ley Chile digan
++«Vigente, versión del…» en vez de «Vigencia sin confirmar». Vale para 23 normas,
++comprobadas el 1 de enero de 2027. La Ley 20.911 dice solo «Vigente»: Ley Chile fecha su
++versión antes de su publicación, y es un error. Los dictámenes y las circulares siguen igual: su
++vigencia no se comprueba ahí.
++
++La maqueta aprobada decía que el Código Penal tiene 618 artículos vigentes. Son 626: los
++cuenta la corrida, sin los derogados.
+diff --git a/CLAUDE.md b/CLAUDE.md
+index c06d959ac8921413ba234bbe4ff6475d9eedb7dc..fb0720caabf1d66bd93847280e62fa6ab2414d85 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -319,7 +319,7 @@ redacta respuestas. Propósito y bordes:
+ `50_documentacion/activa/decisiones/20261231_decision_proposito_alcance.md`.
+ Ruta vigente, con sus encargos: `50_documentacion/activa/50_ruta_desarrollo.md`.
+ 
+-**Lo construido hoy** es la base: 25 PDF → JSON por artículo → sitio Quarto
++**Lo construido hoy** es la base: 34 PDF → JSON por artículo → sitio Quarto
+ estático en GitHub Pages con búsqueda Pagefind a nivel de artículo. El motor de
+ reconocimiento, las rutas y el registro del piloto todavía no existen.
+ 
+@@ -363,6 +363,9 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ | `50_documentacion/activa/50_biblioteca_documentos.md` | reglas de la biblioteca y significado de cada columna de la lista |
+ | `tests/revisar_lista_maestra.R` | comprueba la lista contra el sitio y los archivos, y deja una vista en Excel |
+ | `20_insumos/normativa/README.md` | tabla de equivalencias nombre original → canónico |
++| `20_insumos/normativa_con_notas/*.pdf` | 🔒 siete PDF con notas al margen; no se publican: respaldan qué ley modificó cada artículo de esas siete normas |
++| `20_insumos/normativa_servicio_local/*.pdf` | 🔒 de dónde salen los artículos que rigen solo en los Servicios Locales |
++| `20_insumos/curaduria/modificaciones_ley_chile.json` | 🔒 qué norma modificó cada artículo, según Ley Chile; NINGÚN script lo escribe. Siete normas se comprueban contra su PDF con notas; las demás se leyeron en el sitio el 2027-01-01 |
+ | `20_insumos/ocr/<slug>/pagina_NNN.txt` | transcripción de los escaneos; la corrige el equipo a mano |
+ | `20_insumos/curaduria/metadatos_curados.json` | 🔒 lo edita una persona; NINGÚN script lo escribe |
+ | `00_ocr_documentos.R` | OCR de escaneos; herramienta suelta, NO es paso del pipeline |
+@@ -370,8 +373,11 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ | `30_procesamiento/31_extraer_texto.R` | PDF → texto plano limpio (incremental) |
+ | `30_procesamiento/32_segmentar_articulos.R` | texto → artículos + JSON por norma |
+ | `10_utils/10_anclas.R` | conserva el identificador de cada artículo ya publicado |
+-| `10_utils/10_curaduria.R` | reglas de la vigencia y los avisos que declara el equipo |
+-| `30_procesamiento/33_relaciones.R` | JSON → `relaciones.json` (sustitución, remisión, tema) |
++| `10_utils/10_curaduria.R` | reglas de lo que declara el equipo: vigencia, avisos, selecciones y textos de los Servicios Locales |
++| `10_utils/10_ley_chile.R` | versión de cada norma y última modificación de cada artículo |
++| `10_utils/10_citas.R` | cómo se reconoce que un texto cita a una norma, con su año |
++| `10_utils/10_atribucion.R` | de qué norma es un artículo que una ley transcribe |
++| `30_procesamiento/33_relaciones.R` | JSON → `relaciones.json` (sustitución, modificación, remisión, tema) |
+ | `30_procesamiento/34_generar_paginas.R` | JSON → `.qmd` en `40_salidas/sitio_src/` |
+ | `30_procesamiento/34_plantillas_sitio/` | cabecera, buscador y hojas de estilo; `variables_color.css` es copia idéntica de la guía |
+ | `20_insumos/curaduria/piezas/` | 🔒 fichas, FAQ y glosario; solo se publica lo firmado |
+@@ -379,7 +385,7 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ | `40_salidas/datos/catalogo.json` | catálogo maestro (versionado) |
+ | `40_salidas/datos/normas/<slug>.json` | una norma por archivo (versionado) |
+ | `40_salidas/datos/anclas_publicadas.json` | 🔒 lista de citas ya publicadas (versionada); solo crece |
+-| `tests/` | pruebas de anclas, curaduría, lista maestra, buscador e interfaz; las corre cada publicación |
++| `tests/` | pruebas de anclas, curaduría, modificaciones, encabezados, atribución, Servicios Locales, lista maestra, buscador e interfaz; las corre cada publicación |
+ | `10_utils/10_configuracion.R` | TODAS las rutas, regex y taxonomías |
+ 
+ ### 11.5 Convenciones propias
+@@ -415,6 +421,18 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ - **Nadie dice que una norma rige sin haberlo comprobado.** Sin declaración en la
+   curaduría, el sitio publica «Vigencia sin confirmar». Los estados y lo que exige
+   cada uno están en `ESTADOS_VIGENCIA` (`10_configuracion.R`).
++- **Una ley, un decreto o un código se carga sin notas al margen** y dice «Vigente,
++  versión del…». La fecha la trae el PDF. Al cambiar el archivo por una versión nueva se
++  actualizan en el mismo momento `modificaciones_ley_chile.json` y la lista maestra: si la
++  versión no coincide, la corrida se detiene.
++- **Un artículo se atribuye a la norma que lo contiene.** Lo que una ley transcribe para
++  modificar a otra lleva el nombre de la otra, y una línea dice dónde está el que rige. Su
++  identificador no cambia.
++- **El texto de los Servicios Locales dice siempre a quién se aplica, y no se escribe a
++  mano.** Sale de `normativa_servicio_local/` y va debajo del general. Si el artículo no
++  existe en el general, como el 4 bis de la Ley de Subvenciones, la página lo dice.
++- **Un texto original que después se refundió queda como histórico**
++  (`vigencia.texto_refundido`), y toda cita a su número se dirige al refundido.
+ - **La interfaz sigue la guía de estilo gráfico del Área.** Antes de tocar cualquier
+   cosa que se vea, se lee la guía (`slep_guia_estilo_grafico`,
+   `50_documentacion/activa/50_decisiones_linea_editorial.md`). Ningún color fuera de
+@@ -433,9 +451,9 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+   `20_insumos/curaduria/piezas/`; el generador publica una pieza solo si declara
+   `estado: validada` Y trae `validado_por`. Una pieza validada sin firma **aborta**
+   el pipeline, no se salta en silencio.
+-- **Las relaciones son datos, no prosa.** `33_relaciones.R` deriva tres tipos
+-  (sustitución, remisión textual, tema compartido) y cada explicación se compone
+-  por plantilla desde el tipo. La remisión transcribe la cita literal que la
++- **Las relaciones son datos, no prosa.** `33_relaciones.R` deriva cinco tipos
++  (sustitución, mismo acto, modificación, remisión textual y tema compartido) y cada
++  explicación se compone por plantilla desde el tipo. La remisión transcribe la cita literal que la
+   disparó, porque el número por sí solo no identifica una norma chilena.
+ - **Un acto administrativo puede vivir en dos archivos.** `grupos_acto`, en
+   `20_insumos/curaduria/metadatos_curados.json`, lo declara UNA sola vez por grupo,
+@@ -463,3 +481,4 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ | 2026-12-31 | Sesión 6, sin cambios en el producto: revisión integral, propósito redefinido en entrevista, mapa de 109 fuentes, propuesta de motor sin servicios externos y ruta de nueve encargos hasta el piloto de marzo de 2027. El encargo v12 no se vuelve a emitir: sus reglas entran en el encargo 5. Las §10 y §11.2 de este archivo cambian en el encargo 1 (componente de clase 2 y raíz de datos del piloto) |
+ | 2027-01-01 | Sesión 7, encargo `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`: 806 anclas congeladas con prueba en cada publicación; vigencia sin confirmar por defecto y avisos en seis documentos; el Decreto 315 deja de figurar como decreto con fuerza de ley (relaciones 552 → 557, remisión 46 → 51); resultados con tipo, estado y aviso; filtros por tipo, tema y año; guía de estilo gráfico en todo el sitio; y paquetes de R de fecha fija en la publicación. El buscador sigue en 8 de 10 |
+ | 2027-01-01 | Sesión 7, biblioteca de documentos: lista maestra con 279 filas, sus reglas y su comprobación en cada publicación (`tests/revisar_lista_maestra.R`), orden fijo para conseguir un documento y revisión completa de los sitios de la Superintendencia, el Ministerio, la Subsecretaría de Educación Parvularia y JUNJI |
++| AAAA-MM-DD | Sesión 8, encargo `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`: 14 leyes y decretos sin notas al margen (535 notas menos dentro del texto), nueve textos nuevos (34 normas), 759 anclas nuevas y ninguna movida; qué ley modificó cada artículo, de qué norma es cada artículo transcrito, «Vigente» con su versión en las leyes, los decretos y los códigos, y los seis artículos que en los Servicios Locales rigen con otro texto o solo existen ahí. La Ley 20.370 queda como texto histórico. El buscador sigue en 8 de 10, con respuestas que suben y otras que bajan de lugar (el orden es del encargo 5) |
+diff --git a/README.md b/README.md
+index 93d023c94b4d29e305f126e1af52ea3b12e1ce9c..7345b6110a0316a2551af2c47fb9b79bb5240fed 100644
+--- a/README.md
++++ b/README.md
+@@ -18,21 +18,34 @@ encontrar es "ley X, artículo Y".
+ 
+ ## Qué contiene
+ 
+-25 documentos: leyes, decretos con fuerza de ley, decretos supremos, circulares,
+-resoluciones exentas y dictámenes de la Superintendencia de Educación.
++34 documentos: leyes, códigos, decretos con fuerza de ley, decretos supremos, circulares,
++resoluciones exentas y dictámenes de la Superintendencia de Educación. De los dos códigos
++se publica una selección de artículos.
+ 
+ Además de la página de cada norma, el sitio ofrece **páginas temáticas** que
+ cruzan lo que dicen todas las fuentes sobre una misma materia, y un bloque de
+-**normas relacionadas** al final de cada norma (sustitución, remisión textual y
+-tema compartido), derivado de datos del pipeline y no de una lectura
++**normas relacionadas** al final de cada norma (sustitución, modificación, remisión
++textual y tema compartido), derivado de datos del pipeline y no de una lectura
+ interpretativa.
+ 
+-Cada norma dice qué se sabe de ella. Mientras nadie lo compruebe, aparece como
+-**«Vigencia sin confirmar»**. Las que dejaron de regir, las anteriores a una ley que
++Cada norma dice qué se sabe de ella. Una ley, un decreto o un código comprobado en Ley
++Chile dice **«Vigente, versión del…»**, con la fecha que trae su propio PDF. Mientras nadie
++lo compruebe, una norma aparece como **«Vigencia sin confirmar»**. Las que dejaron de regir, las anteriores a una ley que
+ cambió su materia y los documentos que no son la norma completa llevan un aviso con su
+ fuente, en su página y en los resultados. Se declara en
+ `20_insumos/curaduria/metadatos_curados.json`.
+ 
++Bajo el nombre de un artículo puede haber una o dos líneas. Las hay de tres clases:
++
++- **Su última modificación**, según Ley Chile
++  (`20_insumos/curaduria/modificaciones_ley_chile.json`).
++- **De qué norma es**, si una ley lo transcribe para modificar a otra. El artículo 16 B que
++  trae la Ley 21.809 se titula «Artículo 16 B de la Ley General de Educación», que es como
++  se cita.
++- **Que hay otro texto para los establecimientos de los Servicios Locales**, que va debajo
++  del general. Ocurre en cinco artículos. Un sexto, el 4 bis de la Ley de Subvenciones,
++  solo existe para ellos.
++
+ Todos provienen de **fuentes oficiales** (Biblioteca del Congreso Nacional,
+ Ministerio de Educación, Superintendencia de Educación) y se conservan en el
+ repositorio tal como se descargaron, sin edición de ninguna clase. Los PDF de
+@@ -66,10 +79,15 @@ slep_normativa_convivencia/
+ │   ├── 10_utils.R               bootstrapping (instalar_si_falta, log_msg)
+ │   ├── 10_configuracion.R       rutas, constantes, taxonomías
+ │   ├── 10_anclas.R              conserva el identificador de cada artículo publicado
+-│   ├── 10_curaduria.R           reglas de la vigencia y los avisos
++│   ├── 10_curaduria.R           reglas de la vigencia, los avisos y las selecciones
++│   ├── 10_ley_chile.R           versión de cada norma y qué ley modificó cada artículo
++│   ├── 10_citas.R               cómo se reconoce que un texto cita a una norma
++│   ├── 10_atribucion.R          de qué norma es un artículo transcrito en otra
+ │   └── 10_locale.R              guarda de locale UTF-8 (copia del kit)
+ ├── 20_insumos/
+-│   ├── normativa/               los 25 PDF, read-only
++│   ├── normativa/               los PDF que se publican, read-only
++│   ├── normativa_con_notas/     siete PDF con notas al margen: qué ley modificó qué
++│   ├── normativa_servicio_local/ de dónde sale lo que rige solo en los Servicios Locales
+ │   ├── ocr/                     transcripción de los escaneos (curada a mano)
+ │   ├── curaduria/               metadatos que aporta el equipo, no un script
+ │   └── curaduria/piezas/        fichas, FAQ y glosario (solo se publica lo firmado)
+@@ -80,7 +98,7 @@ slep_normativa_convivencia/
+ │   ├── sitio_src/               .qmd generados (no versionado)
+ │   └── sitio/                   HTML renderizado + índice Pagefind (no versionado)
+ ├── 50_documentacion/            política, decisiones, andamios, estructura
+-└── tests/                       pruebas de anclas, curaduría, buscador e interfaz
++└── tests/                       pruebas de los datos, el buscador y la interfaz
+ ```
+ 
+ La convención de carpetas y su justificación viven en
+@@ -97,7 +115,7 @@ cd /ruta/a/slep_normativa_convivencia
+ Rscript -e 'source("00_run_all.R"); run_all()'
+ ```
+ 
+-`run_all()` reconstruye **todo** `40_salidas/` desde `20_insumos/normativa/` sin
++`run_all()` reconstruye **todo** `40_salidas/` desde `20_insumos/` sin
+ ningún paso manual: extrae el texto de cada PDF, lo segmenta por artículo, escribe
+ el JSON, genera los `.qmd`, renderiza el sitio y construye el índice de búsqueda.
+ 
+@@ -114,7 +132,8 @@ Rscript -e 'source("00_run_all.R"); run_all(from = 34)'   # desde la generación
+ 
+ 1. Dejar el PDF en `20_insumos/normativa/` con nombre canónico
+    `<tipo>_<numero>_<materia>.pdf`, donde `<tipo>` es uno de `ley`, `dfl`,
+-   `dto`, `circular`, `rex`, `dictamen`.
++   `dto`, `circular`, `rex`, `dictamen`. Un código no lleva número: `codigo_penal.pdf`.
++   Lo que se baja de Ley Chile va **sin notas al margen**.
+ 2. Correr el pipeline:
+ 
+    ```bash
+@@ -127,7 +146,8 @@ Rscript -e 'source("00_run_all.R"); run_all(from = 34)'   # desde la generación
+ 4. Curar lo que falte en `20_insumos/curaduria/metadatos_curados.json`, siempre
+    con su campo `fuente_*`.
+ 5. Declarar su vigencia en el mismo archivo, si se comprobó. Si no, el sitio la publica
+-   como «Vigencia sin confirmar».
++   como «Vigencia sin confirmar». Si es una ley, un decreto o un código, agregar qué norma
++   modificó cada artículo en `20_insumos/curaduria/modificaciones_ley_chile.json`.
+ 6. Volver a correr, correr las pruebas y commitear, con `40_salidas/datos/` incluido.
+ 
+ No hay más pasos manuales. El **paso 30** compara la huella de cada documento
+@@ -136,7 +156,8 @@ modificado*; solo lo nuevo y lo modificado se vuelve a extraer.
+ 
+ La huella **no es solo el PDF**: incluye la transcripción OCR cuando existe, de
+ modo que corregir una página de OCR también marca el documento como modificado y
+-la corrección llega al sitio. Y **la fecha de modificación no cuenta, manda el
++la corrección llega al sitio. Incluye además el programa que lee los PDF: si cambia la
++forma de leer, se vuelve a leer todo. Y **la fecha de modificación no cuenta, manda el
+ hash**: clonar el repositorio o restaurar un respaldo cambia el mtime de todo sin
+ cambiar un byte, y eso no es motivo para reprocesar nada.
+ 
+@@ -157,12 +178,17 @@ dice cuál. La lista solo crece y no se edita a mano.
+ ```bash
+ Rscript tests/probar_anclas.R       # la regla que conserva las anclas
+ Rscript tests/probar_curaduria.R    # las reglas de vigencia y avisos
++Rscript tests/probar_modificaciones.R   # lo guardado de Ley Chile, contra los PDF con notas
++Rscript tests/probar_encabezados.R  # todo artículo se reconoce y ninguna nota quedó en el texto
++Rscript tests/probar_atribucion.R   # cada artículo transcrito dice de qué norma es
++Rscript tests/probar_servicio_local.R   # los textos que rigen solo en los Servicios Locales
++Rscript tests/revisar_lista_maestra.R   # la lista maestra, contra el sitio y los archivos
+ Rscript tests/inventario_anclas.R   # toda cita publicada sigue llevando a su artículo
+ Rscript tests/medir_buscador.R      # diez consultas de evaluación
+ Rscript tests/medir_interfaz.R      # el sitio en un navegador, claro y oscuro (usa Chrome)
+ ```
+ 
+-Las tres últimas miran el sitio ya construido. Cómo se ve el sitio lo decide la guía de
++`probar_atribucion.R` y las tres últimas miran el sitio ya construido. Cómo se ve el sitio lo decide la guía de
+ estilo gráfico del Área; lo que hay que respetar está al comienzo de
+ `30_procesamiento/34_plantillas_sitio/estilo.css`.
+ 
+@@ -179,7 +205,7 @@ de una carpeta subida a mano.
+ 
+ ## Documentos escaneados: OCR y su revisión
+ 
+-Cuatro de los 25 PDF son escaneos de imagen (medido el 2026-08-25):
++Cuatro de los PDF son escaneos de imagen (medido el 2026-08-25):
+ `circular_193`, `circular_586`, `circular_812` y `rex_482_reglamentos_b`. De
+ ellos se obtuvo una transcripción automática con `00_ocr_documentos.R`, que
+ **no es parte del pipeline** y se corre una sola vez por documento nuevo.
+@@ -251,5 +277,6 @@ se versiona como insumo en vez de reconstruirse en cada corrida.
+ ## Licencia
+ 
+ El **código** de este repositorio es MIT. La licencia **no alcanza** a los
+-documentos normativos de `20_insumos/normativa/`: son normas jurídicas chilenas
++documentos normativos de `20_insumos/normativa/`, `20_insumos/normativa_con_notas/` y
++`20_insumos/normativa_servicio_local/`: son normas jurídicas chilenas
+ de acceso público, cuyo régimen lo fija la ley, no este repositorio.

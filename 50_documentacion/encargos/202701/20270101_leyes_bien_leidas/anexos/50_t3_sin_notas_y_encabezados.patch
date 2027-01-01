@@ -1,0 +1,504 @@
+diff --git a/.github/workflows/publicar.yml b/.github/workflows/publicar.yml
+index a238815770e44de87f38cf7bc30803b0012c77c0..701d59fa0ac9524e3c5f2419ffefcfaa0e2008d3 100644
+--- a/.github/workflows/publicar.yml
++++ b/.github/workflows/publicar.yml
+@@ -144,11 +144,12 @@ jobs:
+             exit 1
+           }
+ 
+-      - name: Probar las reglas de anclas, de avisos y de modificaciones
++      - name: Probar las reglas de anclas, avisos, modificaciones y encabezados
+         run: |
+           Rscript tests/probar_anclas.R
+           Rscript tests/probar_curaduria.R
+           Rscript tests/probar_modificaciones.R
++          Rscript tests/probar_encabezados.R
+ 
+       - name: Comprobar la lista maestra de documentos
+         # La lista dice que hay en el sitio y que esta aprobado. Si no coincide con lo
+diff --git a/10_utils/10_configuracion.R b/10_utils/10_configuracion.R
+index 46bfe19ac6b303401e1adbad8f79253723aa30fb..9c1798052ea0865c38324e3ad4e98444a579eb5d 100644
+--- a/10_utils/10_configuracion.R
++++ b/10_utils/10_configuracion.R
+@@ -162,6 +162,12 @@ ORDINALES_ARTICULO <- c(
+   "decimonoveno" = 19L, "vigesimo" = 20L
+ )
+ 
++# Las decenas que forman un ordinal de dos palabras: "vigésimo primero" es 21. La Ley
++# 20.845 llega a "trigésimo octavo". Sin ellas, esos artículos quedaban dentro del
++# anterior y no se podían citar.
++DECENAS_ARTICULO <- c("decimo" = 10L, "vigesimo" = 20L, "trigesimo" = 30L,
++                      "cuadragesimo" = 40L, "quincuagesimo" = 50L)
++
+ # Los ordinales se escriben sin tilde en la tabla de arriba, pero el corpus los
+ # trae CON tilde ("Articulo unico" es en realidad "Art\u00edculo \u00fanico"). En vez de
+ # duplicar cada entrada a mano, cada vocal se convierte en una clase que acepta
+@@ -173,11 +179,24 @@ ORDINALES_ARTICULO <- c(
+   x <- gsub("o", "[o\u00f3]", x, fixed = TRUE)
+   gsub("u", "[u\u00fa]", x, fixed = TRUE)
+ }
+-.alternativa_ordinales <- paste(
+-  .tolerar_tildes(c(names(ORDINALES_ARTICULO), "transitorio", "final")),
+-  collapse = "|"
++.una_de <- function(x) paste(.tolerar_tildes(x), collapse = "|")
++.alternativa_ordinales <- paste0(
++  "(?i:(?:(?:", .una_de(names(DECENAS_ARTICULO)), ")[ \\t]+)?",
++  "(?:", .una_de(c(names(ORDINALES_ARTICULO), names(DECENAS_ARTICULO))), ")|transitorio|final)"
+ )
+ 
++# El número que nombra un ordinal, o NA si no es uno: "séptimo" es 7 y "trigésimo
++# octavo", 38. "Único", "transitorio" y "final" no son números.
++numero_de_ordinal <- function(x) {
++  clave <- strsplit(tolower(stringi::stri_trans_general(trimws(x), "Latin-ASCII")), "[ \t]+")[[1]]
++  valores <- c(ORDINALES_ARTICULO[setdiff(names(ORDINALES_ARTICULO), "unico")], DECENAS_ARTICULO)
++  valores <- valores[!duplicated(names(valores))]
++  if (length(clave) == 2L && clave[1] %in% names(DECENAS_ARTICULO) && clave[2] %in% names(valores)) {
++    return(DECENAS_ARTICULO[[clave[1]]] + valores[[clave[2]]])
++  }
++  if (length(clave) == 1L && clave %in% names(valores)) valores[[clave]] else NA_integer_
++}
++
+ # Encabezado de articulo. Se ancla en inicio de bloque (perl, multiline) para no
+ # capturar las CITAS a articulos de otras normas que abundan en dictamenes y
+ # circulares ("...conforme al articulo 6 letra d) de la ley 20.529..."), que van
+@@ -189,30 +208,56 @@ ORDINALES_ARTICULO <- c(
+ # comodin \w+ el patron capturaria "Articulo anterior" o "Articulo siguiente",
+ # que son referencias internas, no encabezados.
+ #
+-# El sufijo cubre las tres formas reales del corpus: "bis"/"ter" (ley 21430),
+-# la letra suelta ("Articulo 16 A" de la ley 20536, que es como el legislador
+-# intercala articulos nuevos sin renumerar la ley entera) y "transitorio".
++# El sufijo cubre las formas reales del corpus: "bis", "quáter" o "sexies"; la letra
++# suelta ("Articulo 16 A" de la ley 20536, que es como el legislador intercala
++# articulos nuevos sin renumerar la ley entera), tambien la Ñ y con guion ("ART.
++# 161-C", "54-1"); las dos juntas ("18 Z bis", "211-B bis", "368 bis A"); y
++# "transitorio".
++#
++# El encabezado termina en un signo: punto, dos puntos o raya. La raya no cuenta si
++# sigue una minuscula ("Artículo 134 -en cuanto se refiere..."): ahi abre un inciso.
++# Sin signo se acepta en tres casos. Solo si sigue una mayuscula: "Artículo 1° Este
++# Reglamento" (123 articulos del Decreto 453) y "Artículo transitorio La primera"; sin
++# esa condicion, "el Artículo 5° de la ley" pasaria por encabezado. Y los del Código
++# Penal, que se reconocen por su abreviatura en mayusculas: "ART. 260 Para los efectos"
++# y "ART. 401 BIS", solo en su linea. Tambien "313° c Las penas", con la letra en
++# minuscula.
+ # La comilla inicial opcional NO es cosmetica: en las leyes modificatorias el
+ # articulado va entre comillas porque es texto que se inserta en otra norma
+ # ("Articulo unico.- Introducense las siguientes modificaciones..."). Sin ella,
+ # el patron se saltaba justo el articulo propio de la ley 20536 y de la 20911 y
+ # publicaba las dos con su articulado incompleto.
++.SUFIJO_LATINO <- "(?i:bis|ter|qu[a\u00e1]ter|quinquies|sexies|septies|octies|nonies|decies)"
++.MAYUSCULA     <- "[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00d1]"
+ REGEX_ENCABEZADO_ARTICULO <- paste0(
+   "^[ \\t]*[\"\u201c\u00ab(]?[ \\t]*",
+-  "(?:ART[I\u00cd]CULO|Art[i\u00ed]culo|ARTICULO|Art\\.)",
+-  "[ \\t]+",
++  "(?:(?:ART[I\u00cd]CULO|Art[i\u00ed]culo|ARTICULO)[ \\t]+|A(?:rt|RT)\\.[ \\t]*|A(?:rt|RT)[ \\t]+(?=\\d+\\.))",
+   "(\\d+|", .alternativa_ordinales, ")",
+   "[ \\t]*(?:\u00b0|\u00ba)?",
+-  "[ \\t]*(bis|ter|quater|quinquies|[A-Z])?",
+-  "[ \\t]*(transitorio)?",
+-  "[ \\t]*(?=[.:\\-\u2013\u2014])"
++  "(?:\\.[ \\t]*(?=BIS\\b))?",
++  "[ \\t]*(", .MAYUSCULA, "[ \\t]+", .SUFIJO_LATINO, "\\b",
++    "|", .SUFIJO_LATINO, "\\b(?:[ \\t]+[A-Z](?=[ \\t]*[.:]))?",
++    "|", .MAYUSCULA, "(?![[:alpha:]])",
++    "|(?<=[\u00b0\u00ba] )[a-d](?=\\.|[ \\t]+", .MAYUSCULA, ")",
++    "|-[ \\t]*(?:[A-Z](?:[ \\t]+", .SUFIJO_LATINO, ")?|\\d{1,2})(?=[ \\t]*\\.))?",
++  "[ \\t]*(?i:(transitorio))?",
++  "[ \\t]*(?:(?=[.:]|[\\-\u2013\u2014](?![[:lower:]]))",
++    "|(?:(?<=[\u00b0\u00ba][ \\t])|(?<=transitorio[ \\t]))(?=", .MAYUSCULA, ")",
++    "|(?<=^ART\\. \\d\\d\\d )(?=", .MAYUSCULA, ")",
++    "|(?<=[\u00b0\u00ba] [a-d][ \\t])(?=", .MAYUSCULA, ")",
++    "|(?<=BIS[ \\t])(?=", .MAYUSCULA, ")|(?<=BIS)$|(?<=^ART\\. \\d\\d\\d)$)"
+ )
+ 
+ # Marca de inicio de las disposiciones transitorias. Se detecta aparte del
+ # encabezado porque en muchas normas la palabra "transitorio" no viaja en cada
+ # articulo, sino una sola vez en el titulo de la seccion, y desde ahi TODO lo que
+ # sigue es transitorio.
+-REGEX_SECCION_TRANSITORIA <- "^[ \\t]*(DISPOSICIONES\\s+TRANSITORIAS|ART[I\u00cd]CULOS?\\s+TRANSITORIOS?)"
++# En la Ley General de Educación y en las leyes desde 2022 el titulo viene en
++# minusculas. Va en plural o solo en su bloque: «Artículo transitorio.- Los...» es un
++# articulo, no el titulo de una seccion.
++REGEX_SECCION_TRANSITORIA <- paste0(
++  "(?i)^[ \\t]*(?:(?:disposiciones|art[i\u00ed]culos|normas)[ \\t]+transitori[oa]s\\b",
++  "|disposici[o\u00f3]n[ \\t]+transitoria[ \\t]*$)")
+ 
+ # Encabezado de seccion para documentos SIN articulado (dictamenes, circulares,
+ # resoluciones). Etiqueta en versalitas terminada en dos puntos: "MATERIA:",
+diff --git a/20_insumos/normativa/README.md b/20_insumos/normativa/README.md
+index 4194fec16f80efcfb3876abf9a8d49ae539a1459..f4cc95e8f7e95d38ae3343d44b98ad4464d51abc 100644
+--- a/20_insumos/normativa/README.md
++++ b/20_insumos/normativa/README.md
+@@ -66,6 +66,38 @@ movimiento del 2026-08-25.
+ 
+ ---
+ 
++## Documentos reemplazados el 2027-01-01
++
++Catorce documentos de Ley Chile se cambiaron por su versión **sin notas al margen**: al
++leer el PDF, las notas se mezclaban con el articulado. En doce es la misma versión de la
++norma; en el Decreto 315 y en el Estatuto Docente, además, es una más nueva. El nombre
++no cambia, porque es la dirección de una página ya publicada. Los siete archivos que
++traían notas quedan en `20_insumos/normativa_con_notas/`. Los md5 de la tabla de arriba son
++los de la carga original; los vigentes están aquí y en la lista maestra
++(`50_documentacion/activa/50_lista_maestra_documentos.csv`).
++
++| Documento | Versión | Págs. | md5 vigente |
++|---|---|---:|---|
++| `dfl_1_estatuto_asistentes_educacion.pdf` | 2026-07-01 | 66 | `379c0c8bc98fd08e9173a44d5753f88e` |
++| `dfl_315_perdida_reconocimiento_oficial.pdf` | 2026-03-03 | 20 | `bfbe0468770ac17d9947d3c1478a4281` |
++| `dto_215_uniforme_escolar.pdf` | 2009-10-08 | 4 | `e8077145a42fe44f2e42c60ed0a82b64` |
++| `dto_24_consejos_escolares.pdf` | 2016-03-29 | 5 | `d512c4f052045530c434a0c68ea923d4` |
++| `dto_453_estatuto_docente.pdf` | 2022-03-07 | 41 | `bdccfe8087415cca3cb66c0bd39f2c39` |
++| `dto_565_centros_padres_apoderados.pdf` | 1996-01-19 | 6 | `c7a12584c6f4ab09e4b0149c65c88e96` |
++| `ley_19979_jornada_escolar_completa.pdf` | 2026-07-01 | 17 | `30b6918d15d757dbb9eea372fb6a3789` |
++| `ley_20536_violencia_escolar.pdf` | 2011-09-17 | 3 | `04f519c5137751c158ab84abce04eed1` |
++| `ley_20845_inclusion_escolar.pdf` | 2019-04-25 | 41 | `aa33bda83bec788a19e656c308740192` |
++| `ley_20911_formacion_ciudadana.pdf` | 2016-03-03 | 3 | `43ce1c47dc3513c4dbec6c19e9995ef0` |
++| `ley_21430_garantias_ninez.pdf` | 2022-03-15 | 41 | `6c36e186f637276082320fa25092319a` |
++| `ley_21545_tea.pdf` | 2023-03-10 | 9 | `cda7d5adf93687886c6531d4dd66a824` |
++| `ley_21801_celulares.pdf` | 2026-02-11 | 4 | `fb68fa782738d9f61b95769c322fbe05` |
++| `ley_21809_convivencia_educativa.pdf` | 2026-07-01 | 30 | `391ac32794fbcd8f03b8b3f488763d09` |
++
++La fecha de la Ley 20.911 es la que trae su PDF, y es un error de Ley Chile: la ley se
++promulgó el 28 de marzo de 2016 y se publicó el 2 de abril.
++
++---
++
+ ## Documentos sin capa de texto (4 de 24)
+ 
+ Cuatro PDF son escaneos de imagen: `pdftools::pdf_text()` devuelve **cero**
+diff --git a/30_procesamiento/32_segmentar_articulos.R b/30_procesamiento/32_segmentar_articulos.R
+index a8e06a73b963302c3353f0132a20539a006cbe91..9391bbb80d4a9a4826264220c8c36f0085a4a7e9 100644
+--- a/30_procesamiento/32_segmentar_articulos.R
++++ b/30_procesamiento/32_segmentar_articulos.R
+@@ -154,24 +154,36 @@ asignar_temas <- function(texto) {
+ 
+ # ---- Identificador de articulo ----------------------------------------------
+ # El id sale de las capturas del encabezado, no del texto libre, y pasa por
+-# slugificar(): la MISMA funcion que 33_generar_paginas.R usa para el ancla del
++# slugificar(): la MISMA funcion que 34_generar_paginas.R usa para el ancla del
+ # HTML. Si los dos lados no comparten funcion, un resultado de busqueda apunta a
+ # un fragmento que no existe y el error no se ve hasta que alguien hace clic.
+ id_de_encabezado <- function(captura, transitorio) {
+   numero  <- captura[2]
+-  sufijo  <- captura[3]
++  # La Ñ es otra letra: sin esto, el articulo 18 Ñ tomaria el identificador del 18 N.
++  sufijo  <- gsub("\u00d1", "nn", sub("^-[ \t]*", "", captura[3]), fixed = TRUE)
+   marca_t <- captura[4]
+-  clave <- tolower(stringi::stri_trans_general(numero, "Latin-ASCII"))
+-  if (clave %in% names(ORDINALES_ARTICULO) && clave != "unico") {
+-    numero <- as.character(ORDINALES_ARTICULO[[clave]])
+-  } else {
+-    numero <- clave
+-  }
+-  piezas <- c("art", numero, tolower(sufijo))
++  ordinal <- numero_de_ordinal(numero)
++  if (!is.na(ordinal)) numero <- as.character(ordinal)
++  piezas <- c("art", tolower(numero), tolower(sufijo))
+   if (nzchar(marca_t) || transitorio) piezas <- c(piezas, "transitorio")
+   slugificar(paste(piezas[nzchar(piezas)], collapse = "-"))
+ }
+ 
++# ---- Nombre de un articulo ---------------------------------------------------
++# Lo que el sitio imprime como titulo del articulo. No es texto legal: ese va entero
++# debajo. La comilla de apertura viaja en la captura porque el patron la admite para
++# llegar al articulado entrecomillado de las leyes modificatorias, y no es parte del
++# nombre. La abreviatura se escribe completa, y un articulo transitorio lo dice: en la
++# Ley General de Educación hay dos articulos 1.
++nombre_de_articulo <- function(encabezado, transitorio) {
++  x <- trimws(sub("^[\"\u201c\u00ab(]\\s*", "", trimws(encabezado)))
++  x <- sub("^(?:ART|Art)[. ]\\s*", "Art\u00edculo ", x, perl = TRUE)
++  x <- sub("\\.?\\s*\\b(BIS|TER|QU[A\u00c1]TER|QUINQUIES|SEXIES|SEPTIES|OCTIES)\\b", " \\L\\1", x, perl = TRUE)
++  x <- sub("\\s*-\\s*(?=[A-Z0-9])", "-", x, perl = TRUE)
++  if (transitorio && !grepl("transitori", x, ignore.case = TRUE)) x <- paste(x, "transitorio")
++  x
++}
++
+ # ---- Segmentacion ------------------------------------------------------------
+ segmentar <- function(texto) {
+   bloques <- strsplit(texto, "\n\n", fixed = TRUE)[[1]]
+@@ -180,6 +192,10 @@ segmentar <- function(texto) {
+ 
+   cap <- regmatches(bloques, regexec(REGEX_ENCABEZADO_ARTICULO, bloques, perl = TRUE))
+   es_encabezado <- lengths(cap) > 0L
++  # Despues de la firma, una ley puede traer el control del Tribunal Constitucional,
++  # que enumera articulos («Artículo 129.») sin ser ninguno.
++  control <- grep("^[ \t]*Tribunal Constitucional", bloques)
++  if (length(control) > 0L) es_encabezado[seq_along(bloques) > control[1]] <- FALSE
+ 
+   if (any(es_encabezado)) return(segmentar_por_articulos(bloques, cap, es_encabezado))
+ 
+@@ -232,19 +248,14 @@ segmentar_por_articulos <- function(bloques, cap, es_encabezado) {
+     # anclas publicadas (10_utils/10_anclas.R), que usa `base` para buscarlo.
+     base <- id
+     if (id %in% vistos) {
+-      n <- sum(startsWith(vistos, id)) + 1L
+-      id <- paste0(id, "-", n)
++      id <- paste0(base, "-", sum(vistos == base) + 1L)
+     }
+-    vistos <- c(vistos, id)
++    vistos <- c(vistos, base)
+ 
+     segs[[length(segs) + 1L]] <- list(
+       id = id,
+       base = base,
+-      # La comilla de apertura viaja en la captura porque el patron la admite para
+-      # llegar al articulado entrecomillado de las leyes modificatorias. Es parte
+-      # del texto del articulo, que se conserva intacto, pero no de su nombre:
+-      # la etiqueta es lo que el sitio imprime como titulo del bloque.
+-      etiqueta = trimws(sub("^[\"\u201c\u00ab(]\\s*", "", trimws(cap[[i]][1]))),
++      etiqueta = nombre_de_articulo(cap[[i]][1], transitorio),
+       es_articulo = TRUE,
+       texto = paste(bloques[i:fin], collapse = "\n\n")
+     )
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index d793c2cb3509eafc990e2e2720fa06d7c7de4df3..cf3148dc91f1b35758608c57c121fdfca647297c 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -60,6 +60,13 @@ parrafos_html <- function(texto) {
+   paste0("<p>", escapar_html(trimws(bloques)), "</p>", collapse = "\n")
+ }
+ 
++# El nombre de un articulo como encabezado. La palabra «transitorio» se ve y sale en los
++# resultados, pero no pesa en la busqueda: Pagefind busca por comienzo de palabra, y con
++# ella en decenas de encabezados la consulta «un alumno trans pide que lo llamen por su
++# nombre social» dejaba de encontrar la Circular 812. Medido el 2027-01-01 (de 8 a 7 de 10).
++encabezado_articulo <- function(a) sprintf("## %s {#%s .titulo-articulo}",
++  sub("(?i) (transitorio)$", ' [\\1]{data-pagefind-weight="0"}', a$etiqueta, perl = TRUE), a$id)
++
+ # ---- Como se nombra y se presenta una norma ----------------------------------
+ # El titulo para leer: en minusculas cuando el documento lo trae en mayusculas
+ # sostenidas (REEMPLAZOS_TITULO, 10_configuracion.R). El literal queda en la ficha.
+@@ -422,7 +429,7 @@ pagina_norma <- function(n) {
+   # encuentre dentro: por eso cada articulo lleva su "## etiqueta {#id}" y por eso
+   # el ancla del HTML es exactamente el id que escribio el segmentador.
+   secciones <- unlist(lapply(n$articulos, function(a) {
+-    c(sprintf("## %s {#%s .titulo-articulo}", a$etiqueta, a$id),
++    c(encabezado_articulo(a),
+       "",
+       "```{=html}",
+       sprintf('<div class="articulo" id="cuerpo-%s">', a$id),
+diff --git a/50_documentacion/activa/50_lista_maestra_documentos.csv b/50_documentacion/activa/50_lista_maestra_documentos.csv
+index dda95f26d8ebec4b35fe6887177f0833e5bfb2b5..5dd79ceb9bf1a1f17c2728d27a2b1ceb20d7cb86 100644
+--- a/50_documentacion/activa/50_lista_maestra_documentos.csv
++++ b/50_documentacion/activa/50_lista_maestra_documentos.csv
+@@ -6,23 +6,23 @@ D004;Convención sobre los Derechos de las Personas con Discapacidad (Decreto 20
+ D005;Convención sobre los Derechos del Niño (Decreto 830, de 1990);Tratado;830;1990;Ministerio de Relaciones Exteriores;Derechos;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;1990-09-27;;;https://www.bcn.cl/leychile/navegar?idNorma=15824;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_830_derechos_nino.pdf;16;f9370b4a8c6774c70df50a385434dd21;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D006;Pacto de Derechos Económicos, Sociales y Culturales (Decreto 326, de 1989);Tratado;326;1989;Ministerio de Relaciones Exteriores;Derechos;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;1989-05-27;;;https://www.bcn.cl/leychile/navegar?idNorma=12382;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_326_derechos_economicos_sociales.pdf;9;727bb294f3911bc57bb9d8cb8f14ed75;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D007;Ley 20.609, contra la discriminación;Ley;20609;2012;Ministerio Secretaría General de Gobierno;Derechos;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2024-06-14;;;https://www.bcn.cl/leychile/navegar?idNorma=1042092;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20609_no_discriminacion.pdf;5;011f73e715042f4addf4511c0455b4e8;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+-D008;Ley 19.979, jornada escolar completa;Ley;19979;2004;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;2026-07-01;;https://www.bcn.cl/leychile/navegar?idNorma=232146;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_19979_jornada_escolar_completa_sin_notas.pdf;17;30b6918d15d757dbb9eea372fb6a3789;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_19979_jornada_escolar_completa;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
++D008;Ley 19.979, jornada escolar completa;Ley;19979;2004;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;2026-07-01;;https://www.bcn.cl/leychile/navegar?idNorma=232146;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_19979_jornada_escolar_completa.pdf;17;30b6918d15d757dbb9eea372fb6a3789;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_19979_jornada_escolar_completa;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D009;Ley 19.979, jornada escolar completa: texto con los cambios del traspaso;Ley;19979;2004;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=232146&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_19979_jornada_escolar_completa_traspaso_slep.pdf;17;22494f911cf736677ec78f821a350344;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+ D010;Ley 20.248, subvención escolar preferencial;Ley;20248;2008;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Vigente;Ley Chile, consultada el 2027-01-01;2021-10-01;;;https://www.bcn.cl/leychile/navegar?idNorma=269001;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20248_subvencion_preferencial.pdf;27;8abfa299fa8130d4c1c341302df74a58;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Asignar una tanda de carga;Área de Monitoreo;
+ D011;Ley 20.248, subvención escolar preferencial: texto con los cambios del traspaso;Ley;20248;2008;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=269001&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20248_subvencion_preferencial_traspaso_slep.pdf;27;fbfb59329c59cf1f9d08861c6bc7ce4b;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+ D012;Ley 20.370, General de Educación, texto original;Ley;20370;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Sustituido;El DFL 2, de 2009, fija el texto refundido;;2009-09-12;D019;;Descargado;;Sin registro;;ley_20370_general_educacion.pdf;32;9cce250b79be4589230494092f3c0824;Texto digital;No requiere;No requiere;;;En el sitio, con una versión anterior;2026-08-25;ley_20370_general_educacion;2027-01-01;2027-01-01;Cargar el DFL 2 de 2009 en su lugar (encargo 4);Área de Monitoreo;
+ D013;Ley 20.529, aseguramiento de la calidad;Ley;20529;2011;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;;;https://www.bcn.cl/leychile/navegar?idNorma=1028635;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20529_aseguramiento_calidad.pdf;60;e0c425a8bff731c223c16be78e10a101;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D014;Ley 20.529, aseguramiento de la calidad: texto con los cambios del traspaso;Ley;20529;2011;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;2;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=1028635&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20529_aseguramiento_calidad_traspaso_slep.pdf;60;f2d455665486e285016838e3215aa1ae;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+-D015;Ley 20.845, inclusión escolar;Ley;20845;2015;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2019-04-25;2019-04-25;;https://www.bcn.cl/leychile/navegar?idNorma=1078172;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20845_inclusion_escolar_sin_notas.pdf;41;aa33bda83bec788a19e656c308740192;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20845_inclusion_escolar;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
++D015;Ley 20.845, inclusión escolar;Ley;20845;2015;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2019-04-25;2019-04-25;;https://www.bcn.cl/leychile/navegar?idNorma=1078172;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20845_inclusion_escolar.pdf;41;aa33bda83bec788a19e656c308740192;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20845_inclusion_escolar;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D016;Ley 20.845, inclusión escolar: texto con los cambios del traspaso;Ley;20845;2015;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=1078172&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20845_inclusion_escolar_traspaso_slep.pdf;42;d3f96717b7acd6b351a1179cdc80cca6;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+-D017;Ley 20.911, formación ciudadana;Ley;20911;2016;Ministerio de Educación;Sistema educativo;Obliga;Integral;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2016-03-03;2016-03-03;;https://www.bcn.cl/leychile/navegar?idNorma=1088963;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20911_formacion_ciudadana_sin_notas.pdf;3;43ce1c47dc3513c4dbec6c19e9995ef0;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20911_formacion_ciudadana;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
++D017;Ley 20.911, formación ciudadana;Ley;20911;2016;Ministerio de Educación;Sistema educativo;Obliga;Integral;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2016-03-03;2016-03-03;;https://www.bcn.cl/leychile/navegar?idNorma=1088963;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20911_formacion_ciudadana.pdf;3;43ce1c47dc3513c4dbec6c19e9995ef0;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20911_formacion_ciudadana;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;La fecha de la versión es la que trae el PDF y es un error de Ley Chile: la ley se promulgó el 28 de marzo de 2016 y se publicó el 2 de abril
+ D018;Ley 21.040, nueva educación pública;Ley;21040;2017;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2026-12-17;;;https://www.bcn.cl/leychile/navegar?idNorma=1111237;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21040_educacion_publica.pdf;98;a63c4b857abd8fd2401c074bbac50e38;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D019;Ley General de Educación (DFL 2, de 2009);Decreto con fuerza de ley;2;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Todas;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;;;https://www.bcn.cl/leychile/navegar?idNorma=1014974;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_2009_ley_general_educacion.pdf;57;a67c97652995ab4c0082fff8a1a2c682;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;Reemplaza a la Ley 20.370 de 2009, que es la que muestra hoy el sitio.
+ D020;Ley General de Educación (DFL 2, de 2009): texto con los cambios del traspaso;Decreto con fuerza de ley;2;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Todas;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=1014974&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_2009_ley_general_educacion_traspaso_slep.pdf;57;342365510e2654041b86cbbbd46cd9b9;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+ D021;Ley de Subvenciones (DFL 2, de 1998);Decreto con fuerza de ley;2;1998;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Expulsión;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;;;https://www.bcn.cl/leychile/navegar?idNorma=127911;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_1998_subvenciones.pdf;46;ca7ceee69f47f9b07dceeab42a16da9c;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
+ D022;Ley de Subvenciones (DFL 2, de 1998): texto con los cambios del traspaso;Decreto con fuerza de ley;2;1998;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Expulsión;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=127911&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_1998_subvenciones_traspaso_slep.pdf;46;2dd7fef8e87163b00d7a06829551bda7;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+ D023;Decreto 152, de 2016, proceso de admisión;Decreto supremo;152;2016;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Vigente;Ley Chile, consultada el 2027-01-01;2023-07-18;;;https://www.bcn.cl/leychile/navegar?idNorma=1093444;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_152_admision.pdf;26;e2f74df63a37ca1eef8f21919e2cc7f7;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Asignar una tanda de carga;Área de Monitoreo;
+-D024;Decreto 315, de 2010, reconocimiento oficial;Decreto supremo;315;2010;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;;Vigente;Ley Chile, consultada el 2027-01-01;2026-03-03;2025-01-03;;https://www.bcn.cl/leychile/navegar?idNorma=1026910&idVersion=2026-03-03;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_315_reconocimiento_oficial.pdf;20;bfbe0468770ac17d9947d3c1478a4281;Texto digital;No requiere;No requiere;;;En el sitio, con una versión anterior;2026-08-25;dfl_315_perdida_reconocimiento_oficial;2027-01-01;2027-01-01;Cargar la versión vigente en el encargo 4;Área de Monitoreo;
++D024;Decreto 315, de 2010, reconocimiento oficial;Decreto supremo;315;2010;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;;Vigente;Ley Chile, consultada el 2027-01-01;2026-03-03;2026-03-03;;https://www.bcn.cl/leychile/navegar?idNorma=1026910&idVersion=2026-03-03;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_315_perdida_reconocimiento_oficial.pdf;20;bfbe0468770ac17d9947d3c1478a4281;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dfl_315_perdida_reconocimiento_oficial;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D025;Decreto 67, de 2018, evaluación y promoción;Decreto supremo;67;2018;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Vigente;Ley Chile, consultada el 2027-01-01;2018-12-31;;;https://www.bcn.cl/leychile/navegar?idNorma=1127255;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_67_evaluacion_promocion.pdf;9;053d217945bdb658eea8035de9d40f72;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Asignar una tanda de carga;Área de Monitoreo;
+ D026;Resolución Exenta 194, 2018: Textos y útiles escolares;Resolución exenta;194;2018;Superintendencia de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2018/03/CIRCULAR-NORMATIVA-SOBRE-TEXTOS-Y-UTILES-ESCOLARES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_194_textos_utiles.pdf;19;7db57ad79b49fb3d3c56b0f66e477a5d;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D027;Resolución Exenta 413, 2017: Reglas de la potestad interpretativa;Resolución exenta;413;2017;Superintendencia de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2017/07/RESOLUCIÓN-EXENTA-Nº-0413-APRUEBA-INSTRUCCIONES-QUE-REGLAMENTAN-LA-POTES...-1.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_413_potestad_interpretativa.pdf;2;582215cc29a25a93204bbb2f754db7e1;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;Ayuda a decir qué peso tiene un dictamen.
+@@ -31,16 +31,16 @@ D029;Dictamen 44, 2018: Infracciones municipales anteriores al traspaso;Dictamen
+ D030;Dictamen 9, 2015: Edad máxima para ingresar a la enseñanza media;Dictamen;9;2015;Superintendencia de Educación;Sistema educativo;Interpreta;Integral;5;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2017/01/Dictamen_Nº_9_2015_sobre_edad_máxima_de_ingreso_a_la_educación_media_regular-1.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_009_edad_maxima_media.pdf;3;d62ff1ac04ff460dd59fef48f41962a2;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D031;Oficio 1626, 2023: Sistema de Admisión Escolar;Oficio;1626;2023;Superintendencia de Educación;Sistema educativo;Orienta;Integral;5;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2023/12/ORD-No-1626-INFORMA-RESPECTO-A-NORMATIVA-EDUCACIONAL-Y-ORIENTACIONES-RELACIONADAS-AL-S.-DE-ADMISION-ESCOLAR-_-ENTIDADES-SOSTENEDORAS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;oficio_1626_sistema_admision.pdf;8;d2d36f245cd5b7f3e5a03988a4f7ee46;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D032;Oficio 504, 2014: Potestad interpretativa de la Superintendencia;Oficio;504;2014;Superintendencia de Educación;Sistema educativo;Orienta;Integral;Por asignar;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2018/03/ORD-Nº-0504-Fija-potestad-interpretativa-de-la-SIE_SUBSE.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;oficio_0504_potestad_interpretativa.pdf;4;1b793c10dffab7249fd11648e13250c5;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;Ayuda a decir qué peso tiene un dictamen.
+-D033;Ley 20.536, violencia escolar;Ley;20536;2011;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2011-09-17;2011-09-17;;https://www.bcn.cl/leychile/navegar?idNorma=1030087;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20536_violencia_escolar_sin_notas.pdf;3;04f519c5137751c158ab84abce04eed1;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20536_violencia_escolar;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
++D033;Ley 20.536, violencia escolar;Ley;20536;2011;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2011-09-17;2011-09-17;;https://www.bcn.cl/leychile/navegar?idNorma=1030087;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20536_violencia_escolar.pdf;3;04f519c5137751c158ab84abce04eed1;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20536_violencia_escolar;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D034;Ley 21.128, Aula Segura;Ley;21128;2018;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;1;Expulsión;Vigente;Ley Chile, consultada el 2027-01-01;2018-12-27;;;https://www.bcn.cl/leychile/navegar?idNorma=1127100;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21128_aula_segura.pdf;3;0263e7019976281eee2ddb34b072d601;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
+-D035;Ley 21.801, uso de celulares;Ley;21801;2026;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2026-02-11;2026-02-11;;https://www.bcn.cl/leychile/navegar?idNorma=1221284;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21801_celulares_sin_notas.pdf;4;fb68fa782738d9f61b95769c322fbe05;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21801_celulares;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
+-D036;Ley 21.809, convivencia educativa;Ley;21809;2026;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;2026-07-01;;https://www.bcn.cl/leychile/navegar?idNorma=1222799;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21809_convivencia_educativa_sin_notas.pdf;30;391ac32794fbcd8f03b8b3f488763d09;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21809_convivencia_educativa;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
++D035;Ley 21.801, uso de celulares;Ley;21801;2026;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2026-02-11;2026-02-11;;https://www.bcn.cl/leychile/navegar?idNorma=1221284;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21801_celulares.pdf;4;fb68fa782738d9f61b95769c322fbe05;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21801_celulares;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
++D036;Ley 21.809, convivencia educativa;Ley;21809;2026;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;2026-07-01;;https://www.bcn.cl/leychile/navegar?idNorma=1222799;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21809_convivencia_educativa.pdf;30;391ac32794fbcd8f03b8b3f488763d09;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21809_convivencia_educativa;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D037;Ley 21.827, seguridad, orden y respeto;Ley;21827;2026;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;1;Violencia y acoso, expulsión;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;;;https://www.bcn.cl/leychile/navegar?idNorma=1226950;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21827_seguridad_orden_respeto.pdf;5;8d09cef913ee321c1fa0622c0678e900;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
+-D038;Decreto 215, de 2009, uniforme escolar;Decreto supremo;215;2009;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2009-10-08;2009-10-08;;https://www.bcn.cl/leychile/navegar?idNorma=1006988;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_215_uniforme_escolar_sin_notas.pdf;4;e8077145a42fe44f2e42c60ed0a82b64;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_215_uniforme_escolar;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
+-D039;Decreto 24, de 2005, consejos escolares;Decreto supremo;24;2005;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2016-03-29;2016-03-29;;https://www.bcn.cl/leychile/navegar?idNorma=236237;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_24_consejos_escolares_sin_notas.pdf;5;d512c4f052045530c434a0c68ea923d4;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_24_consejos_escolares;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
++D038;Decreto 215, de 2009, uniforme escolar;Decreto supremo;215;2009;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2009-10-08;2009-10-08;;https://www.bcn.cl/leychile/navegar?idNorma=1006988;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_215_uniforme_escolar.pdf;4;e8077145a42fe44f2e42c60ed0a82b64;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_215_uniforme_escolar;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
++D039;Decreto 24, de 2005, consejos escolares;Decreto supremo;24;2005;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2016-03-29;2016-03-29;;https://www.bcn.cl/leychile/navegar?idNorma=236237;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_24_consejos_escolares.pdf;5;d512c4f052045530c434a0c68ea923d4;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_24_consejos_escolares;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D040;Decreto 327, de 2019, derechos y deberes de apoderados;Decreto supremo;327;2019;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2020-02-28;;;https://www.bcn.cl/leychile/navegar?idNorma=1142884;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_327_apoderados.pdf;7;36ed0d25aa4e8e9ecb150adedc53d147;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D041;Decreto 524, de 1990, centros de estudiantes;Decreto supremo;524;1990;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2006-06-21;;;https://www.bcn.cl/leychile/navegar?idNorma=13994;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_524_centros_estudiantes.pdf;6;d9d9fe8736660cc52bd638ad48c9c72e;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+-D042;Decreto 565, de 1990, centros de padres y apoderados;Decreto supremo;565;1990;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;1996-01-19;1996-01-19;;https://www.bcn.cl/leychile/navegar?idNorma=14275;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_565_centros_padres_apoderados_sin_notas.pdf;6;c7a12584c6f4ab09e4b0149c65c88e96;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_565_centros_padres_apoderados;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
++D042;Decreto 565, de 1990, centros de padres y apoderados;Decreto supremo;565;1990;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;1996-01-19;1996-01-19;;https://www.bcn.cl/leychile/navegar?idNorma=14275;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_565_centros_padres_apoderados.pdf;6;c7a12584c6f4ab09e4b0149c65c88e96;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_565_centros_padres_apoderados;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D043;Resolución Exenta 137, 2018: Aprueba el modelo de fiscalización;Resolución exenta;137;2018;Superintendencia de Educación;Convivencia y disciplina;Obliga;Integral;Por asignar;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2018/03/REX-Nº-0137-APRUEBA-BASES-DEL-MODELO-DE-FISCALIZACIÓN-CON-ENFOQUE-EN-DERECHOS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_137_modelo_fiscalizacion.pdf;3;c1614b6ae8cfa3f7920f169f14dac242;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D044;Resolución Exenta 181, 2026: Uso de celulares;Resolución exenta;181;2026;Superintendencia de Educación;Convivencia y disciplina;Obliga;Núcleo;2;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2026/02/REX-N0181-APRUEBA-CIRCULAR-QUE-IMPARTE-INTRUCCIONES-SOBRE-USO-DE-MOVILES-ELEC.-EN-LOS-EE.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_181_celulares_completa.pdf;22;f66d427526b3d607d74f0cb20bff48de;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D045;Resolución Exenta 181, celulares, extracto;Resolución exenta;181;2026;Superintendencia de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;2026-03-11;D044;;Descargado;;Sin registro;;rex_181_celulares.pdf;1;a8a536f93e9d1d32730d3b909c57b79b;Texto digital;No requiere;No requiere;;;En el sitio, incompleto;2026-08-25;rex_181_celulares;2027-01-01;2027-01-01;Cargar la resolución completa en su lugar;Área de Monitoreo;Informa que la circular fue aprobada, sin sus instrucciones.
+@@ -99,7 +99,7 @@ D097;Ley 19.253, pueblos indígenas;Ley;19253;1993;Ministerio de Planificación
+ D098;Ley 20.422, inclusión de personas con discapacidad;Ley;20422;2010;Ministerio de Planificación;Inclusión, género y diversidad;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2026-02-16;;;https://www.bcn.cl/leychile/navegar?idNorma=1010903;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20422_discapacidad.pdf;29;4cd3d99ae21232a920a99a8af9fa7783;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;Un cambio al artículo 45 espera un informe de dos ministerios.
+ D099;Ley 21.120, identidad de género;Ley;21120;2018;Ministerio de Justicia y Derechos Humanos;Inclusión, género y diversidad;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2022-12-28;;;https://www.bcn.cl/leychile/navegar?idNorma=1126480;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21120_identidad_genero.pdf;11;5075349c621b4ab480a971e17fe5da87;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D100;Ley 21.325, migración y extranjería;Ley;21325;2021;Ministerio del Interior y Seguridad Pública;Inclusión, género y diversidad;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2026-06-02;;;https://www.bcn.cl/leychile/navegar?idNorma=1158549;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21325_migracion.pdf;55;9a095f47505c0b3fb41c4ededef12f78;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+-D101;Ley 21.545, autismo;Ley;21545;2023;Ministerio de Salud;Inclusión, género y diversidad;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2023-03-10;2023-03-10;;https://www.bcn.cl/leychile/navegar?idNorma=1190123;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21545_tea_sin_notas.pdf;9;cda7d5adf93687886c6531d4dd66a824;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21545_tea;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
++D101;Ley 21.545, autismo;Ley;21545;2023;Ministerio de Salud;Inclusión, género y diversidad;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2023-03-10;2023-03-10;;https://www.bcn.cl/leychile/navegar?idNorma=1190123;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21545_tea.pdf;9;cda7d5adf93687886c6531d4dd66a824;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21545_tea;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D102;Ley 21.675, violencia contra las mujeres;Ley;21675;2024;Ministerio de la Mujer y la Equidad de Género;Inclusión, género y diversidad;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-22;;;https://www.bcn.cl/leychile/navegar?idNorma=1204220;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21675_violencia_mujeres.pdf;30;8946ab537f41195db46f8e3be0774a6b;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D103;Decreto 170, de 2009, necesidades educativas especiales;Decreto supremo;170;2009;Ministerio de Educación;Inclusión, género y diversidad;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2010-08-25;;;https://www.bcn.cl/leychile/navegar?idNorma=1012570;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_170_necesidades_especiales.pdf;32;c66131c506b5818692676e057c41b1cd;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D104;Decreto 83, de 2015, adecuación curricular;Decreto supremo;83;2015;Ministerio de Educación;Inclusión, género y diversidad;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2015-02-05;;;https://www.bcn.cl/leychile/navegar?idNorma=1074511;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_83_adecuacion_curricular.pdf;14;21a809090d9375cc3c875ec61dec44f8;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+@@ -149,7 +149,7 @@ D147;Ley 20.084, responsabilidad penal adolescente;Ley;20084;2005;Ministerio de
+ D148;Ley 20.594, inhabilidades para trabajar con menores de edad;Ley;20594;2012;Ministerio del Interior y Seguridad Pública;Niñez y justicia;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2012-06-19;;;https://www.bcn.cl/leychile/navegar?idNorma=1041136;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20594_inhabilidades.pdf;3;818729eceb4d4fa105b238b9db15ccea;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+ D149;Ley 21.057, entrevistas a niños, niñas y adolescentes;Ley;21057;2018;Ministerio de Justicia y Derechos Humanos;Niñez y justicia;Obliga;Integral;1;Vulneración de derechos;Vigente;Ley Chile, consultada el 2027-01-01;2026-04-02;;;https://www.bcn.cl/leychile/navegar?idNorma=1113932;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21057_entrevistas_ninez.pdf;15;3ad0075ef4b2dbe47c69c0c8e5c91a72;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
+ D150;Ley 21.302, servicio de protección especializada;Ley;21302;2021;Ministerio de Desarrollo Social y Familia;Niñez y justicia;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2022-09-30;;;https://www.bcn.cl/leychile/navegar?idNorma=1154203;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21302_proteccion_especializada.pdf;53;af5ce94a610a3a2055360779f21eed3e;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;Un cambio al artículo 24 espera la entrada en vigencia de la Ley 21.760.
+-D151;Ley 21.430, garantías de la niñez;Ley;21430;2022;Ministerio de Desarrollo Social y Familia;Niñez y justicia;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2022-03-15;2022-03-15;;https://www.bcn.cl/leychile/navegar?idNorma=1173643;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21430_garantias_ninez_sin_notas.pdf;41;6c36e186f637276082320fa25092319a;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21430_garantias_ninez;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
++D151;Ley 21.430, garantías de la niñez;Ley;21430;2022;Ministerio de Desarrollo Social y Familia;Niñez y justicia;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2022-03-15;2022-03-15;;https://www.bcn.cl/leychile/navegar?idNorma=1173643;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21430_garantias_ninez.pdf;41;6c36e186f637276082320fa25092319a;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21430_garantias_ninez;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D152;Ley 17.798, control de armas (texto refundido en el Decreto 400, de 1977);Decreto supremo;400;1977;Ministerio de Defensa Nacional;Niñez y justicia;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-22;;;https://www.bcn.cl/leychile/navegar?idNorma=13031;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_400_control_armas.pdf;22;faf96f93b0efcd139d88469f7c29c6cf;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+ D153;Protocolo de la Ley 21.057, artículo 31 letra a): Recepción de denuncias;Protocolo;;2022;Ministerio de Justicia y Derechos Humanos;Niñez y justicia;Orienta;Integral;3;Vulneración de derechos;No es una norma;;;;;https://www.minjusticia.gob.cl/media/2022/10/EVG-PROTOCOLO_DEL_ARTICULO_31_LETRA_A.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;protocolo_ley_21057_articulo_31_a.pdf;36;0864087a399cc6e89c1daa9cf13b61dd;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;El año sale de la dirección del archivo.
+ D154;Ley 21.057: Qué hacer y cómo protegerlos, 2023;Orientación;;2023;Ministerio de Justicia y Derechos Humanos;Niñez y justicia;Orienta;Integral;3;Vulneración de derechos;No es una norma;;;;;https://www.minjusticia.gob.cl/media/2023/11/Ley_21057_que_hacer_y_como_protegerlos_nov2023.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_ley_21057_que_hacer.pdf;20;e63dfda4beb7431b10ad3990062efc46;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+@@ -176,9 +176,9 @@ D174;Ley 21.109, asistentes de la educación;Ley;21109;2018;Ministerio de Educac
+ D175;Ley 21.188, agresiones a personal de salud y educación;Ley;21188;2019;Ministerio de Salud;Trabajo y personal;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2019-12-13;;;https://www.bcn.cl/leychile/navegar?idNorma=1139764;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21188_agresiones_funcionarios.pdf;3;d6ac753a6a645134c07d9de1df527e1c;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+ D176;Ley 21.643, acoso y violencia en el trabajo;Ley;21643;2024;Ministerio del Trabajo y Previsión Social;Trabajo y personal;Obliga;Núcleo;1;Violencia y acoso;Vigente;Ley Chile, consultada el 2027-01-01;2025-01-03;;;https://www.bcn.cl/leychile/navegar?idNorma=1200096;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21643_acoso_trabajo.pdf;11;ec2b8ffeeac6c4fc6093d3392813c43b;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
+ D177;Estatuto Administrativo (Ley 18.834, texto refundido en el DFL 29, de 2004);Decreto con fuerza de ley;29;2004;Ministerio de Hacienda;Trabajo y personal;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2025-09-01;;;https://www.bcn.cl/leychile/navegar?idNorma=236392;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_29_2004_estatuto_administrativo.pdf;43;0bb15295ee84f283974f5a3585462eae;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+-D178;Estatuto Docente (DFL 1, de 1996);Decreto con fuerza de ley;1;1996;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;1;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;2026-02-21;;https://www.bcn.cl/leychile/navegar?idNorma=60439;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_1_1996_estatuto_docente.pdf;66;379c0c8bc98fd08e9173a44d5753f88e;Texto digital;No requiere;No requiere;;;En el sitio, con una versión anterior;2026-08-25;dfl_1_estatuto_asistentes_educacion;2027-01-01;2027-01-01;Cargar la versión vigente en el encargo 4;Área de Monitoreo;
++D178;Estatuto Docente (DFL 1, de 1996);Decreto con fuerza de ley;1;1996;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;1;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;2026-07-01;;https://www.bcn.cl/leychile/navegar?idNorma=60439;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_1_estatuto_asistentes_educacion.pdf;66;379c0c8bc98fd08e9173a44d5753f88e;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dfl_1_estatuto_asistentes_educacion;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D179;Estatuto Docente (DFL 1, de 1996): texto con los cambios del traspaso;Decreto con fuerza de ley;1;1996;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;1;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=60439&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_1_1996_estatuto_docente_traspaso_slep.pdf;66;f1a1adbc2adcc7ddbc3f2ad986ec8896;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+-D180;Decreto 453, de 1991, reglamento del Estatuto Docente;Decreto supremo;453;1991;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2022-03-07;2022-03-07;;https://www.bcn.cl/leychile/navegar?idNorma=13511;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_453_reglamento_estatuto_docente_sin_notas.pdf;41;bdccfe8087415cca3cb66c0bd39f2c39;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_453_estatuto_docente;2027-01-01;2027-01-01;Decidir en el encargo 3 si esta copia, que viene sin notas al margen, reemplaza a la del sitio;Área de Monitoreo;
++D180;Decreto 453, de 1991, reglamento del Estatuto Docente;Decreto supremo;453;1991;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2022-03-07;2022-03-07;;https://www.bcn.cl/leychile/navegar?idNorma=13511;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_453_estatuto_docente.pdf;41;bdccfe8087415cca3cb66c0bd39f2c39;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_453_estatuto_docente;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D181;Dictamen 36, 2017: Competencia en materias laborales;Dictamen;36;2017;Superintendencia de Educación;Trabajo y personal;Interpreta;Integral;3;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2017/09/Dictamen-N°-36-2017-sobre-competencias-de-la-SIE-para-fiscalizar-normativa-educacional-con-contenido-laboral.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_036_normativa_laboral.pdf;5;c23b007039799dc5a8789397ec5d80f6;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D182;Dictamen 829/50, 2025, Dirección del Trabajo: Ley 21.643 en educación;Dictamen;829/50;2025;Dirección del Trabajo;Trabajo y personal;Interpreta;Integral;3;;Sin confirmar;;;;;https://dt.gob.cl/legislacion/1624/articles-128732_recurso_pdf.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_dt_829_ley_21643_educacion.pdf;18;0e02d5166986241cb7a2ea9b73f0a9de;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Dirección del Trabajo, sin urgencia;Titular;
+ D183;Oficio 1189, 2024: Ley 21.643 en establecimientos;Oficio;1189;2024;Superintendencia de Educación;Trabajo y personal;Interpreta;Integral;3;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2024/08/ORD-No-1189-INF-SOBRE-APLICACION-DE-LEY-21.643-EN-ESTA.-EDUC.-A_ENTIDADES-SOSTENEDORAS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;oficio_1189_ley_21643_establecimientos.pdf;5;41a6cb4d6a9eb126dfc9ed268484cf8d;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+diff --git a/tests/probar_anclas.R b/tests/probar_anclas.R
+index 441f1ae83cd68102f4b69a0f72c5aab0cd5790d4..02d702d0b7129464fca8568dda735809caafa53d 100644
+--- a/tests/probar_anclas.R
++++ b/tests/probar_anclas.R
+@@ -33,8 +33,8 @@ como_segmentador <- function(articulos, base) {
+   vistos <- character(0)
+   lapply(seq_along(articulos), function(k) {
+     id <- base[k]
+-    if (id %in% vistos) id <- paste0(id, "-", sum(startsWith(vistos, id)) + 1L)
+-    vistos <<- c(vistos, id)
++    if (id %in% vistos) id <- paste0(id, "-", sum(vistos == id) + 1L)
++    vistos <<- c(vistos, base[k])
+     list(id = id, base = base[k], texto = articulos[[k]][["texto"]])
+   })
+ }
+diff --git a/tests/probar_encabezados.R b/tests/probar_encabezados.R
+new file mode 100644
+index 0000000000000000000000000000000000000000..885afd72c1b184e2267b80ea11440d00293e8b37
+--- /dev/null
++++ b/tests/probar_encabezados.R
+@@ -0,0 +1,115 @@
++# =============================================================================
++# probar_encabezados.R - prueba de que los artículos se reconocen y se nombran bien.
++# -----------------------------------------------------------------------------
++# Primero los casos armados, uno por cada forma de escribir un encabezado que trae el
++# corpus. Después el corpus: ningún encabezado que empiece un párrafo puede quedar dentro
++# del artículo anterior, porque entonces no se puede citar. No escribe nada.
++# No mira los artículos que una ley transcribe a mitad de un párrafo, como el 7° bis del
++# Estatuto Docente en la Ley 19.979: siguen dentro del artículo que los trae, y se citan en
++# la norma a la que pertenecen.
++# Uso, desde la raiz del repositorio:  Rscript tests/probar_encabezados.R
++# =============================================================================
++
++source(here::here("10_utils", "10_utils.R"))
++instalar_si_falta(c("jsonlite", "stringi", "fs", "here"))
++source(here::here("10_utils", "10_configuracion.R"))
++
++fallas <- 0L
++comprobar <- function(caso, bien) {
++  cat(sprintf("  %-5s %s\n", if (isTRUE(bien)) "PASA" else "FALLA", caso))
++  if (!isTRUE(bien)) fallas <<- fallas + 1L
++}
++
++# ---- Casos ------------------------------------------------------------------
++# Texto de un bloque -> lo que se captura: número, sufijo y «transitorio». NULL si no es
++# un encabezado.
++cat("Formas de encabezado\n")
++captura <- function(x) {
++  m <- regmatches(x, regexec(REGEX_ENCABEZADO_ARTICULO, x, perl = TRUE))[[1]]
++  if (length(m) == 0L) NULL else m[-1]
++}
++CASOS <- list(
++  list("Artículo 5.- Los establecimientos",        c("5", "", "")),
++  list("Artículo 1° Este Reglamento regula",       c("1", "", "")),
++  list("Artículo 16 B.- Se entenderá",             c("16", "B", "")),
++  list("Artículo 18 Ñ.- La mentoría",              c("18", "\u00d1", "")),
++  list("Artículo 18 Z bis.- Los",                  c("18", "Z bis", "")),
++  list("Artículo 211-B bis.- En caso",             c("211", "-B bis", "")),
++  list("Artículo 54-1.- Control",                  c("54", "-1", "")),
++  list("Artículo 12 sexies.- El",                  c("12", "sexies", "")),
++  list("Artículo vigésimo primero.- Los",          c("vigésimo primero", "", "")),
++  list("Artículo Primero Transitorio.- Los",       c("Primero", "", "Transitorio")),
++  list("ARTÍCULO DÉCIMO TRANSITORIO.- El",         c("DÉCIMO", "", "TRANSITORIO")),
++  list("Artículo transitorio La primera",          c("transitorio", "", "")),
++  list("\"Artículo 16 J.- El reglamento",          c("16", "J", "")),
++  list("ART. 161 - A. Se castigará",               c("161", "- A", "")),
++  list("ART. 401 BIS Las lesiones",                c("401", "BIS", "")),
++  list("ART. 368 bis A. La circunstancia",         c("368", "bis A", "")),
++  list("ART. 135",                                 c("135", "", "")),
++  # Lo que NO es un encabezado, aunque se parezca.
++  list("Artículo 5° de la ley N° 20.370",          NULL),
++  list("Artículo 12 de la Constitución",           NULL),
++  list("Artículo 134 -en cuanto se refiere a la",  NULL),
++  list("Artículos transitorios",                   NULL))
++for (k in CASOS) comprobar(k[[1]], identical(captura(k[[1]]), k[[2]]))
++comprobar("«séptimo» es 7, «trigésimo octavo» es 38 y «único» no es un número",
++          numero_de_ordinal("séptimo") == 7L && numero_de_ordinal("trigésimo octavo") == 38L &&
++            is.na(numero_de_ordinal("único")))
++
++# ---- Corpus -----------------------------------------------------------------
++cat("El corpus\n")
++normas <- lapply(fs::dir_ls(ruta_normas(), glob = "*.json"), jsonlite::fromJSON, simplifyVector = FALSE)
++con_articulos <- Filter(function(n) n[["tipo"]] %in% c("ley", "dfl", "dto", "codigo") &&
++                          identical(n[["origen_texto"]], "capa_texto_pdf"), normas)
++
++# Empieza como un artículo, pero el patrón no lo reconoció y quedó dentro del anterior.
++PARECE <- "^[ \t]*[\"\u201c\u00ab(]?[ \t]*(?:ART[IÍ]CULO|Art[ií]culo|ART\\.|Art\\.)[ \t]*[0-9°ºA-Za-záéíóúÁÉÍÓÚ]"
++escondidos <- unlist(lapply(con_articulos, function(n) unlist(lapply(n[["articulos"]], function(a) {
++  b <- strsplit(a[["texto"]], "\n\n", fixed = TRUE)[[1]]
++  if (isTRUE(a[["es_articulo"]])) b <- b[-1]
++  # El control del Tribunal Constitucional, al final de una ley, enumera artículos.
++  control <- grep("^[ \t]*Tribunal Constitucional", b)
++  if (length(control) > 0L) b <- b[seq_len(control[1] - 1L)]
++  b <- b[grepl(PARECE, b, perl = TRUE) & !grepl(REGEX_SECCION_TRANSITORIA, b, perl = TRUE)]
++  if (length(b) == 0L) NULL else sprintf("%s#%s: %s", n[["slug"]], a[["id"]], substr(b, 1L, 70L))
++}))))
++comprobar(sprintf("ningún encabezado sin reconocer al comienzo de un párrafo (%d)", length(escondidos)),
++          length(escondidos) == 0L)
++if (length(escondidos) > 0L) cat(paste0("        ", escondidos), sep = "\n")
++
++# En un decreto o un texto refundido, la numeración no salta: si falta un número, hay un
++# artículo que no se leyó. Las leyes no entran: citan artículos de otras.
++faltan <- unlist(lapply(con_articulos, function(n) {
++  if (!n[["tipo"]] %in% c("dfl", "dto")) return(NULL)
++  ids <- vapply(n[["articulos"]], function(a) a[["id"]], character(1))
++  lapply(c("^art-([0-9]+)$", "^art-([0-9]+)-transitorio$"), function(p) {
++    hay <- as.integer(sub(p, "\\1", grep(p, ids, value = TRUE)))
++    f <- setdiff(seq_len(max(c(0L, hay))), hay)
++    if (length(f) == 0L) NULL else sprintf("%s: %s", n[["slug"]], paste(f, collapse = ", "))
++  })
++}))
++comprobar("la numeración de los decretos y textos refundidos no salta", length(faltan) == 0L)
++if (length(faltan) > 0L) cat(paste0("        ", faltan), sep = "\n")
++
++# La nota al margen de Ley Chile dentro del texto: «Ley 21040 Art. 78 D.O. 24.11.2017».
++notas <- unlist(lapply(con_articulos, function(n) vapply(n[["articulos"]], function(a)
++  lengths(regmatches(a[["texto"]], gregexpr("D\\. ?O\\. ?[0-9]{2}[.][0-9]{2}[.][0-9]{4}", a[["texto"]]))),
++  integer(1))))
++comprobar(sprintf("ninguna nota al margen dentro del texto (%d)", sum(notas)), sum(notas) == 0L)
++
++# Desde el título «Artículos transitorios», todo artículo lo dice en su nombre: hay dos
++# artículos 1, y solo uno es permanente.
++sin_decirlo <- unlist(lapply(con_articulos, function(n) {
++  desde <- FALSE; malos <- character(0)
++  for (a in n[["articulos"]]) {
++    if (desde && !grepl("transitori", a[["etiqueta"]], ignore.case = TRUE)) malos <- c(malos, a[["id"]])
++    b <- strsplit(a[["texto"]], "\n\n", fixed = TRUE)[[1]]
++    if (any(grepl(REGEX_SECCION_TRANSITORIA, b, perl = TRUE))) desde <- TRUE
++  }
++  if (length(malos) == 0L) NULL else sprintf("%s: %s", n[["slug"]], paste(malos, collapse = ", "))
++}))
++comprobar("todo artículo transitorio dice que lo es", length(sin_decirlo) == 0L)
++if (length(sin_decirlo) > 0L) cat(paste0("        ", sin_decirlo), sep = "\n")
++
++cat("\nfallas: ", fallas, "\n", sep = "")
++if (fallas > 0L) quit(status = 1L)

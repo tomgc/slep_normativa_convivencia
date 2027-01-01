@@ -1,0 +1,1142 @@
+diff --git a/10_utils/10_citas.R b/10_utils/10_citas.R
+new file mode 100644
+index 0000000000000000000000000000000000000000..fd52d21e9cd75654566ea2646657e0e42d615c0d
+--- /dev/null
++++ b/10_utils/10_citas.R
+@@ -0,0 +1,172 @@
++# =============================================================================
++# 10_citas.R - como se reconoce que un texto cita a una norma
++# -----------------------------------------------------------------------------
++# Una norma chilena no se identifica solo por su numero: hay un «DFL N° 1» por cada
++# ministerio y por cada año. Aqui vive la regla completa: las formas en que se cita a
++# cada norma y el año que acompaña a la cita. No escribe nada.
++# Lo usan 33_relaciones.R (que norma cita a cual) y 10_atribucion.R (a que norma
++# pertenece un articulo transcrito dentro de otra). Hasta el 2027-01-01 estaba en 33.
++# =============================================================================
++
++# ---- Patron de cita de una norma --------------------------------------------
++# El numero SOLO no sirve: "24" aparece en cualquier texto legal como cifra. El
++# patron exige la palabra del tipo delante, admite la abreviatura y el simbolo de
++# numero, y tolera el punto de millar ("20.370" o "20370").
++#
++# Los DOS lookaheads finales impiden que una norma de numero bajo se de por citada
++# dentro de un numero mayor. Hacen falta los dos y son distintos:
++#   (?!\\d)   corta "18.962" (tras casar el "1" viene "8")
++#   (?!\\.\\d)  corta "1.111" (tras casar el "1" viene ".1")
++# Con un solo lookahead combinado (?![\\d.]\\d) el primero se escapaba, y el patron
++# de la ley 1 daba por citada esa norma dentro de "ley N° 18.962".
++PALABRAS_TIPO <- c(
++  ley      = "ley(?:es)?",
++  dfl      = "d\\.?\\s?f\\.?\\s?l\\.?|decreto con fuerza de ley",
++  dto      = "decreto(?:s)?(?:\\s+supremo)?|dto\\.?",
++  circular = "circular(?:es)?",
++  rex      = "resoluci[oó]n(?:\\s+exenta)?|rex\\.?",
++  dictamen = "dict[aá]men(?:es)?"
++)
++
++patron_cita <- function(tipo, numero) {
++  n <- suppressWarnings(as.integer(numero))
++  if (is.na(n)) return(NULL)
++  # 20370 -> "20\.?370"; 24 -> "24". Se admite el punto de millar opcional.
++  digitos <- as.character(n)
++  con_punto <- if (nchar(digitos) > 3L) {
++    paste0(substr(digitos, 1, nchar(digitos) - 3L), "\\.?",
++           substr(digitos, nchar(digitos) - 2L, nchar(digitos)))
++  } else digitos
++  paste0("(?i)\\b(?:", PALABRAS_TIPO[[tipo]], ")\\s*",
++         "(?:n\\s*[°ºo]?\\s*|n[°º]\\s*|num\\.?\\s*)?",
++         "0*", con_punto, "(?!\\d)(?!\\.\\d)")
++}
++
++# Una norma que se nombra por su nombre («Código Penal», «Ley General de Educación») se
++# cita tambien asi. Las vocales aceptan la forma con y sin tilde.
++patron_nombre <- function(nombre) {
++  if (is.null(nombre)) return(NULL)
++  x <- tolower(stringi::stri_trans_general(nombre, "Latin-ASCII"))
++  paste0("(?i)\\b", gsub(" ", "\\\\s+", .tolerar_tildes(x)), "\\b")
++}
++
++# De cada norma, las formas en que se la cita: su numero, su nombre y, si es el texto
++# refundido de una ley, el numero de esa ley. Quien cita la Ley 20.370 habla de la Ley
++# General de Educación vigente, y ahi tiene que llegar.
++# `homonima` dice que otra norma del sitio tiene el mismo tipo y numero (hay dos «Decreto
++# con Fuerza de Ley 2»): entonces el numero sin su anio no dice cual es.
++# Anios validos: el de la norma mas los que declare la curaduria. Un texto refundido tiene
++# mas de una fecha legitima: el dictamen 52/77 refunde uno de 2020 y otro de 2025, y una
++# cita al "Dictamen N° 52, de 2020" apunta a ese mismo documento aunque el catalogo lo
++# ubique en 2025.
++formas_de_cita <- function(normas) {
++  names(normas) <- vapply(normas, function(n) n[["slug"]], character(1))
++  refundida_en <- unlist(lapply(normas, function(n)
++    if (isTRUE(n[["vigencia"]][["texto_refundido"]])) n[["vigencia"]][["sustituido_por"]]))
++  formas <- lapply(normas, function(n) {
++    if (n[["slug"]] %in% names(refundida_en)) return(list(patrones = NULL))
++    refunde <- normas[names(refundida_en)[refundida_en == n[["slug"]]]]
++    numero <- if (is.null(n[["numero"]])) NULL else patron_cita(n[["tipo"]], n[["numero"]])
++    otras <- Filter(function(o) !identical(o[["slug"]], n[["slug"]]) &&
++                      identical(o[["tipo"]], n[["tipo"]]) && identical(o[["numero"]], n[["numero"]]), normas)
++    list(numero = numero, homonima = !is.null(numero) && length(otras) > 0L,
++         patrones = unlist(c(numero, patron_nombre(n[["nombre"]]),
++                             lapply(refunde, function(r) patron_cita(r[["tipo"]], r[["numero"]])))),
++         anios = unlist(c(n[["anio"]], n[["anios_alternativos"]],
++                          lapply(refunde, function(r) r[["anio"]]))))
++  })
++  Filter(function(f) length(f$patrones) > 0L, formas)
++}
++
++# ---- Anio que acompana a una cita -------------------------------------------
++# El numero chileno NO identifica una norma por si solo (hay un "DFL N° 1" por
++# ministerio y por anio), asi que cuando la cita trae anio y NO coincide con el
++# de la norma de destino, la cita es de OTRA norma homonima y la relacion se
++# descarta. Las citas sin anio se conservan: no hay evidencia de que apunten a
++# otra cosa, y la cita literal queda a la vista para que el lector juzgue.
++#
++# El anio viene en DOS formas y hay que leer las dos:
++#
++#   de_aaaa  Prosa: "..., de 2005, del Ministerio de Educacion".
++#   d_o      Nota marginal de modificacion de la BCN, en los textos refundidos:
++#            "Decreto 215, EDUCACION Art. UNICO N° 1 D.O. 05.01.2012". No es
++#            prosa: es el aparato de modificaciones del documento, y la fecha
++#            del Diario Oficial es la de la norma nombrada al inicio de la nota.
++#
++# Las dos formas necesitan ventana y corte DISTINTOS, y por eso no se unifican:
++#
++# (a) Ventana. Al aplanar las dos columnas del PDF, la nota marginal se
++#     INTERCALA linea a linea con el cuerpo, de modo que su fecha queda lejos de
++#     su cabecera. Medido el 2026-08-26 sobre los 42 candidatos de dto_453:
++#     distancia mediana 132 caracteres, maxima 230. Con la ventana de prosa (60)
++#     solo 15 de los 42 traian fecha; con 300 la traen los 42, y subir a 360 no
++#     agrega ninguno.
++# (b) Corte. El corte de prosa se detiene en CUALQUIER palabra de tipo, porque
++#     en "Ley N° 21.430; D.F.L. N° 2, de 2009" el "de 2009" es del segundo. Ese
++#     corte es inservible a 300 caracteres: el cuerpo intercalado nombra leyes y
++#     decretos todo el tiempo y cortaria mucho antes de la fecha. Para la forma
++#     D.O. se corta en la CABEZA DE OTRA NOTA (palabra de tipo + numero + coma
++#     inmediata), que es lo unico que puede reclamar esa fecha para si.
++#     Control medido sobre el corpus completo: con este corte, la unica remision
++#     que cambia de veredicto es dto_453 -> dto_215. SIN el, se descartaba
++#     ademas dictamen_71 -> ley_20370, cuya cola dice "...del decreto con fuerza
++#     de ley Nº 1, de 2005. D.O. 02.07.2010" y esa fecha es del DFL, no de la ley.
++VENTANA_ANIO_CITA <- 60L
++VENTANA_ANIO_DO   <- 300L
++
++REGEX_CORTE_PROSA <- paste0(";|(?i)\\b(?:", paste(PALABRAS_TIPO, collapse = "|"), ")\\b")
++REGEX_CABEZA_NOTA <- paste0("(?i)\\b(?:", paste(PALABRAS_TIPO, collapse = "|"),
++                            ")\\s*(?:n\\s*[°ºo]?\\s*|n[°º]\\s*|num\\.?\\s*)?",
++                            "[0-9][0-9.\\-]*\\s*,")
++# Sin distinguir mayusculas: un encabezado dice «DECRETO CON FUERZA DE LEY Nº 1, DE 2005», y
++# sin leer ese año la cita se le atribuia al Estatuto Docente, que es el DFL 1 de 1996.
++REGEX_ANIO_PROSA  <- "(?i)\\bde\\s+((?:19|20)[0-9]{2})\\b"
++REGEX_ANIO_DO     <- "(?i)D\\.?\\s?O\\.?\\s*[0-9]{1,2}[.\\-/][0-9]{1,2}[.\\-/]((?:19|20)[0-9]{2})"
++
++# Se extrae el anio del texto que caso, NO la primera corrida de digitos: en
++# "D.O. 05.01.2012" la primera corrida es el dia.
++.anio_de <- function(m) if (length(m) == 0L) NA_integer_ else
++  as.integer(regmatches(m[1], regexpr("(?:19|20)[0-9]{2}", m[1])))
++
++# Devuelve el anio Y la forma en que se leyo. La forma viaja al registro de
++# descartadas: un filtro que no dice por que vio un anio no se puede auditar.
++anio_de_la_cita <- function(texto, desde) {
++  cortar <- function(x, re) {
++    p <- regexpr(re, x, perl = TRUE)
++    if (p > 0L) substr(x, 1, p - 1L) else x
++  }
++  prosa <- cortar(substr(texto, desde, desde + VENTANA_ANIO_CITA), REGEX_CORTE_PROSA)
++  a <- .anio_de(regmatches(prosa, regexpr(REGEX_ANIO_PROSA, prosa, perl = TRUE)))
++  if (!is.na(a)) return(list(anio = a, forma = "de_aaaa"))
++  nota <- cortar(substr(texto, desde, desde + VENTANA_ANIO_DO), REGEX_CABEZA_NOTA)
++  a <- .anio_de(regmatches(nota, regexpr(REGEX_ANIO_DO, nota, perl = TRUE)))
++  if (!is.na(a)) return(list(anio = a, forma = "d_o"))
++  list(anio = NA_integer_, forma = NA_character_)
++}
++
++# La primera cita de un texto que es de esta norma, con lo que dice y donde empieza. Se
++# miran todas, en orden: un mismo articulo puede nombrar el DFL 2 de 1998 y, mas abajo, el
++# de 2009. Si ninguna es suya porque el año no calza, devuelve la primera con `aceptada`
++# en falso, para que quede registrada. NULL si no hay ninguna.
++cita_de <- function(texto, formas) {
++  citas <- do.call(rbind, lapply(formas$patrones, function(p) {
++    pos <- gregexpr(p, texto, perl = TRUE)[[1]]
++    if (pos[1] == -1L) NULL else data.frame(desde = as.integer(pos), largo = attr(pos, "match.length"))
++  }))
++  if (is.null(citas)) return(NULL)
++  citas <- citas[order(citas$desde), ]
++  rechazada <- NULL
++  for (k in seq_len(nrow(citas))) {
++    fin <- citas$desde[k] + citas$largo[k]
++    literal <- trimws(substr(texto, citas$desde[k], fin - 1L))
++    lectura <- anio_de_la_cita(texto, fin)
++    sin_anio <- is.na(lectura$anio)
++    # El numero de dos homonimas, sin año: no se sabe de cual habla.
++    if (sin_anio && formas$homonima && grepl(formas$numero, literal, perl = TRUE)) next
++    r <- list(literal = literal, desde = citas$desde[k], anio = lectura$anio, forma = lectura$forma,
++              aceptada = sin_anio || length(formas$anios) == 0L || lectura$anio %in% formas$anios)
++    if (r$aceptada) return(r)
++    if (is.null(rechazada)) rechazada <- r
++  }
++  rechazada
++}
+diff --git a/10_utils/10_configuracion.R b/10_utils/10_configuracion.R
+index 9c1798052ea0865c38324e3ad4e98444a579eb5d..4fc97e2625e33477bd923fbcd421057c8451d6ce 100644
+--- a/10_utils/10_configuracion.R
++++ b/10_utils/10_configuracion.R
+@@ -45,9 +45,11 @@ SITIO_LANG   <- "es"
+ # El tipo NO se infiere del texto: se deriva del prefijo del nombre canonico del
+ # archivo, que fija T2 del encargo de bootstrap. Esta tabla traduce ese prefijo a
+ # la etiqueta que ve el usuario y fija el orden de presentacion en los indices
+-# (jerarquia normativa: ley > DFL > decreto > acto administrativo > dictamen).
++# (jerarquia normativa: ley > DFL > decreto > acto administrativo > dictamen). Un codigo
++# es una ley, pero se busca y se cita por su nombre y no por su numero.
+ TIPOS_NORMA <- c(
+   ley      = "Ley",
++  codigo   = "Código",
+   dfl      = "Decreto con fuerza de ley",
+   dto      = "Decreto supremo",
+   circular = "Circular",
+@@ -61,6 +63,7 @@ ORDEN_TIPOS <- names(TIPOS_NORMA)
+ # mayúsculas; su tipo, no.
+ TIPOS_EN_NOMBRE <- c(
+   ley      = "Ley",
++  codigo   = "Código",
+   dfl      = "Decreto con Fuerza de Ley",
+   dto      = "Decreto Supremo",
+   circular = "Circular",
+@@ -77,6 +80,10 @@ TIPOS_EN_NOMBRE <- c(
+ REEMPLAZOS_TITULO <- c(
+   "\\beducacion\\b"            = "educación",
+   "\\bregimen\\b"              = "régimen",
++  "\\bsubvencion\\b"           = "subvención",
++  "\\bcodigo procesal penal\\b" = "Código Procesal Penal",
++  "\\bcódigo del trabajo\\b"   = "Código del Trabajo",
++  "\\baula segura\\b"          = "Aula Segura",
+   "\\baprobo\\b"               = "aprobó",
+   "\\bley general de educación" = "Ley General de Educación",
+   "\\bministerio de educación"  = "Ministerio de Educación",
+diff --git a/10_utils/10_curaduria.R b/10_utils/10_curaduria.R
+index ede6fe2c296b481d36701bf91c33f4ebfea52236..440e71a13f4fd6f7cba4e2a484abd0f943736d65 100644
+--- a/10_utils/10_curaduria.R
++++ b/10_utils/10_curaduria.R
+@@ -28,8 +28,8 @@ exigir_objeto <- function(x, donde, campo) {
+ }
+ 
+ # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
+-CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo",
+-                      "vigencia", "alcance_texto", "notas_ficha")
++CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo", "nombre",
++                      "vigencia", "alcance_texto", "seleccion", "notas_ficha")
+ 
+ # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
+ # «sin efecto» declarado para una norma que no existe no se publica nunca.
+@@ -74,6 +74,8 @@ leer_aviso <- function(a, rotulo, donde, campo) {
+     exigir_texto(f[["texto"]], donde, sprintf("una fuente del aviso de `%s` no trae `texto`", campo))
+   }
+   list(clase = campo, rotulo = rotulo, texto = a[["texto"]], corto = a[["corto"]],
++       # Lo que va antes de las fuentes. Casi siempre es «Consta en».
++       antes_de_fuentes = if (is.null(a[["antes_de_fuentes"]])) "Consta en:" else a[["antes_de_fuentes"]],
+        fuentes = lapply(a[["fuentes"]], function(f) f[intersect(c("texto", "url"), names(f))]))
+ }
+ 
+@@ -114,6 +116,35 @@ avisos_de <- function(donde, vigencia, alcance) {
+   )
+ }
+ 
++# ---- Seleccion de articulos --------------------------------------------------
++# De una norma muy larga se publican solo los articulos que sirven aqui. La curaduria dice
++# cuales, por su identificador, y el sitio lo avisa arriba de la pagina con las dos
++# cifras, que se cuentan en cada corrida: {n} los publicados y {total} los que rigen.
++#
++# Un articulo derogado es el que no dice otra cosa: «Artículo 40.- DEROGADO», a veces con
++# el titulo que tenia. «... Inciso Suprimido», al final de uno largo, no lo es.
++derogado <- function(texto) grepl(
++  "(?i)^[^\n]{0,110}?[.:\u00b0\u00ba][ \t\n.\u2013\u2014-]*(?:derogad|suprimid)[oa][ \t.\u2013\u2014-]*(?:\n|$)",
++  texto, perl = TRUE)
++
++aplicar_seleccion <- function(arts, seleccion, donde) {
++  if (is.null(seleccion)) return(list(articulos = arts, aviso = NULL))
++  exigir_objeto(seleccion, donde, "`seleccion`")
++  quiere <- unlist(seleccion[["articulos"]])
++  ids <- vapply(arts, function(a) a[["id"]], character(1))
++  rige <- vapply(arts, function(a) isTRUE(a[["es_articulo"]]) && !derogado(a[["texto"]]), logical(1))
++  malos <- setdiff(quiere, ids[rige])
++  if (length(quiere) == 0L || anyDuplicated(quiere) > 0L || length(malos) > 0L) {
++    stop(sprintf("Curaduria, '%s': `seleccion` está vacía, repite un artículo o nombra uno que no está o está derogado: %s.",
++                 donde, paste(c(malos, quiere[duplicated(quiere)]), collapse = ", ")), call. = FALSE)
++  }
++  poner <- function(x) gsub("{total}", sum(rige), gsub("{n}", length(quiere), x, fixed = TRUE), fixed = TRUE)
++  seleccion[["texto"]] <- poner(exigir_texto(seleccion[["texto"]], donde, "`seleccion` sin `texto`"))
++  seleccion[["corto"]] <- poner(exigir_texto(seleccion[["corto"]], donde, "`seleccion` sin `corto`"))
++  list(articulos = arts[ids %in% quiere],
++       aviso = leer_aviso(seleccion, "Selección de artículos", donde, "seleccion"))
++}
++
+ # La vigencia de un acto que vive en dos archivos se declara en el GRUPO, una sola
+ # vez, y la heredan sus miembros: si cada archivo declarara la suya, uno podria decir
+ # que rige y el otro que no.
+diff --git a/10_utils/10_ley_chile.R b/10_utils/10_ley_chile.R
+index 88914ddaddf8c3140b85b97dad7b9d0f26a23b24..a984bdf6d6fc8d680e86d58814282fe002fd5979 100644
+--- a/10_utils/10_ley_chile.R
++++ b/10_utils/10_ley_chile.R
+@@ -28,10 +28,11 @@ MESES_LEY_CHILE <- c("ENE", "FEB", "MAR", "ABR", "MAY", "JUN",
+ # La fecha de una línea de la ficha de Ley Chile, como AAAA-MM-DD, o NULL si el
+ # documento no la trae. La Biblioteca ha escrito la ficha de dos formas:
+ #   «Versión: Última Versión De : 01-JUL-2026» y «Tipo Versión: Única De : 12-SEP-2009».
+-fecha_de_ficha <- function(cabecera, campo = c("version", "publicacion")) {
++fecha_de_ficha <- function(cabecera, campo = c("version", "publicacion", "promulgacion")) {
+   patron <- switch(match.arg(campo),
+     version     = "^(?:Tipo )?Versi[oó]n ?:.*De ?: ?([0-9]{2})-([A-Z]{3})-([0-9]{4})",
+-    publicacion = "^(?:Fecha )?Publicaci[oó]n ?: ?([0-9]{2})-([A-Z]{3})-([0-9]{4})")
++    publicacion = "^(?:Fecha )?Publicaci[oó]n ?: ?([0-9]{2})-([A-Z]{3})-([0-9]{4})",
++    promulgacion = "Promulgaci[oó]n ?: ?([0-9]{2})-([A-Z]{3})-([0-9]{4})")
+   m <- regmatches(cabecera, regexec(patron, cabecera, perl = TRUE))
+   m <- m[lengths(m) == 4L]
+   if (length(m) == 0L) return(NULL)
+diff --git a/10_utils/10_utils.R b/10_utils/10_utils.R
+index a45022b38ebc44bcfe9dae74278118308006eb81..4249d8a6ad8b2dd34c8e0380237a2026523ef6e5 100644
+--- a/10_utils/10_utils.R
++++ b/10_utils/10_utils.R
+@@ -125,6 +125,10 @@ ROL_GRUPO <- c(resolucion = "resolución", cuerpo = "cuerpo")
+ nombre_del_acto <- function(nombre)
+   sub(paste0(", (", paste(ROL_GRUPO, collapse = "|"), ")$"), "", nombre)
+ nombre_corto <- function(n) {
++  # Hay normas que nadie nombra por su numero: la Ley General de Educación es el «Decreto
++  # con Fuerza de Ley 2», y la Ley de Subvenciones, otro con el mismo numero. El nombre lo
++  # declara la curaduria, con su fuente.
++  if (!is.null(n[["nombre"]])) return(n[["nombre"]])
+   base <- paste(TIPOS_EN_NOMBRE[[n[["tipo"]]]], formatear_numero(n[["numero"]]))
+   if (is.null(n[["grupo_acto"]])) return(base)
+   paste0(base, ", ", ROL_GRUPO[[n[["grupo_acto"]][["rol"]]]])
+diff --git a/20_insumos/curaduria/metadatos_curados.json b/20_insumos/curaduria/metadatos_curados.json
+index 3dc6f47b02fe595e53771a402895760f22cc8191..535deb4bc2fdf3b8d77e9e7d0010b74bd64bd463 100644
+--- a/20_insumos/curaduria/metadatos_curados.json
++++ b/20_insumos/curaduria/metadatos_curados.json
+@@ -8,7 +8,10 @@
+     "vigencia declara el estado de una norma: 'vigente' (comprobada, con 'fuente'), 'sustituido' (con 'sustituido_por' y 'fuente'), 'sin_efecto' o 'anterior' (con 'rotulo', que nombra la ley posterior). Una norma sin este campo se publica como «Vigencia sin confirmar». Si el acto vive en dos archivos, se declara una sola vez, en su grupo de 'grupos_acto'.",
+     "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige.",
+     "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento.",
+-    "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada."
++    "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada.",
++    "nombre declara cómo se llama una norma que nadie cita por su número (Código Penal, Ley General de Educación), con su 'fuente_nombre'. Un código siempre lo lleva, porque su archivo no trae número.",
++    "seleccion deja solo algunos artículos de una norma muy larga. Lleva 'articulos' (sus identificadores), 'texto' y 'corto', donde {n} y {total} los cuenta la corrida, y 'fuentes'. Un artículo derogado o que no existe detiene la corrida.",
++    "vigencia.texto_refundido dice que la norma que la sustituye es su texto refundido: toda cita a la antigua se dirige a ella."
+   ],
+   "normas": {
+     "circular_193_estudiantes_embarazadas": {
+@@ -222,6 +225,203 @@
+         "estado": "vigente",
+         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+       }
++    },
++    "ley_20370_general_educacion": {
++      "vigencia": {
++        "estado": "sustituido",
++        "sustituido_por": "dfl_2_ley_general_educacion",
++        "texto_refundido": true,
++        "fuente": "la ficha del propio documento en Ley Chile dice «Tiene Texto Refundido: Decreto con Fuerza de Ley 2», publicado el 2 de julio de 2010.",
++        "aviso": {
++          "texto": "Es el texto original, de 2009. Después se refundió en la Ley General de Educación, que es la que rige y la que recoge todas las modificaciones posteriores. Para citar, use esa.",
++          "corto": "Es el texto original, de 2009. Rige la Ley General de Educación.",
++          "fuentes": [
++            {
++              "texto": "Decreto con Fuerza de Ley 2, de 2009, del Ministerio de Educación",
++              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1014974"
++            }
++          ]
++        }
++      }
++    },
++    "dfl_2_ley_general_educacion": {
++      "nombre": "Ley General de Educación",
++      "fuente_nombre": "así la nombra la Ley 20.370, cuyo texto refunde, y así la citan las demás normas de esta biblioteca",
++      "anios_alternativos": [
++        2009
++      ],
++      "fuente_anios_alternativos": "según el encabezado del propio documento, se promulgó el 16 de diciembre de 2009 y se publicó el 2 de julio de 2010. Se cita como «de 2009».",
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      }
++    },
++    "dfl_2_subvenciones": {
++      "nombre": "Ley de Subvenciones",
++      "fuente_nombre": "así la citan la Superintendencia de Educación (Dictamen 71, de 2024, y Dictámenes 52 y 77) y la Resolución Exenta 482",
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      }
++    },
++    "codigo_penal": {
++      "titulo": "CÓDIGO PENAL",
++      "fuente_titulo": "encabezado del propio documento, que lo repite tres veces",
++      "nombre": "Código Penal",
++      "fuente_nombre": "título del propio documento",
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      },
++      "seleccion": {
++        "articulos": [
++          "art-10",
++          "art-39-bis",
++          "art-39-ter",
++          "art-142",
++          "art-161-a",
++          "art-161-b",
++          "art-161-c",
++          "art-161-d",
++          "art-268-bis",
++          "art-288-bis",
++          "art-296",
++          "art-297",
++          "art-297-bis",
++          "art-298",
++          "art-346",
++          "art-347",
++          "art-348",
++          "art-349",
++          "art-350",
++          "art-351",
++          "art-352",
++          "art-355",
++          "art-357",
++          "art-361",
++          "art-362",
++          "art-363",
++          "art-365-bis",
++          "art-366",
++          "art-366-bis",
++          "art-366-ter",
++          "art-366-quater",
++          "art-367",
++          "art-367-ter",
++          "art-367-quater",
++          "art-367-quinquies",
++          "art-367-sexies",
++          "art-367-septies",
++          "art-367-octies",
++          "art-368",
++          "art-368-bis",
++          "art-368-bis-a",
++          "art-368-ter",
++          "art-369",
++          "art-369-bis-a",
++          "art-369-ter",
++          "art-369-quinquies",
++          "art-370",
++          "art-370-bis",
++          "art-371",
++          "art-372",
++          "art-372-bis",
++          "art-372-ter",
++          "art-393",
++          "art-393-bis",
++          "art-397",
++          "art-398",
++          "art-399",
++          "art-400",
++          "art-401",
++          "art-401-bis",
++          "art-402",
++          "art-403",
++          "art-403-bis",
++          "art-403-ter",
++          "art-403-quater",
++          "art-403-quinquies",
++          "art-403-sexies",
++          "art-403-septies",
++          "art-411-bis",
++          "art-411-ter",
++          "art-411-quater",
++          "art-494",
++          "art-494-ter"
++        ],
++        "texto": "Esta página reúne los {n} artículos que pueden aparecer en una situación de convivencia, de los {total} vigentes.",
++        "corto": "Solo los {n} artículos que pueden aparecer en una situación de convivencia.",
++        "antes_de_fuentes": "El código completo está en",
++        "fuentes": [
++          {
++            "texto": "Ley Chile",
++            "url": "https://www.bcn.cl/leychile/navegar?idNorma=1984"
++          }
++        ]
++      }
++    },
++    "codigo_procesal_penal": {
++      "nombre": "Código Procesal Penal",
++      "fuente_nombre": "título del propio documento",
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      },
++      "notas_ficha": [
++        "Lo estableció la Ley 19.696, publicada el 12 de octubre de 2000."
++      ],
++      "seleccion": {
++        "articulos": [
++          "art-173",
++          "art-174",
++          "art-175",
++          "art-176",
++          "art-177",
++          "art-178"
++        ],
++        "texto": "Esta página reúne los {n} artículos sobre la denuncia de un delito, de los {total} vigentes.",
++        "corto": "Solo los {n} artículos sobre la denuncia de un delito.",
++        "antes_de_fuentes": "El código completo está en",
++        "fuentes": [
++          {
++            "texto": "Ley Chile",
++            "url": "https://www.bcn.cl/leychile/navegar?idNorma=176595"
++          }
++        ]
++      }
++    },
++    "ley_21128_aula_segura": {
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      }
++    },
++    "ley_21827_seguridad_orden_respeto": {
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      }
++    },
++    "ley_21057_entrevistas_ninez": {
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      }
++    },
++    "ley_21643_acoso_trabajo": {
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      }
++    },
++    "ley_19968_tribunales_familia": {
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      },
++      "notas_ficha": [
++        "Ley Chile informa que esta versión rige hasta el 31 de mayo de 2027: desde el 1 de junio de 2027 rige otra, con cambios ya publicados."
++      ]
+     }
+   },
+   "grupos_acto": {
+diff --git a/20_insumos/curaduria/modificaciones_ley_chile.json b/20_insumos/curaduria/modificaciones_ley_chile.json
+index bc9cddf98da1216b617fec63a4cf23dfa0ff041f..f8d9aada28e2745a0eafedb47a2d76405acfff6c 100644
+--- a/20_insumos/curaduria/modificaciones_ley_chile.json
++++ b/20_insumos/curaduria/modificaciones_ley_chile.json
+@@ -211,6 +211,15 @@
+         "art-494-ter": {"Ley 21.153, de 2019": "Art. ÚNICO N° 3"}
+       }
+     },
++    "codigo_procesal_penal": {
++      "id_ley_chile": 176595,
++      "version": "2026-10-16",
++      "articulos": {
++        "art-174": {"Ley 21.592, de 2023": "Art. 20 N° 1"},
++        "art-175": {"Ley 21.188, de 2019": "Art. 2, N° 1, 2 y 3", "Ley 21.659, de 2024": "Art. 117"},
++        "art-178": {"Ley 21.592, de 2023": "Art. 20 N° 2"}
++      }
++    },
+     "dfl_1_estatuto_asistentes_educacion": {
+       "id_ley_chile": 60439,
+       "version": "2026-07-01",
+@@ -708,15 +717,6 @@
+         "art-4-transitorio": {"Decreto 828, de 1995": "Art. único b)"}
+       }
+     },
+-    "ley_19696_codigo_procesal_penal": {
+-      "id_ley_chile": 176595,
+-      "version": "2026-10-16",
+-      "articulos": {
+-        "art-174": {"Ley 21.592, de 2023": "Art. 20 N° 1"},
+-        "art-175": {"Ley 21.188, de 2019": "Art. 2, N° 1, 2 y 3", "Ley 21.659, de 2024": "Art. 117"},
+-        "art-178": {"Ley 21.592, de 2023": "Art. 20 N° 2"}
+-      }
+-    },
+     "ley_19968_tribunales_familia": {
+       "id_ley_chile": 229557,
+       "version": "2026-07-22",
+diff --git a/20_insumos/normativa/README.md b/20_insumos/normativa/README.md
+index f4cc95e8f7e95d38ae3343d44b98ad4464d51abc..e2b0aef8412cd3f4285cfa9f7ce768bf4bb187e1 100644
+--- a/20_insumos/normativa/README.md
++++ b/20_insumos/normativa/README.md
+@@ -98,6 +98,26 @@ promulgó el 28 de marzo de 2016 y se publicó el 2 de abril.
+ 
+ ---
+ 
++## Documentos incorporados el 2027-01-01
++
++Nueve textos de Ley Chile, todos sin notas al margen y con texto digital. De los dos
++códigos el PDF está completo y el sitio publica solo los artículos que declara
++`20_insumos/curaduria/metadatos_curados.json` (`seleccion`).
++
++| Documento | Versión | Págs. | md5 |
++|---|---|---:|---|
++| `codigo_penal.pdf` | 2026-12-18 | 151 | `7c331970b3d917869298c58fe4b82da0` |
++| `codigo_procesal_penal.pdf` | 2026-10-16 | 133 | `cc8c79a0f5ac3fac5ad63b1bfa826821` |
++| `dfl_2_ley_general_educacion.pdf` | 2026-08-12 | 57 | `a67c97652995ab4c0082fff8a1a2c682` |
++| `dfl_2_subvenciones.pdf` | 2026-08-12 | 46 | `ca7ceee69f47f9b07dceeab42a16da9c` |
++| `ley_19968_tribunales_familia.pdf` | 2026-07-22 | 69 | `1e7be15956703a222dcdfc3aff7088fa` |
++| `ley_21057_entrevistas_ninez.pdf` | 2026-04-02 | 15 | `3ad0075ef4b2dbe47c69c0c8e5c91a72` |
++| `ley_21128_aula_segura.pdf` | 2018-12-27 | 3 | `0263e7019976281eee2ddb34b072d601` |
++| `ley_21643_acoso_trabajo.pdf` | 2025-01-03 | 11 | `ec2b8ffeeac6c4fc6093d3392813c43b` |
++| `ley_21827_seguridad_orden_respeto.pdf` | 2026-08-12 | 5 | `8d09cef913ee321c1fa0622c0678e900` |
++
++---
++
+ ## Documentos sin capa de texto (4 de 24)
+ 
+ Cuatro PDF son escaneos de imagen: `pdftools::pdf_text()` devuelve **cero**
+@@ -151,7 +171,8 @@ estaba condicionada a md5 idéntico y por lo tanto **no se ejerció**.
+ 1. Dejar el PDF en esta carpeta con nombre canónico
+    `<tipo>_<numero>_<materia>.pdf`, donde `<tipo>` es uno de `ley`, `dfl`,
+    `dto`, `circular`, `rex`, `dictamen` (los que declara `TIPOS_NORMA` en
+-   `10_utils/10_configuracion.R`).
++   `10_utils/10_configuracion.R`). Un código no lleva número: `codigo_penal.pdf`.
++   Una ley, un decreto o un código se baja de Ley Chile **sin notas al margen**.
+ 2. Agregar su fila a la tabla de equivalencias de arriba, con el md5.
+ 3. Correr `Rscript -e 'source("00_run_all.R"); run_all()'` desde la raíz.
+ 4. Revisar las marcas `# REVISAR` que el pipeline haya dejado en el JSON: son
+diff --git a/30_procesamiento/32_segmentar_articulos.R b/30_procesamiento/32_segmentar_articulos.R
+index 75b7e68761028a62175f73cb26860feefcb967c6..1bd33d82581af274cc9d19f1a784515ede786992 100644
+--- a/30_procesamiento/32_segmentar_articulos.R
++++ b/30_procesamiento/32_segmentar_articulos.R
+@@ -66,7 +66,16 @@ derivar_de_nombre <- function(slug, curado) {
+          "Renombrar el PDF, corregir la curaduria o ampliar la taxonomia en ",
+          "10_utils/10_configuracion.R.")
+   }
+-  list(tipo = tipo, tipo_etiqueta = unname(TIPOS_NORMA[tipo]), numero = partes[2])
++  # Un codigo no tiene numero: su archivo se llama `codigo_penal`.
++  numero <- if (grepl("^[0-9]+$", partes[2])) partes[2] else NULL
++  if (!is.null(curado[["nombre"]])) {
++    exigir_texto(curado[["fuente_nombre"]], slug, "`nombre` sin `fuente_nombre`")
++  } else if (is.null(numero)) {
++    stop(sprintf("Slug '%s': sin número en el nombre del archivo ni `nombre` en la curaduría.", slug),
++         call. = FALSE)
++  }
++  list(tipo = tipo, tipo_etiqueta = unname(TIPOS_NORMA[tipo]), numero = numero,
++       nombre = curado[["nombre"]])
+ }
+ 
+ # ---- Titulo ------------------------------------------------------------------
+@@ -428,7 +437,6 @@ construir_norma <- function(meta) {
+ 
+   titulo <- extraer_titulo(cabecera)
+   anio   <- extraer_anio(cabecera)
+-  temas  <- if (nzchar(texto)) asignar_temas(texto) else character(0)
+ 
+   # El estado del texto lo declara el equipo cuando hay curaduria y el pipeline
+   # cuando no. Asi 'ocr_revisado' solo puede llegar de una persona.
+@@ -440,6 +448,12 @@ construir_norma <- function(meta) {
+   es_ocr <- origen_texto %in% c("ocr_pendiente_revision", "ocr_revisado")
+ 
+   arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto) else segmentar(texto)
++  seleccion <- aplicar_seleccion(arts, curado[["seleccion"]], slug)
++  arts <- seleccion[["articulos"]]
++  # Los temas salen de lo que se publica: con el codigo entero, los 73 articulos elegidos
++  # del Código Penal heredarian los temas de los demas.
++  temas <- if (!nzchar(texto)) character(0) else if (is.null(seleccion[["aviso"]])) asignar_temas(texto)
++           else asignar_temas(paste(vapply(arts, function(a) a[["texto"]], character(1)), collapse = "\n\n"))
+ 
+   # La curaduria se SUPERPONE al dato derivado y, al hacerlo, retira la marca de
+   # revision del campo que resuelve. El campo `fuente_*` viaja al JSON: un
+@@ -477,6 +491,8 @@ construir_norma <- function(meta) {
+     # el esquema ni las plantillas.
+     tipo_fuente = "normativa",
+     numero = d$numero,
++    nombre = d$nombre,
++    fuente_nombre = curado[["fuente_nombre"]],
+     titulo = titulo,
+     anio = anio,
+     # I() marca estos dos como arreglos JSON pase lo que pase. Sin el,
+@@ -501,13 +517,15 @@ construir_norma <- function(meta) {
+     # deriva el pipeline mas abajo, para que las dos direcciones no diverjan.
+     vigencia = vigencia[setdiff(names(vigencia), "aviso")],
+     # Lo que la persona tiene que leer antes que el texto. Lista vacia si no hay nada.
+-    avisos = avisos_de(slug, vigencia, curado[["alcance_texto"]]),
++    avisos = c(avisos_de(slug, vigencia, curado[["alcance_texto"]]),
++               if (!is.null(seleccion[["aviso"]])) list(seleccion[["aviso"]])),
+     # Grupo de acto administrativo: declara que este archivo y otro son el MISMO
+     # acto. Lo consume 33_relaciones.R para no emitir vinculos dentro del grupo
+     # y para dirigir a la resolucion toda cita de terceros al acto.
+     grupo_acto = grupo_acto_de(slug),
+     # De la ficha de Ley Chile, en la primera pagina: desde cuando rige esta version.
+     version = fecha_de_ficha(cabecera, "version"),
++    promulgada = fecha_de_ficha(cabecera, "promulgacion"),
+     publicada = fecha_de_ficha(cabecera, "publicacion"),
+     paginas = meta$paginas,
+     pdf = paste0(slug, ".pdf"),
+@@ -575,7 +593,8 @@ if (congeladas[["nuevas"]] + congeladas[["movidas"]] + congeladas[["paginas_nuev
+ # ---- Catalogo maestro -------------------------------------------------------
+ catalogo <- unname(lapply(normas, function(n) n[setdiff(names(n), "articulos")]))
+ orden <- order(match(vapply(catalogo, function(x) x$tipo, character(1)), ORDEN_TIPOS),
+-               suppressWarnings(as.integer(vapply(catalogo, function(x) x$numero, character(1)))))
++               vapply(catalogo, function(x) if (is.null(x$numero)) 0L else as.integer(x$numero), integer(1)),
++               vapply(catalogo, function(x) if (is.null(x$anio)) 0L else x$anio, integer(1)))
+ catalogo <- catalogo[orden]
+ 
+ escribir_atomico(
+diff --git a/30_procesamiento/33_relaciones.R b/30_procesamiento/33_relaciones.R
+index b5504f9ad37fd642013c6e9340fe9b345f6dec58..bd645d4a3b8a5691c05b54aef61797cdf9b528e6 100644
+--- a/30_procesamiento/33_relaciones.R
++++ b/30_procesamiento/33_relaciones.R
+@@ -34,45 +34,12 @@
+ # =============================================================================
+ 
+ source(here::here("10_utils", "10_utils.R"))
+-instalar_si_falta(c("jsonlite", "fs", "here"))
++instalar_si_falta(c("jsonlite", "fs", "here", "stringi"))
+ source(here::here("10_utils", "10_configuracion.R"))
++source(here::here("10_utils", "10_citas.R"))
+ 
+ ORIGEN <- "33_relaciones"
+ 
+-# ---- Patron de cita de una norma --------------------------------------------
+-# El numero SOLO no sirve: "24" aparece en cualquier texto legal como cifra. El
+-# patron exige la palabra del tipo delante, admite la abreviatura y el simbolo de
+-# numero, y tolera el punto de millar ("20.370" o "20370").
+-#
+-# Los DOS lookaheads finales impiden que una norma de numero bajo se de por citada
+-# dentro de un numero mayor. Hacen falta los dos y son distintos:
+-#   (?!\\d)   corta "18.962" (tras casar el "1" viene "8")
+-#   (?!\\.\\d)  corta "1.111" (tras casar el "1" viene ".1")
+-# Con un solo lookahead combinado (?![\\d.]\\d) el primero se escapaba, y el patron
+-# de la ley 1 daba por citada esa norma dentro de "ley N° 18.962".
+-PALABRAS_TIPO <- c(
+-  ley      = "ley(?:es)?",
+-  dfl      = "d\\.?\\s?f\\.?\\s?l\\.?|decreto con fuerza de ley",
+-  dto      = "decreto(?:s)?(?:\\s+supremo)?|dto\\.?",
+-  circular = "circular(?:es)?",
+-  rex      = "resoluci[oó]n(?:\\s+exenta)?|rex\\.?",
+-  dictamen = "dict[aá]men(?:es)?"
+-)
+-
+-patron_cita <- function(tipo, numero) {
+-  n <- suppressWarnings(as.integer(numero))
+-  if (is.na(n)) return(NULL)
+-  # 20370 -> "20\.?370"; 24 -> "24". Se admite el punto de millar opcional.
+-  digitos <- as.character(n)
+-  con_punto <- if (nchar(digitos) > 3L) {
+-    paste0(substr(digitos, 1, nchar(digitos) - 3L), "\\.?",
+-           substr(digitos, nchar(digitos) - 2L, nchar(digitos)))
+-  } else digitos
+-  paste0("(?i)\\b(?:", PALABRAS_TIPO[[tipo]], ")\\s*",
+-         "(?:n\\s*[°ºo]?\\s*|n[°º]\\s*|num\\.?\\s*)?",
+-         "0*", con_punto, "(?!\\d)(?!\\.\\d)")
+-}
+-
+ # ---- Carga -------------------------------------------------------------------
+ cat_json <- jsonlite::fromJSON(ruta_datos("catalogo.json"), simplifyDataFrame = FALSE)
+ normas <- lapply(cat_json$normas, function(x)
+@@ -178,114 +145,36 @@ for (a in normas) {
+ es_sondeable <- function(slug)
+   is.na(GRUPO_DE[[slug]]) || identical(slug, RESOLUCION_DE[[slug]])
+ 
+-patrones <- Filter(Negate(is.null), setNames(
+-  lapply(normas, function(n)
+-    if (es_sondeable(n$slug)) patron_cita(n$tipo, n$numero) else NULL),
+-  names(normas)))
+-
+-# ---- Anio que acompana a una cita -------------------------------------------
+-# El numero chileno NO identifica una norma por si solo (hay un "DFL N° 1" por
+-# ministerio y por anio), asi que cuando la cita trae anio y NO coincide con el
+-# de la norma de destino, la cita es de OTRA norma homonima y la relacion se
+-# descarta. Las citas sin anio se conservan: no hay evidencia de que apunten a
+-# otra cosa, y la cita literal queda a la vista para que el lector juzgue.
+-#
+-# El anio viene en DOS formas y hay que leer las dos:
+-#
+-#   de_aaaa  Prosa: "..., de 2005, del Ministerio de Educacion".
+-#   d_o      Nota marginal de modificacion de la BCN, en los textos refundidos:
+-#            "Decreto 215, EDUCACION Art. UNICO N° 1 D.O. 05.01.2012". No es
+-#            prosa: es el aparato de modificaciones del documento, y la fecha
+-#            del Diario Oficial es la de la norma nombrada al inicio de la nota.
+-#
+-# Las dos formas necesitan ventana y corte DISTINTOS, y por eso no se unifican:
+-#
+-# (a) Ventana. Al aplanar las dos columnas del PDF, la nota marginal se
+-#     INTERCALA linea a linea con el cuerpo, de modo que su fecha queda lejos de
+-#     su cabecera. Medido el 2026-08-26 sobre los 42 candidatos de dto_453:
+-#     distancia mediana 132 caracteres, maxima 230. Con la ventana de prosa (60)
+-#     solo 15 de los 42 traian fecha; con 300 la traen los 42, y subir a 360 no
+-#     agrega ninguno.
+-# (b) Corte. El corte de prosa se detiene en CUALQUIER palabra de tipo, porque
+-#     en "Ley N° 21.430; D.F.L. N° 2, de 2009" el "de 2009" es del segundo. Ese
+-#     corte es inservible a 300 caracteres: el cuerpo intercalado nombra leyes y
+-#     decretos todo el tiempo y cortaria mucho antes de la fecha. Para la forma
+-#     D.O. se corta en la CABEZA DE OTRA NOTA (palabra de tipo + numero + coma
+-#     inmediata), que es lo unico que puede reclamar esa fecha para si.
+-#     Control medido sobre el corpus completo: con este corte, la unica remision
+-#     que cambia de veredicto es dto_453 -> dto_215. SIN el, se descartaba
+-#     ademas dictamen_71 -> ley_20370, cuya cola dice "...del decreto con fuerza
+-#     de ley Nº 1, de 2005. D.O. 02.07.2010" y esa fecha es del DFL, no de la ley.
+-VENTANA_ANIO_CITA <- 60L
+-VENTANA_ANIO_DO   <- 300L
+-
+-REGEX_CORTE_PROSA <- paste0(";|(?i)\\b(?:", paste(PALABRAS_TIPO, collapse = "|"), ")\\b")
+-REGEX_CABEZA_NOTA <- paste0("(?i)\\b(?:", paste(PALABRAS_TIPO, collapse = "|"),
+-                            ")\\s*(?:n\\s*[°ºo]?\\s*|n[°º]\\s*|num\\.?\\s*)?",
+-                            "[0-9][0-9.\\-]*\\s*,")
+-REGEX_ANIO_PROSA  <- "\\bde\\s+((?:19|20)[0-9]{2})\\b"
+-REGEX_ANIO_DO     <- "(?i)D\\.?\\s?O\\.?\\s*[0-9]{1,2}[.\\-/][0-9]{1,2}[.\\-/]((?:19|20)[0-9]{2})"
+-
+-# Se extrae el anio del texto que caso, NO la primera corrida de digitos: en
+-# "D.O. 05.01.2012" la primera corrida es el dia.
+-.anio_de <- function(m) if (length(m) == 0L) NA_integer_ else
+-  as.integer(regmatches(m[1], regexpr("(?:19|20)[0-9]{2}", m[1])))
+-
+-# Devuelve el anio Y la forma en que se leyo. La forma viaja al registro de
+-# descartadas: un filtro que no dice por que vio un anio no se puede auditar.
+-anio_de_la_cita <- function(texto, desde) {
+-  cortar <- function(x, re) {
+-    p <- regexpr(re, x, perl = TRUE)
+-    if (p > 0L) substr(x, 1, p - 1L) else x
+-  }
+-  prosa <- cortar(substr(texto, desde, desde + VENTANA_ANIO_CITA), REGEX_CORTE_PROSA)
+-  a <- .anio_de(regmatches(prosa, regexpr(REGEX_ANIO_PROSA, prosa, perl = TRUE)))
+-  if (!is.na(a)) return(list(anio = a, forma = "de_aaaa"))
+-  nota <- cortar(substr(texto, desde, desde + VENTANA_ANIO_DO), REGEX_CABEZA_NOTA)
+-  a <- .anio_de(regmatches(nota, regexpr(REGEX_ANIO_DO, nota, perl = TRUE)))
+-  if (!is.na(a)) return(list(anio = a, forma = "d_o"))
+-  list(anio = NA_integer_, forma = NA_character_)
+-}
++# Como se reconoce una cita, con su anio, esta en 10_utils/10_citas.R.
++FORMAS_DE_CITA <- formas_de_cita(Filter(function(n) es_sondeable(n$slug), normas))
+ 
+ rel_remision <- list()
+ descartadas <- list()
+ for (a in normas) {
+-  for (slug_b in names(patrones)) {
++  for (slug_b in names(FORMAS_DE_CITA)) {
+     # Control negativo estructural: una norma nunca se relaciona consigo misma.
+     # Lo intra-grupo NO se filtra aqui: se filtra una sola vez sobre el total,
+     # mas abajo, para que la regla no dependa de que cada bucle la repita.
+     if (identical(slug_b, a$slug)) next
++    # Un texto original no cita al refundido que lo reemplazo un año despues: trae su
++    # propio nombre en el titulo. El vinculo entre los dos es la sustitucion.
++    if (isTRUE(a$vigencia$texto_refundido) && identical(slug_b, a$vigencia$sustituido_por)) next
++    formas <- FORMAS_DE_CITA[[slug_b]]
+     encontrado <- NULL
+     literal <- NA_character_
+     n_citas <- 0L
+     for (seg in a$articulos) {
+-      pos <- regexpr(patrones[[slug_b]], seg$texto, perl = TRUE)
+-      if (pos == -1L) next
+-      cita <- trimws(regmatches(seg$texto, pos)[[1]])
+-      # Anio de la cita. La regla, sus dos formas y la medicion que fija cada
+-      # ventana viven en anio_de_la_cita(); aqui solo se aplica su veredicto.
+-      lectura <- anio_de_la_cita(seg$texto, pos + attr(pos, "match.length"))
+-      anio_cita <- lectura$anio
+-      # Anios validos de la norma de destino: el suyo mas los que declare la
+-      # curaduria. Un texto refundido tiene mas de una fecha legitima: el
+-      # dictamen 52/77 refunde uno de 2020 y otro de 2025, y una cita al "Dictamen
+-      # N° 52, de 2020" apunta a ese mismo documento aunque el catalogo lo ubique
+-      # en 2025.
+-      anios_destino <- c(normas[[slug_b]][["anio"]], normas[[slug_b]][["anios_alternativos"]])
+-      anios_destino <- anios_destino[!vapply(anios_destino, is.null, logical(1))]
+-
+-      if (!is.na(anio_cita) && length(anios_destino) > 0L &&
+-          !(anio_cita %in% unlist(anios_destino))) {
++      cita <- cita_de(seg$texto, formas)
++      if (is.null(cita)) next
++      if (!cita$aceptada) {
+         descartadas[[length(descartadas) + 1L]] <- list(
+-          desde = a$slug, hacia = slug_b, cita = cita,
+-          anio_cita = anio_cita, forma_anio = lectura$forma,
+-          anios_norma = I(unlist(anios_destino)),
+-          articulo = seg$id)
++          desde = a$slug, hacia = slug_b, cita = cita$literal,
++          anio_cita = cita$anio, forma_anio = cita$forma,
++          anios_norma = I(formas$anios), articulo = seg$id)
+         next
+       }
+-
+       n_citas <- n_citas + 1L
+-      if (is.null(encontrado)) { encontrado <- seg; literal <- cita }
++      if (is.null(encontrado)) { encontrado <- seg; literal <- cita$literal }
+     }
+     if (is.null(encontrado)) next
+     # La explicacion transcribe la CITA LITERAL que disparo la relacion, no solo
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index 298bbb6122fa15941b3848e982538192a06e6605..c57f28d25f86f34cef12b4e8137059116eb6b506 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -94,16 +94,26 @@ estado_en_palabras <- function(n) c(
+   if (identical(n$origen_texto, "ocr_pendiente_revision")) "Transcripción sin revisar"
+ )
+ 
++# "Decreto con fuerza de ley 2, de 2009": lo que identifica a una norma que se nombra por
++# su nombre y no por su numero. El anio es el de promulgacion, que es con el que se cita.
++identidad <- function(n) {
++  if (is.null(n[["nombre"]]) || is.null(n[["numero"]]) || is.null(n[["promulgada"]])) return(NULL)
++  sprintf("%s %s, de %s", n$tipo_etiqueta, formatear_numero(n[["numero"]]),
++          substr(n[["promulgada"]], 1L, 4L))
++}
++
+ # "Ley, 2011. Vigencia sin confirmar." Es la insignia que pide la decision de
+ # funcionalidad del 2026-08-25: toda norma declara a la vista de que tipo de fuente
+ # viene, en cada lugar donde aparece. Va como texto y no sobre un color.
+-tras_el_tipo <- function(n) {
++texto_tipo <- function(n) {
+   anio <- if (is.null(n[["anio"]])) "sin año determinado" else as.character(n[["anio"]])
+-  paste(c(anio, estado_en_palabras(n)), collapse = ". ")
++  que_es <- if (is.null(identidad(n))) paste0(n$tipo_etiqueta, ", ", anio) else identidad(n)
++  paste(c(que_es, estado_en_palabras(n)), collapse = ". ")
+ }
+ linea_tipo <- function(n)
+-  sprintf('<p class="linea"><span class="insignia">%s</span>, %s</p>',
+-          escapar_html(n$tipo_etiqueta), escapar_html(tras_el_tipo(n)))
++  sprintf('<p class="linea">%s</p>',
++          sub(n$tipo_etiqueta, sprintf('<span class="insignia">%s</span>', n$tipo_etiqueta),
++              escapar_html(texto_tipo(n)), fixed = TRUE))
+ 
+ # Lo que el buscador muestra de una norma ademas de su nombre viaja en el indice, en
+ # un elemento vacio por dato: el valor va en un atributo y asi no entra al texto en
+@@ -137,7 +147,8 @@ bloque_avisos <- function(n) {
+       paste0('<div class="aviso" role="note">',
+              sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(a$rotulo),
+                      con_enlace_a_sustituta(a$texto, n)),
+-             sprintf('<p class="procedencia">Consta en: %s</p>', paste(fuentes, collapse = "; ")),
++             sprintf('<p class="procedencia">%s %s</p>', escapar_html(a$antes_de_fuentes),
++                     paste(fuentes, collapse = "; ")),
+              "</div>")
+     }, character(1)),
+     "```",
+@@ -155,7 +166,7 @@ norma_en_listado <- function(n, ademas = NULL) c(
+   '<div class="norma">',
+   sprintf('<p class="norma-nombre">%s</p>', enlace_norma(n$slug)),
+   linea_tipo(n),
+-  if (!is.null(n$titulo))
++  if (!is.null(n$titulo) && !identical(tolower(titulo_para_leer(n$titulo)), tolower(nombre_corto(n))))
+     sprintf('<p class="norma-titulo">%s</p>', escapar_html(titulo_para_leer(n$titulo))),
+   avisos_cortos(n),
+   ademas,
+@@ -280,7 +291,7 @@ pagina_norma <- function(n) {
+   spans_filtro <- c(
+     "```{=html}",
+     sprintf('<span data-pagefind-filter="%s"></span>', escapar_html(filtros)),
+-    dato_buscador("linea", paste0(n$tipo_etiqueta, ", ", tras_el_tipo(n))),
++    dato_buscador("linea", texto_tipo(n)),
+     if (length(n$avisos) > 0L) dato_buscador("avisos", as.character(jsonlite::toJSON(
+       lapply(n$avisos, function(a) c(a$rotulo, a$corto))))),
+     "```",
+@@ -290,7 +301,8 @@ pagina_norma <- function(n) {
+   cab <- c(
+     "---",
+     paste("title:", escalar_yaml(corto)),
+-    titulo_pestana(paste(c(corto, titulo), collapse = ": ")),
++    titulo_pestana(if (identical(tolower(corto), tolower(titulo))) corto
++                   else paste(c(corto, titulo), collapse = ": ")),
+     "toc: true",
+     paste("toc-title:", escalar_yaml(if (es_ocr) "Páginas" else "Articulado")),
+     "---",
+@@ -302,8 +314,9 @@ pagina_norma <- function(n) {
+   encabezado <- c(
+     "```{=html}",
+     linea_tipo(n),
+-    sprintf('<p class="norma-titulo">%s</p>',
+-            if (is.null(titulo)) "Título pendiente de revisión" else escapar_html(titulo)),
++    # El titulo del Código Penal es su nombre: no se escribe dos veces.
++    if (!identical(tolower(titulo), tolower(corto))) sprintf('<p class="norma-titulo">%s</p>',
++      if (is.null(titulo)) "Título pendiente de revisión" else escapar_html(titulo)),
+     sprintf('<p class="documento"><a href="pdf/%s">Ver el documento oficial (PDF)</a></p>', n$pdf),
+     "```",
+     "")
+@@ -358,6 +371,7 @@ pagina_norma <- function(n) {
+     "<dl>",
+     if (!is.null(n$titulo) && !identical(titulo, n$titulo)) fila("Título oficial", escapar_html(n$titulo)),
+     fila("Tipo de fuente", sprintf("Normativa: %s", escapar_html(n$tipo_etiqueta)), n[["fuente_tipo"]]),
++    if (!is.null(n[["nombre"]])) fila("Nombre", escapar_html(n[["nombre"]]), n[["fuente_nombre"]]),
+     fila("Año de publicación",
+          if (is.null(n[["anio"]])) "Sin dato. No se pudo leer en el documento." else n[["anio"]],
+          n[["fuente_anio"]]),
+@@ -983,6 +997,7 @@ pagina_pieza <- function(p) {
+ # dictamen antes que la ley que interpreta invierte el razonamiento juridico.
+ CAPAS_TEMA <- list(
+   list(id = "leyes",      titulo = "Leyes",                          tipos = c("ley")),
++  list(id = "codigos",    titulo = "Códigos",                        tipos = c("codigo")),
+   list(id = "reglamento", titulo = "Decretos y decretos con fuerza de ley", tipos = c("dfl", "dto")),
+   list(id = "actos",      titulo = "Circulares y resoluciones",      tipos = c("circular", "rex")),
+   list(id = "dictamenes", titulo = "Dictámenes",                     tipos = c("dictamen"))
+@@ -1037,6 +1052,11 @@ ficha_tematica <- function(n, claves) {
+ }
+ 
+ pagina_tema <- function(tema, normas_tema, claves) {
++  # Un tipo sin capa se contaria arriba y no se mostraria abajo, sin que nadie lo note.
++  sin_capa <- setdiff(vapply(normas_tema, function(n) n$tipo, character(1)),
++                      unlist(lapply(CAPAS_TEMA, function(capa) capa$tipos)))
++  if (length(sin_capa) > 0L)
++    stop("el tipo «", sin_capa[1], "» no tiene capa en CAPAS_TEMA: sus normas no se verían en la página del tema")
+   # Dentro de cada capa, las que dejaron de regir van al final con su aviso: siguen
+   # siendo parte de la historia del tema, pero no son lo que hay que aplicar hoy.
+   cuerpo <- unlist(lapply(CAPAS_TEMA, function(capa) {
+@@ -1387,7 +1407,7 @@ writeLines(
+       "## Sin tema asignado",
+       "",
+       lista_normas(sin_tema),
+-      "Un documento sin tema es casi siempre un documento sin texto disponible.",
++      "En su texto no aparece ninguna de las palabras clave, o todavía no tiene texto.",
+       "") else NULL,
+     "",
+     "```{=html}",
+diff --git a/50_documentacion/activa/50_lista_maestra_documentos.csv b/50_documentacion/activa/50_lista_maestra_documentos.csv
+index 5dd79ceb9bf1a1f17c2728d27a2b1ceb20d7cb86..5a84a80b88010b86934b48f8300860fbd27db196 100644
+--- a/50_documentacion/activa/50_lista_maestra_documentos.csv
++++ b/50_documentacion/activa/50_lista_maestra_documentos.csv
+@@ -10,16 +10,16 @@ D008;Ley 19.979, jornada escolar completa;Ley;19979;2004;Ministerio de Educació
+ D009;Ley 19.979, jornada escolar completa: texto con los cambios del traspaso;Ley;19979;2004;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=232146&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_19979_jornada_escolar_completa_traspaso_slep.pdf;17;22494f911cf736677ec78f821a350344;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+ D010;Ley 20.248, subvención escolar preferencial;Ley;20248;2008;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Vigente;Ley Chile, consultada el 2027-01-01;2021-10-01;;;https://www.bcn.cl/leychile/navegar?idNorma=269001;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20248_subvencion_preferencial.pdf;27;8abfa299fa8130d4c1c341302df74a58;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Asignar una tanda de carga;Área de Monitoreo;
+ D011;Ley 20.248, subvención escolar preferencial: texto con los cambios del traspaso;Ley;20248;2008;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=269001&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20248_subvencion_preferencial_traspaso_slep.pdf;27;fbfb59329c59cf1f9d08861c6bc7ce4b;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+-D012;Ley 20.370, General de Educación, texto original;Ley;20370;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Sustituido;El DFL 2, de 2009, fija el texto refundido;;2009-09-12;D019;;Descargado;;Sin registro;;ley_20370_general_educacion.pdf;32;9cce250b79be4589230494092f3c0824;Texto digital;No requiere;No requiere;;;En el sitio, con una versión anterior;2026-08-25;ley_20370_general_educacion;2027-01-01;2027-01-01;Cargar el DFL 2 de 2009 en su lugar (encargo 4);Área de Monitoreo;
++D012;Ley 20.370, General de Educación, texto original;Ley;20370;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Sustituido;El DFL 2, de 2009, fija el texto refundido;;2009-09-12;D019;;Descargado;;Sin registro;;ley_20370_general_educacion.pdf;32;9cce250b79be4589230494092f3c0824;Texto digital;No requiere;No requiere;;;En el sitio, como histórico;2026-08-25;ley_20370_general_educacion;2027-01-01;2027-01-01;Ninguno. La vigente es la fila D019;Área de Monitoreo;
+ D013;Ley 20.529, aseguramiento de la calidad;Ley;20529;2011;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;;;https://www.bcn.cl/leychile/navegar?idNorma=1028635;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20529_aseguramiento_calidad.pdf;60;e0c425a8bff731c223c16be78e10a101;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D014;Ley 20.529, aseguramiento de la calidad: texto con los cambios del traspaso;Ley;20529;2011;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;2;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=1028635&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20529_aseguramiento_calidad_traspaso_slep.pdf;60;f2d455665486e285016838e3215aa1ae;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+ D015;Ley 20.845, inclusión escolar;Ley;20845;2015;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2019-04-25;2019-04-25;;https://www.bcn.cl/leychile/navegar?idNorma=1078172;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20845_inclusion_escolar.pdf;41;aa33bda83bec788a19e656c308740192;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20845_inclusion_escolar;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D016;Ley 20.845, inclusión escolar: texto con los cambios del traspaso;Ley;20845;2015;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=1078172&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20845_inclusion_escolar_traspaso_slep.pdf;42;d3f96717b7acd6b351a1179cdc80cca6;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+ D017;Ley 20.911, formación ciudadana;Ley;20911;2016;Ministerio de Educación;Sistema educativo;Obliga;Integral;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2016-03-03;2016-03-03;;https://www.bcn.cl/leychile/navegar?idNorma=1088963;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20911_formacion_ciudadana.pdf;3;43ce1c47dc3513c4dbec6c19e9995ef0;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20911_formacion_ciudadana;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;La fecha de la versión es la que trae el PDF y es un error de Ley Chile: la ley se promulgó el 28 de marzo de 2016 y se publicó el 2 de abril
+ D018;Ley 21.040, nueva educación pública;Ley;21040;2017;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2026-12-17;;;https://www.bcn.cl/leychile/navegar?idNorma=1111237;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21040_educacion_publica.pdf;98;a63c4b857abd8fd2401c074bbac50e38;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+-D019;Ley General de Educación (DFL 2, de 2009);Decreto con fuerza de ley;2;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Todas;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;;;https://www.bcn.cl/leychile/navegar?idNorma=1014974;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_2009_ley_general_educacion.pdf;57;a67c97652995ab4c0082fff8a1a2c682;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;Reemplaza a la Ley 20.370 de 2009, que es la que muestra hoy el sitio.
++D019;Ley General de Educación (DFL 2, de 2009);Decreto con fuerza de ley;2;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Todas;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;2026-08-12;;https://www.bcn.cl/leychile/navegar?idNorma=1014974;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_ley_general_educacion.pdf;57;a67c97652995ab4c0082fff8a1a2c682;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;dfl_2_ley_general_educacion;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;Ocupa el lugar de la Ley 20.370 de 2009, que queda como texto histórico.
+ D020;Ley General de Educación (DFL 2, de 2009): texto con los cambios del traspaso;Decreto con fuerza de ley;2;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Todas;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=1014974&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_2009_ley_general_educacion_traspaso_slep.pdf;57;342365510e2654041b86cbbbd46cd9b9;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+-D021;Ley de Subvenciones (DFL 2, de 1998);Decreto con fuerza de ley;2;1998;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Expulsión;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;;;https://www.bcn.cl/leychile/navegar?idNorma=127911;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_1998_subvenciones.pdf;46;ca7ceee69f47f9b07dceeab42a16da9c;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
++D021;Ley de Subvenciones (DFL 2, de 1998);Decreto con fuerza de ley;2;1998;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Expulsión;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;2026-08-12;;https://www.bcn.cl/leychile/navegar?idNorma=127911;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_subvenciones.pdf;46;ca7ceee69f47f9b07dceeab42a16da9c;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;dfl_2_subvenciones;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D022;Ley de Subvenciones (DFL 2, de 1998): texto con los cambios del traspaso;Decreto con fuerza de ley;2;1998;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Expulsión;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=127911&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_1998_subvenciones_traspaso_slep.pdf;46;2dd7fef8e87163b00d7a06829551bda7;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+ D023;Decreto 152, de 2016, proceso de admisión;Decreto supremo;152;2016;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Vigente;Ley Chile, consultada el 2027-01-01;2023-07-18;;;https://www.bcn.cl/leychile/navegar?idNorma=1093444;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_152_admision.pdf;26;e2f74df63a37ca1eef8f21919e2cc7f7;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Asignar una tanda de carga;Área de Monitoreo;
+ D024;Decreto 315, de 2010, reconocimiento oficial;Decreto supremo;315;2010;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;;Vigente;Ley Chile, consultada el 2027-01-01;2026-03-03;2026-03-03;;https://www.bcn.cl/leychile/navegar?idNorma=1026910&idVersion=2026-03-03;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_315_perdida_reconocimiento_oficial.pdf;20;bfbe0468770ac17d9947d3c1478a4281;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dfl_315_perdida_reconocimiento_oficial;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+@@ -32,10 +32,10 @@ D030;Dictamen 9, 2015: Edad máxima para ingresar a la enseñanza media;Dictamen
+ D031;Oficio 1626, 2023: Sistema de Admisión Escolar;Oficio;1626;2023;Superintendencia de Educación;Sistema educativo;Orienta;Integral;5;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2023/12/ORD-No-1626-INFORMA-RESPECTO-A-NORMATIVA-EDUCACIONAL-Y-ORIENTACIONES-RELACIONADAS-AL-S.-DE-ADMISION-ESCOLAR-_-ENTIDADES-SOSTENEDORAS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;oficio_1626_sistema_admision.pdf;8;d2d36f245cd5b7f3e5a03988a4f7ee46;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D032;Oficio 504, 2014: Potestad interpretativa de la Superintendencia;Oficio;504;2014;Superintendencia de Educación;Sistema educativo;Orienta;Integral;Por asignar;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2018/03/ORD-Nº-0504-Fija-potestad-interpretativa-de-la-SIE_SUBSE.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;oficio_0504_potestad_interpretativa.pdf;4;1b793c10dffab7249fd11648e13250c5;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;Ayuda a decir qué peso tiene un dictamen.
+ D033;Ley 20.536, violencia escolar;Ley;20536;2011;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2011-09-17;2011-09-17;;https://www.bcn.cl/leychile/navegar?idNorma=1030087;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20536_violencia_escolar.pdf;3;04f519c5137751c158ab84abce04eed1;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20536_violencia_escolar;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+-D034;Ley 21.128, Aula Segura;Ley;21128;2018;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;1;Expulsión;Vigente;Ley Chile, consultada el 2027-01-01;2018-12-27;;;https://www.bcn.cl/leychile/navegar?idNorma=1127100;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21128_aula_segura.pdf;3;0263e7019976281eee2ddb34b072d601;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
++D034;Ley 21.128, Aula Segura;Ley;21128;2018;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;1;Expulsión;Vigente;Ley Chile, consultada el 2027-01-01;2018-12-27;2018-12-27;;https://www.bcn.cl/leychile/navegar?idNorma=1127100;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21128_aula_segura.pdf;3;0263e7019976281eee2ddb34b072d601;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;ley_21128_aula_segura;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D035;Ley 21.801, uso de celulares;Ley;21801;2026;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2026-02-11;2026-02-11;;https://www.bcn.cl/leychile/navegar?idNorma=1221284;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21801_celulares.pdf;4;fb68fa782738d9f61b95769c322fbe05;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21801_celulares;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D036;Ley 21.809, convivencia educativa;Ley;21809;2026;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;2026-07-01;;https://www.bcn.cl/leychile/navegar?idNorma=1222799;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21809_convivencia_educativa.pdf;30;391ac32794fbcd8f03b8b3f488763d09;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21809_convivencia_educativa;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+-D037;Ley 21.827, seguridad, orden y respeto;Ley;21827;2026;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;1;Violencia y acoso, expulsión;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;;;https://www.bcn.cl/leychile/navegar?idNorma=1226950;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21827_seguridad_orden_respeto.pdf;5;8d09cef913ee321c1fa0622c0678e900;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
++D037;Ley 21.827, seguridad, orden y respeto;Ley;21827;2026;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;1;Violencia y acoso, expulsión;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;2026-08-12;;https://www.bcn.cl/leychile/navegar?idNorma=1226950;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21827_seguridad_orden_respeto.pdf;5;8d09cef913ee321c1fa0622c0678e900;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;ley_21827_seguridad_orden_respeto;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D038;Decreto 215, de 2009, uniforme escolar;Decreto supremo;215;2009;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2009-10-08;2009-10-08;;https://www.bcn.cl/leychile/navegar?idNorma=1006988;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_215_uniforme_escolar.pdf;4;e8077145a42fe44f2e42c60ed0a82b64;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_215_uniforme_escolar;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D039;Decreto 24, de 2005, consejos escolares;Decreto supremo;24;2005;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2016-03-29;2016-03-29;;https://www.bcn.cl/leychile/navegar?idNorma=236237;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_24_consejos_escolares.pdf;5;d512c4f052045530c434a0c68ea923d4;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_24_consejos_escolares;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D040;Decreto 327, de 2019, derechos y deberes de apoderados;Decreto supremo;327;2019;Ministerio de Educación;Convivencia y disciplina;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2020-02-28;;;https://www.bcn.cl/leychile/navegar?idNorma=1142884;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_327_apoderados.pdf;7;36ed0d25aa4e8e9ecb150adedc53d147;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+@@ -140,14 +140,14 @@ D138;Decreto 10, de 2022, bases curriculares de adultos;Decreto supremo;10;2022;
+ D139;Decreto 136, de 2024, modifica las bases curriculares de adultos;Decreto supremo;136;2024;Ministerio de Educación;Educación de adultos;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2025-01-22;;;https://www.bcn.cl/leychile/navegar?idNorma=1210520;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_136_modifica_10_adultos.pdf;3;172db0b0e621d8f4150a4f2d7290d3c1;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D140;Decreto 2.169, de 2007, evaluación y promoción de adultos;Decreto supremo;2169;2007;Ministerio de Educación;Educación de adultos;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2018-03-05;;;https://www.bcn.cl/leychile/navegar?idNorma=267838;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_2169_evaluacion_adultos.pdf;6;bc8d303fc3b91c2d120fa9c11415089f;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D141;Decreto 257, de 2009, marco anterior de educación de adultos;Decreto supremo;257;2009;Ministerio de Educación;Educación de adultos;Obliga;Exhaustiva;4;;Vigente;Ley Chile, consultada el 2027-01-01;2009-08-19;;;https://www.bcn.cl/leychile/navegar?idNorma=1005224;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_257_adultos_marco_anterior.pdf;113;fcdb70d847bba3dd9ffbb58ab7f64257;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;Se deroga por etapas, según el artículo 1 del Decreto 10 de 2022.
+-D142;Código Penal;Código;;1874;Ministerio de Justicia;Niñez y justicia;Obliga;Integral;1;Violencia y acoso, vulneración de derechos;Vigente;Ley Chile, consultada el 2027-01-01;2026-12-18;;;https://www.bcn.cl/leychile/navegar?idNorma=1984;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;codigo_penal.pdf;151;7c331970b3d917869298c58fe4b82da0;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;Se usan solo los delitos pertinentes.
+-D143;Código Procesal Penal (Ley 19.696);Código;19696;2000;Ministerio de Justicia;Niñez y justicia;Obliga;Núcleo;1;Vulneración de derechos;Vigente;Ley Chile, consultada el 2027-01-01;2026-10-16;;;https://www.bcn.cl/leychile/navegar?idNorma=176595;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;codigo_procesal_penal.pdf;133;cc8c79a0f5ac3fac5ad63b1bfa826821;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;Se usan los artículos 173 a 178.
+-D144;Ley 19.968, tribunales de familia;Ley;19968;2004;Ministerio de Justicia;Niñez y justicia;Obliga;Integral;1;Vulneración de derechos;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-22;;;https://www.bcn.cl/leychile/navegar?idNorma=229557;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_19968_tribunales_familia.pdf;69;1e7be15956703a222dcdfc3aff7088fa;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;Tiene cambios con fecha: rigen desde el 2027-06-01. Otros esperan un evento que Ley Chile no da por cumplido.
++D142;Código Penal;Código;;1874;Ministerio de Justicia;Niñez y justicia;Obliga;Integral;1;Violencia y acoso, vulneración de derechos;Vigente;Ley Chile, consultada el 2027-01-01;2026-12-18;2026-12-18;;https://www.bcn.cl/leychile/navegar?idNorma=1984;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;codigo_penal.pdf;151;7c331970b3d917869298c58fe4b82da0;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;codigo_penal;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;El sitio publica 73 artículos, los que pueden aparecer en una situación de convivencia. Convivencia puede agregar otros.
++D143;Código Procesal Penal (Ley 19.696);Código;19696;2000;Ministerio de Justicia;Niñez y justicia;Obliga;Núcleo;1;Vulneración de derechos;Vigente;Ley Chile, consultada el 2027-01-01;2026-10-16;2026-10-16;;https://www.bcn.cl/leychile/navegar?idNorma=176595;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;codigo_procesal_penal.pdf;133;cc8c79a0f5ac3fac5ad63b1bfa826821;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;codigo_procesal_penal;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;El sitio publica los artículos 173 a 178.
++D144;Ley 19.968, tribunales de familia;Ley;19968;2004;Ministerio de Justicia;Niñez y justicia;Obliga;Integral;1;Vulneración de derechos;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-22;2026-07-22;;https://www.bcn.cl/leychile/navegar?idNorma=229557;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_19968_tribunales_familia.pdf;69;1e7be15956703a222dcdfc3aff7088fa;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;ley_19968_tribunales_familia;2027-01-01;2027-01-01;Descargar la versión que rige desde el 2027-06-01 y cambiar el archivo ese día;Área de Monitoreo;Tiene cambios con fecha: rigen desde el 2027-06-01. Otros esperan un evento que Ley Chile no da por cumplido.
+ D145;Ley 20.000, drogas;Ley;20000;2005;Ministerio del Interior;Niñez y justicia;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2026-05-23;;;https://www.bcn.cl/leychile/navegar?idNorma=235507;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20000_drogas.pdf;27;42f217c78532421c594e027aefcbe4f6;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+ D146;Ley 20.066, violencia intrafamiliar;Ley;20066;2005;Ministerio de Justicia;Niñez y justicia;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-22;;;https://www.bcn.cl/leychile/navegar?idNorma=242648;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20066_violencia_intrafamiliar.pdf;10;79890995962c5e31494ac89d82befc5e;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+ D147;Ley 20.084, responsabilidad penal adolescente;Ley;20084;2005;Ministerio de Justicia;Niñez y justicia;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2026-01-13;;;https://www.bcn.cl/leychile/navegar?idNorma=244803&idVersion=2026-01-13;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20084_responsabilidad_adolescente.pdf;32;71b401b3b8e2a4ad531beb475a7c80b9;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;Ley Chile abre por defecto una versión futura, sin fecha. Esta es la que rige desde el 2026-01-13. Falta saber qué espera la otra.
+ D148;Ley 20.594, inhabilidades para trabajar con menores de edad;Ley;20594;2012;Ministerio del Interior y Seguridad Pública;Niñez y justicia;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2012-06-19;;;https://www.bcn.cl/leychile/navegar?idNorma=1041136;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20594_inhabilidades.pdf;3;818729eceb4d4fa105b238b9db15ccea;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+-D149;Ley 21.057, entrevistas a niños, niñas y adolescentes;Ley;21057;2018;Ministerio de Justicia y Derechos Humanos;Niñez y justicia;Obliga;Integral;1;Vulneración de derechos;Vigente;Ley Chile, consultada el 2027-01-01;2026-04-02;;;https://www.bcn.cl/leychile/navegar?idNorma=1113932;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21057_entrevistas_ninez.pdf;15;3ad0075ef4b2dbe47c69c0c8e5c91a72;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
++D149;Ley 21.057, entrevistas a niños, niñas y adolescentes;Ley;21057;2018;Ministerio de Justicia y Derechos Humanos;Niñez y justicia;Obliga;Integral;1;Vulneración de derechos;Vigente;Ley Chile, consultada el 2027-01-01;2026-04-02;2026-04-02;;https://www.bcn.cl/leychile/navegar?idNorma=1113932;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21057_entrevistas_ninez.pdf;15;3ad0075ef4b2dbe47c69c0c8e5c91a72;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;ley_21057_entrevistas_ninez;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D150;Ley 21.302, servicio de protección especializada;Ley;21302;2021;Ministerio de Desarrollo Social y Familia;Niñez y justicia;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2022-09-30;;;https://www.bcn.cl/leychile/navegar?idNorma=1154203;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21302_proteccion_especializada.pdf;53;af5ce94a610a3a2055360779f21eed3e;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;Un cambio al artículo 24 espera la entrada en vigencia de la Ley 21.760.
+ D151;Ley 21.430, garantías de la niñez;Ley;21430;2022;Ministerio de Desarrollo Social y Familia;Niñez y justicia;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2022-03-15;2022-03-15;;https://www.bcn.cl/leychile/navegar?idNorma=1173643;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21430_garantias_ninez.pdf;41;6c36e186f637276082320fa25092319a;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_21430_garantias_ninez;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D152;Ley 17.798, control de armas (texto refundido en el Decreto 400, de 1977);Decreto supremo;400;1977;Ministerio de Defensa Nacional;Niñez y justicia;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-22;;;https://www.bcn.cl/leychile/navegar?idNorma=13031;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_400_control_armas.pdf;22;faf96f93b0efcd139d88469f7c29c6cf;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+@@ -174,7 +174,7 @@ D172;Salud mental, cartilla 4: Amenaza o vulneración de derechos;Orientación;;
+ D173;Ley 19.880, procedimiento administrativo;Ley;19880;2003;Ministerio Secretaría General de la Presidencia;Trabajo y personal;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2026-11-01;;;https://www.bcn.cl/leychile/navegar?idNorma=210676;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_19880_procedimiento_administrativo.pdf;20;53d050852b615d518378309db6ce97a5;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+ D174;Ley 21.109, asistentes de la educación;Ley;21109;2018;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;;;https://www.bcn.cl/leychile/navegar?idNorma=1123513;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21109_asistentes_educacion.pdf;24;bd65174739c7c2c02e727943a3158caa;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D175;Ley 21.188, agresiones a personal de salud y educación;Ley;21188;2019;Ministerio de Salud;Trabajo y personal;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2019-12-13;;;https://www.bcn.cl/leychile/navegar?idNorma=1139764;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21188_agresiones_funcionarios.pdf;3;d6ac753a6a645134c07d9de1df527e1c;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+-D176;Ley 21.643, acoso y violencia en el trabajo;Ley;21643;2024;Ministerio del Trabajo y Previsión Social;Trabajo y personal;Obliga;Núcleo;1;Violencia y acoso;Vigente;Ley Chile, consultada el 2027-01-01;2025-01-03;;;https://www.bcn.cl/leychile/navegar?idNorma=1200096;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21643_acoso_trabajo.pdf;11;ec2b8ffeeac6c4fc6093d3392813c43b;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
++D176;Ley 21.643, acoso y violencia en el trabajo;Ley;21643;2024;Ministerio del Trabajo y Previsión Social;Trabajo y personal;Obliga;Núcleo;1;Violencia y acoso;Vigente;Ley Chile, consultada el 2027-01-01;2025-01-03;2025-01-03;;https://www.bcn.cl/leychile/navegar?idNorma=1200096;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21643_acoso_trabajo.pdf;11;ec2b8ffeeac6c4fc6093d3392813c43b;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;ley_21643_acoso_trabajo;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D177;Estatuto Administrativo (Ley 18.834, texto refundido en el DFL 29, de 2004);Decreto con fuerza de ley;29;2004;Ministerio de Hacienda;Trabajo y personal;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2025-09-01;;;https://www.bcn.cl/leychile/navegar?idNorma=236392;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_29_2004_estatuto_administrativo.pdf;43;0bb15295ee84f283974f5a3585462eae;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+ D178;Estatuto Docente (DFL 1, de 1996);Decreto con fuerza de ley;1;1996;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;1;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;2026-07-01;;https://www.bcn.cl/leychile/navegar?idNorma=60439;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_1_estatuto_asistentes_educacion.pdf;66;379c0c8bc98fd08e9173a44d5753f88e;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dfl_1_estatuto_asistentes_educacion;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D179;Estatuto Docente (DFL 1, de 1996): texto con los cambios del traspaso;Decreto con fuerza de ley;1;1996;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;1;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=60439&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_1_1996_estatuto_docente_traspaso_slep.pdf;66;f1a1adbc2adcc7ddbc3f2ad986ec8896;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+diff --git a/tests/consultas_evaluacion.R b/tests/consultas_evaluacion.R
+index 2411f7fef0a378b5182fbc94de9f0b96d4678068..55aa0c5018310ccd826b53afdfda934cc111edbd 100644
+--- a/tests/consultas_evaluacion.R
++++ b/tests/consultas_evaluacion.R
+@@ -22,6 +22,11 @@
+ # Ese archivo vive bajo lab_motor_v9/, que .gitignore excluye: por eso el
+ # conjunto se reconstruye aqui, dentro del arbol versionado.
+ #
++# Cambio del 2027-01-01: entro la Ley General de Educación vigente y la Ley 20.370 quedo
++# como texto historico. C05 espera ahora el articulo 11 de la vigente, que es el mismo
++# articulo; en C01, C04 y C10 la vigente se suma a lo que se acepta. Ninguna consulta
++# cambio de texto.
++#
+ # LA CLASE sin_respuesta
+ # ----------------------
+ # Consultas que el equipo puede escribir razonablemente y que el corpus NO
+@@ -50,7 +55,7 @@ CONSULTAS_EVALUACION <- tibble::tribble(
+   # ---- Las diez historicas (v9) ---------------------------------------------
+   "C01", "pueden revisar la mochila de un alumno",
+     "dictamen_065_revision_mochilas.html#fuentes",
+-    "dictamen_065_revision_mochilas.html#fuentes;dictamen_065_revision_mochilas.html#materia",
++    "dictamen_065_revision_mochilas.html#fuentes;dictamen_065_revision_mochilas.html#materia;dfl_2_ley_general_educacion.html#art-16-j",
+     "historica", "v9_reconstruida",
+   "C02", "se puede usar el celular en la sala de clases",
+     "ley_21801_celulares.html#art-10-bis",
+@@ -62,11 +67,11 @@ CONSULTAS_EVALUACION <- tibble::tribble(
+     "historica", "v9_reconstruida",
+   "C04", "qué es el bullying",
+     "ley_21809_convivencia_educativa.html#art-16-b",
+-    "ley_21809_convivencia_educativa.html#art-16-b;ley_20536_violencia_escolar.html#art-16-b",
++    "ley_21809_convivencia_educativa.html#art-16-b;ley_20536_violencia_escolar.html#art-16-b;dfl_2_ley_general_educacion.html#art-16-b",
+     "historica", "v9_reconstruida",
+   "C05", "una alumna embarazada puede seguir yendo al colegio",
+-    "ley_20370_general_educacion.html#art-11",
+-    "ley_20370_general_educacion.html#art-11",
++    "dfl_2_ley_general_educacion.html#art-11",
++    "dfl_2_ley_general_educacion.html#art-11;ley_20370_general_educacion.html#art-11",
+     "historica", "v9_reconstruida",
+   "C06", "cuántos días tiene el apoderado para apelar una expulsión",
+     "ley_20845_inclusion_escolar.html#art-3",
+@@ -86,7 +91,7 @@ CONSULTAS_EVALUACION <- tibble::tribble(
+     "historica", "v9_reconstruida",
+   "C10", "se puede suspender al alumno mientras dura el proceso de expulsión",
+     "dictamen_52_77_expulsion.html#num-3",
+-    "dictamen_52_77_expulsion.html#num-3;ley_21809_convivencia_educativa.html#art-16-e",
++    "dictamen_52_77_expulsion.html#num-3;ley_21809_convivencia_educativa.html#art-16-e;dfl_2_ley_general_educacion.html#art-16-e",
+     "historica", "v9_reconstruida",
+ 
+   # ---- Clase sin_respuesta: el corpus no las responde -----------------------
+diff --git a/tests/medir_interfaz.R b/tests/medir_interfaz.R
+index 76f9b3e5d5b8c7313afe9fdfc8a09cbf881ba3d5..9b2860e1d157722ca9f21c8c4139dc6271574d89 100644
+--- a/tests/medir_interfaz.R
++++ b/tests/medir_interfaz.R
+@@ -58,11 +58,13 @@ normas <- lapply(sort(list.files(ruta_normas(), "[.]json$", full.names = TRUE)),
+ campo <- function(f) vapply(normas, f, character(1))
+ slugs <- campo(function(n) n[["slug"]])
+ una <- function(cond) slugs[which(vapply(normas, cond, logical(1)))[1]]
+-con_articulos <- una(function(n) n[["n_articulos"]] > 20L)
++# Con la norma completa: mas abajo se busca en ella una palabra que tiene que estar.
++con_articulos <- una(function(n) n[["n_articulos"]] > 20L && !identical(n[["tipo"]], "codigo"))
+ PAGINAS <- c("portada" = "index", "por tipo" = "indice-tipo", "temas" = "indice-tema",
+              "por año" = "indice-anio", "acerca" = "acerca",
+              "un tema" = slug_tema(sort(unlist(lapply(normas, function(n) n[["tema"]])))[1]),
+              "una norma con articulado" = con_articulos,
++             "un código, con una selección" = una(function(n) identical(n[["tipo"]], "codigo")),
+              "una transcripción sin revisar con aviso" = una(function(n)
+                identical(n[["origen_texto"]], "ocr_pendiente_revision") && length(n[["avisos"]]) > 0L),
+              "una norma sustituida" = una(function(n) identical(n[["vigencia"]][["estado"]], "sustituido")),
+@@ -242,7 +244,8 @@ r <- jsonlite::fromJSON(js(LEER))
+ # interpretacion, y no tiene vigencia.
+ pieza <- grepl("^Interpretación institucional: ", r$linea)
+ comprobar("cada resultado dice de qué tipo de fuente viene", {
+-  mal <- !pieza & !sub(",.*", "", r$linea) %in% TIPOS_NORMA
++  # «Ley, 2026» o, si la norma se llama por su nombre, «Decreto con fuerza de ley 2, de 2009».
++  mal <- !pieza & !sub("( [0-9.]+)?,.*", "", r$linea) %in% TIPOS_NORMA
+   cuando(any(mal), paste(r$nombre, r$linea)[mal]) })
+ comprobar("cada norma dice su vigencia o trae un aviso", {
+   mal <- !pieza & !grepl("Vigen", r$linea) & !nzchar(r$aviso); cuando(any(mal), r$nombre[mal]) })
+diff --git a/tests/probar_modificaciones.R b/tests/probar_modificaciones.R
+index 450d236680658e9df2c594a123291adaf10eb7bd..6ffece2efd06174cae8740b2014f51b488668a55 100644
+--- a/tests/probar_modificaciones.R
++++ b/tests/probar_modificaciones.R
+@@ -72,7 +72,7 @@ sin_datos <- setdiff(
+                   !identical(n[["vigencia"]][["estado"]], "sustituido"),
+                 jsonlite::fromJSON(ruta_datos("catalogo.json"), simplifyVector = FALSE)[["normas"]]),
+          function(n) n[["slug"]], character(1)),
+-  c(names(DATOS[["normas"]]), "ley_20370_general_educacion"))
++  names(DATOS[["normas"]]))
+ comprobar(paste0("toda ley, decreto y código del sitio tiene sus datos",
+                  if (length(sin_datos)) paste0(". Faltan ", paste(sin_datos, collapse = ", ")) else ""),
+           length(sin_datos) == 0L)

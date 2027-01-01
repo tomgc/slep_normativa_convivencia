@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Maquetas aprobadas</title>
+<style>
+/* Variables de color de la línea editorial, versión 6.0.0 (planilla, COL-08 y COL-09). */
+/* Las escribe 30_procesamiento/33_derivados_paleta.R desde 10_utils/10_paleta.R. */
+:root {
+  --tinta: #1C1212;
+  --gris: #6E6A66;
+  --linea: #E6E0D4;
+  --crema: #FAF6EE;
+  --papel: #FFFFFF;
+  --contexto: #B9B3AA;
+  --azul: #0062A0;
+  --azul-profundo: #0A3A5C;
+  --celeste: #8DB6D9;
+  --grafito: #5A4A52;
+  --coral: #E88663;
+  --beige: #BCA493;
+  --oliva: #75924E;
+  --terracota: #B0502E;
+  --secuencial-0: #F1F4F8;
+  --secuencial-1: #E3EAF2;
+  --secuencial-2: #A3BAD3;
+  --secuencial-3: #335A80;
+  --secuencial-4: #0A2E4F;
+  --crema-divergente: #F5F2EF;
+  --sin-dato: #C8C8C8;
+  --tramo-reiterada: #FFFCCB;
+  --tramo-grave: #EBC49A;
+  --tramo-critica: #E8B4B4;
+}
+/* ===========================================================================
+   estilo.css - hoja de estilo del sitio
+   ---------------------------------------------------------------------------
+   Sigue la guía de estilo gráfico del Área (repositorio slep_guia_estilo_grafico,
+   línea 6.0.0). Lo que hay que respetar al tocarla:
+     - Ningún color escrito aquí: todos salen de variables_color.css, que es copia
+       idéntica de la guía. Ni rojo, ni verde, ni semáforo.
+     - Cinco tamaños de letra y ninguno más: 25, 22, 16, 15 y 14 px.
+     - El énfasis cambia el peso, no el color. Ningún texto sobre un fondo de color.
+     - Los recuadros son crema, sin borde y con las esquinas rectas.
+     - Aire: entre dos cosas distintas hay 40 px o más. La pantalla tiene que dar paz.
+   La comprueba tests/medir_interfaz.R en un navegador, con el equipo en modo claro
+   y en modo oscuro.
+   =========================================================================== */
+
+:root { color-scheme: light; }
+
+html { scroll-padding-top: 40px; }
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+h1, h2, p, li, dd, dt { text-wrap: pretty; overflow-wrap: break-word; }
+
+h1, h2, h3 { color: var(--tinta); font-family: inherit; font-weight: 700; border: 0; opacity: 1; }
+h1, h1.title { font-size: 25px; line-height: 34px; margin: 0; }
+h2 { font-size: 22px; line-height: 30px; margin: 80px 0 24px; padding: 0; }
+h3 { font-size: 16px; line-height: 26px; margin: 56px 0 16px; padding: 0; }
+
+p { margin: 0 0 20px; }
+ul { margin: 0 0 20px; padding-left: 20px; }
+/* Una cita dentro de una ficha o de una pregunta frecuente: se distingue por su margen. */
+.pieza blockquote { margin: 24px 0; padding: 0 0 0 24px; border: 0; font-size: 16px; color: var(--tinta); }
+li { margin: 0 0 12px; }
+strong { font-weight: 700; }
+code { font-family: inherit; font-size: inherit; color: inherit; background: none !important; padding: 0; }
+
+a { color: var(--azul); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { color: var(--azul-profundo); }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 4px; }
+
+/* Texto de apoyo: tipo, año, estado, procedencia. */
+.linea, .subtitle { font-size: 15px; line-height: 24px; color: var(--gris); font-weight: 400; margin: 10px 0 0; }
+.procedencia { font-size: 14px; line-height: 22px; color: var(--gris); }
+
+/* --- Cabecera ------------------------------------------------------------- */
+/* Quarto la deja dentro de la columna de lectura; aquí se extiende a todo el ancho de
+   la página. 100cqw es ese ancho sin la barra de desplazamiento, que 100vw incluye. */
+#quarto-content { container-type: inline-size; }
+.cabecera {
+  width: 100cqw;
+  box-sizing: border-box;
+  margin: 0 calc(50% - 50cqw);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  padding: 40px 64px;
+  font-size: 15px;
+  line-height: 24px;
+}
+.cabecera a { text-decoration: none; }
+.cabecera a:hover { text-decoration: underline; }
+.cabecera-nombre { color: var(--tinta); }
+.cabecera-menu { display: flex; flex-wrap: wrap; gap: 16px 40px; }
+.cabecera-menu a { color: var(--gris); }
+
+/* --- Columna de lectura --------------------------------------------------- */
+/* Una sola columna de 720 px al centro, la misma para el buscador y la página. El
+   índice va a su derecha y solo cuando cabe. */
+#quarto-content {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 720px) 1fr;
+  padding: 0;
+  margin: 0 0 120px;
+}
+#quarto-content > main { grid-column: 2; grid-row: 1; margin: 0; padding: 0; }
+#title-block-header { margin: 72px 0 0; }
+#title-block-header .subtitle { margin: 10px 0 0; }
+#title-block-header + p:not(.linea), #title-block-header + .aviso { margin-top: 40px; }
+#quarto-margin-sidebar {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  position: sticky;
+  top: 40px;
+  max-height: calc(100vh - 80px);
+  max-width: 240px;
+  overflow-y: auto;
+  /* Parte a la altura del título de la página, bajo la cabecera y el buscador. */
+  margin: 340px 24px 0 64px;
+  padding: 0;
+}
+
+/* --- Índice de la página --------------------------------------------------- */
+#TOC { padding: 0; margin: 0; font-size: 14px; line-height: 20px; }
+#TOC h2 { font-size: 14px; line-height: 20px; margin: 0 0 20px; }
+#TOC ul { list-style: none; margin: 0; padding: 0; border: 0; }
+#TOC li { margin: 0 0 14px; }
+#TOC a { display: block; font-size: 14px; margin: 0; padding: 0; border: 0; color: var(--gris); text-decoration: none; }
+#TOC a:hover { text-decoration: underline; }
+#TOC a.active { color: var(--tinta) !important; font-weight: 700; }
+
+/* --- Avisos ---------------------------------------------------------------- */
+.aviso { background: var(--crema); padding: 28px 32px; margin: 40px 0; }
+.aviso p { margin: 0 0 16px; }
+.aviso p:last-child { margin: 0; }
+
+/* --- Página de una norma --------------------------------------------------- */
+.norma-titulo { margin: 28px 0 0; }
+.documento { margin: 28px 0 0; }
+.ficha-norma { margin: 40px 0 0; }
+.ficha-norma summary { font-size: 15px; line-height: 24px; color: var(--gris); cursor: pointer; }
+.ficha-norma dl { margin: 32px 0 0; }
+.ficha-norma dt { font-size: 15px; line-height: 24px; font-weight: 400; color: var(--gris); margin: 0 0 4px; }
+.ficha-norma dd { margin: 0 0 28px; }
+.ficha-norma dd + dd { margin-top: -12px; }
+.ficha-norma .procedencia { display: block; margin: 6px 0 0; }
+
+/* El título de un artículo mide lo mismo que su texto: en una norma de doscientos,
+   lo que se lee es el texto. */
+h2.titulo-articulo { font-size: 16px; line-height: 26px; margin: 64px 0 16px; }
+/* Al llegar por un enlace, se ve a qué artículo se llegó. */
+h2.titulo-articulo:target { background: var(--crema); box-shadow: -16px 0 0 var(--crema), 16px 0 0 var(--crema); }
+
+/* Transcripción automática: conserva los saltos de línea del original, porque es lo
+   que el equipo compara con el escaneo. Lo que la distingue de una cita textual es la
+   línea que lleva cada página, no el tipo de letra. */
+.titulo-articulo + .linea { margin: -12px 0 16px; }
+.transcripcion pre {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--tinta);
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Listados de normas ---------------------------------------------------- */
+.norma { margin: 0 0 56px; }
+.norma-nombre { font-size: 16px; line-height: 26px; margin: 0; }
+.norma-nombre a { text-decoration: none; }
+.norma-nombre a:hover { text-decoration: underline; }
+.norma .linea { margin: 4px 0 0; }
+.norma-aviso { margin: 16px 0 0; }
+.norma .norma-titulo { font-size: 15px; line-height: 24px; color: var(--gris); margin: 4px 0 0; }
+.extracto { margin: 24px 0 0; padding: 0; border: 0; font-size: 16px; color: var(--tinta); }
+.extracto p { margin: 0; }
+.leer-contexto { font-size: 15px; line-height: 24px; margin: 16px 0 0; }
+.relacionadas { list-style: none; padding: 0; }
+.relacionadas li { margin: 0 0 32px; }
+
+/* --- Tablas ----------------------------------------------------------------- */
+table.table {
+  width: 100%;
+  margin: 48px 0;
+  border-collapse: collapse;
+  border-top: 2px solid var(--tinta);
+  border-bottom: 2px solid var(--tinta);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--tinta);
+}
+table.table > :not(caption) > * > * {
+  height: 48px;
+  padding: 10px 16px;
+  vertical-align: middle;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+table.table > thead { border: 0; }
+table.table > thead > tr { border-bottom: 1px solid var(--tinta); }
+table.table > thead > tr > th { font-weight: 700; }
+table.table > tbody { border: 0; }
+table.table > tbody > tr:nth-child(even) { background: var(--crema); }
+
+/* --- Pie --------------------------------------------------------------------- */
+.nav-footer { background: none; border: 0; padding: 40px 64px 64px; font-size: 14px; line-height: 22px; color: var(--gris); }
+.nav-footer .nav-footer-left, .nav-footer .nav-footer-right { display: none; }
+.nav-footer .nav-footer-center { flex: 0 1 720px; min-height: 0; margin: 0 auto; padding: 0; text-align: left; }
+.nav-footer p { margin: 0; font-size: 14px; }
+
+/* --- Buscador ------------------------------------------------------------------ */
+#buscador { width: 720px; max-width: 100%; margin: 72px auto 0; }
+.buscador-etiqueta { display: block; font-size: 14px; line-height: 20px; color: var(--gris); margin: 0 0 10px; }
+.buscador-campo {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 60px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
+}
+.buscador-filtros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 48px 0 0; }
+.buscador-filtros[hidden] { display: none; }
+.buscador-lista { position: relative; }
+/* Espacio a la derecha para la flecha: 24 px al borde, 14 de flecha y 16 al texto. */
+.buscador-lista select { padding-right: 54px; text-overflow: ellipsis; cursor: pointer; }
+.buscador-lista svg {
+  position: absolute;
+  right: 24px;
+  top: 26px;
+  fill: none;
+  stroke: var(--gris);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+.buscador-estado { font-size: 15px; line-height: 24px; color: var(--gris); margin: 80px 0 0; }
+.buscador-estado:empty { display: none; }
+.buscador-resultados { list-style: none; margin: 0; padding: 0; }
+/* Cada norma se separa de la siguiente más que cualquiera de sus partes entre sí. */
+.resultado { margin: 56px 0 0; }
+.resultado + .resultado { margin: 96px 0 0; }
+.resultado-nombre { font-size: 22px; line-height: 30px; font-weight: 400; margin: 0; }
+.resultado-nombre a, .resultado-lugar a { text-decoration: none; }
+.resultado-nombre a:hover, .resultado-lugar a:hover { text-decoration: underline; }
+.resultado-aviso { max-width: 42em; margin: 28px 0 0; }
+.resultado-articulo { max-width: 42em; margin: 32px 0 0; }
+.resultado-lugar { margin: 0 0 6px; }
+.resultado-extracto { margin: 0; text-wrap: balance; }
+.buscador-mas {
+  display: block;
+  margin: 22px 0 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  color: var(--gris);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 24px;
+  cursor: pointer;
+}
+.buscador-mas[hidden] { display: none; }
+.buscador-mas:hover { text-decoration: underline; }
+#buscador > .buscador-mas { margin: 86px 0 0; }
+
+/* Con una búsqueda escrita se ven la cabecera, el buscador y los resultados. */
+.buscando main > :not(.cabecera, #buscador),
+.buscando #quarto-margin-sidebar { display: none; }
+
+/* --- Pantalla angosta ------------------------------------------------------------ */
+@media (max-width: 1180px) {
+  #quarto-margin-sidebar { display: none; }
+}
+@media (max-width: 800px) {
+  .cabecera { padding: 32px 24px; gap: 24px 32px; }
+  .cabecera-menu { gap: 16px 32px; }
+  #buscador { margin: 40px 0 0; }
+  .buscador-filtros { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  #quarto-content { grid-template-columns: 24px minmax(0, 1fr) 24px; margin: 0 0 80px; }
+  #title-block-header { margin: 56px 0 0; }
+  .aviso { padding: 24px; }
+  body footer.footer .nav-footer { padding: 40px 24px; }
+  /* En un teléfono no caben las tres columnas sin partir palabras: quedan dos. */
+  table.table > :not(caption) > * > :nth-child(3) { display: none; }
+}
+
+body{font-family:Inter,system-ui,sans-serif}.hoja{width:720px;margin:0 auto;padding:72px 120px 88px}.hoja>h2:first-child{margin-top:0}.titulo-articulo + .linea{margin:-12px 0 20px}.aviso{margin:40px 0 0}.aviso .procedencia{margin-top:24px}
+.rotulo{width:720px;margin:40px auto 0;color:var(--gris-texto,#666)}
+</style>
+<body>
+<p class="rotulo">Maquetas que aprobó el titular el 2027-01-01. La cuarta dice 618 artículos vigentes: son 626, y la página toma la cifra de la corrida.</p>
+<p class="rotulo">1. Un artículo con dos textos</p>
+<div class="hoja"><h2 class="titulo-articulo">Artículo 7º</h2><p class="linea">Texto general. En los establecimientos de los Servicios Locales rige otro, que está más abajo.</p><p>Artículo 7º.- En cada establecimiento educacional deberá existir un Consejo Escolar, que será un órgano integrado a lo menos por el director del establecimiento que lo presidirá; por el sostenedor o un representante designado por él; un docente elegido por los profesores del establecimiento; un representante de los asistentes de la educación del establecimiento, elegido por sus pares mediante un procedimiento previamente establecido por éstos; el presidente del centro de padres, madres y apoderados, y el presidente del centro de alumnos en el caso que el establecimiento imparta enseñanza media.</p><div class="aviso"><p><strong>Texto para los establecimientos de los Servicios Locales</strong></p><p>Artículo 7º.- En cada establecimiento educacional deberá existir un Consejo Escolar, que será un órgano integrado a lo menos por el director del establecimiento que lo presidirá; por el sostenedor o un representante designado por él; un docente elegido por los profesores del establecimiento; un representante de los asistentes de la educación del establecimiento, elegido por sus pares mediante un procedimiento previamente establecido por éstos; el presidente del centro de padres, madres y apoderados, y el presidente del centro de alumnos en el caso que el establecimiento imparta enseñanza media. Sin perjuicio de lo anterior, el consejo escolar deberá establecer en su acta constitutiva las instancias para considerar las opiniones de los niños que asistan al establecimiento en los niveles de educación parvularia y básica, en temas de su interés de acuerdo a sus capacidades, niveles de desarrollo y cultura. En los establecimientos que impartan exclusivamente educación parvularia y que se encuentren incluidos en el inciso primero, estos consejos se denominarán &quot;Consejos de Educación Parvularia.</p><p class="procedencia">Rige desde el traspaso a cada Servicio Local. En Costa Central fue el 1 de julio de 2025. Consta en: <a href="#">Ley 21.040, artículos 79 y segundo transitorio</a></p></div></div>
+<p class="rotulo">2. El artículo en la ley que lo agrega</p>
+<div class="hoja"><h1 class="title">Ley 21.809</h1><p class="linea">Ley, 2026. Vigente, versión del 1 de julio de 2026</p><h2 class="titulo-articulo">Artículo 16 B de la Ley General de Educación</h2><p class="linea">Lo reemplaza el artículo 1 de esta ley. Se cita como <a href="#">Ley General de Educación, artículo 16 B</a>.</p><p>&quot;Artículo 16 B.- Los establecimientos educacionales velarán por la prevención de todas aquellas conductas constitutivas de acoso, violencia o discriminación entre los integrantes de la comunidad educativa. Se entenderá por acoso escolar toda acción u omisión constitutiva de agresión u hostigamiento reiterado realizada dentro o fuera del establecimiento educacional por estudiantes que, en forma individual o colectiva, atenten en contra de otra u otro estudiante, y provoquen en ésta o éste maltrato, humillación o fundado temor de verse expuesto a un mal de carácter grave o que cause un clima escolar hostil, tal como el aislamiento injustificado de una o un estudiante, el ignorar deliberadamente a una o un estudiante de forma colectiva, entre otros, sea por medios tecnológicos o por cualquier otro medio, según su edad y condición.</p></div>
+<p class="rotulo">3. El mismo artículo en la ley que lo contiene</p>
+<div class="hoja"><h1 class="title">Ley General de Educación</h1><p class="linea">Decreto con fuerza de ley 2, de 2009. Vigente, versión del 12 de agosto de 2026</p><h2 class="titulo-articulo">Artículo 16 B</h2><p class="linea">Última modificación: <a href="#">Ley 21.809</a>, de 2026</p><p>Artículo 16 B.- Los establecimientos educacionales velarán por la prevención de todas aquellas conductas constitutivas de acoso, violencia o discriminación entre los integrantes de la comunidad educativa. Se entenderá por acoso escolar toda acción u omisión constitutiva de agresión u hostigamiento reiterado realizada dentro o fuera del establecimiento educacional por estudiantes que, en forma individual o colectiva, atenten en contra de otra u otro estudiante, y provoquen en ésta o éste maltrato, humillación o fundado temor de verse expuesto a un mal de carácter grave o que cause un clima escolar hostil, tal como el aislamiento injustificado de una o un estudiante, el ignorar deliberadamente a una o un estudiante de forma colectiva, entre otros, sea por medios tecnológicos o por cualquier otro medio, según su edad y condición.</p></div>
+<p class="rotulo">4. La página de un código</p>
+<div class="hoja"><h1 class="title">Código Penal</h1><p class="linea">Código, 1874. Vigente, versión del 18 de diciembre de 2026</p><p class="documento"><a href="#">Ver el documento oficial (PDF)</a></p><div class="aviso"><p><strong>Selección de artículos.</strong> Esta página reúne los 73 artículos que pueden aparecer en una situación de convivencia, de los 618 vigentes.</p><p class="procedencia">El código completo está en <a href="#">Ley Chile</a></p></div><h2 class="titulo-articulo">Artículo 297 bis</h2><p>ART. 297. BIS Cuando las amenazas se hicieren contra los profesionales y funcionarios de los establecimientos de salud, públicos o privados, o contra los profesionales, funcionarios y manipuladores de alimentos de establecimientos educacionales, públicos o privados, al interior de sus dependencias o mientras éstos se encontraren en el ejercicio de sus funciones o en razón, con motivo u ocasión de ellas, se impondrá el grado máximo o el máximum de las penas previstas en los dos artículos anteriores en sus respectivos casos.</p></div>
+</body>
+</html>

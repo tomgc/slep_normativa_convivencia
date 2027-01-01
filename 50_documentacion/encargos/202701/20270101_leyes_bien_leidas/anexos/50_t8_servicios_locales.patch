@@ -1,0 +1,647 @@
+diff --git a/.github/workflows/publicar.yml b/.github/workflows/publicar.yml
+index 88fed86d3d0f7f1abcfc0df582be002c5a8eddc5..6640a6bcb0eaecc82232287392851d67644832d8 100644
+--- a/.github/workflows/publicar.yml
++++ b/.github/workflows/publicar.yml
+@@ -144,13 +144,14 @@ jobs:
+             exit 1
+           }
+ 
+-      - name: Probar las reglas de anclas, avisos, modificaciones, encabezados y atribución
++      - name: Probar las reglas de anclas, avisos, modificaciones, encabezados, atribución y Servicios Locales
+         run: |
+           Rscript tests/probar_anclas.R
+           Rscript tests/probar_curaduria.R
+           Rscript tests/probar_modificaciones.R
+           Rscript tests/probar_encabezados.R
+           Rscript tests/probar_atribucion.R
++          Rscript tests/probar_servicio_local.R
+ 
+       - name: Comprobar la lista maestra de documentos
+         # La lista dice que hay en el sitio y que esta aprobado. Si no coincide con lo
+diff --git a/.gitignore b/.gitignore
+index 611a0fb7a3db9012a42ffe3c906d821a8f36c5e7..55c29d163c094cbf5dd85e5f4ae5d5f59307bb02 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -142,6 +142,8 @@ _archivo/
+ !20_insumos/normativa/
+ # Los PDF con notas al margen, de donde sale qué ley modificó cada artículo
+ !20_insumos/normativa_con_notas/
++# Los PDF de donde salen los artículos que rigen solo en los Servicios Locales
++!20_insumos/normativa_servicio_local/
+ # Los metadatos y las piezas que escribe el equipo
+ !20_insumos/curaduria/
+ # Las transcripciones, que una persona corrige a mano
+diff --git a/10_utils/10_configuracion.R b/10_utils/10_configuracion.R
+index 4fc97e2625e33477bd923fbcd421057c8451d6ce..c2863738b936d02a3ffea7b1ef024b3e407449f4 100644
+--- a/10_utils/10_configuracion.R
++++ b/10_utils/10_configuracion.R
+@@ -114,6 +114,15 @@ ESTADOS_VIGENCIA <- c(
+ )
+ ESTADOS_CON_AVISO <- c("sustituido", "sin_efecto", "anterior")
+ 
++# ---- Servicios Locales de Educación Pública ---------------------------------
++# Unos pocos artículos rigen con otro texto en los establecimientos de los Servicios
++# Locales, desde el traspaso a cada uno. El de Costa Central lo dispuso para el 1 de julio
++# de 2025 la Resolución Exenta 7.343, del Ministerio de Educación.
++TRASPASO_COSTA_CENTRAL <- list(
++  fecha = "2025-07-01",
++  fuente = list(texto = "Resolución Exenta 7.343, de 2025, que dispuso el traspaso a Costa Central",
++                url = "https://www.diariooficial.interior.gob.cl/publicaciones/2025/06/07/44168/01/2655112.pdf"))
++
+ # ---- Umbral de capa de texto ------------------------------------------------
+ # Un PDF de norma con menos de este numero de caracteres alfabeticos no tiene
+ # capa de texto util: es un escaneo de imagen. Umbral tomado de la regla de
+diff --git a/10_utils/10_curaduria.R b/10_utils/10_curaduria.R
+index 440e71a13f4fd6f7cba4e2a484abd0f943736d65..2e089c2b10ff840561a06521f0f4343040cfa2a5 100644
+--- a/10_utils/10_curaduria.R
++++ b/10_utils/10_curaduria.R
+@@ -29,7 +29,7 @@ exigir_objeto <- function(x, donde, campo) {
+ 
+ # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
+ CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo", "nombre",
+-                      "vigencia", "alcance_texto", "seleccion", "notas_ficha")
++                      "vigencia", "alcance_texto", "seleccion", "servicio_local", "notas_ficha")
+ 
+ # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
+ # «sin efecto» declarado para una norma que no existe no se publica nunca.
+@@ -59,24 +59,28 @@ revisar_claves <- function(curadas, slugs) {
+ #   vigencia        la norma dejo de regir, fue sustituida o quedo anterior a una ley.
+ #   alcance_texto   el documento cargado no es la norma completa (un extracto, una
+ #                   lamina). No dice nada sobre si rige.
+-leer_aviso <- function(a, rotulo, donde, campo) {
+-  exigir_texto(rotulo, donde, sprintf("`%s` sin `rotulo`", campo))
+-  if (!is.null(a)) exigir_objeto(a, donde, sprintf("el aviso de `%s`", campo))
+-  for (k in c("texto", "corto")) {
+-    exigir_texto(a[[k]], donde, sprintf("el aviso de `%s` no trae `%s`", campo, k))
+-  }
+-  if (length(a[["fuentes"]]) == 0L) {
++leer_fuentes <- function(fuentes, donde, campo) {
++  if (length(fuentes) == 0L) {
+     stop(sprintf("Curaduria, '%s': el aviso de `%s` no trae `fuentes`. Es obligatorio.",
+                  donde, campo), call. = FALSE)
+   }
+-  for (f in a[["fuentes"]]) {
++  lapply(fuentes, function(f) {
+     exigir_objeto(f, donde, sprintf("cada una de las `fuentes` del aviso de `%s`", campo))
+     exigir_texto(f[["texto"]], donde, sprintf("una fuente del aviso de `%s` no trae `texto`", campo))
++    f[intersect(c("texto", "url"), names(f))]
++  })
++}
++
++leer_aviso <- function(a, rotulo, donde, campo) {
++  exigir_texto(rotulo, donde, sprintf("`%s` sin `rotulo`", campo))
++  if (!is.null(a)) exigir_objeto(a, donde, sprintf("el aviso de `%s`", campo))
++  for (k in c("texto", "corto")) {
++    exigir_texto(a[[k]], donde, sprintf("el aviso de `%s` no trae `%s`", campo, k))
+   }
+   list(clase = campo, rotulo = rotulo, texto = a[["texto"]], corto = a[["corto"]],
+        # Lo que va antes de las fuentes. Casi siempre es «Consta en».
+        antes_de_fuentes = if (is.null(a[["antes_de_fuentes"]])) "Consta en:" else a[["antes_de_fuentes"]],
+-       fuentes = lapply(a[["fuentes"]], function(f) f[intersect(c("texto", "url"), names(f))]))
++       fuentes = leer_fuentes(a[["fuentes"]], donde, campo))
+ }
+ 
+ vigencia_de <- function(donde, v) {
+@@ -145,6 +149,40 @@ aplicar_seleccion <- function(arts, seleccion, donde) {
+        aviso = leer_aviso(seleccion, "Selección de artículos", donde, "seleccion"))
+ }
+ 
++# ---- Textos que rigen solo en los Servicios Locales --------------------------
++# La curaduria declara que articulos cambian y de donde consta; el texto sale del PDF de
++# 20_insumos/normativa_servicio_local/ y nunca se escribe a mano. `arts` es el articulado
++# general y `suyos`, el de ese otro PDF, los dos como los entrega la segmentacion.
++# Un articulo que solo existe ahi entra detras del que lo antecede, con `solo = TRUE`.
++plano <- function(x) gsub("[^a-z0-9]", "", tolower(stringi::stri_trans_general(x, "Latin-ASCII")))
++
++agregar_servicio_local <- function(arts, suyos, declarados, donde) {
++  base_de <- function(s) vapply(s, function(a) a[["base"]], character(1))
++  for (k in names(declarados)) {
++    i <- which(base_de(suyos) == k)
++    if (length(i) != 1L) {
++      stop(sprintf("Curaduria, '%s': `servicio_local` nombra `%s`, que no está una sola vez en el PDF de los Servicios Locales.",
++                   donde, k), call. = FALSE)
++    }
++    fuentes <- leer_fuentes(declarados[[k]][["fuentes"]], donde, "servicio_local")
++    j <- which(base_de(arts) == k)
++    if (length(j) == 1L) {
++      if (identical(plano(arts[[j]][["texto"]]), plano(suyos[[i]][["texto"]]))) {
++        stop(sprintf("Curaduria, '%s': `servicio_local` declara `%s`, pero los dos textos dicen lo mismo.",
++                     donde, k), call. = FALSE)
++      }
++      incluye <- declarados[[k]][["incluye"]]   # la ley posterior al traspaso que también lo cambió
++      arts[[j]][["servicio_local"]] <- c(list(solo = FALSE, texto = suyos[[i]][["texto"]], fuentes = fuentes),
++                                         if (!is.null(incluye)) list(incluye = incluye))
++    } else {
++      nuevo <- suyos[[i]]
++      nuevo[["servicio_local"]] <- list(solo = TRUE, fuentes = fuentes)
++      arts <- append(arts, list(nuevo), after = match(base_de(suyos)[i - 1L], base_de(arts)))
++    }
++  }
++  arts
++}
++
+ # La vigencia de un acto que vive en dos archivos se declara en el GRUPO, una sola
+ # vez, y la heredan sus miembros: si cada archivo declarara la suya, uno podria decir
+ # que rige y el otro que no.
+diff --git a/20_insumos/curaduria/metadatos_curados.json b/20_insumos/curaduria/metadatos_curados.json
+index 535deb4bc2fdf3b8d77e9e7d0010b74bd64bd463..291e001d9d8cb333ec68bd246aff1ea0afc7f19e 100644
+--- a/20_insumos/curaduria/metadatos_curados.json
++++ b/20_insumos/curaduria/metadatos_curados.json
+@@ -7,11 +7,12 @@
+     "grupos_acto declara que dos o mas archivos del corpus son el MISMO acto administrativo. Se declara UNA SOLA VEZ por grupo, no una vez por miembro: si cada slug declarara su mitad, bastaria con editar uno para que el sitio afirmara dos cosas incompatibles, que es el mismo motivo por el que la sustitucion se declara una sola vez. El derivador no emite vinculos de remision dentro de un grupo y dirige al slug 'resolucion' toda remision de terceros hacia cualquier miembro.",
+     "vigencia declara el estado de una norma: 'vigente' (comprobada, con 'fuente'), 'sustituido' (con 'sustituido_por' y 'fuente'), 'sin_efecto' o 'anterior' (con 'rotulo', que nombra la ley posterior). Una norma sin este campo se publica como «Vigencia sin confirmar». Si el acto vive en dos archivos, se declara una sola vez, en su grupo de 'grupos_acto'.",
+     "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige.",
+-    "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento.",
++    "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento. 'antes_de_fuentes' cambia la frase que las presenta («Consta en:»), si no calza.",
+     "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada.",
+     "nombre declara cómo se llama una norma que nadie cita por su número (Código Penal, Ley General de Educación), con su 'fuente_nombre'. Un código siempre lo lleva, porque su archivo no trae número.",
+     "seleccion deja solo algunos artículos de una norma muy larga. Lleva 'articulos' (sus identificadores), 'texto' y 'corto', donde {n} y {total} los cuenta la corrida, y 'fuentes'. Un artículo derogado o que no existe detiene la corrida.",
+-    "vigencia.texto_refundido dice que la norma que la sustituye es su texto refundido: toda cita a la antigua se dirige a ella."
++    "vigencia.texto_refundido dice que la norma que la sustituye es su texto refundido: toda cita a la antigua se dirige a ella.",
++    "servicio_local declara los artículos que rigen con otro texto en los establecimientos de los Servicios Locales, desde el traspaso. En 'articulos', cada uno con las 'fuentes' que lo dicen; el texto no se escribe aquí: sale del PDF de 20_insumos/normativa_servicio_local/. 'incluye' nombra la ley posterior al traspaso cuyo cambio también trae ese texto. Con 'aviso' en vez de 'articulos', la página solo lo advierte, y ese aviso lleva además su 'rotulo'."
+   ],
+   "normas": {
+     "circular_193_estudiantes_embarazadas": {
+@@ -78,6 +79,8 @@
+       "fuente_anios_alternativos": "texto refundido: el documento refunde el Dictamen N° 52, de 17 de febrero de 2020, y el N° 77, de 19 de diciembre de 2025, ambos citados en su propia sección ANTECEDENTES. El catálogo lo ubica en 2025; una cita a «Dictamen N° 52, de 2020» apunta a este documento."
+     },
+     "dfl_1_estatuto_asistentes_educacion": {
++      "nombre": "Estatuto Docente",
++      "fuente_nombre": "así lo llama la Superintendencia de Educación, en la Resolución Exenta 482, al citarlo",
+       "anios_alternativos": [
+         1996
+       ],
+@@ -85,6 +88,23 @@
+       "vigencia": {
+         "estado": "vigente",
+         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      },
++      "servicio_local": {
++        "aviso": {
++          "rotulo": "Texto general",
++          "texto": "En los establecimientos de los Servicios Locales varios de estos artículos rigen con otro texto desde el traspaso, y esta página todavía no los muestra. Antes de aplicar un artículo a un docente de un Servicio Local, revise también la versión de Ley Chile que trae los cambios del traspaso. Esa versión conserva artículos que una ley posterior derogó, como el 70. Ninguna de las dos sirve sola.",
++          "corto": "En los Servicios Locales varios artículos rigen con otro texto, que esta página no muestra.",
++          "fuentes": [
++            {
++              "texto": "Ley 21.040",
++              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
++            },
++            {
++              "texto": "Ley Chile, versión con los cambios del traspaso",
++              "url": "https://www.bcn.cl/leychile/navegar?idNorma=60439&idVersion=2222-02-02"
++            }
++          ]
++        }
+       }
+     },
+     "dto_453_estatuto_docente": {
+@@ -167,12 +187,54 @@
+       "vigencia": {
+         "estado": "vigente",
+         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      },
++      "servicio_local": {
++        "articulos": {
++          "art-7": {
++            "incluye": "Ley 21.809",
++            "fuentes": [
++              {
++                "texto": "Ley 21.040, artículos 79, número 1, y segundo transitorio",
++                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
++              },
++              {
++                "texto": "Ley 21.809, artículo 8",
++                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"
++              }
++            ]
++          },
++          "art-8": {
++            "fuentes": [
++              {
++                "texto": "Ley 21.040, artículos 79, número 2, letras a y b, y segundo transitorio",
++                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
++              }
++            ]
++          }
++        }
+       }
+     },
+     "ley_20845_inclusion_escolar": {
+       "vigencia": {
+         "estado": "vigente",
+         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      },
++      "servicio_local": {
++        "articulos": {
++          "art-37-transitorio": {
++            "incluye": "Ley 21.819",
++            "fuentes": [
++              {
++                "texto": "Ley 21.040, artículos 83 y segundo transitorio",
++                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
++              },
++              {
++                "texto": "Ley 21.819, artículo 1, número 45",
++                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1224471"
++              }
++            ]
++          }
++        }
+       }
+     },
+     "ley_20911_formacion_ciudadana": {
+@@ -254,6 +316,26 @@
+       "vigencia": {
+         "estado": "vigente",
+         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      },
++      "servicio_local": {
++        "articulos": {
++          "art-46": {
++            "fuentes": [
++              {
++                "texto": "Ley 21.040, artículos 81, número 1, y segundo transitorio",
++                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
++              }
++            ]
++          },
++          "art-89": {
++            "fuentes": [
++              {
++                "texto": "Ley 21.040, artículos 81, número 2, y segundo transitorio",
++                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
++              }
++            ]
++          }
++        }
+       }
+     },
+     "dfl_2_subvenciones": {
+@@ -262,6 +344,18 @@
+       "vigencia": {
+         "estado": "vigente",
+         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
++      },
++      "servicio_local": {
++        "articulos": {
++          "art-4-bis": {
++            "fuentes": [
++              {
++                "texto": "Ley 21.040, artículos 78 y segundo transitorio",
++                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
++              }
++            ]
++          }
++        }
+       }
+     },
+     "codigo_penal": {
+diff --git a/20_insumos/normativa_servicio_local/README.md b/20_insumos/normativa_servicio_local/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..22179afebddca34b9551db0e80a1834341fc0220
+--- /dev/null
++++ b/20_insumos/normativa_servicio_local/README.md
+@@ -0,0 +1,21 @@
++# `20_insumos/normativa_servicio_local/`: lo que rige solo en los Servicios Locales
++
++🔒 **Solo lectura.** Ley Chile guarda aparte el texto de una ley que empieza a regir con
++el traspaso a cada Servicio Local de Educación Pública (Ley 21.040, artículo segundo
++transitorio). De estos PDF el sitio toma unos pocos artículos, los que declara
++`20_insumos/curaduria/metadatos_curados.json` (`servicio_local`), y los muestra debajo del
++texto general. El 4 bis de la Ley de Subvenciones no tiene texto general: va solo, y su
++página lo dice. El resto de cada documento dice lo mismo que el general, y lo comprueba
++`tests/probar_servicio_local.R`.
++
++El nombre es el de la norma en `20_insumos/normativa/`, más `_servicio_local`.
++
++| Documento | Págs. | md5 |
++|---|---:|---|
++| `dfl_2_ley_general_educacion_servicio_local.pdf` | 57 | `342365510e2654041b86cbbbd46cd9b9` |
++| `dfl_2_subvenciones_servicio_local.pdf` | 46 | `2dd7fef8e87163b00d7a06829551bda7` |
++| `ley_19979_jornada_escolar_completa_servicio_local.pdf` | 17 | `22494f911cf736677ec78f821a350344` |
++| `ley_20845_inclusion_escolar_servicio_local.pdf` | 42 | `d3f96717b7acd6b351a1179cdc80cca6` |
++
++El Estatuto Docente también tiene un texto así y no está aquí: conserva artículos que una
++ley posterior derogó, de modo que ninguno de los dos sirve solo. Su página lo avisa.
+diff --git a/30_procesamiento/31_extraer_texto.R b/30_procesamiento/31_extraer_texto.R
+index 0bd284c53ac00587668c2a721bf037884c5e9af8..59b6c2470ffe561a4d3476852efea8cf3b13e563 100644
+--- a/30_procesamiento/31_extraer_texto.R
++++ b/30_procesamiento/31_extraer_texto.R
+@@ -343,6 +343,20 @@ escribir_atomico(
+   function(o, p) jsonlite::write_json(o, p, auto_unbox = TRUE, pretty = TRUE)
+ )
+ 
++# ---- Textos que rigen solo en los Servicios Locales --------------------------
++# Ley Chile guarda aparte el texto que empieza a regir con el traspaso a cada Servicio
++# Local. De esos PDF salen unos pocos articulos, que 32 pone junto al texto general. Se
++# leen con las mismas reglas que el resto y van a su propia carpeta, para que nadie los
++# confunda con una norma del corpus. Son cuatro: se leen siempre.
++dir_local <- ruta_salidas("intermedios", "texto_servicio_local")
++fs::dir_create(dir_local)
++for (ruta_pdf in sort(fs::dir_ls(ruta_insumos("normativa_servicio_local"), glob = "*.pdf"))) {
++  r <- extraer_documento(ruta_pdf)
++  stopifnot(identical(r$origen_texto, "capa_texto_pdf"))
++  escribir_atomico(r$texto, file.path(dir_local, paste0(r$slug, ".txt")),
++                   function(o, p) writeLines(o, p, useBytes = FALSE))
++}
++
+ origenes <- table(vapply(resultados, function(r) r$origen_texto, character(1)))
+ log_msg(sprintf("Extraccion terminada: %d documentos (%s)%s.",
+                 length(resultados),
+diff --git a/30_procesamiento/32_segmentar_articulos.R b/30_procesamiento/32_segmentar_articulos.R
+index 5dfcc8d97a8ac607cfd6db06e3bf984f11d9eab2..59198d930041c4b001e391dcfcddbeacb25d907c 100644
+--- a/30_procesamiento/32_segmentar_articulos.R
++++ b/30_procesamiento/32_segmentar_articulos.R
+@@ -450,6 +450,17 @@ construir_norma <- function(meta) {
+   es_ocr <- origen_texto %in% c("ocr_pendiente_revision", "ocr_revisado")
+ 
+   arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto) else segmentar(texto)
++  # Los articulos que en los Servicios Locales rigen con otro texto.
++  local <- curado[["servicio_local"]]
++  if (!is.null(local[["articulos"]])) {
++    ruta_local <- ruta_salidas("intermedios", "texto_servicio_local", paste0(slug, "_servicio_local.txt"))
++    if (!fs::file_exists(ruta_local)) {
++      stop(sprintf("Curaduria, '%s': declara `servicio_local` y falta su PDF, normativa_servicio_local/%s_servicio_local.pdf.",
++                   slug, slug), call. = FALSE)
++    }
++    arts <- agregar_servicio_local(
++      arts, segmentar(paste(readLines(ruta_local, warn = FALSE), collapse = "\n")), local[["articulos"]], slug)
++  }
+   seleccion <- aplicar_seleccion(arts, curado[["seleccion"]], slug)
+   arts <- seleccion[["articulos"]]
+   # Los temas salen de lo que se publica: con el codigo entero, los 73 articulos elegidos
+@@ -520,7 +531,9 @@ construir_norma <- function(meta) {
+     vigencia = vigencia[setdiff(names(vigencia), "aviso")],
+     # Lo que la persona tiene que leer antes que el texto. Lista vacia si no hay nada.
+     avisos = c(avisos_de(slug, vigencia, curado[["alcance_texto"]]),
+-               if (!is.null(seleccion[["aviso"]])) list(seleccion[["aviso"]])),
++               if (!is.null(seleccion[["aviso"]])) list(seleccion[["aviso"]]),
++               if (!is.null(local[["aviso"]]))
++                 list(leer_aviso(local[["aviso"]], local[["aviso"]][["rotulo"]], slug, "servicio_local"))),
+     # Grupo de acto administrativo: declara que este archivo y otro son el MISMO
+     # acto. Lo consume 33_relaciones.R para no emitir vinculos dentro del grupo
+     # y para dirigir a la resolucion toda cita de terceros al acto.
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index 4b92330a5402081aef6d9e75741633b47d3e74fb..03f6b9b09bd8510d65efb9a4db3f805ae82059d7 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -142,20 +142,21 @@ con_enlace_a_sustituta <- function(texto, n) {
+   sub(nombre, sprintf('<a href="%s.html">%s</a>', destino, nombre), h, fixed = TRUE)
+ }
+ 
++enlaces_fuentes <- function(fuentes) vapply(fuentes, function(f) {
++  if (is.null(f$url)) escapar_html(f$texto)
++  else sprintf('<a href="%s">%s</a>', escapar_html(f$url), escapar_html(f$texto))
++}, character(1))
++
+ # Aviso completo, arriba de la pagina de la norma: lo primero que se lee.
+ bloque_avisos <- function(n) {
+   if (length(n$avisos) == 0L) return(character(0))
+   c("```{=html}",
+     vapply(n$avisos, function(a) {
+-      fuentes <- vapply(a$fuentes, function(f) {
+-        if (is.null(f$url)) escapar_html(f$texto)
+-        else sprintf('<a href="%s">%s</a>', escapar_html(f$url), escapar_html(f$texto))
+-      }, character(1))
+       paste0('<div class="aviso" role="note">',
+              sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(a$rotulo),
+                      con_enlace_a_sustituta(a$texto, n)),
+              sprintf('<p class="procedencia">%s %s</p>', escapar_html(a$antes_de_fuentes),
+-                     paste(fuentes, collapse = "; ")),
++                     paste(enlaces_fuentes(a$fuentes), collapse = "; ")),
+              "</div>")
+     }, character(1)),
+     "```",
+@@ -298,6 +299,30 @@ cuerpo_articulo <- function(a) {
+                                   parrafos_html(partes$sigue)))
+ }
+ 
++# Un articulo que en los establecimientos de los Servicios Locales rige con otro texto: la
++# linea de arriba avisa que hay dos, y el segundo va completo debajo del general. Nunca se
++# muestra uno solo sin decirlo: el Consejo Escolar de la Ley 19.979 es consultivo en el
++# texto general y resolutivo en algunas materias en un Servicio Local.
++linea_servicio_local <- function(a) {
++  if (is.null(a$servicio_local)) return(NULL)
++  sprintf('<p class="linea" data-pagefind-ignore>%s</p>', if (a$servicio_local$solo)
++    "Solo rige en los establecimientos de los Servicios Locales. En el texto general no existe."
++    else "Texto general. En los establecimientos de los Servicios Locales rige otro, que está más abajo.")
++}
++
++bloque_servicio_local <- function(a) {
++  s <- a$servicio_local
++  if (is.null(s)) return(NULL)
++  c('<div class="aviso">',
++    "<p><strong>Texto para los establecimientos de los Servicios Locales</strong></p>",
++    parrafos_html(if (s$solo) a$texto else s$texto),
++    sprintf('<p class="procedencia">Rige desde el traspaso a cada Servicio Local. En Costa Central fue el %s.%s Consta en: %s</p>',
++            fecha_en_palabras(TRASPASO_COSTA_CENTRAL$fecha),
++            if (is.null(s$incluye)) "" else sprintf(" Incluye un cambio posterior, de la %s.", escapar_html(s$incluye)),
++            paste(enlaces_fuentes(c(s$fuentes, list(TRASPASO_COSTA_CENTRAL$fuente))), collapse = "; ")),
++    "</div>")
++}
++
+ # ---- Pagina de una norma ----------------------------------------------------
+ pagina_norma <- function(n) {
+   corto <- nombre_corto(n)
+@@ -516,9 +541,11 @@ pagina_norma <- function(n) {
+       "",
+       "```{=html}",
+       linea_ajeno(a),
++      linea_servicio_local(a),
+       linea_modificacion(a),
+       sprintf('<div class="articulo" id="cuerpo-%s">', a$id),
+-      cuerpo_articulo(a),
++      if (!isTRUE(a$servicio_local$solo)) cuerpo_articulo(a),
++      bloque_servicio_local(a),
+       "</div>",
+       "```",
+       "")
+diff --git a/30_procesamiento/34_plantillas_sitio/estilo.css b/30_procesamiento/34_plantillas_sitio/estilo.css
+index 473d99975f6094a495bf889659f52d9fd4ca157a..5016cdacc10c42d0143ce5184fb14f64a297752a 100644
+--- a/30_procesamiento/34_plantillas_sitio/estilo.css
++++ b/30_procesamiento/34_plantillas_sitio/estilo.css
+@@ -134,6 +134,8 @@ h2.titulo-articulo:target { background: var(--crema); box-shadow: -16px 0 0 var(
+    que el equipo compara con el escaneo. Lo que la distingue de una cita textual es la
+    línea que lleva cada página, no el tipo de letra. */
+ .titulo-articulo + .linea { margin: -12px 0 16px; }
++/* Un artículo puede llevar dos: que hay otro texto y su última modificación. */
++.titulo-articulo + .linea + .linea { margin: -12px 0 16px; }
+ /* Donde termina un artículo transcrito y la ley sigue con lo suyo. */
+ .articulo > .linea { margin: 32px 0 16px; }
+ .transcripcion pre {
+diff --git a/50_documentacion/activa/50_lista_maestra_documentos.csv b/50_documentacion/activa/50_lista_maestra_documentos.csv
+index 5a84a80b88010b86934b48f8300860fbd27db196..88d85e7b2d2bbc441999767379399207c0539b9f 100644
+--- a/50_documentacion/activa/50_lista_maestra_documentos.csv
++++ b/50_documentacion/activa/50_lista_maestra_documentos.csv
+@@ -7,20 +7,20 @@ D005;Convención sobre los Derechos del Niño (Decreto 830, de 1990);Tratado;830
+ D006;Pacto de Derechos Económicos, Sociales y Culturales (Decreto 326, de 1989);Tratado;326;1989;Ministerio de Relaciones Exteriores;Derechos;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;1989-05-27;;;https://www.bcn.cl/leychile/navegar?idNorma=12382;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_326_derechos_economicos_sociales.pdf;9;727bb294f3911bc57bb9d8cb8f14ed75;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D007;Ley 20.609, contra la discriminación;Ley;20609;2012;Ministerio Secretaría General de Gobierno;Derechos;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2024-06-14;;;https://www.bcn.cl/leychile/navegar?idNorma=1042092;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20609_no_discriminacion.pdf;5;011f73e715042f4addf4511c0455b4e8;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D008;Ley 19.979, jornada escolar completa;Ley;19979;2004;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;2026-07-01;;https://www.bcn.cl/leychile/navegar?idNorma=232146;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_19979_jornada_escolar_completa.pdf;17;30b6918d15d757dbb9eea372fb6a3789;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_19979_jornada_escolar_completa;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+-D009;Ley 19.979, jornada escolar completa: texto con los cambios del traspaso;Ley;19979;2004;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=232146&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_19979_jornada_escolar_completa_traspaso_slep.pdf;17;22494f911cf736677ec78f821a350344;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
++D009;Ley 19.979, jornada escolar completa: texto con los cambios del traspaso;Ley;19979;2004;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01: rige desde el traspaso a cada Servicio Local;;;;https://www.bcn.cl/leychile/navegar?idNorma=232146&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_19979_jornada_escolar_completa_servicio_local.pdf;17;22494f911cf736677ec78f821a350344;Texto digital;No requiere;No requiere;;;Incorporado en otra ficha;;;2027-01-01;2027-01-01;Revisar la versión cada mes, junto con el texto general;Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central fue el 2025-07-01. El sitio muestra sus artículos 7 y 8, debajo del texto general (fila D008). Los demás artículos dicen lo mismo.
+ D010;Ley 20.248, subvención escolar preferencial;Ley;20248;2008;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Vigente;Ley Chile, consultada el 2027-01-01;2021-10-01;;;https://www.bcn.cl/leychile/navegar?idNorma=269001;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20248_subvencion_preferencial.pdf;27;8abfa299fa8130d4c1c341302df74a58;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Asignar una tanda de carga;Área de Monitoreo;
+ D011;Ley 20.248, subvención escolar preferencial: texto con los cambios del traspaso;Ley;20248;2008;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=269001&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20248_subvencion_preferencial_traspaso_slep.pdf;27;fbfb59329c59cf1f9d08861c6bc7ce4b;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+ D012;Ley 20.370, General de Educación, texto original;Ley;20370;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Sustituido;El DFL 2, de 2009, fija el texto refundido;;2009-09-12;D019;;Descargado;;Sin registro;;ley_20370_general_educacion.pdf;32;9cce250b79be4589230494092f3c0824;Texto digital;No requiere;No requiere;;;En el sitio, como histórico;2026-08-25;ley_20370_general_educacion;2027-01-01;2027-01-01;Ninguno. La vigente es la fila D019;Área de Monitoreo;
+ D013;Ley 20.529, aseguramiento de la calidad;Ley;20529;2011;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;;;https://www.bcn.cl/leychile/navegar?idNorma=1028635;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20529_aseguramiento_calidad.pdf;60;e0c425a8bff731c223c16be78e10a101;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D014;Ley 20.529, aseguramiento de la calidad: texto con los cambios del traspaso;Ley;20529;2011;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;2;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=1028635&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20529_aseguramiento_calidad_traspaso_slep.pdf;60;f2d455665486e285016838e3215aa1ae;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
+ D015;Ley 20.845, inclusión escolar;Ley;20845;2015;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2019-04-25;2019-04-25;;https://www.bcn.cl/leychile/navegar?idNorma=1078172;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20845_inclusion_escolar.pdf;41;aa33bda83bec788a19e656c308740192;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20845_inclusion_escolar;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+-D016;Ley 20.845, inclusión escolar: texto con los cambios del traspaso;Ley;20845;2015;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=1078172&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20845_inclusion_escolar_traspaso_slep.pdf;42;d3f96717b7acd6b351a1179cdc80cca6;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
++D016;Ley 20.845, inclusión escolar: texto con los cambios del traspaso;Ley;20845;2015;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01: rige desde el traspaso a cada Servicio Local;;;;https://www.bcn.cl/leychile/navegar?idNorma=1078172&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20845_inclusion_escolar_servicio_local.pdf;42;d3f96717b7acd6b351a1179cdc80cca6;Texto digital;No requiere;No requiere;;;Incorporado en otra ficha;;;2027-01-01;2027-01-01;Revisar la versión cada mes, junto con el texto general;Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central fue el 2025-07-01. El sitio muestra su artículo trigésimo séptimo transitorio, debajo del texto general (fila D015). Los demás artículos dicen lo mismo.
+ D017;Ley 20.911, formación ciudadana;Ley;20911;2016;Ministerio de Educación;Sistema educativo;Obliga;Integral;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2016-03-03;2016-03-03;;https://www.bcn.cl/leychile/navegar?idNorma=1088963;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20911_formacion_ciudadana.pdf;3;43ce1c47dc3513c4dbec6c19e9995ef0;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;ley_20911_formacion_ciudadana;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;La fecha de la versión es la que trae el PDF y es un error de Ley Chile: la ley se promulgó el 28 de marzo de 2016 y se publicó el 2 de abril
+ D018;Ley 21.040, nueva educación pública;Ley;21040;2017;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2026-12-17;;;https://www.bcn.cl/leychile/navegar?idNorma=1111237;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21040_educacion_publica.pdf;98;a63c4b857abd8fd2401c074bbac50e38;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D019;Ley General de Educación (DFL 2, de 2009);Decreto con fuerza de ley;2;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Todas;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;2026-08-12;;https://www.bcn.cl/leychile/navegar?idNorma=1014974;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_ley_general_educacion.pdf;57;a67c97652995ab4c0082fff8a1a2c682;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;dfl_2_ley_general_educacion;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;Ocupa el lugar de la Ley 20.370 de 2009, que queda como texto histórico.
+-D020;Ley General de Educación (DFL 2, de 2009): texto con los cambios del traspaso;Decreto con fuerza de ley;2;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Todas;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=1014974&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_2009_ley_general_educacion_traspaso_slep.pdf;57;342365510e2654041b86cbbbd46cd9b9;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
++D020;Ley General de Educación (DFL 2, de 2009): texto con los cambios del traspaso;Decreto con fuerza de ley;2;2009;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Todas;Vigente;Ley Chile, consultada el 2027-01-01: rige desde el traspaso a cada Servicio Local;;;;https://www.bcn.cl/leychile/navegar?idNorma=1014974&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_ley_general_educacion_servicio_local.pdf;57;342365510e2654041b86cbbbd46cd9b9;Texto digital;No requiere;No requiere;;;Incorporado en otra ficha;;;2027-01-01;2027-01-01;Revisar la versión cada mes, junto con el texto general;Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central fue el 2025-07-01. El sitio muestra sus artículos 46 y 89, debajo del texto general (fila D019). Los demás artículos dicen lo mismo.
+ D021;Ley de Subvenciones (DFL 2, de 1998);Decreto con fuerza de ley;2;1998;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Expulsión;Vigente;Ley Chile, consultada el 2027-01-01;2026-08-12;2026-08-12;;https://www.bcn.cl/leychile/navegar?idNorma=127911;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_subvenciones.pdf;46;ca7ceee69f47f9b07dceeab42a16da9c;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;dfl_2_subvenciones;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+-D022;Ley de Subvenciones (DFL 2, de 1998): texto con los cambios del traspaso;Decreto con fuerza de ley;2;1998;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Expulsión;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=127911&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_1998_subvenciones_traspaso_slep.pdf;46;2dd7fef8e87163b00d7a06829551bda7;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
++D022;Ley de Subvenciones (DFL 2, de 1998): texto con los cambios del traspaso;Decreto con fuerza de ley;2;1998;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;Expulsión;Vigente;Ley Chile, consultada el 2027-01-01: rige desde el traspaso a cada Servicio Local;;;;https://www.bcn.cl/leychile/navegar?idNorma=127911&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_2_subvenciones_servicio_local.pdf;46;2dd7fef8e87163b00d7a06829551bda7;Texto digital;No requiere;No requiere;;;Incorporado en otra ficha;;;2027-01-01;2027-01-01;Revisar la versión cada mes, junto con el texto general;Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central fue el 2025-07-01. El sitio muestra su artículo 4 bis, que no existe en el texto general (fila D021). Los demás artículos dicen lo mismo.
+ D023;Decreto 152, de 2016, proceso de admisión;Decreto supremo;152;2016;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Vigente;Ley Chile, consultada el 2027-01-01;2023-07-18;;;https://www.bcn.cl/leychile/navegar?idNorma=1093444;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_152_admision.pdf;26;e2f74df63a37ca1eef8f21919e2cc7f7;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Asignar una tanda de carga;Área de Monitoreo;
+ D024;Decreto 315, de 2010, reconocimiento oficial;Decreto supremo;315;2010;Ministerio de Educación;Sistema educativo;Obliga;Núcleo;1;;Vigente;Ley Chile, consultada el 2027-01-01;2026-03-03;2026-03-03;;https://www.bcn.cl/leychile/navegar?idNorma=1026910&idVersion=2026-03-03;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_315_perdida_reconocimiento_oficial.pdf;20;bfbe0468770ac17d9947d3c1478a4281;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dfl_315_perdida_reconocimiento_oficial;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D025;Decreto 67, de 2018, evaluación y promoción;Decreto supremo;67;2018;Ministerio de Educación;Sistema educativo;Obliga;Integral;Por asignar;;Vigente;Ley Chile, consultada el 2027-01-01;2018-12-31;;;https://www.bcn.cl/leychile/navegar?idNorma=1127255;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_67_evaluacion_promocion.pdf;9;053d217945bdb658eea8035de9d40f72;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Asignar una tanda de carga;Área de Monitoreo;
+@@ -177,7 +177,7 @@ D175;Ley 21.188, agresiones a personal de salud y educación;Ley;21188;2019;Mini
+ D176;Ley 21.643, acoso y violencia en el trabajo;Ley;21643;2024;Ministerio del Trabajo y Previsión Social;Trabajo y personal;Obliga;Núcleo;1;Violencia y acoso;Vigente;Ley Chile, consultada el 2027-01-01;2025-01-03;2025-01-03;;https://www.bcn.cl/leychile/navegar?idNorma=1200096;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21643_acoso_trabajo.pdf;11;ec2b8ffeeac6c4fc6093d3392813c43b;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-01;ley_21643_acoso_trabajo;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D177;Estatuto Administrativo (Ley 18.834, texto refundido en el DFL 29, de 2004);Decreto con fuerza de ley;29;2004;Ministerio de Hacienda;Trabajo y personal;Obliga;Integral;3;;Vigente;Ley Chile, consultada el 2027-01-01;2025-09-01;;;https://www.bcn.cl/leychile/navegar?idNorma=236392;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_29_2004_estatuto_administrativo.pdf;43;0bb15295ee84f283974f5a3585462eae;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 3;Área de Monitoreo;
+ D178;Estatuto Docente (DFL 1, de 1996);Decreto con fuerza de ley;1;1996;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;1;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-01;2026-07-01;;https://www.bcn.cl/leychile/navegar?idNorma=60439;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_1_estatuto_asistentes_educacion.pdf;66;379c0c8bc98fd08e9173a44d5753f88e;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dfl_1_estatuto_asistentes_educacion;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+-D179;Estatuto Docente (DFL 1, de 1996): texto con los cambios del traspaso;Decreto con fuerza de ley;1;1996;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;1;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=60439&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_1_1996_estatuto_docente_traspaso_slep.pdf;66;f1a1adbc2adcc7ddbc3f2ad986ec8896;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Comparar con la versión vigente y decidir, artículo por artículo, cuál se carga (encargo 4);Área de Monitoreo;Ley Chile la guarda aparte porque sus cambios rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 2025-07-01. Puede incluir cambios que esperan otros eventos.
++D179;Estatuto Docente (DFL 1, de 1996): texto con los cambios del traspaso;Decreto con fuerza de ley;1;1996;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;1;;Sin confirmar;;;;;https://www.bcn.cl/leychile/navegar?idNorma=60439&idVersion=2222-02-02;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dfl_1_1996_estatuto_docente_traspaso_slep.pdf;66;f1a1adbc2adcc7ddbc3f2ad986ec8896;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cotejar con convivencia qué texto rige en cada artículo antes de mostrarlo. Mientras tanto, la ficha del Estatuto Docente lo avisa;Área de Monitoreo;No se muestra: este texto conserva artículos que una ley posterior derogó en el general (por ejemplo, el 70, de evaluación docente), y el general no trae los cambios del traspaso. En Costa Central el traspaso fue el 2025-07-01.
+ D180;Decreto 453, de 1991, reglamento del Estatuto Docente;Decreto supremo;453;1991;Ministerio de Educación;Trabajo y personal;Obliga;Núcleo;Base;;Vigente;Ley Chile, consultada el 2027-01-01;2022-03-07;2022-03-07;;https://www.bcn.cl/leychile/navegar?idNorma=13511;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_453_estatuto_docente.pdf;41;bdccfe8087415cca3cb66c0bd39f2c39;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dto_453_estatuto_docente;2027-01-01;2027-01-01;Revisar la versión cada mes;Área de Monitoreo;
+ D181;Dictamen 36, 2017: Competencia en materias laborales;Dictamen;36;2017;Superintendencia de Educación;Trabajo y personal;Interpreta;Integral;3;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2017/09/Dictamen-N°-36-2017-sobre-competencias-de-la-SIE-para-fiscalizar-normativa-educacional-con-contenido-laboral.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_036_normativa_laboral.pdf;5;c23b007039799dc5a8789397ec5d80f6;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D182;Dictamen 829/50, 2025, Dirección del Trabajo: Ley 21.643 en educación;Dictamen;829/50;2025;Dirección del Trabajo;Trabajo y personal;Interpreta;Integral;3;;Sin confirmar;;;;;https://dt.gob.cl/legislacion/1624/articles-128732_recurso_pdf.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_dt_829_ley_21643_educacion.pdf;18;0e02d5166986241cb7a2ea9b73f0a9de;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Dirección del Trabajo, sin urgencia;Titular;
+diff --git a/tests/medir_interfaz.R b/tests/medir_interfaz.R
+index 9b2860e1d157722ca9f21c8c4139dc6271574d89..9efd2ce11fd54ce890e0ed3c0e8c5187cd96c278 100644
+--- a/tests/medir_interfaz.R
++++ b/tests/medir_interfaz.R
+@@ -67,6 +67,10 @@ PAGINAS <- c("portada" = "index", "por tipo" = "indice-tipo", "temas" = "indice-
+              "un código, con una selección" = una(function(n) identical(n[["tipo"]], "codigo")),
+              "una transcripción sin revisar con aviso" = una(function(n)
+                identical(n[["origen_texto"]], "ocr_pendiente_revision") && length(n[["avisos"]]) > 0L),
++             "una norma con dos textos" = una(function(n) any(vapply(n[["articulos"]], function(a)
++               isFALSE(a[["servicio_local"]][["solo"]]), logical(1)))),
++             "una ley que transcribe a otra" = una(function(n) any(vapply(n[["articulos"]], function(a)
++               !is.null(a[["ajeno"]]), logical(1)))),
+              "una norma sustituida" = una(function(n) identical(n[["vigencia"]][["estado"]], "sustituido")),
+              "una pieza firmada" = sub("[.]html$", "", list.files(SITIO, "^pieza-.*[.]html$")[1]))
+ # El corpus cambia: si un dia no hay una de estas clases, se dice y se mide el resto.
+@@ -205,6 +209,18 @@ comprobar("ningún color escrito fuera de variables_color.css", unlist(lapply(pl
+ })))
+ 
+ cat("Aire y centrado (como la maqueta aprobada, a 1280 px)\n")
++# Bajo el nombre de un artículo van una o dos líneas, y después el texto con aire. Y donde
++# termina uno transcrito, otra línea dice que sigue la ley.
++pantalla(1280, "light")
++apretados <- character(0)
++for (p in PAGINAS) {
++  abrir(paste0(p, ".html"))
++  aire <- js("JSON.stringify([...document.querySelectorAll('.titulo-articulo')].flatMap((h) => { const r = []; let a = h; for (let e = h.nextElementSibling; e && e.matches('.linea, .articulo, .transcripcion'); e = e.nextElementSibling) { const t = e.matches('.linea') ? e : (e.firstElementChild ?? e); r.push([t.getBoundingClientRect().top - a.getBoundingClientRect().bottom, e.matches('.linea') ? 4 : 16, h.textContent]); a = e; } return r; }).filter(([d, m]) => d < m - 0.5).concat([...document.querySelectorAll('.articulo > .linea')].flatMap((l) => { const c = (e) => e.getBoundingClientRect(); return [[c(l).top - c(l.previousElementSibling).bottom, 24, 'entre la transcripción y la ley'], [c(l.nextElementSibling).top - c(l).bottom, 12, 'entre la línea y lo que sigue']]; }).filter(([d, m]) => d < m - 0.5)).map(([d, m, t]) => t + ': ' + d + ' px'))")
++  aire <- unlist(jsonlite::fromJSON(aire))
++  if (length(aire) > 0L) apretados <- c(apretados, paste0(p, ", ", aire))
++}
++comprobar("las líneas de un artículo no quedan apretadas", apretados)
++
+ pantalla(1280, "dark"); abrir("index.html"); buscar("reglamento interno")
+ d <- jsonlite::fromJSON(js("
+ (() => {
+diff --git a/tests/probar_servicio_local.R b/tests/probar_servicio_local.R
+new file mode 100644
+index 0000000000000000000000000000000000000000..7685e2181081c362b2939a45000825c96a5c5123
+--- /dev/null
++++ b/tests/probar_servicio_local.R
+@@ -0,0 +1,76 @@
++# =============================================================================
++# probar_servicio_local.R - prueba de los textos que rigen solo en los Servicios Locales.
++# -----------------------------------------------------------------------------
++# Compara, artículo por artículo, el texto general con el que Ley Chile guarda aparte. Lo
++# que declara la curaduría tiene que ser justo lo que cambia: si un archivo nuevo trae
++# otro artículo distinto, aquí se nota. No escribe nada, y usa los textos que dejó la
++# última corrida.
++# Uso, desde la raiz del repositorio:  Rscript tests/probar_servicio_local.R
++# =============================================================================
++
++source(here::here("10_utils", "10_utils.R"))
++instalar_si_falta(c("jsonlite", "stringi", "fs", "here"))
++source(here::here("10_utils", "10_configuracion.R"))
++source(here::here("10_utils", "10_curaduria.R"))
++
++fallas <- 0L
++comprobar <- function(caso, bien) {
++  cat(sprintf("  %-5s %s\n", if (isTRUE(bien)) "PASA" else "FALLA", caso))
++  if (!isTRUE(bien)) fallas <<- fallas + 1L
++}
++reparo <- function(expr) tryCatch({ force(expr); "" }, error = function(e) conditionMessage(e))
++
++cat("Reglas\n")
++a <- function(base, texto) list(id = base, base = base, etiqueta = base, es_articulo = TRUE, texto = texto)
++general <- list(a("art-1", "Uno."), a("art-2", "Dos."))
++suyos   <- list(a("art-1", "Uno, distinto."), a("art-1-bis", "Uno bis."), a("art-2", "Dos."))
++con     <- function(k) setNames(list(list(fuentes = list(list(texto = "Ley X")))), k)
++r <- agregar_servicio_local(general, suyos, con("art-1"), "prueba")
++comprobar("el segundo texto va junto al general, que no cambia",
++          identical(r[[1]][["texto"]], "Uno.") && identical(r[[1]][["servicio_local"]][["texto"]], "Uno, distinto."))
++comprobar("y dice si trae un cambio posterior al traspaso", is.null(r[[1]][["servicio_local"]][["incluye"]]) &&
++  identical(agregar_servicio_local(general, suyos, list("art-1" = list(
++    incluye = "Ley Y", fuentes = list(list(texto = "Ley X")))), "prueba")[[1]][["servicio_local"]][["incluye"]], "Ley Y"))
++r <- agregar_servicio_local(general, suyos, con("art-1-bis"), "prueba")
++comprobar("un artículo que solo existe ahí entra en su lugar", identical(
++  vapply(r, function(x) x[["id"]], character(1)), c("art-1", "art-1-bis", "art-2")) &&
++    isTRUE(r[[2]][["servicio_local"]][["solo"]]))
++comprobar("declarar uno que dice lo mismo se detiene",
++          grepl("dicen lo mismo", reparo(agregar_servicio_local(general, suyos, con("art-2"), "prueba"))))
++comprobar("declarar uno que no está se detiene",
++          grepl("no está una sola vez", reparo(agregar_servicio_local(general, suyos, con("art-9"), "prueba"))))
++comprobar("sin decir de dónde consta se detiene", grepl("no trae `fuentes`", fixed = TRUE, reparo(
++  agregar_servicio_local(general, suyos, list("art-1" = list(fuentes = list())), "prueba"))))
++
++cat("El corpus\n")
++curaduria <- jsonlite::fromJSON(ruta_insumos("curaduria", "metadatos_curados.json"),
++                                simplifyVector = FALSE)[["normas"]]
++declaradas <- Filter(function(n) !is.null(n[["servicio_local"]][["articulos"]]), curaduria)
++pdfs <- sub("_servicio_local[.]pdf$", "", basename(fs::dir_ls(ruta_insumos("normativa_servicio_local"), glob = "*.pdf")))
++comprobar("cada PDF tiene su declaración, y al revés", setequal(pdfs, names(declaradas)))
++
++# El articulado de un texto, como bloques que empiezan en un encabezado. Basta para
++# comparar: lo que importa es qué artículos difieren, no cómo se llaman sus anclas.
++articulado <- function(ruta) {
++  b <- strsplit(paste(readLines(ruta, warn = FALSE), collapse = "\n"), "\n\n", fixed = TRUE)[[1]]
++  grupo <- cumsum(grepl(REGEX_ENCABEZADO_ARTICULO, b, perl = TRUE))
++  vapply(split(b, grupo), function(x) plano(paste(x, collapse = "")), character(1), USE.NAMES = FALSE)
++}
++for (s in names(declaradas)) {
++  g <- articulado(ruta_salidas("intermedios", "texto", paste0(s, ".txt")))
++  l <- articulado(ruta_salidas("intermedios", "texto_servicio_local", paste0(s, "_servicio_local.txt")))
++  # Junta los que solo difieren en dónde se cortó: los mismos textos, unidos de a dos.
++  pares <- function(x) paste0(x[-length(x)], x[-1])
++  distintos <- sum(!l %in% c(g, pares(g)))
++  n <- length(declaradas[[s]][["servicio_local"]][["articulos"]])
++  comprobar(sprintf("%s: cambian %d artículos y se declaran %d", s, distintos, n), distintos == n)
++  pagina <- jsonlite::fromJSON(ruta_normas(paste0(s, ".json")), simplifyVector = FALSE)[["articulos"]]
++  con_dos <- vapply(Filter(function(x) !is.null(x[["servicio_local"]]), pagina), function(x) x[["id"]], character(1))
++  comprobar(sprintf("%s: el sitio los muestra (%s)", s, paste(con_dos, collapse = ", ")), length(con_dos) == n)
++}
++comprobar("el Estatuto Docente avisa que no los muestra", any(vapply(
++  jsonlite::fromJSON(ruta_normas("dfl_1_estatuto_asistentes_educacion.json"), simplifyVector = FALSE)[["avisos"]],
++  function(x) identical(x[["clase"]], "servicio_local"), logical(1))))
++
++cat("\nfallas: ", fallas, "\n", sep = "")
++if (fallas > 0L) quit(status = 1L)
+diff --git a/tests/revisar_lista_maestra.R b/tests/revisar_lista_maestra.R
+index aebee0717db5d7d68a7e45b09e54d1e286c1c6f1..3359fb3c417a881c19375449e5f78f2fb016be44 100644
+--- a/tests/revisar_lista_maestra.R
++++ b/tests/revisar_lista_maestra.R
+@@ -32,7 +32,8 @@ suppressPackageStartupMessages(library(dplyr))
+ ORIGEN <- "lista_maestra"
+ RUTA_LISTA  <- here::here("50_documentacion", "activa", "50_lista_maestra_documentos.csv")
+ RUTA_VISTA  <- ruta_salidas("intermedios", "lista_maestra.xlsx")
+-CARPETAS    <- c(ruta_salidas("intermedios", "textos_por_cargar"), ruta_normativa())
++CARPETAS    <- c(ruta_salidas("intermedios", "textos_por_cargar"), ruta_normativa(),
++                 ruta_insumos("normativa_servicio_local"))
+ DIAS_REVISION <- 35L   # la revision es mensual; pasado este plazo, se avisa
+ 
+ # ---- Columnas y valores permitidos ------------------------------------------
+@@ -69,6 +70,7 @@ VALORES <- list(
+   aprobacion_convivencia = c("No requiere", "Pendiente", "Con observaciones", "Aprobada"),
+   estado_biblioteca = c("En el sitio, al día", "En el sitio, con una versión anterior",
+                         "En el sitio, incompleto", "En el sitio, como histórico",
++                        "Incorporado en otra ficha",
+                         "Por incorporar", "Falta el documento", "No se incorpora")
+ )
+ FECHAS <- c("version_oficial", "version_en_sitio", "fecha_descarga", "aprobacion_fecha",
