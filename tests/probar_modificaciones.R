@@ -72,7 +72,7 @@ sin_datos <- setdiff(
                   !identical(n[["vigencia"]][["estado"]], "sustituido"),
                 jsonlite::fromJSON(ruta_datos("catalogo.json"), simplifyVector = FALSE)[["normas"]]),
          function(n) n[["slug"]], character(1)),
-  c(names(DATOS[["normas"]]), "ley_20370_general_educacion"))
+  names(DATOS[["normas"]]))
 comprobar(paste0("toda ley, decreto y código del sitio tiene sus datos",
                  if (length(sin_datos)) paste0(". Faltan ", paste(sin_datos, collapse = ", ")) else ""),
           length(sin_datos) == 0L)

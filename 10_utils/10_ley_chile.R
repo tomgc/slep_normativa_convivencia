@@ -28,10 +28,11 @@ MESES_LEY_CHILE <- c("ENE", "FEB", "MAR", "ABR", "MAY", "JUN",
 # La fecha de una línea de la ficha de Ley Chile, como AAAA-MM-DD, o NULL si el
 # documento no la trae. La Biblioteca ha escrito la ficha de dos formas:
 #   «Versión: Última Versión De : 01-JUL-2026» y «Tipo Versión: Única De : 12-SEP-2009».
-fecha_de_ficha <- function(cabecera, campo = c("version", "publicacion")) {
+fecha_de_ficha <- function(cabecera, campo = c("version", "publicacion", "promulgacion")) {
   patron <- switch(match.arg(campo),
     version     = "^(?:Tipo )?Versi[oó]n ?:.*De ?: ?([0-9]{2})-([A-Z]{3})-([0-9]{4})",
-    publicacion = "^(?:Fecha )?Publicaci[oó]n ?: ?([0-9]{2})-([A-Z]{3})-([0-9]{4})")
+    publicacion = "^(?:Fecha )?Publicaci[oó]n ?: ?([0-9]{2})-([A-Z]{3})-([0-9]{4})",
+    promulgacion = "Promulgaci[oó]n ?: ?([0-9]{2})-([A-Z]{3})-([0-9]{4})")
   m <- regmatches(cabecera, regexec(patron, cabecera, perl = TRUE))
   m <- m[lengths(m) == 4L]
   if (length(m) == 0L) return(NULL)

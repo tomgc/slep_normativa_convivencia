@@ -5,6 +5,8 @@
   "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "065",
+  "nombre": null,
+  "fuente_nombre": null,
   "titulo": "Sobre la procedencia de implementar protocolos preventivos de revisión de mochilas y bolsos a estudiantes, y de instalar pórticos detectores de metales al interior de los establecimientos educacionales.",
   "anio": 2022,
   "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "estatuto del personal", "seguridad escolar", "revisión de pertenencias"],
@@ -24,6 +26,7 @@
       "rotulo": "Sustituido",
       "texto": "Lo sustituyó el Dictamen 78, de 2026. Ambos son anteriores al artículo 16 J de la Ley General de Educación, que desde el 12 de agosto de 2026 permite incorporar la revisión de mochilas en el reglamento interno, con resguardos.",
       "corto": "Lo sustituyó el Dictamen 78, de 2026.",
+      "antes_de_fuentes": "Consta en:",
       "fuentes": [
         {
           "texto": "Dictamen 78, línea MATERIA"
@@ -37,6 +40,7 @@
   ],
   "grupo_acto": null,
   "version": null,
+  "promulgada": null,
   "publicada": null,
   "paginas": 6,
   "pdf": "dictamen_065_revision_mochilas.pdf",

@@ -94,16 +94,26 @@ estado_en_palabras <- function(n) c(
   if (identical(n$origen_texto, "ocr_pendiente_revision")) "Transcripción sin revisar"
 )
 
+# "Decreto con fuerza de ley 2, de 2009": lo que identifica a una norma que se nombra por
+# su nombre y no por su numero. El anio es el de promulgacion, que es con el que se cita.
+identidad <- function(n) {
+  if (is.null(n[["nombre"]]) || is.null(n[["numero"]]) || is.null(n[["promulgada"]])) return(NULL)
+  sprintf("%s %s, de %s", n$tipo_etiqueta, formatear_numero(n[["numero"]]),
+          substr(n[["promulgada"]], 1L, 4L))
+}
+
 # "Ley, 2011. Vigencia sin confirmar." Es la insignia que pide la decision de
 # funcionalidad del 2026-08-25: toda norma declara a la vista de que tipo de fuente
 # viene, en cada lugar donde aparece. Va como texto y no sobre un color.
-tras_el_tipo <- function(n) {
+texto_tipo <- function(n) {
   anio <- if (is.null(n[["anio"]])) "sin año determinado" else as.character(n[["anio"]])
-  paste(c(anio, estado_en_palabras(n)), collapse = ". ")
+  que_es <- if (is.null(identidad(n))) paste0(n$tipo_etiqueta, ", ", anio) else identidad(n)
+  paste(c(que_es, estado_en_palabras(n)), collapse = ". ")
 }
 linea_tipo <- function(n)
-  sprintf('<p class="linea"><span class="insignia">%s</span>, %s</p>',
-          escapar_html(n$tipo_etiqueta), escapar_html(tras_el_tipo(n)))
+  sprintf('<p class="linea">%s</p>',
+          sub(n$tipo_etiqueta, sprintf('<span class="insignia">%s</span>', n$tipo_etiqueta),
+              escapar_html(texto_tipo(n)), fixed = TRUE))
 
 # Lo que el buscador muestra de una norma ademas de su nombre viaja en el indice, en
 # un elemento vacio por dato: el valor va en un atributo y asi no entra al texto en
@@ -137,7 +147,8 @@ bloque_avisos <- function(n) {
       paste0('<div class="aviso" role="note">',
              sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(a$rotulo),
                      con_enlace_a_sustituta(a$texto, n)),
-             sprintf('<p class="procedencia">Consta en: %s</p>', paste(fuentes, collapse = "; ")),
+             sprintf('<p class="procedencia">%s %s</p>', escapar_html(a$antes_de_fuentes),
+                     paste(fuentes, collapse = "; ")),
              "</div>")
     }, character(1)),
     "```",
@@ -155,7 +166,7 @@ norma_en_listado <- function(n, ademas = NULL) c(
   '<div class="norma">',
   sprintf('<p class="norma-nombre">%s</p>', enlace_norma(n$slug)),
   linea_tipo(n),
-  if (!is.null(n$titulo))
+  if (!is.null(n$titulo) && !identical(tolower(titulo_para_leer(n$titulo)), tolower(nombre_corto(n))))
     sprintf('<p class="norma-titulo">%s</p>', escapar_html(titulo_para_leer(n$titulo))),
   avisos_cortos(n),
   ademas,
@@ -280,7 +291,7 @@ pagina_norma <- function(n) {
   spans_filtro <- c(
     "```{=html}",
     sprintf('<span data-pagefind-filter="%s"></span>', escapar_html(filtros)),
-    dato_buscador("linea", paste0(n$tipo_etiqueta, ", ", tras_el_tipo(n))),
+    dato_buscador("linea", texto_tipo(n)),
     if (length(n$avisos) > 0L) dato_buscador("avisos", as.character(jsonlite::toJSON(
       lapply(n$avisos, function(a) c(a$rotulo, a$corto))))),
     "```",
@@ -290,7 +301,8 @@ pagina_norma <- function(n) {
   cab <- c(
     "---",
     paste("title:", escalar_yaml(corto)),
-    titulo_pestana(paste(c(corto, titulo), collapse = ": ")),
+    titulo_pestana(if (identical(tolower(corto), tolower(titulo))) corto
+                   else paste(c(corto, titulo), collapse = ": ")),
     "toc: true",
     paste("toc-title:", escalar_yaml(if (es_ocr) "Páginas" else "Articulado")),
     "---",
@@ -302,8 +314,9 @@ pagina_norma <- function(n) {
   encabezado <- c(
     "```{=html}",
     linea_tipo(n),
-    sprintf('<p class="norma-titulo">%s</p>',
-            if (is.null(titulo)) "Título pendiente de revisión" else escapar_html(titulo)),
+    # El titulo del Código Penal es su nombre: no se escribe dos veces.
+    if (!identical(tolower(titulo), tolower(corto))) sprintf('<p class="norma-titulo">%s</p>',
+      if (is.null(titulo)) "Título pendiente de revisión" else escapar_html(titulo)),
     sprintf('<p class="documento"><a href="pdf/%s">Ver el documento oficial (PDF)</a></p>', n$pdf),
     "```",
     "")
@@ -358,6 +371,7 @@ pagina_norma <- function(n) {
     "<dl>",
     if (!is.null(n$titulo) && !identical(titulo, n$titulo)) fila("Título oficial", escapar_html(n$titulo)),
     fila("Tipo de fuente", sprintf("Normativa: %s", escapar_html(n$tipo_etiqueta)), n[["fuente_tipo"]]),
+    if (!is.null(n[["nombre"]])) fila("Nombre", escapar_html(n[["nombre"]]), n[["fuente_nombre"]]),
     fila("Año de publicación",
          if (is.null(n[["anio"]])) "Sin dato. No se pudo leer en el documento." else n[["anio"]],
          n[["fuente_anio"]]),
@@ -983,6 +997,7 @@ pagina_pieza <- function(p) {
 # dictamen antes que la ley que interpreta invierte el razonamiento juridico.
 CAPAS_TEMA <- list(
   list(id = "leyes",      titulo = "Leyes",                          tipos = c("ley")),
+  list(id = "codigos",    titulo = "Códigos",                        tipos = c("codigo")),
   list(id = "reglamento", titulo = "Decretos y decretos con fuerza de ley", tipos = c("dfl", "dto")),
   list(id = "actos",      titulo = "Circulares y resoluciones",      tipos = c("circular", "rex")),
   list(id = "dictamenes", titulo = "Dictámenes",                     tipos = c("dictamen"))
@@ -1037,6 +1052,11 @@ ficha_tematica <- function(n, claves) {
 }
 
 pagina_tema <- function(tema, normas_tema, claves) {
+  # Un tipo sin capa se contaria arriba y no se mostraria abajo, sin que nadie lo note.
+  sin_capa <- setdiff(vapply(normas_tema, function(n) n$tipo, character(1)),
+                      unlist(lapply(CAPAS_TEMA, function(capa) capa$tipos)))
+  if (length(sin_capa) > 0L)
+    stop("el tipo «", sin_capa[1], "» no tiene capa en CAPAS_TEMA: sus normas no se verían en la página del tema")
   # Dentro de cada capa, las que dejaron de regir van al final con su aviso: siguen
   # siendo parte de la historia del tema, pero no son lo que hay que aplicar hoy.
   cuerpo <- unlist(lapply(CAPAS_TEMA, function(capa) {
@@ -1387,7 +1407,7 @@ writeLines(
       "## Sin tema asignado",
       "",
       lista_normas(sin_tema),
-      "Un documento sin tema es casi siempre un documento sin texto disponible.",
+      "En su texto no aparece ninguna de las palabras clave, o todavía no tiene texto.",
       "") else NULL,
     "",
     "```{=html}",

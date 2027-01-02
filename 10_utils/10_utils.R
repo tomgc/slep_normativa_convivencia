@@ -125,6 +125,10 @@ ROL_GRUPO <- c(resolucion = "resolución", cuerpo = "cuerpo")
 nombre_del_acto <- function(nombre)
   sub(paste0(", (", paste(ROL_GRUPO, collapse = "|"), ")$"), "", nombre)
 nombre_corto <- function(n) {
+  # Hay normas que nadie nombra por su numero: la Ley General de Educación es el «Decreto
+  # con Fuerza de Ley 2», y la Ley de Subvenciones, otro con el mismo numero. El nombre lo
+  # declara la curaduria, con su fuente.
+  if (!is.null(n[["nombre"]])) return(n[["nombre"]])
   base <- paste(TIPOS_EN_NOMBRE[[n[["tipo"]]]], formatear_numero(n[["numero"]]))
   if (is.null(n[["grupo_acto"]])) return(base)
   paste0(base, ", ", ROL_GRUPO[[n[["grupo_acto"]][["rol"]]]])

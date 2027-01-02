@@ -5,6 +5,8 @@
   "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "078",
+  "nombre": null,
+  "fuente_nombre": null,
   "titulo": "Sobre el uso de medios tecnológicos para la detección de armas y artículos incendiados a partir de á Ley N° 21.809, Y la potestad de revisar mochilas, bolsos u otros efectos personales al interior de establecimientos educacionales. Sustituye Dictamen N° 65, de la Superintendencia de Educación.",
   "anio": 2026,
   "tema": ["convivencia escolar", "violencia y acoso escolar", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "estatuto del personal", "reconocimiento oficial", "seguridad escolar", "revisión de pertenencias"],
@@ -22,6 +24,7 @@
       "rotulo": "Anterior a la Ley 21.827",
       "texto": "Afirma que no existe habilitación legal para revisar mochilas. Esa habilitación existe desde el 12 de agosto de 2026 (artículo 16 J de la Ley General de Educación) y la regula la Resolución Exenta 808, que sigue citando este dictamen para el examen de proporcionalidad.",
       "corto": "No considera la habilitación para revisar mochilas, que existe desde agosto de 2026.",
+      "antes_de_fuentes": "Consta en:",
       "fuentes": [
         {
           "texto": "Ley 21.827, artículo 1, número 2",
@@ -36,6 +39,7 @@
   ],
   "grupo_acto": null,
   "version": null,
+  "promulgada": null,
   "publicada": null,
   "paginas": 9,
   "pdf": "dictamen_078_detectores_revision_mochilas.pdf",

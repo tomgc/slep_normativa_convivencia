@@ -8,7 +8,10 @@
     "vigencia declara el estado de una norma: 'vigente' (comprobada, con 'fuente'), 'sustituido' (con 'sustituido_por' y 'fuente'), 'sin_efecto' o 'anterior' (con 'rotulo', que nombra la ley posterior). Una norma sin este campo se publica como «Vigencia sin confirmar». Si el acto vive en dos archivos, se declara una sola vez, en su grupo de 'grupos_acto'.",
     "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige.",
     "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento.",
-    "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada."
+    "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada.",
+    "nombre declara cómo se llama una norma que nadie cita por su número (Código Penal, Ley General de Educación), con su 'fuente_nombre'. Un código siempre lo lleva, porque su archivo no trae número.",
+    "seleccion deja solo algunos artículos de una norma muy larga. Lleva 'articulos' (sus identificadores), 'texto' y 'corto', donde {n} y {total} los cuenta la corrida, y 'fuentes'. Un artículo derogado o que no existe detiene la corrida.",
+    "vigencia.texto_refundido dice que la norma que la sustituye es su texto refundido: toda cita a la antigua se dirige a ella."
   ],
   "normas": {
     "circular_193_estudiantes_embarazadas": {
@@ -222,6 +225,203 @@
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
       }
+    },
+    "ley_20370_general_educacion": {
+      "vigencia": {
+        "estado": "sustituido",
+        "sustituido_por": "dfl_2_ley_general_educacion",
+        "texto_refundido": true,
+        "fuente": "la ficha del propio documento en Ley Chile dice «Tiene Texto Refundido: Decreto con Fuerza de Ley 2», publicado el 2 de julio de 2010.",
+        "aviso": {
+          "texto": "Es el texto original, de 2009. Después se refundió en la Ley General de Educación, que es la que rige y la que recoge todas las modificaciones posteriores. Para citar, use esa.",
+          "corto": "Es el texto original, de 2009. Rige la Ley General de Educación.",
+          "fuentes": [
+            {
+              "texto": "Decreto con Fuerza de Ley 2, de 2009, del Ministerio de Educación",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1014974"
+            }
+          ]
+        }
+      }
+    },
+    "dfl_2_ley_general_educacion": {
+      "nombre": "Ley General de Educación",
+      "fuente_nombre": "así la nombra la Ley 20.370, cuyo texto refunde, y así la citan las demás normas de esta biblioteca",
+      "anios_alternativos": [
+        2009
+      ],
+      "fuente_anios_alternativos": "según el encabezado del propio documento, se promulgó el 16 de diciembre de 2009 y se publicó el 2 de julio de 2010. Se cita como «de 2009».",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      }
+    },
+    "dfl_2_subvenciones": {
+      "nombre": "Ley de Subvenciones",
+      "fuente_nombre": "así la citan la Superintendencia de Educación (Dictamen 71, de 2024, y Dictámenes 52 y 77) y la Resolución Exenta 482",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      }
+    },
+    "codigo_penal": {
+      "titulo": "CÓDIGO PENAL",
+      "fuente_titulo": "encabezado del propio documento, que lo repite tres veces",
+      "nombre": "Código Penal",
+      "fuente_nombre": "título del propio documento",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      },
+      "seleccion": {
+        "articulos": [
+          "art-10",
+          "art-39-bis",
+          "art-39-ter",
+          "art-142",
+          "art-161-a",
+          "art-161-b",
+          "art-161-c",
+          "art-161-d",
+          "art-268-bis",
+          "art-288-bis",
+          "art-296",
+          "art-297",
+          "art-297-bis",
+          "art-298",
+          "art-346",
+          "art-347",
+          "art-348",
+          "art-349",
+          "art-350",
+          "art-351",
+          "art-352",
+          "art-355",
+          "art-357",
+          "art-361",
+          "art-362",
+          "art-363",
+          "art-365-bis",
+          "art-366",
+          "art-366-bis",
+          "art-366-ter",
+          "art-366-quater",
+          "art-367",
+          "art-367-ter",
+          "art-367-quater",
+          "art-367-quinquies",
+          "art-367-sexies",
+          "art-367-septies",
+          "art-367-octies",
+          "art-368",
+          "art-368-bis",
+          "art-368-bis-a",
+          "art-368-ter",
+          "art-369",
+          "art-369-bis-a",
+          "art-369-ter",
+          "art-369-quinquies",
+          "art-370",
+          "art-370-bis",
+          "art-371",
+          "art-372",
+          "art-372-bis",
+          "art-372-ter",
+          "art-393",
+          "art-393-bis",
+          "art-397",
+          "art-398",
+          "art-399",
+          "art-400",
+          "art-401",
+          "art-401-bis",
+          "art-402",
+          "art-403",
+          "art-403-bis",
+          "art-403-ter",
+          "art-403-quater",
+          "art-403-quinquies",
+          "art-403-sexies",
+          "art-403-septies",
+          "art-411-bis",
+          "art-411-ter",
+          "art-411-quater",
+          "art-494",
+          "art-494-ter"
+        ],
+        "texto": "Esta página reúne los {n} artículos que pueden aparecer en una situación de convivencia, de los {total} vigentes.",
+        "corto": "Solo los {n} artículos que pueden aparecer en una situación de convivencia.",
+        "antes_de_fuentes": "El código completo está en",
+        "fuentes": [
+          {
+            "texto": "Ley Chile",
+            "url": "https://www.bcn.cl/leychile/navegar?idNorma=1984"
+          }
+        ]
+      }
+    },
+    "codigo_procesal_penal": {
+      "nombre": "Código Procesal Penal",
+      "fuente_nombre": "título del propio documento",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      },
+      "notas_ficha": [
+        "Lo estableció la Ley 19.696, publicada el 12 de octubre de 2000."
+      ],
+      "seleccion": {
+        "articulos": [
+          "art-173",
+          "art-174",
+          "art-175",
+          "art-176",
+          "art-177",
+          "art-178"
+        ],
+        "texto": "Esta página reúne los {n} artículos sobre la denuncia de un delito, de los {total} vigentes.",
+        "corto": "Solo los {n} artículos sobre la denuncia de un delito.",
+        "antes_de_fuentes": "El código completo está en",
+        "fuentes": [
+          {
+            "texto": "Ley Chile",
+            "url": "https://www.bcn.cl/leychile/navegar?idNorma=176595"
+          }
+        ]
+      }
+    },
+    "ley_21128_aula_segura": {
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      }
+    },
+    "ley_21827_seguridad_orden_respeto": {
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      }
+    },
+    "ley_21057_entrevistas_ninez": {
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      }
+    },
+    "ley_21643_acoso_trabajo": {
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      }
+    },
+    "ley_19968_tribunales_familia": {
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      },
+      "notas_ficha": [
+        "Ley Chile informa que esta versión rige hasta el 31 de mayo de 2027: desde el 1 de junio de 2027 rige otra, con cambios ya publicados."
+      ]
     }
   },
   "grupos_acto": {

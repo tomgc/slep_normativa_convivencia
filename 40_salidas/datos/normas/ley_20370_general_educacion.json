@@ -5,6 +5,8 @@
   "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "20370",
+  "nombre": null,
+  "fuente_nombre": null,
   "titulo": "ESTABLECE LA LEY GENERAL DE EDUCACIÓN",
   "anio": 2009,
   "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "embarazo y maternidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
@@ -12,13 +14,31 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "sin_confirmar",
-    "rotulo": "Vigencia sin confirmar",
+    "estado": "sustituido",
+    "sustituido_por": "dfl_2_ley_general_educacion",
+    "texto_refundido": true,
+    "fuente": "la ficha del propio documento en Ley Chile dice «Tiene Texto Refundido: Decreto con Fuerza de Ley 2», publicado el 2 de julio de 2010.",
+    "rotulo": "Sustituido",
     "sustituye_a": []
   },
-  "avisos": [],
+  "avisos": [
+    {
+      "clase": "vigencia",
+      "rotulo": "Sustituido",
+      "texto": "Es el texto original, de 2009. Después se refundió en la Ley General de Educación, que es la que rige y la que recoge todas las modificaciones posteriores. Para citar, use esa.",
+      "corto": "Es el texto original, de 2009. Rige la Ley General de Educación.",
+      "antes_de_fuentes": "Consta en:",
+      "fuentes": [
+        {
+          "texto": "Decreto con Fuerza de Ley 2, de 2009, del Ministerio de Educación",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1014974"
+        }
+      ]
+    }
+  ],
   "grupo_acto": null,
   "version": "2009-09-12",
+  "promulgada": "2009-08-17",
   "publicada": "2009-09-12",
   "paginas": 32,
   "pdf": "ley_20370_general_educacion.pdf",

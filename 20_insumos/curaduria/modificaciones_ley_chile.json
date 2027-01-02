@@ -211,6 +211,15 @@
         "art-494-ter": {"Ley 21.153, de 2019": "Art. ÚNICO N° 3"}
       }
     },
+    "codigo_procesal_penal": {
+      "id_ley_chile": 176595,
+      "version": "2026-10-16",
+      "articulos": {
+        "art-174": {"Ley 21.592, de 2023": "Art. 20 N° 1"},
+        "art-175": {"Ley 21.188, de 2019": "Art. 2, N° 1, 2 y 3", "Ley 21.659, de 2024": "Art. 117"},
+        "art-178": {"Ley 21.592, de 2023": "Art. 20 N° 2"}
+      }
+    },
     "dfl_1_estatuto_asistentes_educacion": {
       "id_ley_chile": 60439,
       "version": "2026-07-01",
@@ -706,15 +715,6 @@
       "articulos": {
         "art-13": {"Decreto 828, de 1995": "Art. único a)"},
         "art-4-transitorio": {"Decreto 828, de 1995": "Art. único b)"}
-      }
-    },
-    "ley_19696_codigo_procesal_penal": {
-      "id_ley_chile": 176595,
-      "version": "2026-10-16",
-      "articulos": {
-        "art-174": {"Ley 21.592, de 2023": "Art. 20 N° 1"},
-        "art-175": {"Ley 21.188, de 2019": "Art. 2, N° 1, 2 y 3", "Ley 21.659, de 2024": "Art. 117"},
-        "art-178": {"Ley 21.592, de 2023": "Art. 20 N° 2"}
       }
     },
     "ley_19968_tribunales_familia": {

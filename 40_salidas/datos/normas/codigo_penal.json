@@ -1,0 +1,1273 @@
+{
+  "slug": "codigo_penal",
+  "tipo": "codigo",
+  "tipo_etiqueta": "Código",
+  "fuente_tipo": null,
+  "tipo_fuente": "normativa",
+  "numero": null,
+  "nombre": "Código Penal",
+  "fuente_nombre": "título del propio documento",
+  "titulo": "CÓDIGO PENAL",
+  "anio": 1874,
+  "tema": ["violencia y acoso escolar", "medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
+  "fuente_anio": null,
+  "anios_alternativos": [],
+  "fuente_anios_alternativos": null,
+  "vigencia": {
+    "estado": "vigente",
+    "fuente": "Ley Chile, consultada el 1 de enero de 2027",
+    "rotulo": "Vigente",
+    "sustituye_a": []
+  },
+  "avisos": [
+    {
+      "clase": "seleccion",
+      "rotulo": "Selección de artículos",
+      "texto": "Esta página reúne los 73 artículos que pueden aparecer en una situación de convivencia, de los 626 vigentes.",
+      "corto": "Solo los 73 artículos que pueden aparecer en una situación de convivencia.",
+      "antes_de_fuentes": "El código completo está en",
+      "fuentes": [
+        {
+          "texto": "Ley Chile",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=1984"
+        }
+      ]
+    }
+  ],
+  "grupo_acto": null,
+  "version": "2026-12-18",
+  "promulgada": "1874-11-12",
+  "publicada": "1874-11-12",
+  "paginas": 151,
+  "pdf": "codigo_penal.pdf",
+  "sin_capa_texto": false,
+  "origen_texto": "capa_texto_pdf",
+  "fuente_origen_texto": null,
+  "notas_ficha": [],
+  "marca_revisar": [],
+  "n_articulos": 73,
+  "n_segmentos": 73,
+  "articulos": [
+    {
+      "id": "art-10",
+      "etiqueta": "Artículo 10",
+      "es_articulo": true,
+      "texto": "ART. 10.\n\nEstán exentos de responsabilidad criminal:\n\n1.° El loco o demente, a no ser que haya obrado en un intervalo lúcido, y el que, por cualquier causa independiente de su voluntad, se halla privado totalmente de razón. Inciso Derogado. Inciso Derogado. 2.º El menor de dieciocho años. La responsabilidad de los menores de dieciocho años y mayores de catorce se regulará por lo dispuesto en la ley de responsabilidad penal juvenil. 3.° Derogado. 4.° El que obra en defensa de su persona o derechos, siempre que concurran las circunstancias siguientes: Primera.-Agresión Ilegítima. Segunda.- Necesidad racional del medio empleado para impedirla o repelerla. Tercera.-Falta de provocación suficiente por parte del que se defiende. Inciso Derogado. 5.° El que obra en defensa de la persona o derechos de su cónyuge, de su conviviente civil, de sus parientes consanguíneos en toda la línea recta y en la colateral hasta el cuarto grado, de sus afines en toda la línea recta y en la colateral hasta el segundo grado, de sus padres o hijos, siempre que concurran la primera y segunda circunstancias prescritas en el número anterior, y la de que, en caso de haber precedido provocación de parte del acometido, no tuviere participación en ella el defensor. 6.° El que obra en defensa de la persona y derechos de un extraño, siempre que concurran las circunstancias expresadas en el número anterior y la de que el defensor no sea impulsado por venganza, resentimiento u otro motivo ilegítimo. Se presumirá legalmente que concurren las circunstancias previstas en este número y en los números 4° y 5° precedentes, cualquiera que sea el daño que se ocasione al agresor, respecto de aquel que rechaza el escalamiento en los términos indicados en el número 1° del artículo 440 de este Código, en una casa, departamento u oficina habitados, o en sus dependencias o, si es de noche, en un local comercial o industrial y del que impida o trate de impedir la consumación de los delitos señalados en los artículos 141, 142, 361, 362, 365 bis, 390, 391, 433 y 436 de este Código. Se presumirá legalmente que concurren las circunstancias previstas en los números 4°, 5° y 6° de este artículo, respecto de las Fuerzas de Orden y Seguridad Pública, Gendarmería de Chile, las Fuerzas Armadas y los servicios bajo su dependencia, cuando éstas realicen funciones de orden público y seguridad pública interior; en dichos casos se entenderá que concurre el uso racional del medio empleado si, en razón de su cargo o con motivo u ocasión del cumplimiento de funciones de resguardo de orden público y seguridad pública interior, repele o impide una agresión que pueda afectar gravemente su integridad física o su vida o las de un tercero, empleando las armas o cualquier otro medio de defensa. Los numerales 4°, 5° y 6° se aplicarán respecto de los funcionarios de las Fuerzas de Orden y Seguridad Pública, Gendarmería de Chile, las Fuerzas Armadas y los servicios bajo su dependencia, cuando éstas realicen funciones de orden público y seguridad pública interior ante agresiones contra las personas. De afectarse exclusivamente bienes, procederá la aplicación del número 10° del presente artículo. Esta norma se utilizará con preferencia a lo establecido en el artículo 410 del Código de Justicia Militar. Respecto de lo dispuesto en los párrafos anteriores, los tribunales, según las circunstancias y si éstas demuestran que no había necesidad racional de usar el arma de servicio o armamento menos letal en toda la extensión que aparezca, deberán considerar esta circunstancia como atenuante de la responsabilidad y rebajar la pena en uno, dos o tres grados, salvo que concurra dolo. 7.° El que para evitar un mal ejecuta un hecho, que produzca daño en la propiedad ajena, siempre que concurran las circunstancias siguientes: Primera.-Realidad o peligro inminente del mal que se trata de evitar. Segunda.-Que sea mayor que el causado para evitarlo. Tercera.-Que no haya otro medio practicable y menos perjudicial para impedirlo. 8.° El que con ocasión de ejecutar un acto lícito, con la debida diligencia, causa un mal por mero accidente. 9.° El que obra violentado por una fuerza irresistible o impulsado por un miedo insuperable. 10.° El que obra en cumplimiento de un deber o en el ejercicio legítimo de un derecho, autoridad, oficio o cargo. 11.° El que obra para evitar un mal grave para su persona o derecho o los de un tercero, siempre que concurran las circunstancias siguientes:\n\n1ª. Actualidad o inminencia del mal que se trata de evitar. 2ª. Que no exista otro medio practicable y menos perjudicial para evitarlo. 3ª. Que el mal causado no sea sustancialmente superior al que se evita. 4ª. Que el sacrificio del bien amenazado por el mal no pueda ser razonablemente exigido al que lo aparta de sí o, en su caso, a aquel de quien se lo aparta siempre que ello estuviese o pudiese estar en conocimiento del que actúa. 12.° El que incurre en alguna omisión, hallándose impedido por causa legítima o insuperable. 13.° El que cometiere un cuasidelito, salvo en los casos expresamente penados por la ley.\n\n§ III.\n\nDe las circunstancias que atenúan la responsabilidad criminal.",
+      "modificaciones": [
+        {
+          "norma": "Ley 18.857, de 1989",
+          "publicada": "1989-12-06",
+          "id_ley_chile": 30232,
+          "donde": "Art. DECIMONOVENO N° 1"
+        },
+        {
+          "norma": "Ley 19.164, de 1992",
+          "publicada": "1992-09-02",
+          "id_ley_chile": 30531,
+          "donde": "Art. 1 a); Art. 1 b)"
+        },
+        {
+          "norma": "Ley 20.084, de 2005",
+          "publicada": "2005-12-07",
+          "id_ley_chile": 244803,
+          "donde": "Art. 60 a); Art. 60 b)"
+        },
+        {
+          "norma": "Ley 20.253, de 2008",
+          "publicada": "2008-03-14",
+          "id_ley_chile": 269848,
+          "donde": "Art. 1 N° 1"
+        },
+        {
+          "norma": "Ley 20.480, de 2010",
+          "publicada": "2010-12-18",
+          "id_ley_chile": 1021343,
+          "donde": "Art. 1 N° 1"
+        },
+        {
+          "norma": "Ley 20.830, de 2015",
+          "publicada": "2015-04-21",
+          "id_ley_chile": 1075210,
+          "donde": "Art. 39 i)"
+        },
+        {
+          "norma": "Ley 21.560, de 2023",
+          "publicada": "2023-04-10",
+          "id_ley_chile": 1191005,
+          "donde": "Art. 7 Nº 1"
+        }
+      ]
+    },
+    {
+      "id": "art-39-bis",
+      "etiqueta": "Artículo 39 bis",
+      "es_articulo": true,
+      "texto": "ART. 39 bis.\n\nLa pena de inhabilitación absoluta perpetua para cargos, empleos, oficios o profesiones ejercidos en ámbitos educacionales o que involucren una relación directa y habitual con personas menores de edad, prevista en el artículo 372, produce:\n\n1º La privación de todos los cargos, empleos, oficios y profesiones ejercidos en ámbitos educacionales o que involucren una relación directa y habitual con personas menores de edad que tenga el condenado. 2º La incapacidad para obtener los cargos, empleos, oficios y profesiones mencionados perpetuamente.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.418, de 2022",
+          "publicada": "2022-02-05",
+          "id_ley_chile": 1172371,
+          "donde": "Art. 2 N° 1"
+        }
+      ]
+    },
+    {
+      "id": "art-39-ter",
+      "etiqueta": "Artículo 39 ter",
+      "es_articulo": true,
+      "texto": "ART. 39 ter.\n\nLa pena de inhabilitación absoluta perpetua o temporal para cargos, empleos, oficios o profesiones ejercidos en ámbitos educacionales, de la salud o que involucren una relación directa y habitual con menores de dieciocho años de edad, adultos mayores o personas en situación de discapacidad, prevista en el artículo 403 quáter de este código, produce:\n\n1º. La privación de todos los cargos, empleos, oficios y profesiones que tenga el condenado, ejercidos en ámbitos educacionales, de la salud o que involucren una relación directa y habitual con las personas mencionadas en el inciso primero de este artículo. 2º. La incapacidad para obtener los cargos, empleos, oficios y profesiones mencionados, perpetuamente cuando la inhabilitación es perpetua, y por el tiempo de la condena cuando es temporal.\n\nLa pena de inhabilitación absoluta temporal de que trata este artículo tiene una extensión de tres años y un día a diez años y es divisible en la misma forma que las penas de inhabilitación absoluta y especial temporales.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.013, de 2017",
+          "publicada": "2017-06-06",
+          "id_ley_chile": 1103697,
+          "donde": "Art. 1 N° 2"
+        }
+      ]
+    },
+    {
+      "id": "art-142",
+      "etiqueta": "Artículo 142",
+      "es_articulo": true,
+      "texto": "ART. 142.\n\nLa sustracción de un menor de 18 años será castigada:\n\n1.- Con presidio mayor en su grado máximo a presidio perpetuo, si se ejecutare para obtener un rescate, imponer exigencias, arrancar decisiones o si resultare un grave daño en la persona del menor. 2.- Con presidio mayor en su grado medio a máximo en los demás casos. Si con motivo u ocasión de la sustracción se cometiere alguno de los delitos indicados en el inciso final del artículo anterior, se aplicará la pena que en él se señala.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.241, de 1993",
+          "publicada": "1993-08-28",
+          "id_ley_chile": 30608,
+          "donde": "Art. 2"
+        }
+      ]
+    },
+    {
+      "id": "art-161-a",
+      "etiqueta": "Artículo 161-A",
+      "es_articulo": true,
+      "texto": "ART. 161 - A. Se castigará con la pena de reclusión menor en cualquiera de sus grados y multa de 50 a 500 Unidades Tributarias Mensuales al que, en recintos particulares o lugares que no sean de libre acceso al público, sin autorización del afectado y por cualquier medio, capte, intercepte, grabe o reproduzca conversaciones o comunicaciones de carácter privado; sustraiga, fotografíe, fotocopie o reproduzca documentos o instrumentos de carácter privado; o capte, grabe, filme o fotografíe imágenes o hechos de carácter privado que se produzcan, realicen, ocurran o existan en recintos particulares o lugares que no sean de libre acceso al público. Igual pena se aplicará a quien difunda las conversaciones, comunicaciones, documentos, instrumentos, imágenes y hechos a que se refiere el inciso anterior. En caso de ser una misma la persona que los haya obtenido y divulgado, se aplicarán a ésta las penas de reclusión menor en su grado máximo y multa de 100 a 500 Unidades Tributarias Mensuales. Esta disposición no es aplicable a aquellas personas que, en virtud de ley o de autorización judicial, estén o sean autorizadas para ejecutar las acciones descri tas.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.423, de 1995",
+          "publicada": "1995-11-20",
+          "id_ley_chile": 30790,
+          "donde": "Art. UNICO"
+        }
+      ]
+    },
+    {
+      "id": "art-161-b",
+      "etiqueta": "Artículo 161-B",
+      "es_articulo": true,
+      "texto": "ART. 161-B. Se castigará con la pena de reclusión menor en su grado máximo y multa de 100 a 500 Unidades Tributarias Mensuales, al que pretenda obtener la entrega de dinero o bienes o la realización de cualquier conducta que no sea jurídicamente obligatoria, mediante cualquiera de los actos señalados en el artículo precedente. En el evento que se exija la ejecución de un acto o hecho que sea constitutivo de delito, la pena de reclusión se aplicará aumentada en un grado.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.423, de 1995",
+          "publicada": "1995-11-20",
+          "id_ley_chile": 30790,
+          "donde": "Art. UNICO"
+        }
+      ]
+    },
+    {
+      "id": "art-161-c",
+      "etiqueta": "Artículo 161-C",
+      "es_articulo": true,
+      "texto": "ART. 161-C.\n\nSe castigará con la pena de presidio menor en su grado mínimo y multa de cinco a diez unidades tributarias mensuales, al que en lugares públicos o de libre acceso público y que por cualquier medio capte, grabe, filme o fotografíe imágenes, videos o cualquier registro audiovisual, de los genitales u otra parte íntima del cuerpo de otra persona con fines de significación sexual y sin su consentimiento. Se impondrá la misma pena de presidio menor en su grado mínimo y multa de diez a veinte unidades tributarias mensuales, al que difunda dichas imágenes, videos o registro audiovisual a que se refiere el inciso anterior. En caso de ser una misma la persona que los haya obtenido y divulgado, se aplicarán a ésta, la pena de presidio menor en su grado mínimo a medio y multa de veinte a treinta unidades tributarias mensuales.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.153, de 2019",
+          "publicada": "2019-05-03",
+          "id_ley_chile": 1131140,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
+    },
+    {
+      "id": "art-161-d",
+      "etiqueta": "Artículo 161-D",
+      "es_articulo": true,
+      "texto": "ART. 161-D.\n\nEl que sin autorización expresa exhiba un registro de imágenes o sonidos en que se representa una acción sexual que involucra a otro o imágenes íntimas de connotación sexual, independiente de como haya sido obtenido, será sancionado con la pena de prisión y multa de cinco a diez unidades tributarias mensuales. En caso de envío, difusión o publicación de dicho registro, se impondrá la pena de presidio menor en su grado mínimo y multa de once a veinte unidades tributarias mensuales.\n\nTÍTULO CUARTO.\n\nDE LOS CRÍMENES Y SIMPLES DELITOS CONTRA LA FE PÚBLICA, DE LAS FALSIFICACIONES, DEL FALSO TESTIMONIO Y DEL PERJURIO.\n\n§ I.\n\nDe la moneda falsa.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.675, de 2024",
+          "publicada": "2024-06-14",
+          "id_ley_chile": 1204220,
+          "donde": "Art. 56 N° 2"
+        }
+      ]
+    },
+    {
+      "id": "art-268-bis",
+      "etiqueta": "Artículo 268 bis",
+      "es_articulo": true,
+      "texto": "ART. 268 bis.\n\nEl que diere falsa alarma de incendio, emergencia o calamidad pública a los Cuerpos de Bomberos u otros servicios de utilidad pública, incurrirá en la pena de reclusión menor en su grado mínimo.\n\n1 bis. Atentados y amenazas contra fiscales del Ministerio Público y defensores penales públicos",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.830, de 2002",
+          "publicada": "2002-10-04",
+          "id_ley_chile": 203146,
+          "donde": "Art. UNICO, a)"
+        }
+      ]
+    },
+    {
+      "id": "art-288-bis",
+      "etiqueta": "Artículo 288 bis",
+      "es_articulo": true,
+      "texto": "ART. 288 bis.\n\nEl que portare armas cortantes o punzantes en recintos de expendio de bebidas alcohólicas que deban consumirse en el mismo local, sufrirá la pena de presidio menor en su grado mínimo o multa de 1 a 4 UTM. Igual sanción se aplicará al que en espectáculos públicos, en establecimientos de enseñanza o en vías o espacios públicos en áreas urbanas portare dichas armas, cuando no pueda justificar razonablemente su porte.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.975, de 2004",
+          "publicada": "2004-10-05",
+          "id_ley_chile": 231062,
+          "donde": "Art. 1 N° 2"
+        }
+      ]
+    },
+    {
+      "id": "art-296",
+      "etiqueta": "Artículo 296",
+      "es_articulo": true,
+      "texto": "ART. 296.\n\nEl que amenazare seriamente a otro con causar a él mismo o a su familia, en su persona, honra o propiedad, un mal que constituya delito, siempre que por los antecedentes aparezca verosímil la consumación del hecho, será castigado: 1º. Con presidio menor en sus grados medio a máximo, si hubiere hecho la amenaza exigiendo una cantidad o imponiendo ilegítimamente cualquiera otra condición y el culpable hubiere conseguido su propósito. 2° Con presidio menor en sus grados mínimo a medio, si hecha la amenaza bajo condición el culpable no hubiere conseguido su propósito, 3.° Con presidio menor en su grado mínimo, si la amenaza no fuere condicional; a no ser que merezca mayor pena el hecho consumado, caso en el cual se impondrá ésta. Cuando las amenazas se hicieren por escrito o por medio de emisario, éstas se estimarán como circunstancias agravantes. Para los efectos de este artículo se entiende por familia el cónyuge, los parientes en la línea recta de consanguinidad o afinidad legítima, los padres e hijos naturales y la descendencia legítima de éstos, los hijos ilegítimos reconocidos y los colaterales hasta el tercer grado de consanguinidad o afinidad legítimas.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.659, de 1999",
+          "publicada": "1999-12-27",
+          "id_ley_chile": 149864,
+          "donde": "Art. 2 N° 1; Art. 2 N° 2"
+        }
+      ]
+    },
+    {
+      "id": "art-297",
+      "etiqueta": "Artículo 297",
+      "es_articulo": true,
+      "texto": "ART. 297.\n\nLas amenazas de un mal que no constituya delito hechas en la forma expresada en los números 1º o 2º del artículo anterior, serán castigadas con la pena de reclusión menor en sus grados mínimo a medio.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.659, de 1999",
+          "publicada": "1999-12-27",
+          "id_ley_chile": 149864,
+          "donde": "Art. 2 N° 3"
+        }
+      ]
+    },
+    {
+      "id": "art-297-bis",
+      "etiqueta": "Artículo 297 bis",
+      "es_articulo": true,
+      "texto": "ART. 297. BIS\n\nCuando las amenazas se hicieren contra los profesionales y funcionarios de los establecimientos de salud, públicos o privados, o contra los profesionales, funcionarios y manipuladores de alimentos de establecimientos educacionales, públicos o privados, al interior de sus dependencias o mientras éstos se encontraren en el ejercicio de sus funciones o en razón, con motivo u ocasión de ellas, se impondrá el grado máximo o el máximum de las penas previstas en los dos artículos anteriores en sus respectivos casos.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.188, de 2019",
+          "publicada": "2019-12-13",
+          "id_ley_chile": 1139764,
+          "donde": "Art. 1 N° 1"
+        }
+      ]
+    },
+    {
+      "id": "art-298",
+      "etiqueta": "Artículo 298",
+      "es_articulo": true,
+      "texto": "ART. 298.\n\nEn los casos de los tres artículos precedentes se podrá condenar además al amenazador a dar caución de no ofender al amenazado, y en su defecto a la pena de sujeción a la vigilancia de la autoridad.\n\n§ XII.\n\nDe la evasión de los detenidos y el ingreso de los elementos que se señalan a los recintos penitenciarios.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.188, de 2019",
+          "publicada": "2019-12-13",
+          "id_ley_chile": 1139764,
+          "donde": "Art. 1 N° 2"
+        }
+      ]
+    },
+    {
+      "id": "art-346",
+      "etiqueta": "Artículo 346",
+      "es_articulo": true,
+      "texto": "ART. 346.\n\nEl que abandonare en un lugar no solitario a un niño menor de siete años, será castigado con presidio menor en su grado mínimo."
+    },
+    {
+      "id": "art-347",
+      "etiqueta": "Artículo 347",
+      "es_articulo": true,
+      "texto": "ART. 347.\n\nSi el abandono se hiciere por los padres legítimos o ilegítimos o por personas que tuvieren al niño bajo su cuidado, la pena será presidio menor en su grado máximo, cuando el que lo abandona reside a menos de cinco quilómetros de un pueblo o lugar en que hubiere casa de expósitos, y presidio menor en su grado medio en los demás casos."
+    },
+    {
+      "id": "art-348",
+      "etiqueta": "Artículo 348",
+      "es_articulo": true,
+      "texto": "ART. 348.\n\nSi a consecuencia del abandono resultaron lesiones graves o la muerte del niño, se impondrá al que lo efectuare la pena de presidio mayor en su grado mínimo, cuando fuere alguna de las personas comprendidas en el artículo anterior, y la de presidio menor en su grado máximo en el caso contrario. Lo dispuesto en este artículo y en los dos precedentes no se aplica al abandono hecho en casas de expósitos."
+    },
+    {
+      "id": "art-349",
+      "etiqueta": "Artículo 349",
+      "es_articulo": true,
+      "texto": "ART. 349. El que abandonare en un lugar solitario a un niño menor de diez años, será castigado con presidio menor en su grado medio."
+    },
+    {
+      "id": "art-350",
+      "etiqueta": "Artículo 350",
+      "es_articulo": true,
+      "texto": "Art. 350.\n\nLa pena será presidio mayor en su grado mínimo cuando el que abandona es alguno de los relacionados en el art. 347."
+    },
+    {
+      "id": "art-351",
+      "etiqueta": "Artículo 351",
+      "es_articulo": true,
+      "texto": "ART. 351.\n\nSi del abandono en un lugar solitario resultaren lesiones graves o la muerte del niño, se impondrá al que lo ejecuta la pena de presidio mayor en su grado medio, cuando fuere alguna de las personas a que se refiere el artículo precedente, y la de presidio mayor en su grado mínimo en el caso contrario."
+    },
+    {
+      "id": "art-352",
+      "etiqueta": "Artículo 352",
+      "es_articulo": true,
+      "texto": "ART. 352.\n\nEl que abandonare a su cónyuge o a un ascendiente o descendiente, legítimo o ilegítimo, enfermo o imposibilitado, si el abandonado sufriere lesiones graves o muriere a consecuencia del abandono, será castigado con presidio mayor en su grado mínimo.\n\n§ III.\n\nCrímenes y simples delitos contra el estado civil de las personas."
+    },
+    {
+      "id": "art-355",
+      "etiqueta": "Artículo 355",
+      "es_articulo": true,
+      "texto": "ART. 355.\n\nEl que hallándose encargado de la persona de un menor no lo presentare, reclamándolo sus padres, guardadores o la autoridad, a petición de sus demás parientes o de oficio, ni diere explicaciones satisfactorias acerca de su desaparición, sufrirá la pena de presidio menor en su grado medio."
+    },
+    {
+      "id": "art-357",
+      "etiqueta": "Artículo 357",
+      "es_articulo": true,
+      "texto": "ART. 357.\n\nEl que indujere a un menor de edad, pero mayor de diez años, a que abandone la casa de sus padres, guardadores o encargados de su persona, sufrirá las penas de reclusión menor en cualquiera de sus grados y multa de once a veinte unidades tributarias mensuales.\n\n§ IV.\n\nDel rapto. Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.450, de 1996",
+          "publicada": "1996-03-18",
+          "id_ley_chile": 30817,
+          "donde": "Art. 1 i)"
+        }
+      ]
+    },
+    {
+      "id": "art-361",
+      "etiqueta": "Artículo 361",
+      "es_articulo": true,
+      "texto": "ART. 361.\n\nLa violación será castigada con la pena de presidio mayor en su grado mínimo a medio. Comete violación el que accede carnalmente, por vía vaginal, anal o bucal, a una persona mayor de catorce años, en alguno de los casos siguientes:\n\n1º Cuando se usa de fuerza o intimidación. 2º Cuando la víctima se halla privada de sentido, o cuando se aprovecha su incapacidad para oponerse. 3º Cuando se abusa de la enajenación o trastorno mental de la víctima.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.617, de 1999",
+          "publicada": "1999-07-12",
+          "id_ley_chile": 138814,
+          "donde": "Art. 1, N° 5"
+        },
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 5, a y b)"
+        },
+        {
+          "norma": "Ley 20.480, de 2010",
+          "publicada": "2010-12-18",
+          "id_ley_chile": 1021343,
+          "donde": "Art. 1 N° 2"
+        }
+      ]
+    },
+    {
+      "id": "art-362",
+      "etiqueta": "Artículo 362",
+      "es_articulo": true,
+      "texto": "ART. 362.\n\nEl que accediere carnalmente, por vía vaginal, anal o bucal, a una persona menor de catorce años, será castigado con presidio mayor en sus grados medio a máximo, aunque no concurra circunstancia alguna de las enumeradas en el artículo anterior.\n\n§ VI.\n\nDel estupro y otros delitos sexuales.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.617, de 1999",
+          "publicada": "1999-07-12",
+          "id_ley_chile": 138814,
+          "donde": "Art. 1, N° 6"
+        },
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 6"
+        },
+        {
+          "norma": "Ley 21.483, de 2022",
+          "publicada": "2022-08-24",
+          "id_ley_chile": 1180363,
+          "donde": "Art. 1 N° 5"
+        }
+      ]
+    },
+    {
+      "id": "art-363",
+      "etiqueta": "Artículo 363",
+      "es_articulo": true,
+      "texto": "ART. 363.\n\nSerá castigado con presidio menor en su grado máximo a presidio mayor en su grado mínimo, el que accediere carnalmente, por vía vaginal, anal o bucal, a una persona menor de edad pero mayor de catorce años, concurriendo cualquiera de las circunstancias siguientes:\n\n1º Cuando se abusa de una anomalía o perturbación mental, aun transitoria, de la víctima, que por su menor entidad no sea constitutiva de enajenación o trastorno. 2º Cuando se abusa de una relación de dependencia de la víctima, como en los casos en que el agresor está encargado de su custodia, educación o cuidado, o tiene con ella una relación laboral. 3º Cuando se abusa del grave desamparo en que se encuentra la víctima. 4º Cuando se engaña a la víctima abusando de su inexperiencia o ignorancia sexual.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.617, de 1999",
+          "publicada": "1999-07-12",
+          "id_ley_chile": 138814,
+          "donde": "Art. 1, N° 8"
+        },
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 7, a y b)"
+        }
+      ]
+    },
+    {
+      "id": "art-365-bis",
+      "etiqueta": "Artículo 365 bis",
+      "es_articulo": true,
+      "texto": "ART. 365 bis.\n\nSi la acción sexual consistiere en la introducción de objetos de cualquier índole, por vía vaginal, anal o bucal, o se utilizaren animales en ello, será castigada:\n\n1.- con presidio mayor en su grado mínimo a medio, si concurre cualquiera de las circunstancias enumeradas en el artículo 361; 2.- con presidio mayor en cualquiera de sus grados, si la víctima fuere menor de catorce años, y 3.- con presidio menor en su grado máximo a presidio mayor en su grado mínimo, si concurre alguna de las circunstancias enumeradas en el artículo 363 y la víctima es menor de edad, pero mayor de catorce años.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 8"
+        }
+      ]
+    },
+    {
+      "id": "art-366",
+      "etiqueta": "Artículo 366",
+      "es_articulo": true,
+      "texto": "ART. 366.\n\nEl que abusivamente realizare una acción sexual distinta del acceso carnal con una persona mayor de catorce años, será castigado con presidio menor en su grado máximo, cuando el abuso consistiere en la concurrencia de alguna de las circunstancias enumeradas en el artículo 361.\n\nIgual pena se aplicará cuando el abuso consistiere en la concurrencia de alguna de las circunstancias enumeradas en el artículo 363, siempre que la víctima fuere mayor de catorce y menor de dieciocho años.\n\nSe aplicará la pena de presidio menor en su grado mínimo a medio, cuando el abuso consistiere en el empleo de sorpresa u otra maniobra que no suponga consentimiento de la víctima, siempre que ésta sea mayor de catorce años.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 9"
+        },
+        {
+          "norma": "Ley 21.153, de 2019",
+          "publicada": "2019-05-03",
+          "id_ley_chile": 1131140,
+          "donde": "Art. ÚNICO N° 2"
+        }
+      ]
+    },
+    {
+      "id": "art-366-bis",
+      "etiqueta": "Artículo 366 bis",
+      "es_articulo": true,
+      "texto": "ART. 366 bis.\n\nEl que realizare una acción sexual distinta del acceso carnal con una persona menor de catorce años, será castigado con la pena de presidio menor en su grado máximo a presidio mayor en su grado mínimo.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 10"
+        }
+      ]
+    },
+    {
+      "id": "art-366-ter",
+      "etiqueta": "Artículo 366 ter",
+      "es_articulo": true,
+      "texto": "ART. 366 ter.\n\nPara los efectos de los tres artículos anteriores, se entenderá por acción sexual cualquier acto de significación sexual y de relevancia realizado mediante contacto corporal con la víctima, o que haya afectado los genitales, el ano o la boca de la víctima, aun cuando no hubiere contacto corporal con ella.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.617, de 1999",
+          "publicada": "1999-07-12",
+          "id_ley_chile": 138814,
+          "donde": "Art. 1, N° 11"
+        },
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 11"
+        }
+      ]
+    },
+    {
+      "id": "art-366-quater",
+      "etiqueta": "Artículo 366 quáter",
+      "es_articulo": true,
+      "texto": "ART. 366 quáter.\n\nEl que, sin realizar una acción sexual en los términos anteriores, para procurar su excitación sexual o la excitación sexual de otro, realizare acciones de significación sexual ante una persona menor de catorce años, será castigado con presidio menor en su grado medio a máximo.\n\nSi se determinare a una persona menor de catorce años a realizar acciones de significación sexual delante suyo o de otro, o se la hiciere ver o escuchar material pornográfico o de explotación sexual o presenciar espectáculos del mismo carácter, la pena será presidio menor en su grado máximo.\n\nSerá sancionado con la misma pena del inciso precedente al que determinare a una persona menor de catorce años a enviar, entregar o exhibir:\n\na) Imágenes o grabaciones en que se representaren acciones de significación sexual de su persona o de otro menor de catorce años de edad. b) Imágenes o grabaciones de sus genitales o los de otra persona menor de catorce años.\n\nQuien realice alguna de las conductas descritas en los incisos anteriores con una persona menor de edad pero mayor de catorce años, concurriendo cualquiera de las circunstancias del numerando 1º del artículo 361 o de las enumeradas en el artículo 363 o mediante amenazas en los términos de los artículos 296 y 297, tendrá las mismas penas señaladas en los incisos anteriores.\n\nLas penas señaladas en el presente artículo se aplicarán también cuando los delitos descritos en él sean cometidos a distancia, mediante cualquier medio electrónico.\n\nSi en la comisión de cualquiera de los delitos descritos en este artículo, el autor falseare su identidad o edad, se aumentará la pena aplicable en un grado.\n\n§ 6 bis. Explotación sexual comercial y material pornográfico de niños, niñas y adolescentes.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 12"
+        },
+        {
+          "norma": "Ley 20.526, de 2011",
+          "publicada": "2011-08-13",
+          "id_ley_chile": 1028636,
+          "donde": "Art. 1 N°1 b); Art. 1 N°1 c)"
+        },
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 2"
+        }
+      ]
+    },
+    {
+      "id": "art-367",
+      "etiqueta": "Artículo 367",
+      "es_articulo": true,
+      "texto": "ART. 367.\n\nEl que promoviere o facilitare la explotación sexual de una persona menor de dieciocho años sufrirá la pena de presidio mayor en su grado mínimo. Si se perpetrare el hecho explotándola en razón de su dependencia personal o económica o si concurriere habitualidad, la pena será de presidio mayor en cualquiera de sus grados y multa de treinta y una a treinta y cinco unidades tributarias mensuales. Para efectos de lo dispuesto en el inciso primero, se entenderá por explotación sexual la utilización de una persona menor de dieciocho años para la realización de una acción sexual o de una acción de significación sexual con ella a cambio de cualquier tipo de retribución hacia la víctima o un tercero.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 5"
+        }
+      ]
+    },
+    {
+      "id": "art-367-ter",
+      "etiqueta": "Artículo 367 ter",
+      "es_articulo": true,
+      "texto": "ART. 367 ter.\n\nEl que obtuviere la realización de una acción sexual de una persona menor de dieciocho años a cambio de cualquier tipo de retribución hacia la víctima o un tercero, será castigado con presidio menor en su grado máximo.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 16"
+        },
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 3 y 6"
+        }
+      ]
+    },
+    {
+      "id": "art-367-quater",
+      "etiqueta": "Artículo 367 quáter",
+      "es_articulo": true,
+      "texto": "ART. 367 quáter.\n\nEl que comercializare, importare, exportare, distribuyere, difundiere o exhibiere material pornográfico o de explotación sexual, cualquiera sea su soporte, en cuya elaboración hayan sido utilizadas personas menores de dieciocho años, será sancionado con la pena de presidio menor en su grado máximo. Con la misma pena señalada en el inciso anterior será sancionado el que participare en la producción de dicho material pornográfico o de explotación sexual. El que maliciosamente almacenare o adquiriere material pornográfico o de explotación sexual, cualquiera sea su soporte, en cuya elaboración hayan sido utilizadas personas menores de dieciocho años, será castigado con presidio menor en su grado medio. Para los efectos de este artículo, se entenderá por material pornográfico o de explotación sexual en cuya elaboración hubieren sido utilizadas personas menores de dieciocho años, toda representación de éstos dedicados a actividades sexuales explícitas, reales o simuladas, o toda representación de sus partes genitales con fines primordialmente sexuales, o toda representación de dichos menores en que se emplee su voz o imagen, con los mismos fines.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 7"
+        }
+      ]
+    },
+    {
+      "id": "art-367-quinquies",
+      "etiqueta": "Artículo 367 quinquies",
+      "es_articulo": true,
+      "texto": "ART. 367 quinquies.\n\nLas conductas de comercialización, distribución, difusión y exhibición, señaladas en el artículo anterior, se entenderán cometidas en Chile cuando se realicen a través de un sistema de telecomunicaciones al que se tenga acceso desde territorio nacional.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 7"
+        }
+      ]
+    },
+    {
+      "id": "art-367-sexies",
+      "etiqueta": "Artículo 367 sexies",
+      "es_articulo": true,
+      "texto": "ART. 367 sexies.\n\nLo dispuesto en este párrafo no será aplicable si el hecho fuere constitutivo de un delito sancionado con igual o mayor pena por alguna disposición de los párrafos 5 o 6 del Título VII del Libro Segundo, en cuyo caso el ánimo de lucro, la entrega o promesa de entrega de dinero o especies susceptibles de valoración pecuniaria serán considerados como una sola circunstancia agravante.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 7"
+        }
+      ]
+    },
+    {
+      "id": "art-367-septies",
+      "etiqueta": "Artículo 367 septies",
+      "es_articulo": true,
+      "texto": "ART. 367 septies.\n\nEl que usando dispositivos técnicos transmitiere la imagen o sonido de una situación o interacción que permitiere presenciar, observar o escuchar la realización de una acción sexual o de una acción de significación sexual, por parte de una persona menor de dieciocho años, será sancionado con presidio menor en su grado máximo.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 7"
+        }
+      ]
+    },
+    {
+      "id": "art-367-octies",
+      "etiqueta": "Artículo 367 octies",
+      "es_articulo": true,
+      "texto": "ART. 367 octies.\n\nPara los efectos de determinar la reincidencia de la circunstancia 16 del artículo 12, en los delitos sancionados en este párrafo, se considerarán también las sentencias firmes dictadas en un Estado extranjero, aun cuando la pena impuesta no haya sido cumplida.\n\n§ VII.\n\nDisposiciones comunes a los tres párrafos anteriores.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 7"
+        }
+      ]
+    },
+    {
+      "id": "art-368",
+      "etiqueta": "Artículo 368",
+      "es_articulo": true,
+      "texto": "ART. 368.\n\nSi los delitos previstos en los tres párrafos anteriores hubieren sido cometidos por autoridad pública, ministro de un culto religioso, guardador, maestro, empleado o encargado por cualquier título o causa de la educación, guarda, curación o cuidado del ofendido, se impondrá al responsable la pena señalada al delito con exclusión de su grado mínimo, si ella consta de dos o más grados, o de su mitad inferior, si la pena es un grado de una divisible. La misma regla se aplicará a quien hubiere cometido los mencionados delitos en contra de un menor de edad con ocasión de las funciones que desarrolle, aun en forma esporádica, en recintos educacionales, y al que los cometa con ocasión del servicio de transporte escolar que preste a cualquier título. Exceptúanse los casos en que el delito sea de aquellos que la ley describe y pena expresando las circunstancias de usarse fuerza o intimidación, abusarse de una relación de dependencia de la víctima o abusarse de autoridad o confianza.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.617, de 1999",
+          "publicada": "1999-07-12",
+          "id_ley_chile": 138814,
+          "donde": "Art. 1, N° 14"
+        },
+        {
+          "norma": "Ley 20.685, de 2013",
+          "publicada": "2013-08-20",
+          "id_ley_chile": 1053666,
+          "donde": "Art. 3 a)"
+        },
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 9"
+        }
+      ]
+    },
+    {
+      "id": "art-368-bis",
+      "etiqueta": "Artículo 368 bis",
+      "es_articulo": true,
+      "texto": "ART. 368 bis.\n\nSin perjuicio de lo dispuesto en el artículo 63, en los delitos señalados en los tres párrafos anteriores, serán circunstancias agravantes las siguientes:\n\n1º La 1ª del artículo 12. 2º Ser dos o más los autores del delito.",
+      "modificaciones": [
+        {
+          "norma": "Ley 20.480, de 2010",
+          "publicada": "2010-12-18",
+          "id_ley_chile": 1021343,
+          "donde": "Art. 1 N° 3"
+        },
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 10"
+        }
+      ]
+    },
+    {
+      "id": "art-368-bis-a",
+      "etiqueta": "Artículo 368 bis A",
+      "es_articulo": true,
+      "texto": "ART. 368 bis A.\n\nLa circunstancia atenuante señalada en el N° 7 del artículo 11 no podrá aplicarse tratándose de los delitos previstos en los artículos 141, inciso final; 142, inciso final; 150 A, 150 D, 361, 362, 363, 365 bis; 366, incisos primero y segundo, 366 bis, 366 quáter, 367 y 367 ter, 372 bis, 411 quáter cuando se cometa con fines de explotación sexual, y 433, número 1, en relación con la violación.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.523, de 2022",
+          "publicada": "2022-12-31",
+          "id_ley_chile": 1187224,
+          "donde": "Art. 1 Nº 2"
+        }
+      ]
+    },
+    {
+      "id": "art-368-ter",
+      "etiqueta": "Artículo 368 ter",
+      "es_articulo": true,
+      "texto": "ART. 368 ter.\n\nCuando, en la comisión de los delitos señalados en los artículos 366 quáter, 367, 367 ter, 367 quáter o 367 septies se utilizaren establecimientos o locales, a sabiendas de su propietario o encargado, o no pudiendo éste menos que saberlo, podrá decretarse en la sentencia su clausura definitiva.\n\nAsimismo, durante el proceso judicial respectivo, podrá decretarse, como medida cautelar, la clausura temporal de dichos establecimientos o locales.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 17"
+        },
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 11, a) y b)"
+        }
+      ]
+    },
+    {
+      "id": "art-369",
+      "etiqueta": "Artículo 369",
+      "es_articulo": true,
+      "texto": "ART. 369.\n\nNo se puede proceder por causa de los delitos previstos en los artículos 361 a 366 quáter, sin que, a lo menos, se haya denunciado el hecho a la justicia, al\n\nMinisterio Público o a la policía por la persona ofendida o por su representante legal.\n\nSi la persona ofendida no pudiere libremente hacer por sí misma la denuncia, ni tuviere representante legal, o si, teniéndolo, estuviere imposibilitado o implicado en el delito, podrá procederse de oficio por el Ministerio Público, que también estará facultado para deducir las acciones civiles a que se refiere el artículo 370. Sin perjuicio de lo anterior, cualquier persona que tome conocimiento del hecho podrá denunciarlo.\n\nCon todo, tratándose de víctimas menores de edad, se estará a lo dispuesto en el artículo 369 quinquies de este Código y en el inciso segundo del artículo 53 del Código Procesal Penal.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.874, de 2003",
+          "publicada": "2003-05-13",
+          "id_ley_chile": 210181,
+          "donde": "Art. 2"
+        },
+        {
+          "norma": "Ley 21.160, de 2019",
+          "publicada": "2019-07-18",
+          "id_ley_chile": 1134001,
+          "donde": "Art. 1 N° 2"
+        },
+        {
+          "norma": "Ley 21.675, de 2024",
+          "publicada": "2024-06-14",
+          "id_ley_chile": 1204220,
+          "donde": "Art. 56 N° 3"
+        }
+      ]
+    },
+    {
+      "id": "art-369-bis-a",
+      "etiqueta": "Artículo 369 bis A",
+      "es_articulo": true,
+      "texto": "ART. 369 bis A.\n\nTratándose de los delitos previstos en los artículos 141, inciso final; 142, inciso final; 150 A, 150 D, 361, 362, 363, 365 bis; 366, incisos primero y segundo, 366 bis, 366 quáter, 367 y 367 ter, 372 bis, 411 quáter cuando se cometa con fines de explotación sexual, y 433, número 1, en relación con la violación, para la determinación de la cuantía de la pena en los términos dispuestos en el artículo 69, el tribunal tendrá en especial consideración la afectación psíquica o mental de la víctima para la calificación de la extensión del mal producido por el delito.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.523, de 2022",
+          "publicada": "2022-12-31",
+          "id_ley_chile": 1187224,
+          "donde": "Art. 1 Nº 3"
+        }
+      ]
+    },
+    {
+      "id": "art-369-ter",
+      "etiqueta": "Artículo 369 ter",
+      "es_articulo": true,
+      "texto": "ART. 369 ter.\n\nCuando existieren sospechas fundadas de que una persona hubiere cometido o preparado la comisión de alguno de los delitos previstos en los artículos 367, 367 ter, 367 quáter, incisos primero y segundo, y 367 septies, y la investigación lo hiciere imprescindible, el tribunal, a petición del Ministerio Público, podrá autorizar la interceptación o grabación de las telecomunicaciones de esa persona. La captación, grabación y registro subrepticio de imágenes o sonidos en lugares cerrados o que no sean de libre acceso al público, podrá ser autorizada por el juez, a solicitud del fiscal cuando existan fundadas sospechas basadas en hechos determinados y graves que lo hagan imprescindible para el esclarecimiento de los hechos. En lo demás, se estará íntegramente a lo dispuesto en los artículos 222 a 225 del Código Procesal Penal.\n\nIgualmente, bajo los mismos supuestos previstos en el inciso precedente, podrá el tribunal, a petición del Ministerio Público, autorizar la intervención de agentes encubiertos. Mediando igual autorización y con el objeto exclusivo de facilitar la labor de estos agentes, los organismos policiales pertinentes podrán mantener un registro reservado de producciones del carácter investigado. Asimismo, podrán tener lugar entregas vigiladas de material respecto de la investigación de hechos que se instigaren o materializaren a través del intercambio de dichos elementos, en cualquier soporte.\n\nLa actuación de los agentes encubiertos y las entregas vigiladas serán plenamente aplicables al caso en que la actuación de los agentes o el traslado o circulación de producciones se desarrolle a través de un sistema de telecomunicaciones.\n\nLos agentes encubiertos, el secreto de sus actuaciones, registros o documentos y las entregas vigiladas se regirán por las disposiciones del Párrafo 3° bis del\n\nTítulo I del Libro II del Código Procesal Penal.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 18"
+        },
+        {
+          "norma": "Ley 20.507, de 2011",
+          "publicada": "2011-04-08",
+          "id_ley_chile": 1024319,
+          "donde": "Art. PRIMERO N° 3 a); Art. PRIMERO N° 3 b)"
+        },
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 14, a) y b)"
+        },
+        {
+          "norma": "Ley 21.577, de 2023",
+          "publicada": "2023-06-15",
+          "id_ley_chile": 1193423,
+          "donde": "Art. 1 Nº 10 a) i y ii; Art. 1 Nº 10 b)"
+        }
+      ]
+    },
+    {
+      "id": "art-369-quinquies",
+      "etiqueta": "Artículo 369 quinquies",
+      "es_articulo": true,
+      "texto": "ART. 369 quinquies.\n\nTratándose de los delitos establecidos en los artículos 141, inciso final, y 142, inciso final, ambos en relación con la violación; los artículos 150 B y 150 E, ambos en relación con los artículos 361, 362 y 365 bis; los artículos 361, 362, 363, 365 bis, 366, 366 bis, 366 quáter, 367, 367 ter, 367 quáter y 367 septies; el artículo 411 quáter en relación con la explotación sexual; y el artículo 433, N° 1, en relación con la violación, perpetrados en contra de una víctima menor de edad, se considerarán delitos de acción pública previa instancia particular y se regirán por lo dispuesto en el artículo 54 del Código Procesal Penal desde que el ofendido por el delito haya cumplido los dieciocho años de edad, si no se ha ejercido antes la acción penal.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.160, de 2019",
+          "publicada": "2019-07-18",
+          "id_ley_chile": 1134001,
+          "donde": "Art. 1 N° 4"
+        },
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 15, a) y b)"
+        }
+      ]
+    },
+    {
+      "id": "art-370",
+      "etiqueta": "Artículo 370",
+      "es_articulo": true,
+      "texto": "ART. 370.\n\nAdemás de la indemnización que corresponda conforme a las reglas generales, el condenado por los delitos previstos en los artículos 361 a 366 bis será obligado a dar alimentos cuando proceda de acuerdo a las normas del Código Civil.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.617, de 1999",
+          "publicada": "1999-07-12",
+          "id_ley_chile": 138814,
+          "donde": "Art. 1, N° 17"
+        }
+      ]
+    },
+    {
+      "id": "art-370-bis",
+      "etiqueta": "Artículo 370 bis",
+      "es_articulo": true,
+      "texto": "ART. 370 bis.\n\nEl que fuere condenado por alguno de los delitos a que se refieren los tres párrafos anteriores cometido en la persona de un menor del que sea pariente, quedará privado de la patria potestad si la tuviere o inhabilitado para obtenerla si no la tuviere y, además, de todos los derechos que por el ministerio de la ley se le confirieren respecto de la persona y bienes del ofendido, de sus ascendientes y descendientes. El juez así lo declarará en la sentencia, decretará la emancipación del menor si correspondiere, y ordenará dejar constancia de ello mediante subinscripción practicada al margen de la inscripción de nacimiento del menor. Además, si el condenado es una de las personas llamadas por ley a dar su autorización para que la víctima salga del país, se prescindirá en lo sucesivo de aquélla. El pariente condenado conservará, en cambio, todas las obligaciones legales cuyo cumplimiento vaya en beneficio de la víctima o de sus descendientes.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.617, de 1999",
+          "publicada": "1999-07-12",
+          "id_ley_chile": 138814,
+          "donde": "Art. 1, N° 18"
+        },
+        {
+          "norma": "Ley 20.480, de 2010",
+          "publicada": "2010-12-18",
+          "id_ley_chile": 1021343,
+          "donde": "Art. 1 N° 5"
+        },
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 16"
+        }
+      ]
+    },
+    {
+      "id": "art-371",
+      "etiqueta": "Artículo 371",
+      "es_articulo": true,
+      "texto": "ART. 371.\n\nLos ascendientes, guardadores, maestros y cualesquiera personas que con abuso de autoridad o encargo, cooperaren como cómplices a la perpetración de los delitos comprendidos en los tres párrafos anteriores, serán penados como autores. Los maestros o encargados en cualquier manera de la educación o dirección de la juventud, serán además condenados a inhabilitación especial perpetua para el cargo u oficio.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.617, de 1999",
+          "publicada": "1999-07-12",
+          "id_ley_chile": 138814,
+          "donde": "Art. 1, N° 19"
+        },
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 17"
+        }
+      ]
+    },
+    {
+      "id": "art-372",
+      "etiqueta": "Artículo 372",
+      "es_articulo": true,
+      "texto": "ART. 372.\n\nLos comprendidos en el artículo anterior y cualesquiera otros condenados por la comisión de los delitos previstos en los tres párrafos anteriores en contra de un menor de edad, serán también condenados a las penas de interdicción del derecho de ejercer la guarda y ser oídos como parientes en los casos que la ley designa, y de sujeción a la vigilancia de la autoridad durante los diez años siguientes al cumplimiento de la pena principal. Esta sujeción consistirá en informar a Carabineros cada tres meses su domicilio actual. El incumplimiento de esta obligación configurará la conducta establecida en el artículo 496 Nº 1 de este Código.\n\nEl que cometiere cualquiera de los delitos previstos en los artículos 361, 362, 363, 365 bis, 366, 366 bis, 366 quáter, 367, 367 ter, 367 quáter, 367 septies y 372 bis en contra de un menor de edad será condenado, además, a la pena de inhabilitación absoluta perpetua para cargos, empleos, oficios o profesiones ejercidos en ámbitos educacionales o que involucren una relación directa y habitual con personas menores de edad. La misma pena se aplicará a quien cometiere cualquiera de los delitos establecidos en los artículos 142 y 433 Nº 1º, cuando alguna de las víctimas hubiere sufrido violación y fuere menor de edad.\n\nEn los casos del inciso anterior, los fiscales del Ministerio Público, de conformidad con lo dispuesto en el literal g) del artículo 259 del Código Procesal Penal, deberán solicitar la pena de inhabilitación cuando formularen acusación, y el tribunal en caso de dictar sentencia condenatoria deberá imponerla de forma específica, de conformidad con lo dispuesto en el artículo 348 del Código Procesal Penal. Si la sentencia condenatoria no cumpliere con esta exigencia, el fiscal siempre deberá deducir recurso en conformidad a la ley.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 19"
+        },
+        {
+          "norma": "Ley 20.594, de 2012",
+          "publicada": "2012-06-19",
+          "id_ley_chile": 1041136,
+          "donde": "Art. 1"
+        },
+        {
+          "norma": "Ley 21.418, de 2022",
+          "publicada": "2022-02-05",
+          "id_ley_chile": 1172371,
+          "donde": "Art. 2 N° 2 a); Art. 2 N° 2 b)"
+        },
+        {
+          "norma": "Ley 21.522, de 2022",
+          "publicada": "2022-12-30",
+          "id_ley_chile": 1187183,
+          "donde": "Art. 1 N° 18 a); Art. 1 N° 18 b), i y ii"
+        }
+      ]
+    },
+    {
+      "id": "art-372-bis",
+      "etiqueta": "Artículo 372 bis",
+      "es_articulo": true,
+      "texto": "ART. 372 BIS.\n\nEl que, con ocasión de violación, cometiere además homicidio en la persona de la víctima, será castigado con presidio perpetuo a presidio perpetuo calificado. Si el autor del delito descrito en el inciso anterior es un hombre y la víctima una mujer, el delito tendrá el nombre de violación con femicidio.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.927, de 2004",
+          "publicada": "2004-01-14",
+          "id_ley_chile": 220055,
+          "donde": "Art. 1, N° 20"
+        },
+        {
+          "norma": "Ley 21.212, de 2020",
+          "publicada": "2020-03-04",
+          "id_ley_chile": 1143040,
+          "donde": "Art. 1 N° 1"
+        }
+      ]
+    },
+    {
+      "id": "art-372-ter",
+      "etiqueta": "Artículo 372 ter",
+      "es_articulo": true,
+      "texto": "ART. 372 TER.\n\nEn los delitos contemplados en los artículos 141, inciso final; 142, inciso final; 150 A; 150 D; 361; 362; 363; 365 bis; 366; 366 bis; 366 quáter; 367; 367 ter; 372 bis; 411 quáter; cuando se cometan con fines de explotación sexual, y 433, número 1, en relación con la violación, el juez podrá en cualquier etapa de la investigación o del procedimiento, y aun antes de la formalización, a petición de parte, o de oficio por razones fundadas, disponer las medidas de protección de la víctima y su familia que estime convenientes, tales como la sujeción del imputado a la vigilancia de una persona o institución determinada, las que informarán periódicamente al tribunal; la prohibición de visitar el domicilio, el lugar de trabajo o el establecimiento educacional de la víctima; la prohibición de aproximarse a la víctima o a su familia, la prohibición de tomar contacto con la víctima o con su familia, y, en su caso, la obligación de abandonar el hogar que compartiere con la víctima.\n\n§ VIII.\n\nDe los ultrajes públicos a las buenas costumbres.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.617, de 1999",
+          "publicada": "1999-07-12",
+          "id_ley_chile": 138814,
+          "donde": "Art. 1, N° 22"
+        },
+        {
+          "norma": "Ley 21.523, de 2022",
+          "publicada": "2022-12-31",
+          "id_ley_chile": 1187224,
+          "donde": "Art. 1 Nº 4"
+        }
+      ]
+    },
+    {
+      "id": "art-393",
+      "etiqueta": "Artículo 393",
+      "es_articulo": true,
+      "texto": "ART. 393.\n\nEl que con conocimiento de causa prestare auxilio a otro para que se suicide, sufrirá la pena de presidio menor en sus grados medio a máximo, si se efectúa la muerte."
+    },
+    {
+      "id": "art-393-bis",
+      "etiqueta": "Artículo 393 bis",
+      "es_articulo": true,
+      "texto": "ART. 393 bis.\n\nQuien induzca a otra persona a cometer suicidio será sancionado con la pena de presidio menor en sus grados mínimo a medio. Si por tal circunstancia se produjera la muerte, la pena será de presidio menor en sus grados medio a máximo. Si la inducción al suicidio y la consecuente muerte de la víctima, se produce con ocasión de concurrir cualesquiera de las circunstancias establecidas en el artículo 390 ter, será castigado con la pena de presidio menor en su grado máximo a presidio mayor en su grado mínimo.\n\n§ II.\n\nDel infanticidio.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.523, de 2022",
+          "publicada": "2022-12-31",
+          "id_ley_chile": 1187224,
+          "donde": "Art. 1 Nº 6"
+        }
+      ]
+    },
+    {
+      "id": "art-397",
+      "etiqueta": "Artículo 397",
+      "es_articulo": true,
+      "texto": "Art. 397.\n\nEl que hiriere, golpeare o maltratare de obra a otro, será castigado como responsable de lesiones graves:\n\n1.° Con la pena de presidio mayor en su grado mínimo, si de resultas de las lesiones queda el ofendido demente, inútil para el trabajo, impotente, impedido de algún miembro importante o notablemente deforme. 2.° Con la de presidio menor en su grado medio, si las lesiones produjeren al ofendido enfermedad o incapacidad para el trabajo por más de treinta días.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.806, de 2002",
+          "publicada": "2002-05-31",
+          "id_ley_chile": 198675,
+          "donde": "Art. 1"
+        }
+      ]
+    },
+    {
+      "id": "art-398",
+      "etiqueta": "Artículo 398",
+      "es_articulo": true,
+      "texto": "ART. 398.\n\nLas penas del artículo anterior son aplicables respectivamente al que causare a otro alguna lesión grave, ya sea administrándole a sabiendas sustancias o bebidas nocivas o abusando de su credulidad o flaqueza de espíritu."
+    },
+    {
+      "id": "art-399",
+      "etiqueta": "Artículo 399",
+      "es_articulo": true,
+      "texto": "ART. 399.\n\nLas lesiones no comprendidas en los artículos precedentes se reputan menos graves, y serán penadas con relegación o presidio menores en sus grados mínimos o con multa de once a veinte unidades tributarias mensuales.",
+      "modificaciones": [
+        {
+          "norma": "Ley 19.450, de 1996",
+          "publicada": "1996-03-18",
+          "id_ley_chile": 30817,
+          "donde": "Art. 1 i)"
+        }
+      ]
+    },
+    {
+      "id": "art-400",
+      "etiqueta": "Artículo 400",
+      "es_articulo": true,
+      "texto": "ART. 400.\n\nSi los hechos a que se refieren los artículos anteriores de este párrafo se ejecutan en contra de alguna de las personas que menciona el artículo 5º de la Ley sobre Violencia Intrafamiliar, o con cualquiera de las circunstancias Segunda, Tercera o Cuarta del número 1º del artículo 391 de este Código, las penas se aumentarán en un grado. Asimismo, si los hechos a que se refieren los artículos anteriores de este párrafo se ejecutan en contra de un menor de dieciocho años de edad, adulto mayor o persona en situación de discapacidad, por quienes tengan encomendado su cuidado, la pena señalada para el delito se aumentará en un grado. De la misma forma, si los hechos a que se refieren el numeral 2° del artículo 397 y el artículo 399 se ejecutaren en contra de miembros de los Cuerpos de Bomberos en ejercicio de sus funciones, la pena señalada para el delito se aumentará en un grado.",
+      "modificaciones": [
+        {
+          "norma": "Ley 20.066, de 2005",
+          "publicada": "2005-10-07",
+          "id_ley_chile": 242648,
+          "donde": "Art. 21 c)"
+        },
+        {
+          "norma": "Ley 21.013, de 2017",
+          "publicada": "2017-06-06",
+          "id_ley_chile": 1103697,
+          "donde": "Art. 1 N° 4"
+        },
+        {
+          "norma": "Ley 21.246, de 2020",
+          "publicada": "2020-07-21",
+          "id_ley_chile": 1147641,
+          "donde": "Art. ÚNICO"
+        }
+      ]
+    },
+    {
+      "id": "art-401",
+      "etiqueta": "Artículo 401",
+      "es_articulo": true,
+      "texto": "ART. 401.\n\nLas lesiones menos graves inferidas a guardadores, sacerdotes o personas constituidas en dignidad o autoridad pública, serán castigadas siempre con presidio o relegación menores en sus grados mínimos a medios.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.188, de 2019",
+          "publicada": "2019-12-13",
+          "id_ley_chile": 1139764,
+          "donde": "Art. 1 N° 3"
+        }
+      ]
+    },
+    {
+      "id": "art-401-bis",
+      "etiqueta": "Artículo 401 bis",
+      "es_articulo": true,
+      "texto": "ART. 401 BIS\n\nLas lesiones inferidas a los profesionales y funcionarios de los establecimientos de salud, públicos o privados, o contra los profesionales, funcionarios y manipuladores de alimentos de establecimientos educacionales, públicos o privados, al interior de sus dependencias o mientras éstos se encontraren en el ejercicio de sus funciones o en razón, con motivo u ocasión de ellas, serán sancionadas:\n\n1. Con presidio mayor en sus grados mínimo a medio en los casos del número 1° del artículo 397. 2. Con presidio menor en su grado máximo en los casos del número 2° del artículo 397. 3. Con presidio menor en su grado medio en los casos del artículo 399. 4. Con presidio menor en su grado mínimo si las lesiones que se causaren fueren leves.\n\nEn los casos en que se maltratare corporalmente de manera relevante a las personas señaladas en el inciso anterior, la pena será de prisión en su grado máximo y multa de una a cuatro unidades tributarias mensuales.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.188, de 2019",
+          "publicada": "2019-12-13",
+          "id_ley_chile": 1139764,
+          "donde": "Art. 1 N° 4"
+        }
+      ]
+    },
+    {
+      "id": "art-402",
+      "etiqueta": "Artículo 402",
+      "es_articulo": true,
+      "texto": "ART. 402.\n\nSi resultaren lesiones graves de una riña o pelea y no constare su autor, pero sí los que causaron lesiones menos graves, se impondrán a todos éstos las penas inmediatamente inferiores en grado a las que les hubieran correspondido por aquellas lesiones. No constando tampoco los que causaron lesiones menos graves, se impondrán las penas inferiores en dos grados a los que aparezca que hicieron uso en la riña o pelea de armas que pudieron causar esas lesiones graves."
+    },
+    {
+      "id": "art-403",
+      "etiqueta": "Artículo 403",
+      "es_articulo": true,
+      "texto": "ART. 403.\n\nCuando sólo hubieren resultado lesiones menos graves sin conocerse a los autores de ellas, pero sí a los que hicieron uso de armas capaces de producirlas, se impondrá a todos éstos las penas inmediatamente inferiores en grado a las que les hubieran correspondido por tales lesiones. En los casos de este artículo y del anterior, se estará a lo dispuesto en el 304 para la aplicación de la pena.\n\n§ III. bis.\n\nDel maltrato a menores de dieciocho años de edad, adultos mayores o personas en situación de discapacidad."
+    },
+    {
+      "id": "art-403-bis",
+      "etiqueta": "Artículo 403 bis",
+      "es_articulo": true,
+      "texto": "ART. 403 bis.-\n\nEl que, de manera relevante, maltratare corporalmente a un niño, niña o adolescente menor de dieciocho años, a una persona adulta mayor o a una persona en situación de discapacidad en los términos de la ley N° 20.422 será sancionado con prisión en cualquiera de sus grados o multa de una a cuatro unidades tributarias mensuales, salvo que el hecho sea constitutivo de un delito de mayor gravedad. El que teniendo un deber especial de cuidado o protección respecto de alguna de las personas referidas en el inciso primero, la maltratare corporalmente de manera relevante o no impidiere su maltrato debiendo hacerlo, será castigado con la pena de presidio menor en su grado mínimo, salvo que el hecho fuere constitutivo de un delito de mayor gravedad, caso en el cual se aplicará sólo la pena asignada por la ley a éste.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.013, de 2017",
+          "publicada": "2017-06-06",
+          "id_ley_chile": 1103697,
+          "donde": "Art. 1 N° 5"
+        }
+      ]
+    },
+    {
+      "id": "art-403-ter",
+      "etiqueta": "Artículo 403 ter",
+      "es_articulo": true,
+      "texto": "ART. 403 ter.-\n\nEl que sometiere a una de las personas referidas en los incisos primero y segundo del artículo 403 bis a un trato degradante, menoscabando gravemente su dignidad, será sancionado con la pena de presidio menor en su grado mínimo.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.013, de 2017",
+          "publicada": "2017-06-06",
+          "id_ley_chile": 1103697,
+          "donde": "Art. 1 N° 5"
+        }
+      ]
+    },
+    {
+      "id": "art-403-quater",
+      "etiqueta": "Artículo 403 quáter",
+      "es_articulo": true,
+      "texto": "ART. 403 quáter.-\n\nEl que cometiere cualquiera de los delitos contemplados en los párrafos 1, 3 y 3 bis del título VIII del libro II de este código, en contra de un menor de dieciocho años de edad, adulto mayor o persona en situación de discapacidad, además será condenado a la pena de inhabilitación absoluta temporal para ejercer los cargos contemplados en el artículo 39 ter, en cualquiera de sus grados. En caso de reincidencia en delitos de la misma especie, el juez podrá imponer la inhabilitación absoluta con el carácter de perpetua.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.013, de 2017",
+          "publicada": "2017-06-06",
+          "id_ley_chile": 1103697,
+          "donde": "Art. 1 N° 5"
+        }
+      ]
+    },
+    {
+      "id": "art-403-quinquies",
+      "etiqueta": "Artículo 403 quinquies",
+      "es_articulo": true,
+      "texto": "ART. 403 quinquies.-\n\nLas condenas dictadas en virtud del artículo anterior deberán inscribirse en la respectiva sección del Registro General de Condenas, establecido en el decreto ley N° 645, de 1925, del Ministerio de Justicia, sobre el Registro Seccional de Inhabilitaciones.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.013, de 2017",
+          "publicada": "2017-06-06",
+          "id_ley_chile": 1103697,
+          "donde": "Art. 1 N° 5"
+        },
+        {
+          "norma": "Ley 21.418, de 2022",
+          "publicada": "2022-02-05",
+          "id_ley_chile": 1172371,
+          "donde": "Art. 2 N° 3"
+        }
+      ]
+    },
+    {
+      "id": "art-403-sexies",
+      "etiqueta": "Artículo 403 sexies",
+      "es_articulo": true,
+      "texto": "ART. 403 sexies.-\n\nAdemás de las penas establecidas en los artículos anteriores, el juez podrá decretar, como pena accesoria, la asistencia a programas de rehabilitación para maltratadores o el cumplimiento de un servicio comunitario por el plazo que prudencialmente determine, el cual no podrá exceder de sesenta días, debiendo las instituciones respectivas dar cuenta sobre el cumplimiento efectivo de dichas penas ante el tribunal. Asimismo, el juez podrá decretar, como penas o medidas accesorias, la prohibición de acercarse a la víctima o a su domicilio, lugar de cuidado, trabajo o estudio, así como a cualquier otro lugar al que ésta concurra o visite habitualmente; también, la prohibición de porte y tenencia y, en su caso, el comiso de armas de fuego; y, además, la asistencia obligatoria a programas de tratamiento para la rehabilitación del consumo problemático de drogas o alcohol, si ello corresponde.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.013, de 2017",
+          "publicada": "2017-06-06",
+          "id_ley_chile": 1103697,
+          "donde": "Art. 1 N° 5"
+        }
+      ]
+    },
+    {
+      "id": "art-403-septies",
+      "etiqueta": "Artículo 403 septies",
+      "es_articulo": true,
+      "texto": "ART. 403 septies.-\n\nLos delitos contemplados en este párrafo serán de acción penal pública.\n\n§ IV.\n\nDel duelo.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.013, de 2017",
+          "publicada": "2017-06-06",
+          "id_ley_chile": 1103697,
+          "donde": "Art. 1 N° 5"
+        }
+      ]
+    },
+    {
+      "id": "art-411-bis",
+      "etiqueta": "Artículo 411 bis",
+      "es_articulo": true,
+      "texto": "ART. 411 bis.-\n\nTráfico de migrantes. El que con ánimo de lucro facilite o promueva la entrada ilegal al país de una persona que no sea nacional o residente, será castigado con reclusión menor en su grado medio a máximo y multa de cincuenta a cien unidades tributarias mensuales. La pena señalada en el inciso anterior se aplicará en su grado máximo si se pusiere en peligro la integridad física o salud del afectado. Si se pusiere en peligro la vida del afectado o si éste fuere menor de edad, la pena señalada en el inciso anterior se aumentará en un grado. Las mismas penas de los incisos anteriores, junto con la de inhabilitación absoluta temporal para cargos u oficios públicos en su grado máximo, se impondrá si el hecho fuere ejecutado, aun sin ánimo de lucro, por un funcionario público en el desempeño de su cargo o abusando de él. Para estos efectos se estará a lo dispuesto en el artículo 260. Por entrada ilegal se entenderá el paso de fronteras sin haber cumplido los requisitos necesarios para entrar legalmente a Chile.",
+      "modificaciones": [
+        {
+          "norma": "Ley 20.507, de 2011",
+          "publicada": "2011-04-08",
+          "id_ley_chile": 1024319,
+          "donde": "Art. PRIMERO N°4"
+        },
+        {
+          "norma": "Ley 21.325, de 2021",
+          "publicada": "2021-04-20",
+          "id_ley_chile": 1158549,
+          "donde": "Art. 175 N° 15"
+        }
+      ]
+    },
+    {
+      "id": "art-411-ter",
+      "etiqueta": "Artículo 411 ter",
+      "es_articulo": true,
+      "texto": "ART. 411 ter.-\n\nEl que promoviere o facilitare la entrada o salida del país de personas para que ejerzan la prostitución en el territorio nacional o en el extranjero, será castigado con la pena de reclusión menor en su grado máximo y multa de veinte unidades tributarias mensuales.",
+      "modificaciones": [
+        {
+          "norma": "Ley 20.507, de 2011",
+          "publicada": "2011-04-08",
+          "id_ley_chile": 1024319,
+          "donde": "Art. PRIMERO N°4"
+        }
+      ]
+    },
+    {
+      "id": "art-411-quater",
+      "etiqueta": "Artículo 411 quáter",
+      "es_articulo": true,
+      "texto": "ART. 411 quáter.-\n\nEl que mediante violencia, intimidación, coacción, engaño, abuso de poder, aprovechamiento de una situación de vulnerabilidad o de dependencia de la víctima, o la concesión o recepción de pagos u otros beneficios para obtener el consentimiento de una persona que tenga autoridad sobre otra capte, traslade, acoja o reciba personas para que sean objeto de alguna forma de explotación sexual, incluyendo la pornografía, trabajos o servicios forzados, servidumbre o esclavitud o prácticas análogas a ésta, o extracción de órganos, será castigado con la pena de reclusión mayor en cualquiera de sus grados y multa de cincuenta a cien unidades tributarias mensuales. Si la víctima fuere menor de edad, aun cuando no concurriere violencia, intimidación, coacción, engaño, abuso de poder, aprovechamiento de una situación de vulnerabilidad o de dependencia de la víctima, o la concesión o recepción de pagos u otros beneficios para obtener el consentimiento de una persona que tenga autoridad sobre otra, se impondrán las penas de reclusión mayor en sus grados medio a máximo y multa de cincuenta a cien unidades tributarias mensuales. El que promueva, facilite o financie la ejecución de las conductas descritas en este artículo será sancionado como autor del delito.",
+      "modificaciones": [
+        {
+          "norma": "Ley 20.507, de 2011",
+          "publicada": "2011-04-08",
+          "id_ley_chile": 1024319,
+          "donde": "Art. PRIMERO N°4"
+        },
+        {
+          "norma": "Ley 21.325, de 2021",
+          "publicada": "2021-04-20",
+          "id_ley_chile": 1158549,
+          "donde": "Art. 175 N° 6"
+        },
+        {
+          "norma": "Ley 21.523, de 2022",
+          "publicada": "2022-12-31",
+          "id_ley_chile": 1187224,
+          "donde": "Art. 1 Nº 7"
+        }
+      ]
+    },
+    {
+      "id": "art-494",
+      "etiqueta": "Artículo 494",
+      "es_articulo": true,
+      "texto": "ART. 494.\n\nSufrirán la pena de multa de una a cuatro unidades tributarias mensuales:\n\n1.° El que asistiendo a un espectáculo público provocare algún desorden o tomare parte en él. 2.° El que excitare o dirigiere cencerradas u otras reuniones tumultuosas en ofensa de alguna persona o del sosiego de las poblaciones. 3.° El que ensuciare, arrojare o abandonare basura, materiales o desechos de cualquier índole en playas, riberas de ríos o de lagos, parques nacionales, reservas nacionales, monumentos naturales o en otras áreas de conservación de la biodiversidad declaradas bajo protección oficial. La pena consistirá en la prestación de servicios en beneficio de la comunidad consistente en la limpieza de playas, lagos o ríos. Esta pena se regulará conforme a lo dispuesto en los artículos 49, 49 bis, 49 ter, 49 quáter, 49 quinquies y 49 sexies, debiendo existir consentimiento previo del condenado. En caso de no haber consentimiento, se aplicará la pena de multa.\n\n4.° El que amenazare a otro con armas blancas y el que riñendo con otro las sacare, como no sea con motivo justo. 5.° El que causare lesiones leves, entendiéndose por tales las que, en concepto del tribunal, no se hallaren comprendidas en el art. 399, atendidas la calidad de las personas y circunstancias del hecho. En ningún caso el tribunal podrá calificar como leves las lesiones cometidas en contra de las personas mencionadas en el artículo 5° de la Ley sobre Violencia Intrafamiliar, ni aquéllas cometidas en contra de las personas a que se refiere el inciso primero del artículo 403 bis de este Código. 6.° El que corriere carruajes o caballerías con peligro de las personas, haciéndolo en poblado, ya sea de noche o de día cuando haya aglomeración de gente. 7.° El farmacéutico que despachare medicamentos en virtud de receta que no se halle debidamente autorizada. 8.° El que habitualmente y después de apercibimiento ejerciere, sin título legal ni permiso de autoridad competente, las profesiones de médico, cirujano, farmacéutico o Dentista. 9.° El facultativo que, notando en una persona o en un cadáver señales de envenenamiento o de otro delito grave, no diere parte a la autoridad oportunamente. 10.° El médico, cirujano, farmacéutico, Dentista o matrona que incurriere en descuido culpable en el desempeño de su profesión, sin causar daño a las personas. 11.° Los mismos individuos expresados en el numero anterior, que no prestaren los servicios de su profesión durante el turno que les señale la autoridad administrativa. 12.° El médico, cirujano, farmacéutico, matrona o cualquiera otro que, llamado en clase de perito o testigo, se negare a practicar una operación propia de su profesión u oficio o a prestar una declaración requerida por la autoridad judicial, en los casos y en la forma que determine el Código de Procedimiento y sin perjuicio de los apremios legales. 13.° El que encontrando perdido o abandonado a un menor de siete años no lo entregare a su familia o no lo recogiere o depositare en lugar seguro, dando cuenta a la autoridad en los dos últimos casos. 14.° El que no socorriere o auxiliare a una persona que encontrare en despoblado herida, maltratada o en peligro de perecer, cuando pudiere hacerlo sin detrimento propio. 15.° Los padres de familia o los que legalmente hagan sus veces que abandonen a sus hijos, no procurándoles la educación que permiten y requieren su clase y facultades. 16.° El que sin estar legítimamente autorizado impidiere a otro con violencia hacer lo que la ley no prohíbe, o le compeliere a ejecutar lo que no quiera. 17.° El que quebrantare los reglamentos o disposiciones de la autoridad sobre la custodia, conservación y trasporte de materias inflamables o corrosivas o productos químicos que puedan causar estragos. 18.° El dueño de animales feroces que en lugar accesible al público los dejare sueltos o en disposición de causar mal. Para estos efectos, se comprenderán como feroces los animales potencialmente peligrosos. 19. El que ejecutare alguno de los hechos penados en los artículos 189, 233, 448, 467, 469, 470 y 477, siempre que el delito se refiera a valores que no excedan de una unidad tributaria mensual. 20.° El que con violencia se apoderare de una cosa perteneciente a su deudor para hacerse pago con ella. 21.° El que con violencia en las cosas entrare a cazar o pescar en lugar cerrado, o en lugar abierto contra expresa prohibición intimada personalmente.\n\nCon todo, tratándose de las faltas mencionadas en el número 19, la multa no será inferior al valor malversado o defraudado, al de la cosa hurtada o del daño causado, en su caso, y podrá alcanzar el doble de ese valor, aun cuando supere una unidad tributaria mensual.",
+      "modificaciones": [
+        {
+          "norma": "Ley 3.301, de 1917",
+          "publicada": "1917-09-27",
+          "id_ley_chile": 23879,
+          "donde": "Art. 1"
+        },
+        {
+          "norma": "Ley 19.450, de 1996",
+          "publicada": "1996-03-18",
+          "id_ley_chile": 30817,
+          "donde": "Art. 1 c); Art. 2, o, N° 1)"
+        },
+        {
+          "norma": "Ley 19.501, de 1997",
+          "publicada": "1997-05-15",
+          "id_ley_chile": 71273,
+          "donde": "Art. 2 q)"
+        },
+        {
+          "norma": "Ley 19.950, de 2004",
+          "publicada": "2004-06-05",
+          "id_ley_chile": 226080,
+          "donde": "Art. 1 N° 3"
+        },
+        {
+          "norma": "Ley 20.066, de 2005",
+          "publicada": "2005-10-07",
+          "id_ley_chile": 242648,
+          "donde": "Art. 21 d)"
+        },
+        {
+          "norma": "Ley 20.813, de 2015",
+          "publicada": "2015-02-06",
+          "id_ley_chile": 1074538,
+          "donde": "Art. 5 N°6"
+        },
+        {
+          "norma": "Ley 21.013, de 2017",
+          "publicada": "2017-06-06",
+          "id_ley_chile": 1103697,
+          "donde": "Art. 1 N° 6"
+        },
+        {
+          "norma": "Ley 21.020, de 2017",
+          "publicada": "2017-08-02",
+          "id_ley_chile": 1106037,
+          "donde": "Art. 36 N° 5"
+        },
+        {
+          "norma": "Ley 21.123, de 2018",
+          "publicada": "2018-12-10",
+          "id_ley_chile": 1126481,
+          "donde": "Art. ÚNICO"
+        },
+        {
+          "norma": "Ley 21.413, de 2022",
+          "publicada": "2022-02-01",
+          "id_ley_chile": 1171984,
+          "donde": "Art. 2"
+        }
+      ]
+    },
+    {
+      "id": "art-494-ter",
+      "etiqueta": "Artículo 494 ter",
+      "es_articulo": true,
+      "texto": "ART. 494 ter.\n\nComete acoso sexual el que realizare, en lugares públicos o de libre acceso público, y sin mediar el consentimiento de la víctima, un acto de significación sexual capaz de provocar una situación objetivamente intimidatoria, hostil o humillante, y que no constituya una falta o delito al que se imponga una pena más grave, que consistiere en:\n\n1. Actos de carácter verbal o ejecutados por medio de gestos. En este caso se impondrá una multa de una a tres unidades tributarias mensuales. 2. Conductas consistentes en acercamientos o persecuciones, o actos de exhibicionismo obsceno o de contenido sexual explícito. En cualquiera de estos casos se impondrá la pena de prisión en su grado medio a máximo y multa de cinco a diez unidades tributarias mensuales.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.153, de 2019",
+          "publicada": "2019-05-03",
+          "id_ley_chile": 1131140,
+          "donde": "Art. ÚNICO N° 3"
+        }
+      ]
+    }
+  ],
+  "id_ley_chile": 1984
+}

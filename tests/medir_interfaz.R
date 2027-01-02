@@ -58,11 +58,13 @@ normas <- lapply(sort(list.files(ruta_normas(), "[.]json$", full.names = TRUE)),
 campo <- function(f) vapply(normas, f, character(1))
 slugs <- campo(function(n) n[["slug"]])
 una <- function(cond) slugs[which(vapply(normas, cond, logical(1)))[1]]
-con_articulos <- una(function(n) n[["n_articulos"]] > 20L)
+# Con la norma completa: mas abajo se busca en ella una palabra que tiene que estar.
+con_articulos <- una(function(n) n[["n_articulos"]] > 20L && !identical(n[["tipo"]], "codigo"))
 PAGINAS <- c("portada" = "index", "por tipo" = "indice-tipo", "temas" = "indice-tema",
              "por año" = "indice-anio", "acerca" = "acerca",
              "un tema" = slug_tema(sort(unlist(lapply(normas, function(n) n[["tema"]])))[1]),
              "una norma con articulado" = con_articulos,
+             "un código, con una selección" = una(function(n) identical(n[["tipo"]], "codigo")),
              "una transcripción sin revisar con aviso" = una(function(n)
                identical(n[["origen_texto"]], "ocr_pendiente_revision") && length(n[["avisos"]]) > 0L),
              "una norma sustituida" = una(function(n) identical(n[["vigencia"]][["estado"]], "sustituido")),
@@ -242,7 +244,8 @@ r <- jsonlite::fromJSON(js(LEER))
 # interpretacion, y no tiene vigencia.
 pieza <- grepl("^Interpretación institucional: ", r$linea)
 comprobar("cada resultado dice de qué tipo de fuente viene", {
-  mal <- !pieza & !sub(",.*", "", r$linea) %in% TIPOS_NORMA
+  # «Ley, 2026» o, si la norma se llama por su nombre, «Decreto con fuerza de ley 2, de 2009».
+  mal <- !pieza & !sub("( [0-9.]+)?,.*", "", r$linea) %in% TIPOS_NORMA
   cuando(any(mal), paste(r$nombre, r$linea)[mal]) })
 comprobar("cada norma dice su vigencia o trae un aviso", {
   mal <- !pieza & !grepl("Vigen", r$linea) & !nzchar(r$aviso); cuando(any(mal), r$nombre[mal]) })

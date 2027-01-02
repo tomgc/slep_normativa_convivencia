@@ -28,8 +28,8 @@ exigir_objeto <- function(x, donde, campo) {
 }
 
 # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
-CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo",
-                      "vigencia", "alcance_texto", "notas_ficha")
+CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo", "nombre",
+                      "vigencia", "alcance_texto", "seleccion", "notas_ficha")
 
 # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
 # «sin efecto» declarado para una norma que no existe no se publica nunca.
@@ -74,6 +74,8 @@ leer_aviso <- function(a, rotulo, donde, campo) {
     exigir_texto(f[["texto"]], donde, sprintf("una fuente del aviso de `%s` no trae `texto`", campo))
   }
   list(clase = campo, rotulo = rotulo, texto = a[["texto"]], corto = a[["corto"]],
+       # Lo que va antes de las fuentes. Casi siempre es «Consta en».
+       antes_de_fuentes = if (is.null(a[["antes_de_fuentes"]])) "Consta en:" else a[["antes_de_fuentes"]],
        fuentes = lapply(a[["fuentes"]], function(f) f[intersect(c("texto", "url"), names(f))]))
 }
 
@@ -112,6 +114,35 @@ avisos_de <- function(donde, vigencia, alcance) {
       list(leer_aviso(alcance, alcance[["rotulo"]], donde, "alcance_texto"))
     }
   )
+}
+
+# ---- Seleccion de articulos --------------------------------------------------
+# De una norma muy larga se publican solo los articulos que sirven aqui. La curaduria dice
+# cuales, por su identificador, y el sitio lo avisa arriba de la pagina con las dos
+# cifras, que se cuentan en cada corrida: {n} los publicados y {total} los que rigen.
+#
+# Un articulo derogado es el que no dice otra cosa: «Artículo 40.- DEROGADO», a veces con
+# el titulo que tenia. «... Inciso Suprimido», al final de uno largo, no lo es.
+derogado <- function(texto) grepl(
+  "(?i)^[^\n]{0,110}?[.:\u00b0\u00ba][ \t\n.\u2013\u2014-]*(?:derogad|suprimid)[oa][ \t.\u2013\u2014-]*(?:\n|$)",
+  texto, perl = TRUE)
+
+aplicar_seleccion <- function(arts, seleccion, donde) {
+  if (is.null(seleccion)) return(list(articulos = arts, aviso = NULL))
+  exigir_objeto(seleccion, donde, "`seleccion`")
+  quiere <- unlist(seleccion[["articulos"]])
+  ids <- vapply(arts, function(a) a[["id"]], character(1))
+  rige <- vapply(arts, function(a) isTRUE(a[["es_articulo"]]) && !derogado(a[["texto"]]), logical(1))
+  malos <- setdiff(quiere, ids[rige])
+  if (length(quiere) == 0L || anyDuplicated(quiere) > 0L || length(malos) > 0L) {
+    stop(sprintf("Curaduria, '%s': `seleccion` está vacía, repite un artículo o nombra uno que no está o está derogado: %s.",
+                 donde, paste(c(malos, quiere[duplicated(quiere)]), collapse = ", ")), call. = FALSE)
+  }
+  poner <- function(x) gsub("{total}", sum(rige), gsub("{n}", length(quiere), x, fixed = TRUE), fixed = TRUE)
+  seleccion[["texto"]] <- poner(exigir_texto(seleccion[["texto"]], donde, "`seleccion` sin `texto`"))
+  seleccion[["corto"]] <- poner(exigir_texto(seleccion[["corto"]], donde, "`seleccion` sin `corto`"))
+  list(articulos = arts[ids %in% quiere],
+       aviso = leer_aviso(seleccion, "Selección de artículos", donde, "seleccion"))
 }
 
 # La vigencia de un acto que vive en dos archivos se declara en el GRUPO, una sola

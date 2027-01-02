@@ -22,6 +22,11 @@
 # Ese archivo vive bajo lab_motor_v9/, que .gitignore excluye: por eso el
 # conjunto se reconstruye aqui, dentro del arbol versionado.
 #
+# Cambio del 2027-01-01: entro la Ley General de Educación vigente y la Ley 20.370 quedo
+# como texto historico. C05 espera ahora el articulo 11 de la vigente, que es el mismo
+# articulo; en C01, C04 y C10 la vigente se suma a lo que se acepta. Ninguna consulta
+# cambio de texto.
+#
 # LA CLASE sin_respuesta
 # ----------------------
 # Consultas que el equipo puede escribir razonablemente y que el corpus NO
@@ -50,7 +55,7 @@ CONSULTAS_EVALUACION <- tibble::tribble(
   # ---- Las diez historicas (v9) ---------------------------------------------
   "C01", "pueden revisar la mochila de un alumno",
     "dictamen_065_revision_mochilas.html#fuentes",
-    "dictamen_065_revision_mochilas.html#fuentes;dictamen_065_revision_mochilas.html#materia",
+    "dictamen_065_revision_mochilas.html#fuentes;dictamen_065_revision_mochilas.html#materia;dfl_2_ley_general_educacion.html#art-16-j",
     "historica", "v9_reconstruida",
   "C02", "se puede usar el celular en la sala de clases",
     "ley_21801_celulares.html#art-10-bis",
@@ -62,11 +67,11 @@ CONSULTAS_EVALUACION <- tibble::tribble(
     "historica", "v9_reconstruida",
   "C04", "qué es el bullying",
     "ley_21809_convivencia_educativa.html#art-16-b",
-    "ley_21809_convivencia_educativa.html#art-16-b;ley_20536_violencia_escolar.html#art-16-b",
+    "ley_21809_convivencia_educativa.html#art-16-b;ley_20536_violencia_escolar.html#art-16-b;dfl_2_ley_general_educacion.html#art-16-b",
     "historica", "v9_reconstruida",
   "C05", "una alumna embarazada puede seguir yendo al colegio",
-    "ley_20370_general_educacion.html#art-11",
-    "ley_20370_general_educacion.html#art-11",
+    "dfl_2_ley_general_educacion.html#art-11",
+    "dfl_2_ley_general_educacion.html#art-11;ley_20370_general_educacion.html#art-11",
     "historica", "v9_reconstruida",
   "C06", "cuántos días tiene el apoderado para apelar una expulsión",
     "ley_20845_inclusion_escolar.html#art-3",
@@ -86,7 +91,7 @@ CONSULTAS_EVALUACION <- tibble::tribble(
     "historica", "v9_reconstruida",
   "C10", "se puede suspender al alumno mientras dura el proceso de expulsión",
     "dictamen_52_77_expulsion.html#num-3",
-    "dictamen_52_77_expulsion.html#num-3;ley_21809_convivencia_educativa.html#art-16-e",
+    "dictamen_52_77_expulsion.html#num-3;ley_21809_convivencia_educativa.html#art-16-e;dfl_2_ley_general_educacion.html#art-16-e",
     "historica", "v9_reconstruida",
 
   # ---- Clase sin_respuesta: el corpus no las responde -----------------------

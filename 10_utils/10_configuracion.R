@@ -45,9 +45,11 @@ SITIO_LANG   <- "es"
 # El tipo NO se infiere del texto: se deriva del prefijo del nombre canonico del
 # archivo, que fija T2 del encargo de bootstrap. Esta tabla traduce ese prefijo a
 # la etiqueta que ve el usuario y fija el orden de presentacion en los indices
-# (jerarquia normativa: ley > DFL > decreto > acto administrativo > dictamen).
+# (jerarquia normativa: ley > DFL > decreto > acto administrativo > dictamen). Un codigo
+# es una ley, pero se busca y se cita por su nombre y no por su numero.
 TIPOS_NORMA <- c(
   ley      = "Ley",
+  codigo   = "Código",
   dfl      = "Decreto con fuerza de ley",
   dto      = "Decreto supremo",
   circular = "Circular",
@@ -61,6 +63,7 @@ ORDEN_TIPOS <- names(TIPOS_NORMA)
 # mayúsculas; su tipo, no.
 TIPOS_EN_NOMBRE <- c(
   ley      = "Ley",
+  codigo   = "Código",
   dfl      = "Decreto con Fuerza de Ley",
   dto      = "Decreto Supremo",
   circular = "Circular",
@@ -77,6 +80,10 @@ TIPOS_EN_NOMBRE <- c(
 REEMPLAZOS_TITULO <- c(
   "\\beducacion\\b"            = "educación",
   "\\bregimen\\b"              = "régimen",
+  "\\bsubvencion\\b"           = "subvención",
+  "\\bcodigo procesal penal\\b" = "Código Procesal Penal",
+  "\\bcódigo del trabajo\\b"   = "Código del Trabajo",
+  "\\baula segura\\b"          = "Aula Segura",
   "\\baprobo\\b"               = "aprobó",
   "\\bley general de educación" = "Ley General de Educación",
   "\\bministerio de educación"  = "Ministerio de Educación",

@@ -98,6 +98,26 @@ promulgó el 28 de marzo de 2016 y se publicó el 2 de abril.
 
 ---
 
+## Documentos incorporados el 2027-01-01
+
+Nueve textos de Ley Chile, todos sin notas al margen y con texto digital. De los dos
+códigos el PDF está completo y el sitio publica solo los artículos que declara
+`20_insumos/curaduria/metadatos_curados.json` (`seleccion`).
+
+| Documento | Versión | Págs. | md5 |
+|---|---|---:|---|
+| `codigo_penal.pdf` | 2026-12-18 | 151 | `7c331970b3d917869298c58fe4b82da0` |
+| `codigo_procesal_penal.pdf` | 2026-10-16 | 133 | `cc8c79a0f5ac3fac5ad63b1bfa826821` |
+| `dfl_2_ley_general_educacion.pdf` | 2026-08-12 | 57 | `a67c97652995ab4c0082fff8a1a2c682` |
+| `dfl_2_subvenciones.pdf` | 2026-08-12 | 46 | `ca7ceee69f47f9b07dceeab42a16da9c` |
+| `ley_19968_tribunales_familia.pdf` | 2026-07-22 | 69 | `1e7be15956703a222dcdfc3aff7088fa` |
+| `ley_21057_entrevistas_ninez.pdf` | 2026-04-02 | 15 | `3ad0075ef4b2dbe47c69c0c8e5c91a72` |
+| `ley_21128_aula_segura.pdf` | 2018-12-27 | 3 | `0263e7019976281eee2ddb34b072d601` |
+| `ley_21643_acoso_trabajo.pdf` | 2025-01-03 | 11 | `ec2b8ffeeac6c4fc6093d3392813c43b` |
+| `ley_21827_seguridad_orden_respeto.pdf` | 2026-08-12 | 5 | `8d09cef913ee321c1fa0622c0678e900` |
+
+---
+
 ## Documentos sin capa de texto (4 de 24)
 
 Cuatro PDF son escaneos de imagen: `pdftools::pdf_text()` devuelve **cero**
@@ -151,7 +171,8 @@ estaba condicionada a md5 idéntico y por lo tanto **no se ejerció**.
 1. Dejar el PDF en esta carpeta con nombre canónico
    `<tipo>_<numero>_<materia>.pdf`, donde `<tipo>` es uno de `ley`, `dfl`,
    `dto`, `circular`, `rex`, `dictamen` (los que declara `TIPOS_NORMA` en
-   `10_utils/10_configuracion.R`).
+   `10_utils/10_configuracion.R`). Un código no lleva número: `codigo_penal.pdf`.
+   Una ley, un decreto o un código se baja de Ley Chile **sin notas al margen**.
 2. Agregar su fila a la tabla de equivalencias de arriba, con el md5.
 3. Correr `Rscript -e 'source("00_run_all.R"); run_all()'` desde la raíz.
 4. Revisar las marcas `# REVISAR` que el pipeline haya dejado en el JSON: son

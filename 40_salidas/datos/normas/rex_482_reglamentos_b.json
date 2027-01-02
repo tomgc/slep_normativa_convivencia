@@ -5,6 +5,8 @@
   "fuente_tipo": null,
   "tipo_fuente": "normativa",
   "numero": "482",
+  "nombre": null,
+  "fuente_nombre": null,
   "titulo": null,
   "anio": 2018,
   "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uso de dispositivos móviles", "uniforme y presentación personal", "jornada escolar", "estatuto del personal", "reconocimiento oficial", "seguridad escolar"],
@@ -22,6 +24,7 @@
       "rotulo": "Sin efecto",
       "texto": "La dejó sin efecto la Resolución Exenta 852, de diciembre de 2026. Los establecimientos tienen plazo hasta el 1 de abril de 2027 para adecuar su reglamento interno.",
       "corto": "La dejó sin efecto la Resolución Exenta 852, de diciembre de 2026.",
+      "antes_de_fuentes": "Consta en:",
       "fuentes": [
         {
           "texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto",
@@ -39,6 +42,7 @@
     "fuente": "indagación del 2026-08-25 (50_documentacion/andamios/20260825_indagacion_pre_cierre.md, §1.3): los dos PDF son el mismo acto administrativo, la Resolución Exenta N° 482, de 22 de junio de 2018, de la Superintendencia de Educación. rex_482_instrucciones_reglamentos_internos es la resolución propiamente tal (1 página, con capa de texto) y rex_482_reglamentos_b es el cuerpo de la circular que ella aprueba (48 páginas, escaneadas). Declarado por el equipo el 2026-08-26."
   },
   "version": null,
+  "promulgada": null,
   "publicada": null,
   "paginas": 48,
   "pdf": "rex_482_reglamentos_b.pdf",

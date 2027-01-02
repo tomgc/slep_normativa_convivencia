@@ -1,0 +1,119 @@
+{
+  "slug": "codigo_procesal_penal",
+  "tipo": "codigo",
+  "tipo_etiqueta": "Código",
+  "fuente_tipo": null,
+  "tipo_fuente": "normativa",
+  "numero": null,
+  "nombre": "Código Procesal Penal",
+  "fuente_nombre": "título del propio documento",
+  "titulo": "ESTABLECE CODIGO PROCESAL PENAL",
+  "anio": 2000,
+  "tema": [],
+  "fuente_anio": null,
+  "anios_alternativos": [],
+  "fuente_anios_alternativos": null,
+  "vigencia": {
+    "estado": "vigente",
+    "fuente": "Ley Chile, consultada el 1 de enero de 2027",
+    "rotulo": "Vigente",
+    "sustituye_a": []
+  },
+  "avisos": [
+    {
+      "clase": "seleccion",
+      "rotulo": "Selección de artículos",
+      "texto": "Esta página reúne los 6 artículos sobre la denuncia de un delito, de los 560 vigentes.",
+      "corto": "Solo los 6 artículos sobre la denuncia de un delito.",
+      "antes_de_fuentes": "El código completo está en",
+      "fuentes": [
+        {
+          "texto": "Ley Chile",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=176595"
+        }
+      ]
+    }
+  ],
+  "grupo_acto": null,
+  "version": "2026-10-16",
+  "promulgada": "2000-09-29",
+  "publicada": "2000-10-12",
+  "paginas": 133,
+  "pdf": "codigo_procesal_penal.pdf",
+  "sin_capa_texto": false,
+  "origen_texto": "capa_texto_pdf",
+  "fuente_origen_texto": null,
+  "notas_ficha": ["Lo estableció la Ley 19.696, publicada el 12 de octubre de 2000."],
+  "marca_revisar": ["tema"],
+  "n_articulos": 6,
+  "n_segmentos": 6,
+  "articulos": [
+    {
+      "id": "art-173",
+      "etiqueta": "Artículo 173",
+      "es_articulo": true,
+      "texto": "Artículo 173.- Denuncia. Cualquier persona podrá comunicar directamente al ministerio público el conocimiento que tuviere de la comisión de un hecho que revistiere caracteres de delito.\n\nTambién se podrá formular la denuncia ante los funcionarios de Carabineros de Chile, de la Policía de Investigaciones, de Gendarmería de Chile en los casos de los delitos cometidos dentro de los recintos penitenciarios, o ante cualquier tribunal con competencia criminal, todos los cuales deberán hacerla llegar de inmediato al ministerio público."
+    },
+    {
+      "id": "art-174",
+      "etiqueta": "Artículo 174",
+      "es_articulo": true,
+      "texto": "Artículo 174.- Forma y contenido de la denuncia. La denuncia podrá formularse por cualquier medio y deberá contener la identificación del denunciante, el señalamiento de su domicilio, la narración circunstanciada del hecho, la designación de quienes lo hubieren cometido y de las personas que lo hubieren presenciado o que tuvieren noticia de él, todo en cuanto le constare al denunciante. En el caso de la denuncia verbal se levantará un registro en presencia del denunciante, quien lo firmará junto con el funcionario que la recibiere. La denuncia escrita será firmada por el denunciante. En ambos casos, si el denunciante no pudiere firmar, lo hará un tercero a su ruego. Con todo, si el denunciante, al tiempo de presentar la denuncia, manifiesta la intención de reservar su identidad, se le deberá garantizar el secreto de ella. El Ministerio Público deberá instruir y proveer protocolos y mecanismos necesarios a fin de brindar el adecuado secreto y reserva de que trata este inciso. Sin perjuicio de lo anterior, el imputado podrá solicitar al tribunal que ponga término a la reserva cuando con motivo de esta circunstancia se afecten sus derechos de defensa. Con todo, si el denunciante interviene de cualquier forma en el procedimiento penal, se aplicarán, desde ese instante, las normas de este Código, y sólo se mantendrá la reserva en cuanto al hecho de haber realizado la denuncia, y resultarán aplicables las normas de protección previstas en los artículos 109, letra a), y 308.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.592, de 2023",
+          "publicada": "2023-08-21",
+          "id_ley_chile": 1195215,
+          "donde": "Art. 20 N° 1"
+        }
+      ]
+    },
+    {
+      "id": "art-175",
+      "etiqueta": "Artículo 175",
+      "es_articulo": true,
+      "texto": "Artículo 175.- Denuncia obligatoria. Estarán obligados a denunciar: a) Los miembros de Carabineros de Chile, de la Policía de Investigaciones de Chile y de Gendarmería, todos los delitos que presenciaren o llegaren a su noticia. Los miembros de las Fuerzas Armadas estarán también obligados a denunciar todos los delitos de que tomaren conocimiento en el ejercicio de sus funciones; b) Los fiscales y los demás empleados públicos, los delitos de que tomaren conocimiento en el ejercicio de sus funciones y, especialmente, en su caso, los que notaren en la conducta ministerial de sus subalternos; c) Los jefes de puertos, aeropuertos, estaciones de trenes o buses o de otros medios de locomoción o de carga, los capitanes de naves o de aeronaves comerciales que naveguen en el mar territorial o en el espacio territorial, respectivamente, y los conductores de los trenes, buses u otros medios de transporte o carga, los delitos que se cometieren durante el viaje, en el recinto de una estación, puerto o aeropuerto o a bordo del buque o aeronave; d) Los jefes de establecimientos hospitalarios o de clínicas particulares y, en general, los profesionales en medicina, odontología, química, farmacia y de otras ramas relacionadas con la conservación o el restablecimiento de la salud, y los que ejercieren prestaciones auxiliares de ellas, que notaren en una persona o en un cadáver señales de envenenamiento o de otro delito; e) Los directores, inspectores y profesores de establecimientos educacionales de todo nivel, los delitos que afectaren a los alumnos o que hubieren tenido lugar en el establecimiento, y f) Los jefes de establecimientos de salud, públicos o privados, y los sostenedores y directores de establecimientos educacionales, públicos o privados, respecto de los delitos perpetrados contra los profesionales y funcionarios de dichos establecimientos al interior de sus dependencias o mientras éstos se encontraren en el ejercicio de sus funciones o en razón, con motivo u ocasión de ellas. La misma obligación tendrán los directores de los Servicios Locales de Educación respecto de estos delitos, cuando ocurran en los establecimientos educacionales que formen parte del territorio de su competencia. g) Los jefes de seguridad o jefes de establecimientos donde ejerzan sus funciones las entidades obligadas y los representantes legales de las empresas que ejerzan actividades de seguridad privada, así como los organizadores o productores de eventos masivos, de acuerdo a la ley que regula esa materia. La denuncia realizada por alguno de los obligados en este artículo eximirá al resto.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.188, de 2019",
+          "publicada": "2019-12-13",
+          "id_ley_chile": 1139764,
+          "donde": "Art. 2, N° 1, 2 y 3"
+        },
+        {
+          "norma": "Ley 21.659, de 2024",
+          "publicada": "2024-03-21",
+          "id_ley_chile": 1202067,
+          "donde": "Art. 117"
+        }
+      ]
+    },
+    {
+      "id": "art-176",
+      "etiqueta": "Artículo 176",
+      "es_articulo": true,
+      "texto": "Artículo 176.- Plazo para efectuar la denuncia. Las personas indicadas en el artículo anterior deberán hacer la denuncia dentro de las veinticuatro horas siguientes al momento en que tomaren conocimiento del hecho criminal. Respecto de los capitanes de naves o de aeronaves, este plazo se contará desde que arribaren a cualquier puerto o aeropuerto de la República."
+    },
+    {
+      "id": "art-177",
+      "etiqueta": "Artículo 177",
+      "es_articulo": true,
+      "texto": "Artículo 177.- Incumplimiento de la obligación de denunciar. Las personas indicadas en el artículo 175 que omitieren hacer la denuncia que en él se prescribe incurrirán en la pena prevista en el artículo 494 del Código Penal, o en la señalada en disposiciones especiales, en lo que correspondiere. La pena por el delito en cuestión no será aplicable cuando apareciere que quien hubiere omitido formular la denuncia arriesgaba la persecución penal propia, del cónyuge, de su conviviente o de ascendientes, descendientes o hermanos."
+    },
+    {
+      "id": "art-178",
+      "etiqueta": "Artículo 178",
+      "es_articulo": true,
+      "texto": "Artículo 178.- Responsabilidad y derechos del denunciante. El denunciante no contraerá otra responsabilidad que la correspondiente a los delitos que hubiere cometido por medio de la denuncia o con ocasión de ella. Tampoco adquirirá el derecho a intervenir posteriormente en el procedimiento, sin perjuicio de las facultades que pudieren corresponderle en el caso de ser víctima del delito. Sin perjuicio de lo dispuesto en el inciso anterior, el Ministerio Público podrá disponer medidas de protección en favor del denunciante cuando la entidad o la naturaleza de los hechos, o la calidad de la persona denunciada, indiquen que existe un riesgo plausible de ser él o su familia víctima de hostigamientos, amenazas u otros atentados con motivo de la denuncia.",
+      "modificaciones": [
+        {
+          "norma": "Ley 21.592, de 2023",
+          "publicada": "2023-08-21",
+          "id_ley_chile": 1195215,
+          "donde": "Art. 20 N° 2"
+        }
+      ]
+    }
+  ],
+  "id_ley_chile": 176595
+}

@@ -1,6 +1,6 @@
 {
   "generado_por": "30_procesamiento/30_manifiesto_corpus.R",
-  "n_documentos": 25,
+  "n_documentos": 34,
   "documentos": [
     {
       "slug": "circular_193_estudiantes_embarazadas",
@@ -27,11 +27,43 @@
       "estado": "sin_cambio"
     },
     {
+      "slug": "codigo_penal",
+      "md5_pdf": "7c331970b3d917869298c58fe4b82da0",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "huella": "7c331970b3d917869298c58fe4b82da0:-:-:33a8a7656521fa3212b3ef084706701a",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "codigo_procesal_penal",
+      "md5_pdf": "cc8c79a0f5ac3fac5ad63b1bfa826821",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "huella": "cc8c79a0f5ac3fac5ad63b1bfa826821:-:-:33a8a7656521fa3212b3ef084706701a",
+      "estado": "sin_cambio"
+    },
+    {
       "slug": "dfl_1_estatuto_asistentes_educacion",
       "md5_pdf": "379c0c8bc98fd08e9173a44d5753f88e",
       "md5_ocr": null,
       "origen_declarado": "-",
       "huella": "379c0c8bc98fd08e9173a44d5753f88e:-:-:33a8a7656521fa3212b3ef084706701a",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "dfl_2_ley_general_educacion",
+      "md5_pdf": "a67c97652995ab4c0082fff8a1a2c682",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "huella": "a67c97652995ab4c0082fff8a1a2c682:-:-:33a8a7656521fa3212b3ef084706701a",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "dfl_2_subvenciones",
+      "md5_pdf": "ca7ceee69f47f9b07dceeab42a16da9c",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "huella": "ca7ceee69f47f9b07dceeab42a16da9c:-:-:33a8a7656521fa3212b3ef084706701a",
       "estado": "sin_cambio"
     },
     {
@@ -107,6 +139,14 @@
       "estado": "sin_cambio"
     },
     {
+      "slug": "ley_19968_tribunales_familia",
+      "md5_pdf": "1e7be15956703a222dcdfc3aff7088fa",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "huella": "1e7be15956703a222dcdfc3aff7088fa:-:-:33a8a7656521fa3212b3ef084706701a",
+      "estado": "sin_cambio"
+    },
+    {
       "slug": "ley_19979_jornada_escolar_completa",
       "md5_pdf": "30b6918d15d757dbb9eea372fb6a3789",
       "md5_ocr": null,
@@ -147,6 +187,22 @@
       "estado": "sin_cambio"
     },
     {
+      "slug": "ley_21057_entrevistas_ninez",
+      "md5_pdf": "3ad0075ef4b2dbe47c69c0c8e5c91a72",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "huella": "3ad0075ef4b2dbe47c69c0c8e5c91a72:-:-:33a8a7656521fa3212b3ef084706701a",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "ley_21128_aula_segura",
+      "md5_pdf": "0263e7019976281eee2ddb34b072d601",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "huella": "0263e7019976281eee2ddb34b072d601:-:-:33a8a7656521fa3212b3ef084706701a",
+      "estado": "sin_cambio"
+    },
+    {
       "slug": "ley_21430_garantias_ninez",
       "md5_pdf": "6c36e186f637276082320fa25092319a",
       "md5_ocr": null,
@@ -163,6 +219,14 @@
       "estado": "sin_cambio"
     },
     {
+      "slug": "ley_21643_acoso_trabajo",
+      "md5_pdf": "ec2b8ffeeac6c4fc6093d3392813c43b",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "huella": "ec2b8ffeeac6c4fc6093d3392813c43b:-:-:33a8a7656521fa3212b3ef084706701a",
+      "estado": "sin_cambio"
+    },
+    {
       "slug": "ley_21801_celulares",
       "md5_pdf": "fb68fa782738d9f61b95769c322fbe05",
       "md5_ocr": null,
@@ -176,6 +240,14 @@
       "md5_ocr": null,
       "origen_declarado": "-",
       "huella": "391ac32794fbcd8f03b8b3f488763d09:-:-:33a8a7656521fa3212b3ef084706701a",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "ley_21827_seguridad_orden_respeto",
+      "md5_pdf": "8d09cef913ee321c1fa0622c0678e900",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "huella": "8d09cef913ee321c1fa0622c0678e900:-:-:33a8a7656521fa3212b3ef084706701a",
       "estado": "sin_cambio"
     },
     {

@@ -66,7 +66,16 @@ derivar_de_nombre <- function(slug, curado) {
          "Renombrar el PDF, corregir la curaduria o ampliar la taxonomia en ",
          "10_utils/10_configuracion.R.")
   }
-  list(tipo = tipo, tipo_etiqueta = unname(TIPOS_NORMA[tipo]), numero = partes[2])
+  # Un codigo no tiene numero: su archivo se llama `codigo_penal`.
+  numero <- if (grepl("^[0-9]+$", partes[2])) partes[2] else NULL
+  if (!is.null(curado[["nombre"]])) {
+    exigir_texto(curado[["fuente_nombre"]], slug, "`nombre` sin `fuente_nombre`")
+  } else if (is.null(numero)) {
+    stop(sprintf("Slug '%s': sin número en el nombre del archivo ni `nombre` en la curaduría.", slug),
+         call. = FALSE)
+  }
+  list(tipo = tipo, tipo_etiqueta = unname(TIPOS_NORMA[tipo]), numero = numero,
+       nombre = curado[["nombre"]])
 }
 
 # ---- Titulo ------------------------------------------------------------------
@@ -428,7 +437,6 @@ construir_norma <- function(meta) {
 
   titulo <- extraer_titulo(cabecera)
   anio   <- extraer_anio(cabecera)
-  temas  <- if (nzchar(texto)) asignar_temas(texto) else character(0)
 
   # El estado del texto lo declara el equipo cuando hay curaduria y el pipeline
   # cuando no. Asi 'ocr_revisado' solo puede llegar de una persona.
@@ -440,6 +448,12 @@ construir_norma <- function(meta) {
   es_ocr <- origen_texto %in% c("ocr_pendiente_revision", "ocr_revisado")
 
   arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto) else segmentar(texto)
+  seleccion <- aplicar_seleccion(arts, curado[["seleccion"]], slug)
+  arts <- seleccion[["articulos"]]
+  # Los temas salen de lo que se publica: con el codigo entero, los 73 articulos elegidos
+  # del Código Penal heredarian los temas de los demas.
+  temas <- if (!nzchar(texto)) character(0) else if (is.null(seleccion[["aviso"]])) asignar_temas(texto)
+           else asignar_temas(paste(vapply(arts, function(a) a[["texto"]], character(1)), collapse = "\n\n"))
 
   # La curaduria se SUPERPONE al dato derivado y, al hacerlo, retira la marca de
   # revision del campo que resuelve. El campo `fuente_*` viaja al JSON: un
@@ -477,6 +491,8 @@ construir_norma <- function(meta) {
     # el esquema ni las plantillas.
     tipo_fuente = "normativa",
     numero = d$numero,
+    nombre = d$nombre,
+    fuente_nombre = curado[["fuente_nombre"]],
     titulo = titulo,
     anio = anio,
     # I() marca estos dos como arreglos JSON pase lo que pase. Sin el,
@@ -501,13 +517,15 @@ construir_norma <- function(meta) {
     # deriva el pipeline mas abajo, para que las dos direcciones no diverjan.
     vigencia = vigencia[setdiff(names(vigencia), "aviso")],
     # Lo que la persona tiene que leer antes que el texto. Lista vacia si no hay nada.
-    avisos = avisos_de(slug, vigencia, curado[["alcance_texto"]]),
+    avisos = c(avisos_de(slug, vigencia, curado[["alcance_texto"]]),
+               if (!is.null(seleccion[["aviso"]])) list(seleccion[["aviso"]])),
     # Grupo de acto administrativo: declara que este archivo y otro son el MISMO
     # acto. Lo consume 33_relaciones.R para no emitir vinculos dentro del grupo
     # y para dirigir a la resolucion toda cita de terceros al acto.
     grupo_acto = grupo_acto_de(slug),
     # De la ficha de Ley Chile, en la primera pagina: desde cuando rige esta version.
     version = fecha_de_ficha(cabecera, "version"),
+    promulgada = fecha_de_ficha(cabecera, "promulgacion"),
     publicada = fecha_de_ficha(cabecera, "publicacion"),
     paginas = meta$paginas,
     pdf = paste0(slug, ".pdf"),
@@ -575,7 +593,8 @@ if (congeladas[["nuevas"]] + congeladas[["movidas"]] + congeladas[["paginas_nuev
 # ---- Catalogo maestro -------------------------------------------------------
 catalogo <- unname(lapply(normas, function(n) n[setdiff(names(n), "articulos")]))
 orden <- order(match(vapply(catalogo, function(x) x$tipo, character(1)), ORDEN_TIPOS),
-               suppressWarnings(as.integer(vapply(catalogo, function(x) x$numero, character(1)))))
+               vapply(catalogo, function(x) if (is.null(x$numero)) 0L else as.integer(x$numero), integer(1)),
+               vapply(catalogo, function(x) if (is.null(x$anio)) 0L else x$anio, integer(1)))
 catalogo <- catalogo[orden]
 
 escribir_atomico(
