@@ -17,6 +17,7 @@
 | El artículo 25 rige desde el año escolar 2030 | Artículo octavo transitorio de la misma ley |
 | El artículo 16 J, el último inciso del 10 y la prohibición de ocultar el rostro dependen del reglamento interno | Ley 21.827, artículo transitorio |
 | Los dos avisos del Decreto 315 | Decreto 241, de 2017: artículo único, número 3, letras d), f) y g), y artículos segundo y tercero transitorios. Lo que se exige desde el 1 de enero de 2027 (letra c) ya está en el texto que muestra el sitio |
+| En un jardín que no es de JUNJI se aplica el protocolo de su propio reglamento, y el de JUNJI sirve de referencia, como dice el aviso aprobado | Manual de transferencia de fondos de JUNJI (Resolución Exenta 1289, de 2025), punto IX.10, leído en el documento; y Resolución Exenta 860, capítulo VII |
 | El traspaso a Costa Central fue el 1 de julio de 2025 | Resolución Exenta 7.343, de 2025, y Ministerio de Educación |
 | Los seis artículos con texto propio para los Servicios Locales están al día | Comparados palabra por palabra con el texto general: solo cambia lo que ordenó la Ley 21.040 |
 | La Resolución Exenta 812 rige | La cita la 852, de diciembre de 2026, y en junio de 2026 la Contraloría descartó que fuera ilegal |
@@ -31,7 +32,7 @@
 | Ley 21.128, artículo 1, y Ley 20.845, artículo 2 | Muestran ese mismo procedimiento sin decir que después cambió | Aviso con enlace al texto que rige |
 | Ley 20.536, artículo único | Habla del encargado de convivencia. Desde el 1 de julio de 2026 es el coordinador de convivencia educativa (Ley General de Educación, artículo 15). Sus otros artículos sí avisan | Aviso con enlace |
 | Borrador de la ruta de violencia y acoso | Omitía el informe previo | Corregido |
-| Aviso aprobado para los protocolos de JUNJI, sin publicar | «Sirve de referencia» es correcto como regla, pero un jardín de un Servicio Local con convenio tiene que cumplir las directrices de JUNJI | Se precisa al cargarlos |
+| Decreto 24, artículos 2 y 5 (encontrado en el repaso posterior) | Dice que el Consejo Escolar existe en los establecimientos subvencionados y que es consultivo. La Ley 19.979 lo exige desde julio de 2026 en cada establecimiento, y en los Servicios Locales resuelve sobre el calendario y el reglamento interno | Aviso aprobado para el segundo encargo. La Ley 19.979, en el sitio, sí muestra lo que rige |
 
 El titular aprobó los avisos el 2027-01-01. Son ocho, contando los cuatro del Estatuto Docente (sección 3). La decisión: `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`, sección 6.
 
@@ -39,9 +40,8 @@ El titular aprobó los avisos el 2027-01-01. Son ocho, contando los cuatro del E
 
 | Duda | Por qué | Quién la cierra |
 |---|---|---|
-| Qué texto rige en los artículos 18 M, 18 N, 18 Ñ y 18 S del Estatuto Docente | La Ley 21.625 los cambia desde el año siguiente a la entrada en vigencia de su reglamento. El Decreto 142 se publicó el 25 de septiembre de 2025, así que pueden regir desde 2026, pero Ley Chile los muestra pendientes | Área jurídica. No tocan la convivencia |
+| Qué texto rige en los artículos 18 M, 18 N, 18 Ñ y 18 S del Estatuto Docente | Lo más probable es que siga rigiendo el que muestra el sitio: la Ley 21.625 los cambia el año siguiente a que se modifique su reglamento, y el de la inducción de docentes, el Decreto 339, sigue en su versión única de 2022. Ley Chile nombra el Decreto 142, de 2025, pero ese trata de la Red de Maestros de Maestros | Área jurídica. No tocan la convivencia |
 | La vigencia de los Dictámenes 52, 71 y 77, y el contenido de las circulares anteriores a julio de 2026 frente a las leyes 21.809 y 21.827 | No hay un registro público que diga si un dictamen sigue vigente. El sitio dice «Vigencia sin confirmar» | Convivencia y el área jurídica. Las circulares se contrastan al cargarlas |
-| Qué le exige a cada jardín su convenio con JUNJI | Está en cada convenio, que no se ha visto | El Servicio |
 | Cómo se aplica el informe previo en los particulares pagados | La Ley 21.128 les extiende solo una parte del procedimiento | Superintendencia. No son establecimientos del Servicio |
 
 ## 4. Lo que va a cambiar

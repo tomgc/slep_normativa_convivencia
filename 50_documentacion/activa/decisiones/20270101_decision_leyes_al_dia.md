@@ -2,7 +2,7 @@
 
 > **Destino:** `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`
 > **Fecha:** 2027-01-01, sesión 8. **Autor:** Área de Monitoreo.
-> **Origen:** seis decisiones del titular, tomadas de a una, con alternativas y maqueta.
+> **Origen:** siete decisiones del titular, tomadas de a una, con alternativas y maqueta.
 > **Se construyó en:** `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`.
 
 ---
@@ -98,3 +98,20 @@ completa: `50_documentacion/andamios/20270101_verificacion_normativa_v1.md`.
 
 **Regla desde ahora:** la pregunta no es solo si un documento rige, sino si una ley posterior
 cambió lo que dice.
+
+## 7. Un artículo que cambió otra norma lo dice
+
+En 11 leyes del sitio hay 48 artículos que muestran lo que agregaron o reemplazaron en otra
+norma el día en que se dictaron (el titular aprobó la línea con un primer recuento de 37, que
+no contaba la Ley 19.968 ni el artículo 88 de la Ley 21.430). Ese texto pudo cambiar después, y hoy no lo advierten. Y el
+Decreto 24 dice que el Consejo Escolar es de los establecimientos subvencionados y consultivo.
+
+**Se decidió,** para el segundo encargo:
+
+- **Una línea en esos artículos:** «Este artículo cambió otra norma. Lo que rige hoy se lee en
+  ella», con su enlace cuando está en el sitio. La pone el programa, no se escribe a mano.
+- **Un aviso en el Decreto 24,** artículos 2 y 5: el Consejo Escolar se exige en cada
+  establecimiento desde julio de 2026 (Ley 19.979, artículo 7), y en un Servicio Local
+  resuelve sobre el calendario y el reglamento interno (artículo 8, en el texto que rige ahí).
+
+La preparación: `50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md`.

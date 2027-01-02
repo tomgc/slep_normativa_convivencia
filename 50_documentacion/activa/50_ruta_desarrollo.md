@@ -70,7 +70,7 @@ Falta probar cómo se ven las páginas y el buscador con esos archivos. Las cifr
 
 **Lo que se midió al preparar ese encargo** corrige dos frases de arriba: eran 166 los artículos sin ancla, no 107 (158 por encabezados que no se reconocían y 8 por las notas), y las tres relaciones que se perdían vuelven, ahora como «Modificó los artículos 7 bis y 8 de esta norma».
 
-**Para lo que queda del encargo 4:** el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022, siguen vigentes (comprobado el 2027-01-01; las fuentes están en la lista maestra, filas D076 y D107). La preparación de los 12 documentos y del protocolo de Integra, que no está publicado: `50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md`.
+**Para lo que queda del encargo 4:** el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022, siguen vigentes (comprobado el 2027-01-01; las fuentes están en la lista maestra, filas D076 y D107). La preparación de los 13 documentos, del protocolo de Integra (que no está publicado) y de dos correcciones que sumó el titular: `50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md`.
 
 **Antes del encargo 5:** las reglas de orden aprobadas en septiembre se escribieron con otros documentos en el sitio, y hay que volver a aprobar tres cosas:
 

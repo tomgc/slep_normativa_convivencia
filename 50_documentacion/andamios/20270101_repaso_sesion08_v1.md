@@ -33,7 +33,7 @@
 ## 3. Lo que recoge el traspaso
 
 - **Cerrados:** P3, P11, P18, P19, `MAX_BLOQUES_FICHA` de P15, y las hipótesis D5 y D8 en lo que toca a las normas que están en el sitio.
-- **P4:** quedan 12 documentos y el protocolo de Integra, que no está publicado. Su preparación: `20270101_brief_circulares_protocolos_v1.md`.
+- **P4:** quedan 13 documentos y el protocolo de Integra, que no está publicado. Su preparación: `20270101_brief_circulares_protocolos_v1.md`.
 - **Buscador:** resuelve las mismas ocho consultas de diez, pero varias respuestas bajan de lugar (C10, del 8 al 23). El orden es del encargo 5.
 - **Para el 1 de enero de 2028:** el aviso del artículo 10 del Decreto 315 se retira cuando esos límites empiecen a exigirse.
 
@@ -67,3 +67,19 @@ Todo quedó publicado el 2027-01-01 en el commit `069b319`. Se comprobó en el s
 | En un jardín que no es de JUNJI se aplica su propio protocolo, como dice el aviso aprobado | Capítulo VII, punto 1, y anexo 1 de la 860 | Sí: el reglamento interno tiene que traer uno | Nada |
 
 **Para el encargo:** son 13 documentos y 95 páginas por transcribir, no 12 y 92.
+
+## 7. Cuarto repaso, después de la verificación
+
+| Qué se supuso | Con qué se midió | Resultado | Qué cambia |
+|---|---|---|---|
+| Los ocho avisos nuevos quedaron publicados como se probaron | Descarga de las 56 páginas y comparación con la copia | Iguales. Commits `71f7c41` y `2676e49` | Nada |
+| Un jardín de un Servicio Local podía estar obligado a usar el protocolo de JUNJI | Manual de transferencia de fondos de JUNJI, leído completo en lo que toca a protocolos | No: cada jardín tiene el suyo, y el de JUNJI es una referencia | El aviso aprobado queda como estaba. El manual entra a la lista maestra, fila D280 |
+| Cuatro artículos del Estatuto Docente podían estar rigiendo con otro texto | El Decreto 142 en el Diario Oficial y las versiones del Decreto 339 en Ley Chile | Lo más probable es que no: el reglamento de la inducción no se ha modificado | El aviso publicado sigue siendo correcto: pide confirmarlo. Lo cierra el área jurídica |
+| Lo único superado por las leyes de 2026 era la expulsión y el encargado de convivencia | Búsqueda en los 15 documentos restantes que podían tenerlo, y recuento de los artículos que modifican otra norma | No: falta el Decreto 24, y 48 artículos no dicen si su texto cambió después (el repaso contó 37; se corrigió al cerrar) | El titular aprobó sumar las dos correcciones al segundo encargo: `20270101_brief_circulares_protocolos_v1.md`, última sección |
+
+**Anotado, sin aplicar:**
+
+- **Revisión mensual:** le falta un paso. Cuando sale una ley nueva, hay que mirar qué documentos del sitio quedan superados por ella. Hoy lo pide la regla 11 de la biblioteca al cargar una norma, y no la tarea programada. El cambio va en dos lugares, la tarea y `50_busqueda_mensual.md`, y necesita la aprobación del titular.
+- **Siete normas citadas sin fila en la lista maestra:** leyes 21.544 y 21.625, decretos 241 (2017) y 142 (2025), y resoluciones exentas 349 (2023), 202 (2026) y 7.343 (2025). Se citan solo como origen de un cambio, con su enlace, y el motor no las necesita como documento. Si una se fuera a cargar, entra primero a la lista.
+
+**Queda para el traspaso:** la lista maestra tiene 280 filas.

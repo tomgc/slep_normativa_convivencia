@@ -51,6 +51,31 @@ Son 13 documentos: seis con texto digital, uno con reconocimiento automático y 
 
 - **La 860 cambió dos veces, no una.** El PDF oficial es el original de 2018. La 594, de 2019, reemplazó el punto ii del anexo 5 (página 30), y la 651, de 2026, agregó el punto 2.2 del capítulo VI, que el original no trae (va en la página 15). Entre medio hubo otras dos, la 301 y la 349, de 2023, que ya no rigen. En marzo de 2026 la Resolución Exenta 202 dictó otra circular de parvularia, y en abril la 324 la derogó y dejó vigente la 860.
 - **Las demás circulares no han cambiado.** La 852, de diciembre de 2026, cita a la 193, la 586, la 808 y la 812 sin modificaciones, y cuando una las tiene lo dice (la 30, «modificada por la 432»). Ley Chile tiene en versión única el extracto de la 707 (1 de enero de 2027) y el de la 586 (agosto de 2025, en una copia). Buscadas además en la web y en el Diario Oficial: no aparece ninguna que las cambie.
-- **El programa no muestra un aviso en una página transcrita.** `avisos_articulos` solo se ve en las normas con artículos, y no avisa que lo ignoró. Falta una línea en `30_procesamiento/34_generar_paginas.R`, probada en una copia.
-- **Los dos protocolos de JUNJI están escritos para sus propios jardines.** Su texto trata aparte a los que administra otro sostenedor. El aviso aprobado necesita una precisión: el manual de transferencia de fondos de JUNJI (Resolución Exenta 1289, de 2025) pide que cada jardín tenga su propio protocolo y cita los de JUNJI como referencia, pero el convenio de los Servicios Locales obliga a cumplir las directrices de JUNJI. El aviso tiene que decir que un jardín con convenio revise además lo que su convenio le exige.
+- **El programa no muestra un aviso en una página transcrita.** `avisos_articulos` solo se ve en las normas con artículos, y no avisa que lo ignoró. Falta una línea en `30_procesamiento/34_generar_paginas.R`: `aviso_articulo(a),` después de la que escribe «Transcripción sin revisar». Está probada en una copia.
+- **Los dos protocolos de JUNJI están escritos para sus propios jardines.** Su texto trata aparte a los que administra otro sostenedor. El manual de transferencia de fondos de JUNJI (Resolución Exenta 1289, de 2025, punto IX.10, fila D280) confirma el aviso aprobado: cada jardín tiene que contar con su propio protocolo, y los de JUNJI van «a modo de referencia».
 - **Dos borradores de piezas enlazan a secciones del Dictamen 78 que no existen,** `faq_revision_de_mochilas.md` y `faq_seguridad_y_deteccion.md`. No están publicados.
+
+## Una tarea más, aprobada por el titular el 2027-01-01
+
+La decisión: `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`, sección 7.
+
+**Un artículo que cambia otra norma lo dice.** En 11 leyes del sitio, 48 artículos muestran el texto que agregaron a otra norma el día en que se dictaron, sin decir si después cambió. Los que se transcriben como artículo aparte ya llevan esa línea («y después cambió. El que rige es…»), y el resto no. Llevan una línea fija, calculada por el programa y no escrita a mano: «Este artículo cambió otra norma. Lo que rige hoy se lee en ella», con su enlace cuando está en el sitio. Se reconocen por cómo empieza el artículo («Introdúcense», «Modifícase», «Efectúanse» y parecidos), y diez de la Ley 19.968 llevan antes un título («Modificaciones al Código Civil.»): un primer recuento que no lo consideró dio 37. Son las leyes 19.968 (10), 21.809 (8), 19.979 (7), 21.430, 21.643 y 21.827 (5 cada una), 20.845 (4), y 20.370, 21.057, 21.545 y 21.801 (1 cada una). El encargo los vuelve a contar y los lee uno por uno antes de poner la línea.
+
+**Y un aviso en el Decreto 24,** artículos 2 y 5, redactado para su aprobación junto con los demás textos del encargo: el Consejo Escolar se exige en cada establecimiento desde julio de 2026, y en un Servicio Local resuelve sobre el calendario y el reglamento interno (Ley 19.979, artículo 7, y artículo 8 en el texto que rige en los Servicios Locales, que el sitio ya muestra; los cambió la Ley 21.809, artículo 3, y la Ley 21.040, artículo 79).
+
+Con esto el encargo queda en nueve tareas, el máximo.
+
+## Los textos que aprobó el titular en las maquetas
+
+Las maquetas se vieron en la conversación. Estos son sus textos, tal como se aprobaron. El encargo los instala sin cambiarlos.
+
+| Dónde | Rótulo | Texto |
+|---|---|---|
+| Orientaciones del Ministerio, aviso arriba | No es una norma. | El Ministerio explica aquí cómo aplicar la Ley 21.809. Lo que obliga es la ley: para citar una obligación, use la Ley General de Educación (con enlace) |
+| Protocolos de JUNJI, aviso arriba | No es una norma. | JUNJI lo escribió para sus propios jardines. En un jardín de otro sostenedor sirve de referencia: lo que se aplica ahí es el protocolo de su reglamento interno. |
+| Resolución Exenta 860, aviso arriba | Cambió en dos puntos | Es el texto de 2018. Después se le agregó un procedimiento para dar de baja la matrícula (punto 2.2) y se reemplazó una regla sobre las salidas pedagógicas (anexo 5, punto ii). En cada página va el aviso. Todo lo demás sigue igual. |
+| La misma, en los resultados del buscador | | Es el texto de 2018. Cambió en dos puntos, y cada uno lleva su aviso. |
+| La misma, página 15 | Aquí falta el punto 2.2, que se agregó después | Dice cómo dar de baja la matrícula de un niño o niña que se ausenta sin justificación. Va antes del punto 3. (Enlace: Resolución Exenta 651, de 2026, página 4) |
+| La misma, página 30 | El punto ii cambió en 2019 | El texto que sigue muestra el anterior. El que rige dice que acompaña la salida el personal de aula, y que las familias pueden participar siempre que lo pidan y no alteren la organización. (Enlace: Resolución Exenta 594, de 2019, página 3) |
+
+La línea bajo el título dice el tipo, el año y quién lo emite: «Orientación, 2026. Ministerio de Educación»; «Protocolo, 2025. Junta Nacional de Jardines Infantiles». Las orientaciones sobre desregulación llevan el mismo aviso del Ministerio con su propia ley, la 21.545: ese texto todavía no lo ha visto el titular.
