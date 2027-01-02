@@ -45,7 +45,7 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
 | 2 | Anclas congeladas | Lista versionada de las anclas publicadas y pruebas en cada publicación | Con un artículo agregado a propósito, ninguna ancla cambia; con una ancla borrada a propósito, la publicación se detiene |
 | 3 | Lectura de documentos | Cambia las leyes y los decretos por su archivo sin notas al margen, guarda como dato qué ley modificó cada artículo, recupera los artículos perdidos, marca los transitorios, lee la versión de cada norma | 0 notas dentro del texto y ningún encabezado de artículo sin ancla (se corrigió el 2027-01-01: decía 107, y eran 166). Los que una ley transcribe a mitad de un párrafo siguen dentro del artículo que los trae |
 | 4 | Primera carga | Los 25 textos. Cada artículo se atribuye a la ley que lo contiene. Lo reemplazado queda como histórico, con aviso, y conserva sus anclas | La cita del acoso escolar dice «Ley General de Educación, artículo 16 B» |
-| 5 | Motor de reconocimiento | Reconoce la situación en el navegador y ordena los artículos. Incluye las reglas de orden ya aprobadas en septiembre | Tipo correcto entre los tres primeros en 9 de cada 10 situaciones escritas por convivencia; las diez consultas históricas pasan de 0 a 8 o más en primer lugar |
+| 5 | Motor de reconocimiento | Reconoce la situación en el navegador y ordena los artículos. Incluye las reglas de orden, con la tabla aprobada el 2027-01-02 | Tipo correcto entre los tres primeros en 9 de cada 10 situaciones escritas por convivencia; las diez consultas históricas pasan de 0 a 8 o más en primer lugar |
 | 6 | Página de orientación | Situación, tipo reconocido, ruta con sus cuatro contenidos, artículos y vacíos. Publica solo lo firmado | Después de cargar la página, escribir y consultar no genera ninguna conexión |
 | 7 | Registro y comparación | La persona escribe su respuesta, recién entonces aparece la del motor, marca diferencias y guarda el archivo. R los reúne en un informe | Un RUT, un correo o un teléfono detienen el guardado. Ningún caso puede entrar al repositorio |
 | 8 | Novedades | Cambios normativos y noticias aprobadas, en secciones separadas | Una noticia sin aprobar no se publica |
@@ -74,15 +74,11 @@ Falta probar cómo se ven las páginas y el buscador con esos archivos. Las cifr
 
 **Lo que quedaba del encargo 4** se hace en `50_documentacion/encargos/202701/20270102_circulares_y_orientaciones/` (sesión 9): son los números 2, 3, 4, 6, 11, 15, 17 a 21 y 25 de la §5, la Resolución Exenta 594 y la 651. De los dos protocolos de JUNJI va solo la ficha, porque piden permiso escrito para reproducirlos. El de Integra (número 16) no está publicado, y el texto digital de la 812 (número 22) se espera de la Superintendencia.
 
-**Del mismo encargo, sobre el buscador:** lo que dejó de regir pasa al final de la lista, salvo que sea lo primero que se encuentra. Resuelve el tercer punto de los que siguen.
+**Del mismo encargo, sobre el buscador:** lo que dejó de regir pasa al final de la lista, salvo que sea lo primero que se encuentra.
 
-**Antes del encargo 5:** las reglas de orden aprobadas en septiembre se escribieron con otros documentos en el sitio, y hay que volver a aprobar tres cosas:
+**Antes del encargo 5, resuelto el 2027-01-02:** las reglas de orden aprobadas en septiembre llevaban 14 de sus 22 filas a un texto que ya no rige o que solo modifica a otro. El titular aprobó la tabla al día, con la ley primero y la circular después: `50_documentacion/activa/decisiones/20270102_decision_orden_ley_primero.md`.
 
-- **Dos temas apuntan a la Ley 20.370,** que se refundió en la Ley General de Educación: embarazo y maternidad, y reconocimiento oficial.
-- **Dos apuntan al Dictamen 78,** que es anterior a la Ley 21.827 y a la Resolución Exenta 808: seguridad escolar y revisión de pertenencias.
-- **Ninguna regla baja lo que quedó sin efecto.** La regla 3 solo ordena lo sustituido. Hasta el 2027-01-02 «acoso escolar» entregaba primero la Resolución Exenta 482, sin efecto desde diciembre de 2026.
-
-Además, las filas que llevan a la Ley 21.809 (convivencia, acoso, medidas disciplinarias, participación y encargado de convivencia) tienen que llevar a la Ley General de Educación, que es la que se cita.
+**Preparación de los encargos 5 y 6:** `50_documentacion/andamios/20270102_preparacion_motor_v1.md`, con los tipos de situación, lo medido con los 46 documentos y las pruebas. Falta aprobar la maqueta de la página de orientación.
 
 Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y 6 entre la tercera y la cuarta; 7, 8 y 9 en febrero, con la última semana de holgura.
 

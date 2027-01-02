@@ -2,6 +2,7 @@
 
 > **Destino:** `50_documentacion/activa/decisiones/20260910_decision_precedencia_buscador.md`
 > **Fecha:** 2026-09-10, sesión 5. **Estado:** aprobada por el titular del Área de Monitoreo en la sesión 5, punto por punto.
+> **Actualizada el 2027-01-02:** las secciones 4, 5, 6 y 8 las reemplaza `50_documentacion/activa/decisiones/20270102_decision_orden_ley_primero.md`. Lo demás sigue vigente.
 > **Origen:** principio fijado por el titular al cierre de la sesión 4 (`50_documentacion/traspasos/archivo/traspaso_cierre_v04.md` §8, decisión 1) y adopciones de las revisiones externas del motor (`50_documentacion/andamios/20260909_integracion_revision_externa_v1.md`, `20260909_revision_externa_motor_rolA_v1.md`, `20260909_revision_externa_motor_rolB_v1.md`).
 > **Se implementa en:** el encargo 5 de `50_documentacion/activa/50_ruta_desarrollo.md`. El encargo v12, que la iba a implementar, no se ejecutó y quedó en `50_documentacion/encargos/historico/202610/andamios/20260910_encargo_v12_precedencia_v1.md`.
 > **Autor:** Área de Monitoreo.
