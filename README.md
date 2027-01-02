@@ -79,7 +79,7 @@ slep_normativa_convivencia/
 │   ├── 10_utils.R               bootstrapping (instalar_si_falta, log_msg)
 │   ├── 10_configuracion.R       rutas, constantes, taxonomías
 │   ├── 10_anclas.R              conserva el identificador de cada artículo publicado
-│   ├── 10_curaduria.R           reglas de la vigencia, los avisos y las selecciones
+│   ├── 10_curaduria.R           reglas de la vigencia, los avisos (de una norma o de un artículo) y las selecciones
 │   ├── 10_ley_chile.R           versión de cada norma y qué ley modificó cada artículo
 │   ├── 10_citas.R               cómo se reconoce que un texto cita a una norma
 │   ├── 10_atribucion.R          de qué norma es un artículo transcrito en otra

@@ -1,0 +1,38 @@
+# Repaso de la sesión 8
+
+> **Destino:** `50_documentacion/andamios/20270101_repaso_sesion08_v1.md`
+> **Fecha:** 2027-01-01. **Autor:** Área de Monitoreo.
+> **Para qué:** dejar escrito lo que la sesión cerró y lo que el traspaso v07 tiene que recoger.
+
+---
+
+## 1. Evaluación del encargo `20270101_leyes_bien_leidas`
+
+**El producto quedó donde la ficha decía,** salvo el Decreto 315, que se corrigió antes de publicar. Los nueve commits son idénticos, archivo por archivo, a los que se probaron, y las 83 mediciones del log dieron el valor pedido (en una, el valor esperado quedó mal copiado en el log). Duró 13 minutos, lo estimado.
+
+| Duda del log | Qué se hizo |
+|---|---|
+| El ensayo del envío no corrió: la consola negó el permiso | El mismo control corre al publicar, antes de enviar |
+| El Decreto 315 muestra un requisito vencido, y solo lo dice la ficha plegada | El titular aprobó un aviso antes del texto de los artículos 10 y 11 (decisión `20270101_decision_leyes_al_dia.md`, sección 4) |
+
+**Para el kit:** en un encargo que no publica, el ensayo `git push --dry-run` necesita su autorización escrita, o la consola lo niega.
+
+## 2. Dudas cerradas durante la espera
+
+| Qué se supuso | Con qué se midió | Resultado | Qué cambia |
+|---|---|---|---|
+| El Código Penal tiene 626 artículos vigentes (la segunda ronda contó 624) | Tercera cuenta, con otro lector de PDF, comparada uno por uno con la lista del proyecto | 626. La diferencia son los artículos 319 a) a g), derogados, que no suman, y el artículo final, que sí | Nada |
+| Las modificaciones del Código Procesal Penal están bien atribuidas (era la única norma sin releer en Ley Chile) | Lectura en el navegador de los artículos 173 a 178, nota por nota | Iguales: 174 y 178 (Ley 21.592), 175 (leyes 21.188 y 21.659) | Nada |
+| La publicación tendrá los paquetes que usan las pruebas nuevas | Comparación de `publicar.yml` con los paquetes que llaman las pruebas y los pasos | Están todos | Nada |
+| La consola no va a pedir permiso a mitad del encargo | Lectura de su configuración en el kit, y el log | No: trabaja en modo automático, pero negó el ensayo del envío | El repaso había concluido lo contrario. Ver «Para el kit», arriba |
+| Las dos tareas programadas siguen sirviendo cuando se publique el encargo | Lectura de sus instrucciones y de las columnas de la lista maestra | Sí: el encargo no cambia columnas. Hasta que se publique, leen la lista anterior | Las corridas del 4 y del 5 de enero pueden proponer cambios que el encargo ya trae: se contrastan antes de aplicarlos |
+| La Resolución Exenta 707 rige (P19) | Ley Chile, en el navegador, y la Resolución Exenta 808, de 2026 | Versión única, del 28 de diciembre de 2022, sin derogación. La 808 la cita entre sus fuentes | La fila D107 pasa a «Vigente» |
+| El Dictamen 75 rige (P19) | Transcripción propia de las resoluciones exentas 580 y 852, y prensa jurídica | La 580, de 2025, da instrucciones para aplicarlo; la 852, de 2026, manda aplicar la 580. La Corte Suprema usó su criterio en 2026 | La fila D076 pasa a «Vigente», con una observación |
+| Si la Contraloría se pronunció sobre la legalidad del Dictamen 75, como pidieron en 2025 dos asociaciones de colegios y la Conferencia Episcopal | Ocho consultas en su buscador público de dictámenes, en el navegador | No hay ninguno publicado. El último que nombra el financiamiento compartido es del 31 de julio de 2026 y trata de su término | Nada en la vigencia. La observación de la fila D076 lo dice |
+
+## 3. Lo que recoge el traspaso
+
+- **Cerrados:** P3, P11, P18, P19, `MAX_BLOQUES_FICHA` de P15, y las hipótesis D5 y D8 en lo que toca a las normas que están en el sitio.
+- **P4:** quedan 12 documentos y el protocolo de Integra, que no está publicado. Su preparación: `20270101_brief_circulares_protocolos_v1.md`.
+- **Buscador:** resuelve las mismas ocho consultas de diez, pero varias respuestas bajan de lugar (C10, del 8 al 23). El orden es del encargo 5.
+- **Para el 1 de enero de 2028:** el aviso del artículo 10 del Decreto 315 se retira cuando esos límites empiecen a exigirse.

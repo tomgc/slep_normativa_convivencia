@@ -2,7 +2,7 @@
 
 > **Destino:** `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`
 > **Fecha:** 2027-01-01, sesión 8. **Autor:** Área de Monitoreo.
-> **Origen:** tres decisiones del titular, tomadas de a una, con alternativas y maqueta.
+> **Origen:** cuatro decisiones del titular, tomadas de a una, con alternativas y maqueta.
 > **Se construyó en:** `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`.
 
 ---
@@ -53,3 +53,14 @@ vigencia no se comprueba ahí.
 
 La maqueta aprobada decía que el Código Penal tiene 618 artículos vigentes. Son 626: los
 cuenta la corrida, sin los derogados.
+
+## 4. Un artículo que no se exige, o que ya no rige, lo dice antes de su texto
+
+El Decreto 315 muestra en Ley Chile un requisito para dirigir que rigió hasta el 31 de
+diciembre de 2026 (artículo 11, letra a) y límites de niños por adulto que se exigen desde
+el 1 de enero de 2028 (artículo 10). Las fechas están en los artículos transitorios de otro
+decreto, el 241, de 2017.
+
+**Se decidió** mostrar un aviso con su fuente antes del texto de esos dos artículos. Una
+nota en la ficha no basta: está plegada, y quien cita el artículo no la ve. Los avisos se
+declaran en `avisos_articulos`, en `20_insumos/curaduria/metadatos_curados.json`.

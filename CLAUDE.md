@@ -373,7 +373,7 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | `30_procesamiento/31_extraer_texto.R` | PDF → texto plano limpio (incremental) |
 | `30_procesamiento/32_segmentar_articulos.R` | texto → artículos + JSON por norma |
 | `10_utils/10_anclas.R` | conserva el identificador de cada artículo ya publicado |
-| `10_utils/10_curaduria.R` | reglas de lo que declara el equipo: vigencia, avisos, selecciones y textos de los Servicios Locales |
+| `10_utils/10_curaduria.R` | reglas de lo que declara el equipo: vigencia, avisos (de una norma o de un artículo), selecciones y textos de los Servicios Locales |
 | `10_utils/10_ley_chile.R` | versión de cada norma y última modificación de cada artículo |
 | `10_utils/10_citas.R` | cómo se reconoce que un texto cita a una norma, con su año |
 | `10_utils/10_atribucion.R` | de qué norma es un artículo que una ley transcribe |
@@ -431,6 +431,9 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 - **El texto de los Servicios Locales dice siempre a quién se aplica, y no se escribe a
   mano.** Sale de `normativa_servicio_local/` y va debajo del general. Si el artículo no
   existe en el general, como el 4 bis de la Ley de Subvenciones, la página lo dice.
+- **Un artículo que todavía no se exige, o que dejó de regir, lo dice antes de su texto.**
+  Ley Chile a veces muestra uno así. Se declara en `avisos_articulos` de la curaduría, con
+  su fuente. Una nota en la ficha no basta, porque está plegada.
 - **Un texto original que después se refundió queda como histórico**
   (`vigencia.texto_refundido`), y toda cita a su número se dirige al refundido.
 - **La interfaz sigue la guía de estilo gráfico del Área.** Antes de tocar cualquier
