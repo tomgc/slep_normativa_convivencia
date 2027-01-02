@@ -462,7 +462,7 @@ construir_norma <- function(meta) {
       arts, segmentar(paste(readLines(ruta_local, warn = FALSE), collapse = "\n")), local[["articulos"]], slug)
   }
   seleccion <- aplicar_seleccion(arts, curado[["seleccion"]], slug)
-  arts <- seleccion[["articulos"]]
+  arts <- avisar_articulos(seleccion[["articulos"]], curado[["avisos_articulos"]], slug)
   # Los temas salen de lo que se publica: con el codigo entero, los 73 articulos elegidos
   # del Código Penal heredarian los temas de los demas.
   temas <- if (!nzchar(texto)) character(0) else if (is.null(seleccion[["aviso"]])) asignar_temas(texto)

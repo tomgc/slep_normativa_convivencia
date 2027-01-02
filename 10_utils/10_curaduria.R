@@ -29,7 +29,8 @@ exigir_objeto <- function(x, donde, campo) {
 
 # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
 CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo", "nombre",
-                      "vigencia", "alcance_texto", "seleccion", "servicio_local", "notas_ficha")
+                      "vigencia", "alcance_texto", "seleccion", "servicio_local", "avisos_articulos",
+                      "notas_ficha")
 
 # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
 # «sin efecto» declarado para una norma que no existe no se publica nunca.
@@ -118,6 +119,27 @@ avisos_de <- function(donde, vigencia, alcance) {
       list(leer_aviso(alcance, alcance[["rotulo"]], donde, "alcance_texto"))
     }
   )
+}
+
+# ---- Avisos de un articulo ----------------------------------------------------
+# Ley Chile publica a veces un texto que todavia no se exige, o que dejo de regir en una
+# fecha que el mismo decreto fijaba. La curaduria lo declara por articulo, con su rotulo,
+# su texto y de donde consta, y la pagina lo muestra antes del texto.
+avisar_articulos <- function(arts, declarados, donde) {
+  if (is.null(declarados)) return(arts)
+  exigir_objeto(declarados, donde, "`avisos_articulos`")
+  ids <- vapply(arts, function(a) a[["id"]], character(1))
+  for (k in names(declarados)) {
+    i <- which(ids == k)
+    if (length(i) != 1L) {
+      stop(sprintf("Curaduria, '%s': `avisos_articulos` nombra `%s`, que no está en la norma.", donde, k), call. = FALSE)
+    }
+    a <- exigir_objeto(declarados[[k]], donde, sprintf("el aviso de `%s`", k))
+    for (campo in c("rotulo", "texto")) exigir_texto(a[[campo]], donde, sprintf("el aviso de `%s` no trae `%s`", k, campo))
+    arts[[i]][["aviso"]] <- list(rotulo = a[["rotulo"]], texto = a[["texto"]],
+                                 fuentes = leer_fuentes(a[["fuentes"]], donde, k))
+  }
+  arts
 }
 
 # ---- Seleccion de articulos --------------------------------------------------

@@ -323,6 +323,17 @@ bloque_servicio_local <- function(a) {
     "</div>")
 }
 
+# Lo que hay que saber antes de leer el articulo, porque su texto todavia no se exige o ya
+# no rige. Lo declara la curaduria. Fuera del indice: no es texto de la norma.
+aviso_articulo <- function(a) {
+  v <- a[["aviso"]]
+  if (is.null(v)) return(NULL)
+  c('<div class="aviso" role="note" data-pagefind-ignore>',
+    sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(v$rotulo), escapar_html(v$texto)),
+    sprintf('<p class="procedencia">Consta en: %s</p>', paste(enlaces_fuentes(v$fuentes), collapse = "; ")),
+    "</div>")
+}
+
 # ---- Pagina de una norma ----------------------------------------------------
 pagina_norma <- function(n) {
   corto <- nombre_corto(n)
@@ -544,6 +555,7 @@ pagina_norma <- function(n) {
       linea_servicio_local(a),
       linea_modificacion(a),
       sprintf('<div class="articulo" id="cuerpo-%s">', a$id),
+      aviso_articulo(a),
       if (!isTRUE(a$servicio_local$solo)) cuerpo_articulo(a),
       bloque_servicio_local(a),
       "</div>",

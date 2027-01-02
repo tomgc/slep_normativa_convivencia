@@ -57,6 +57,16 @@ comprobar("una vigencia o una fuente escritas como texto suelto se detienen",
             grepl("`fuentes`", reparo(estado_de(list(estado = "sin_efecto",
               aviso = c(aviso[c("texto", "corto")], list(fuentes = "Ley 1"))))), fixed = TRUE))
 
+arts <- list(list(id = "art-1", texto = "Uno."), list(id = "art-2", texto = "Dos."))
+de_articulo <- list(rotulo = "Cambió", texto = "Ya no rige.", fuentes = list(list(texto = "Decreto 1")))
+comprobar("el aviso de un artículo queda en ese artículo y en ningún otro", {
+  r <- avisar_articulos(arts, list("art-2" = de_articulo), "prueba")
+  identical(r[[1]], arts[[1]]) && identical(r[[2]][["aviso"]][["texto"]], "Ya no rige.") && identical(r[[2]][["texto"]], "Dos.")
+})
+comprobar("el aviso de un artículo que no existe, o sin fuentes, se detiene",
+          grepl("`art-9`", reparo(avisar_articulos(arts, list("art-9" = de_articulo), "prueba")), fixed = TRUE) &&
+            grepl("no trae `fuentes`", reparo(avisar_articulos(arts, list("art-1" = de_articulo[c("rotulo", "texto")]), "prueba")), fixed = TRUE))
+
 cat("Datos publicados\n")
 normas <- lapply(sort(list.files(ruta_normas(), "[.]json$", full.names = TRUE)),
                  jsonlite::fromJSON, simplifyVector = FALSE)
