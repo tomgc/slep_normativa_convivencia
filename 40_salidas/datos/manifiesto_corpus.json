@@ -1,6 +1,6 @@
 {
   "generado_por": "30_procesamiento/30_manifiesto_corpus.R",
-  "n_documentos": 43,
+  "n_documentos": 44,
   "documentos": [
     {
       "slug": "circular_193_estudiantes_embarazadas",
@@ -274,6 +274,15 @@
       "md5_ocr": null,
       "origen_declarado": "-",
       "huella": "8d09cef913ee321c1fa0622c0678e900:-:-:bbd386bc721863350c9e5df0c7f12d8f",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "orientacion_desregulacion_autismo",
+      "md5_pdf": "c85ddd146236b1de7d5ed3b9b58bd024",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "secciones": "87b0ab431bf0277976154a3ea0a5b9d7",
+      "huella": "c85ddd146236b1de7d5ed3b9b58bd024:-:-:bbd386bc721863350c9e5df0c7f12d8f:87b0ab431bf0277976154a3ea0a5b9d7",
       "estado": "sin_cambio"
     },
     {

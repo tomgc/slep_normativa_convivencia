@@ -698,6 +698,215 @@
           "etiqueta": "Acoso y violencia en el trabajo"
         }
       ]
+    },
+    "orientacion_desregulacion_autismo": {
+      "notas": 11,
+      "secciones": [
+        {
+          "id": "introduccion",
+          "pagina": 5,
+          "titulo": "INTRODUCCIÓN",
+          "etiqueta": "Introducción"
+        },
+        {
+          "id": "capitulo-1",
+          "pagina": 8,
+          "titulo": "CAPÍTULO 1. POLÍTICA NACIONAL DE CONVIVENCIA EDUCATIVA: LINEAMIENTOS MINISTERIALES PARA LA PROMOCIÓN DEL CUIDADO COLECTIVO Y LA INCLUSIÓN EN LAS COMUNIDADES EDUCATIVAS.",
+          "etiqueta": "Capítulo 1. Política Nacional de Convivencia Educativa"
+        },
+        {
+          "id": "punto-1-1",
+          "pagina": 8,
+          "titulo": "1.1. Introducción",
+          "etiqueta": "1.1 Introducción"
+        },
+        {
+          "id": "punto-1-2",
+          "pagina": 8,
+          "titulo": "1.2. Responsabilidad ética en el proceso de enseñanza de la convivencia.",
+          "etiqueta": "1.2 Responsabilidad ética en la enseñanza de la convivencia"
+        },
+        {
+          "id": "punto-1-3",
+          "pagina": 10,
+          "titulo": "1.3. Interrelación entre la dimensión ética y las otras dimensiones de la Política.",
+          "etiqueta": "1.3 Relación entre la dimensión ética y las demás"
+        },
+        {
+          "id": "capitulo-2",
+          "pagina": 15,
+          "titulo": "Capítulo 2. Educación, acompañamiento y corregulación emocional de las infancias y adolescencias en las comunidades educativas, desde una perspectiva evolutiva, ecológica e inclusiva.",
+          "etiqueta": "Capítulo 2. Educación, acompañamiento y corregulación emocional"
+        },
+        {
+          "id": "punto-2-1",
+          "pagina": 15,
+          "titulo": "2.1 Introducción",
+          "etiqueta": "2.1 Introducción"
+        },
+        {
+          "id": "punto-2-2",
+          "pagina": 16,
+          "titulo": "2.2. Educación, acompañamiento y corregulación emocional",
+          "etiqueta": "2.2 Educación, acompañamiento y corregulación emocional"
+        },
+        {
+          "id": "punto-2-3",
+          "pagina": 20,
+          "titulo": "2.3. Acompañamiento y corregulación emocional en el marco de la educación inclusiva.",
+          "etiqueta": "2.3 Acompañamiento y corregulación en la educación inclusiva"
+        },
+        {
+          "id": "capitulo-3",
+          "pagina": 22,
+          "titulo": "CAPÍTULO 3: LINEAMIENTOS PARA LA ELABORACIÓN DE PLANES DE ACOMPAÑAMIENTO EMOCIONAL Y CONDUCTUAL DEL ESTUDIANTADO AUTISTA",
+          "etiqueta": "Capítulo 3. Planes de acompañamiento emocional y conductual"
+        },
+        {
+          "id": "punto-3-1",
+          "pagina": 22,
+          "titulo": "3.1 Marco normativo",
+          "etiqueta": "3.1 Marco normativo"
+        },
+        {
+          "id": "punto-3-2",
+          "pagina": 22,
+          "titulo": "3.2 Plan de Acompañamiento Emocional y Conductual (PAEC) desde una perspectiva de corregulación.",
+          "etiqueta": "3.2 Plan de acompañamiento emocional y conductual (PAEC)"
+        },
+        {
+          "id": "punto-3-3",
+          "pagina": 24,
+          "titulo": "3.3 Lineamientos para el desarrollo y estructura PAEC",
+          "etiqueta": "3.3 Desarrollo y estructura del PAEC"
+        },
+        {
+          "id": "punto-3-4",
+          "pagina": 27,
+          "titulo": "3.4 Comprensión neuropsicológica del desarrollo emocional y las necesidades de apoyo del estudiantado autista",
+          "etiqueta": "3.4 Desarrollo emocional y necesidades de apoyo"
+        },
+        {
+          "id": "punto-3-5",
+          "pagina": 29,
+          "titulo": "3.5 Apoyos para la corregulación del estudiantado autista",
+          "etiqueta": "3.5 Apoyos para la corregulación"
+        },
+        {
+          "id": "punto-3-8",
+          "pagina": 37,
+          "titulo": "3.8 Neurodivergencia, familia y escuela",
+          "etiqueta": "3.8 Neurodivergencia, familia y escuela"
+        },
+        {
+          "id": "capitulo-4",
+          "pagina": 38,
+          "titulo": "CAPÍTULO 4: LINEAMIENTOS PARA LA ELABORACIÓN DEL PROTOCOLO DE RESPUESTA ANTE DESREGULACIONES EMOCIONALES (DEM) O EMERGENCIAS EN EL CONTEXTO ESCOLAR",
+          "etiqueta": "Capítulo 4. Protocolo de respuesta ante una desregulación emocional"
+        },
+        {
+          "id": "punto-4-1",
+          "pagina": 38,
+          "titulo": "4.1 Protocolo de respuesta a un episodio de DEm",
+          "etiqueta": "4.1 Protocolo de respuesta a un episodio"
+        },
+        {
+          "id": "punto-4-2",
+          "pagina": 39,
+          "titulo": "4.2 Lineamientos educativos respecto de la interacción y contención física de las y los estudiantes ante situaciones de desregulación emocional (DEm) o emergencias",
+          "etiqueta": "4.2 Interacción y contención física"
+        },
+        {
+          "id": "capitulo-5",
+          "pagina": 42,
+          "titulo": "CAPÍTULO 5: BIENESTAR Y CUIDADO EMOCIONAL DE DOCENTES Y ASISTENTES DE LA EDUCACIÓN PARA EL RESGUARDO DE UNA COMUNIDAD EDUCATIVA INCLUSIVA.",
+          "etiqueta": "Capítulo 5. Bienestar y cuidado de los equipos"
+        },
+        {
+          "id": "punto-5-1",
+          "pagina": 42,
+          "titulo": "5.1 Introducción",
+          "etiqueta": "5.1 Introducción"
+        },
+        {
+          "id": "punto-5-2",
+          "pagina": 42,
+          "titulo": "5.2 La influencia del bienestar emocional en el clima del aula",
+          "etiqueta": "5.2 Bienestar emocional y clima del aula"
+        },
+        {
+          "id": "punto-5-3",
+          "pagina": 42,
+          "titulo": "5.3 Bienestar docente y educación inclusiva",
+          "etiqueta": "5.3 Bienestar docente y educación inclusiva"
+        },
+        {
+          "id": "punto-5-4",
+          "pagina": 43,
+          "titulo": "5.4 Liderazgo pedagógico y gestión del bienestar docente",
+          "etiqueta": "5.4 Liderazgo pedagógico y bienestar docente"
+        },
+        {
+          "id": "punto-5-5",
+          "pagina": 43,
+          "titulo": "5.5 Construcción de una cultura del buen trato, el bienestar y el respeto.",
+          "etiqueta": "5.5 Cultura del buen trato, el bienestar y el respeto"
+        },
+        {
+          "id": "punto-5-6",
+          "pagina": 44,
+          "titulo": "5.6 El impacto del burnout en la convivencia educativa.",
+          "etiqueta": "5.6 Impacto del agotamiento en la convivencia"
+        },
+        {
+          "id": "punto-5-7",
+          "pagina": 44,
+          "titulo": "5.7 Estrategias de cuidado emocional de docentes y asistentes de la educación",
+          "etiqueta": "5.7 Estrategias de cuidado emocional de los equipos"
+        },
+        {
+          "id": "capitulo-6",
+          "pagina": 48,
+          "titulo": "CAPÍTULO 6: FAMILIA Y ESCUELA: COMPROMETIDOS CON UNA RELACIÓN COLABORATIVA Y RESPETUOSA ANTE DESREGULACIONES EMOCIONALES Y/O EMERGENCIAS EN EL CONTEXTO ESCOLAR.",
+          "etiqueta": "Capítulo 6. Familia y escuela"
+        },
+        {
+          "id": "punto-6-1",
+          "pagina": 48,
+          "titulo": "6.1 Introducción",
+          "etiqueta": "6.1 Introducción"
+        },
+        {
+          "id": "punto-6-2",
+          "pagina": 48,
+          "titulo": "6.2 El respeto mutuo como base de la colaboración.",
+          "etiqueta": "6.2 Respeto mutuo como base de la colaboración"
+        },
+        {
+          "id": "punto-6-3",
+          "pagina": 49,
+          "titulo": "6.3 Comunicación abierta y comprensiva ante los desafíos emocionales",
+          "etiqueta": "6.3 Comunicación abierta y comprensiva"
+        },
+        {
+          "id": "punto-6-4",
+          "pagina": 49,
+          "titulo": "6.4 El apoyo emocional a los equipos educativos.",
+          "etiqueta": "6.4 Apoyo emocional a los equipos educativos"
+        },
+        {
+          "id": "punto-6-5",
+          "pagina": 49,
+          "titulo": "6.5 Coordinación y estrategias compartidas",
+          "etiqueta": "6.5 Coordinación y estrategias compartidas"
+        },
+        {
+          "id": "punto-6-6",
+          "pagina": 50,
+          "titulo": "6.6 Impacto en la convivencia educativa y la inclusión",
+          "etiqueta": "6.6 Impacto en la convivencia y la inclusión"
+        }
+      ]
     }
   }
 }

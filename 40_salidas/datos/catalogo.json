@@ -1,6 +1,6 @@
 {
   "generado_por": "30_procesamiento/32_segmentar_articulos.R",
-  "n_normas": 45,
+  "n_normas": 46,
   "n_articulos": 1434,
   "normas": [
     {
@@ -2051,6 +2051,65 @@
       "marca_revisar": ["texto_ocr"],
       "n_articulos": 0,
       "n_segmentos": 9
+    },
+    {
+      "slug": "orientacion_desregulacion_autismo",
+      "tipo": "orientacion",
+      "tipo_etiqueta": "Orientación",
+      "fuente_tipo": null,
+      "tipo_fuente": "orientación",
+      "emisor": "Ministerio de Educación",
+      "fuente_emisor": "el propio documento, en su portada, que dice que lo preparó la mesa de organizaciones de la sociedad civil de la Ley de Autismo",
+      "numero": null,
+      "nombre": "Lineamientos sobre desregulación emocional",
+      "fuente_nombre": "su título, abreviado",
+      "titulo": "Lineamientos: Elaboración de planes de acompañamiento emocional conductual (PAEC) y protocolo de respuesta ante situaciones emocionalmente desafiantes y de desregulación emocional",
+      "anio": 2025,
+      "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "estatuto del personal", "reconocimiento oficial"],
+      "fuente_anio": "la dirección oficial del archivo, publicado en noviembre de 2025; el documento no trae fecha",
+      "anios_alternativos": [],
+      "fuente_anios_alternativos": null,
+      "vigencia": {
+        "estado": "no_es_norma",
+        "rotulo": "No es una norma",
+        "sustituye_a": []
+      },
+      "avisos": [
+        {
+          "clase": "vigencia",
+          "rotulo": "No es una norma",
+          "texto": "Es un documento técnico de referencia. Lo preparó una mesa de organizaciones de la sociedad civil, y lo publicó el Ministerio. Lo que obliga ante una desregulación está en la Ley 21.545 y en la Circular 586, que pide el plan de acompañamiento y el protocolo.",
+          "corto": "Es un documento técnico de referencia. Lo que obliga está en la Circular 586.",
+          "antes_de_fuentes": "Consta en:",
+          "fuentes": [
+            {
+              "texto": "El propio documento, en su portada y en el punto 3.1"
+            },
+            {
+              "texto": "Circular 586, punto V.2.2",
+              "url": "circular_586_autismo.html#punto-v-2-2"
+            }
+          ],
+          "enlaza": ["ley_21545_tea", "circular_586_autismo"]
+        }
+      ],
+      "grupo_acto": null,
+      "completo_en": null,
+      "modificada_por": [],
+      "version": null,
+      "promulgada": null,
+      "publicada": null,
+      "paginas": 62,
+      "pdf": "orientacion_desregulacion_autismo.pdf",
+      "enlace_oficial": "https://especial.mineduc.cl/wp-content/uploads/sites/31/2025/11/LINEAMIENTOS-PAEC-Ley-Autismo-21.545.pdf",
+      "solo_ficha": null,
+      "sin_capa_texto": false,
+      "origen_texto": "capa_texto_pdf",
+      "fuente_origen_texto": null,
+      "notas_ficha": ["Aquí está el texto de las páginas 5 a 50. Los créditos y el índice (2 a 4), el anexo, que es un extracto de un libro de otra institución (51 a 58), y la bibliografía (59 a 62) se leen en el documento oficial."],
+      "marca_revisar": [],
+      "n_articulos": 0,
+      "n_segmentos": 34
     },
     {
       "slug": "orientacion_ley_21809",
