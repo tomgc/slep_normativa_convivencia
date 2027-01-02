@@ -43,7 +43,7 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
 |---|---|---|---|
 | 1 | Avisos urgentes y puerta abierta | Aviso en los dictámenes 65 y 78; rótulo verdadero en lo que es portada, lámina o texto derogado (181, 586 y 482); tipo y estado en cada resultado; archivos nuevos dejan de quedar ocultos para el repositorio; clases y raíz de datos declaradas | Las cuatro rutas de archivos nuevos dejan de estar ignoradas, y ningún resultado aparece sin tipo ni estado |
 | 2 | Anclas congeladas | Lista versionada de las anclas publicadas y pruebas en cada publicación | Con un artículo agregado a propósito, ninguna ancla cambia; con una ancla borrada a propósito, la publicación se detiene |
-| 3 | Lectura de documentos | Cambia las leyes y los decretos por su archivo sin notas al margen, guarda como dato qué ley modificó cada artículo, recupera los artículos perdidos, marca los transitorios, lee la versión de cada norma | 0 notas dentro del texto y los 107 artículos hoy sin ancla la tienen |
+| 3 | Lectura de documentos | Cambia las leyes y los decretos por su archivo sin notas al margen, guarda como dato qué ley modificó cada artículo, recupera los artículos perdidos, marca los transitorios, lee la versión de cada norma | 0 notas dentro del texto y ningún encabezado de artículo sin ancla (se corrigió el 2027-01-01: decía 107, y eran 166). Los que una ley transcribe a mitad de un párrafo siguen dentro del artículo que los trae |
 | 4 | Primera carga | Los 25 textos. Cada artículo se atribuye a la ley que lo contiene. Lo reemplazado queda como histórico, con aviso, y conserva sus anclas | La cita del acoso escolar dice «Ley General de Educación, artículo 16 B» |
 | 5 | Motor de reconocimiento | Reconoce la situación en el navegador y ordena los artículos. Incluye las reglas de orden ya aprobadas en septiembre | Tipo correcto entre los tres primeros en 9 de cada 10 situaciones escritas por convivencia; las diez consultas históricas pasan de 0 a 8 o más en primer lugar |
 | 6 | Página de orientación | Situación, tipo reconocido, ruta con sus cuatro contenidos, artículos y vacíos. Publica solo lo firmado | Después de cargar la página, escribir y consultar no genera ninguna conexión |
@@ -66,7 +66,11 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
 
 Falta probar cómo se ven las páginas y el buscador con esos archivos. Las cifras se vuelven a contar en R al redactar el encargo.
 
-**Antes del encargo 4:** confirmar que siguen vigentes el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022. Son de la primera carga y la lista maestra los tiene «Sin confirmar».
+**Cambio del 2027-01-01, decidido por el titular en la sesión 8:** el encargo 3 se hace junto con la parte del 4 que viene de Ley Chile, en `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`. Son 11 de los 25 textos de la §5: los números 1, 5, 7, 8, 9, 10, 12, 13, 14, 23 y 24. El resto del encargo 4 (las circulares, los dictámenes y los protocolos de las cuatro rutas) va después, cuando este se haya evaluado. Las tres decisiones que tomó el titular están en `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`.
+
+**Lo que se midió al preparar ese encargo** corrige dos frases de arriba: eran 166 los artículos sin ancla, no 107 (158 por encabezados que no se reconocían y 8 por las notas), y las tres relaciones que se perdían vuelven, ahora como «Modificó los artículos 7 bis y 8 de esta norma».
+
+**Antes de lo que queda del encargo 4:** confirmar que siguen vigentes el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022. Son de la primera carga y la lista maestra los tiene «Sin confirmar».
 
 Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y 6 entre la tercera y la cuarta; 7, 8 y 9 en febrero, con la última semana de holgura.
 
@@ -123,7 +127,7 @@ Las 20 situaciones valen doble: miden el motor con ejemplos que no escribió qui
 
 **Desde el 2027-01-01, el estado de cada texto vive en la lista maestra** (`50_documentacion/activa/50_lista_maestra_documentos.csv`, columna «Tanda de carga» igual a 1) y no en esta tabla. Sus reglas: `50_documentacion/activa/50_biblioteca_documentos.md`.
 
-**Para el encargo 4, siete normas tienen dos versiones.** Ley Chile guarda aparte los cambios que rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 1 de julio de 2025, así que pueden regir para sus establecimientos y no para los municipales o particulares. Son la Ley General de Educación, la Ley de Subvenciones, el Estatuto Docente y las leyes 20.529, 20.248, 20.845 y 19.979. Se comparan artículo por artículo antes de cargarlas.
+**Para el encargo 4, siete normas tienen dos versiones.** Ley Chile guarda aparte los cambios que rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 1 de julio de 2025, así que pueden regir para sus establecimientos y no para los municipales o particulares. Son la Ley General de Educación, la Ley de Subvenciones, el Estatuto Docente y las leyes 20.529, 20.248, 20.845 y 19.979. Se comparan artículo por artículo antes de cargarlas. **Resuelto el 2027-01-01 para las que están en el sitio:** cambian seis artículos de cuatro normas, y se muestran los dos textos, salvo en el 4 bis de la Ley de Subvenciones, que solo existe para los Servicios Locales. El Estatuto Docente lleva solo un aviso, porque ninguno de sus dos textos sirve completo. Las leyes 20.529 y 20.248 se comparan cuando se carguen.
 
 ## 6. Qué se midió para armar esta ruta
 

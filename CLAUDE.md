@@ -319,7 +319,7 @@ redacta respuestas. Propósito y bordes:
 `50_documentacion/activa/decisiones/20261231_decision_proposito_alcance.md`.
 Ruta vigente, con sus encargos: `50_documentacion/activa/50_ruta_desarrollo.md`.
 
-**Lo construido hoy** es la base: 25 PDF → JSON por artículo → sitio Quarto
+**Lo construido hoy** es la base: 34 PDF → JSON por artículo → sitio Quarto
 estático en GitHub Pages con búsqueda Pagefind a nivel de artículo. El motor de
 reconocimiento, las rutas y el registro del piloto todavía no existen.
 
@@ -363,6 +363,9 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | `50_documentacion/activa/50_biblioteca_documentos.md` | reglas de la biblioteca y significado de cada columna de la lista |
 | `tests/revisar_lista_maestra.R` | comprueba la lista contra el sitio y los archivos, y deja una vista en Excel |
 | `20_insumos/normativa/README.md` | tabla de equivalencias nombre original → canónico |
+| `20_insumos/normativa_con_notas/*.pdf` | 🔒 siete PDF con notas al margen; no se publican: respaldan qué ley modificó cada artículo de esas siete normas |
+| `20_insumos/normativa_servicio_local/*.pdf` | 🔒 de dónde salen los artículos que rigen solo en los Servicios Locales |
+| `20_insumos/curaduria/modificaciones_ley_chile.json` | 🔒 qué norma modificó cada artículo, según Ley Chile; NINGÚN script lo escribe. Siete normas se comprueban contra su PDF con notas; las demás se leyeron en el sitio el 2027-01-01 |
 | `20_insumos/ocr/<slug>/pagina_NNN.txt` | transcripción de los escaneos; la corrige el equipo a mano |
 | `20_insumos/curaduria/metadatos_curados.json` | 🔒 lo edita una persona; NINGÚN script lo escribe |
 | `00_ocr_documentos.R` | OCR de escaneos; herramienta suelta, NO es paso del pipeline |
@@ -370,8 +373,11 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | `30_procesamiento/31_extraer_texto.R` | PDF → texto plano limpio (incremental) |
 | `30_procesamiento/32_segmentar_articulos.R` | texto → artículos + JSON por norma |
 | `10_utils/10_anclas.R` | conserva el identificador de cada artículo ya publicado |
-| `10_utils/10_curaduria.R` | reglas de la vigencia y los avisos que declara el equipo |
-| `30_procesamiento/33_relaciones.R` | JSON → `relaciones.json` (sustitución, remisión, tema) |
+| `10_utils/10_curaduria.R` | reglas de lo que declara el equipo: vigencia, avisos, selecciones y textos de los Servicios Locales |
+| `10_utils/10_ley_chile.R` | versión de cada norma y última modificación de cada artículo |
+| `10_utils/10_citas.R` | cómo se reconoce que un texto cita a una norma, con su año |
+| `10_utils/10_atribucion.R` | de qué norma es un artículo que una ley transcribe |
+| `30_procesamiento/33_relaciones.R` | JSON → `relaciones.json` (sustitución, modificación, remisión, tema) |
 | `30_procesamiento/34_generar_paginas.R` | JSON → `.qmd` en `40_salidas/sitio_src/` |
 | `30_procesamiento/34_plantillas_sitio/` | cabecera, buscador y hojas de estilo; `variables_color.css` es copia idéntica de la guía |
 | `20_insumos/curaduria/piezas/` | 🔒 fichas, FAQ y glosario; solo se publica lo firmado |
@@ -379,7 +385,7 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | `40_salidas/datos/catalogo.json` | catálogo maestro (versionado) |
 | `40_salidas/datos/normas/<slug>.json` | una norma por archivo (versionado) |
 | `40_salidas/datos/anclas_publicadas.json` | 🔒 lista de citas ya publicadas (versionada); solo crece |
-| `tests/` | pruebas de anclas, curaduría, lista maestra, buscador e interfaz; las corre cada publicación |
+| `tests/` | pruebas de anclas, curaduría, modificaciones, encabezados, atribución, Servicios Locales, lista maestra, buscador e interfaz; las corre cada publicación |
 | `10_utils/10_configuracion.R` | TODAS las rutas, regex y taxonomías |
 
 ### 11.5 Convenciones propias
@@ -415,6 +421,18 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 - **Nadie dice que una norma rige sin haberlo comprobado.** Sin declaración en la
   curaduría, el sitio publica «Vigencia sin confirmar». Los estados y lo que exige
   cada uno están en `ESTADOS_VIGENCIA` (`10_configuracion.R`).
+- **Una ley, un decreto o un código se carga sin notas al margen** y dice «Vigente,
+  versión del…». La fecha la trae el PDF. Al cambiar el archivo por una versión nueva se
+  actualizan en el mismo momento `modificaciones_ley_chile.json` y la lista maestra: si la
+  versión no coincide, la corrida se detiene.
+- **Un artículo se atribuye a la norma que lo contiene.** Lo que una ley transcribe para
+  modificar a otra lleva el nombre de la otra, y una línea dice dónde está el que rige. Su
+  identificador no cambia.
+- **El texto de los Servicios Locales dice siempre a quién se aplica, y no se escribe a
+  mano.** Sale de `normativa_servicio_local/` y va debajo del general. Si el artículo no
+  existe en el general, como el 4 bis de la Ley de Subvenciones, la página lo dice.
+- **Un texto original que después se refundió queda como histórico**
+  (`vigencia.texto_refundido`), y toda cita a su número se dirige al refundido.
 - **La interfaz sigue la guía de estilo gráfico del Área.** Antes de tocar cualquier
   cosa que se vea, se lee la guía (`slep_guia_estilo_grafico`,
   `50_documentacion/activa/50_decisiones_linea_editorial.md`). Ningún color fuera de
@@ -433,9 +451,9 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
   `20_insumos/curaduria/piezas/`; el generador publica una pieza solo si declara
   `estado: validada` Y trae `validado_por`. Una pieza validada sin firma **aborta**
   el pipeline, no se salta en silencio.
-- **Las relaciones son datos, no prosa.** `33_relaciones.R` deriva tres tipos
-  (sustitución, remisión textual, tema compartido) y cada explicación se compone
-  por plantilla desde el tipo. La remisión transcribe la cita literal que la
+- **Las relaciones son datos, no prosa.** `33_relaciones.R` deriva cinco tipos
+  (sustitución, mismo acto, modificación, remisión textual y tema compartido) y cada
+  explicación se compone por plantilla desde el tipo. La remisión transcribe la cita literal que la
   disparó, porque el número por sí solo no identifica una norma chilena.
 - **Un acto administrativo puede vivir en dos archivos.** `grupos_acto`, en
   `20_insumos/curaduria/metadatos_curados.json`, lo declara UNA sola vez por grupo,
@@ -463,3 +481,4 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | 2026-12-31 | Sesión 6, sin cambios en el producto: revisión integral, propósito redefinido en entrevista, mapa de 109 fuentes, propuesta de motor sin servicios externos y ruta de nueve encargos hasta el piloto de marzo de 2027. El encargo v12 no se vuelve a emitir: sus reglas entran en el encargo 5. Las §10 y §11.2 de este archivo cambian en el encargo 1 (componente de clase 2 y raíz de datos del piloto) |
 | 2027-01-01 | Sesión 7, encargo `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`: 806 anclas congeladas con prueba en cada publicación; vigencia sin confirmar por defecto y avisos en seis documentos; el Decreto 315 deja de figurar como decreto con fuerza de ley (relaciones 552 → 557, remisión 46 → 51); resultados con tipo, estado y aviso; filtros por tipo, tema y año; guía de estilo gráfico en todo el sitio; y paquetes de R de fecha fija en la publicación. El buscador sigue en 8 de 10 |
 | 2027-01-01 | Sesión 7, biblioteca de documentos: lista maestra con 279 filas, sus reglas y su comprobación en cada publicación (`tests/revisar_lista_maestra.R`), orden fijo para conseguir un documento y revisión completa de los sitios de la Superintendencia, el Ministerio, la Subsecretaría de Educación Parvularia y JUNJI |
+| 2027-01-01 | Sesión 8, encargo `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`: 14 leyes y decretos sin notas al margen (535 notas menos dentro del texto), nueve textos nuevos (34 normas), 759 anclas nuevas y ninguna movida; qué ley modificó cada artículo, de qué norma es cada artículo transcrito, «Vigente» con su versión en las leyes, los decretos y los códigos, y los seis artículos que en los Servicios Locales rigen con otro texto o solo existen ahí. La Ley 20.370 queda como texto histórico. El buscador sigue en 8 de 10, con respuestas que suben y otras que bajan de lugar (el orden es del encargo 5) |

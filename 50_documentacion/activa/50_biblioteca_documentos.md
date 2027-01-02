@@ -19,7 +19,8 @@
 6. **La aprobación es del equipo de convivencia.** Solo ese equipo aprueba una transcripción. Ningún script ni sesión la marca por su cuenta.
 7. **Se aprueba por orden de uso:** primero lo que citan las cuatro rutas del piloto, después el resto por tanda de carga.
 8. **Si cambia el archivo, la aprobación vuelve a «Pendiente».** Lo que se aprobó era otro texto. Al reemplazar un archivo se actualizan su huella y su fecha de descarga.
-9. **La lista se comprueba en cada publicación.** Si se contradice o no coincide con el sitio, no se publica (sección 5).
+9. **Al cambiar una ley, un decreto o un código por su versión nueva se actualizan tres cosas a la vez:** el PDF, su fila en la lista y sus modificaciones en `20_insumos/curaduria/modificaciones_ley_chile.json`, que se leen de las notas al margen de Ley Chile. Si la versión no coincide, la corrida se detiene. (Se suma con el encargo de las leyes al día, que es el que agrega ese archivo.)
+10. **La lista se comprueba en cada publicación.** Si se contradice o no coincide con el sitio, no se publica (sección 5).
 
 ## 2. Cómo se consigue un documento
 
@@ -37,7 +38,7 @@
 - Los archivos quedan en `40_salidas/intermedios/textos_por_cargar/`, en la máquina con macOS, hasta que un encargo los carga. Esa carpeta no se publica. El enlace y la huella permiten volver a obtenerlos.
 - **La sesión necesita el computador conectado.** La Superintendencia y los sitios del Ministerio cierran la conexión a lo que corre en la nube. Desde el computador del titular responden.
 - **JUNJI:** su sitio de transparencia rechaza programas, pero la misma página enlaza un almacén de documentos que los acepta. Se mira ahí primero.
-- **Ley Chile:** se descarga sin notas al margen y se registra la fecha de la versión. Se mira siempre si hay otra versión que espera una fecha o un evento.
+- **Ley Chile:** se descarga sin notas al margen y se registra la fecha de la versión. Las notas se leen en la misma página, antes de descargar: dicen qué ley cambió cada artículo. Se mira siempre si hay otra versión que espera una fecha o un evento.
 
 ## 3. Qué dice cada fila
 
@@ -64,6 +65,8 @@
 En «Aprobada por» va el cargo, no el nombre: el repositorio es público. Para que el sitio muestre una transcripción como revisada, la misma aprobación se declara en `20_insumos/curaduria/metadatos_curados.json`. La comprobación de la sección 5 detiene si no coinciden.
 
 **Fecha de incorporación:** el día en que el documento quedó en el sitio. Mientras no esté, va vacía.
+
+**Incorporado en otra ficha:** el documento no tiene página propia. El sitio muestra de él unos pocos artículos dentro de otra norma, y la observación dice cuáles. Es el caso de los textos que rigen solo en los Servicios Locales.
 
 **Reglas de la tabla:** no se borra una fila ni se reutiliza un identificador. Una edición nueva del mismo documento conserva su fila. Lo que se descarta queda como «No se incorpora», con el motivo. Las fechas van como año, mes y día (2027-01-31). El separador es el punto y coma.
 

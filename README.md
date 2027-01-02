@@ -18,20 +18,33 @@ encontrar es "ley X, artículo Y".
 
 ## Qué contiene
 
-25 documentos: leyes, decretos con fuerza de ley, decretos supremos, circulares,
-resoluciones exentas y dictámenes de la Superintendencia de Educación.
+34 documentos: leyes, códigos, decretos con fuerza de ley, decretos supremos, circulares,
+resoluciones exentas y dictámenes de la Superintendencia de Educación. De los dos códigos
+se publica una selección de artículos.
 
 Además de la página de cada norma, el sitio ofrece **páginas temáticas** que
 cruzan lo que dicen todas las fuentes sobre una misma materia, y un bloque de
-**normas relacionadas** al final de cada norma (sustitución, remisión textual y
-tema compartido), derivado de datos del pipeline y no de una lectura
+**normas relacionadas** al final de cada norma (sustitución, modificación, remisión
+textual y tema compartido), derivado de datos del pipeline y no de una lectura
 interpretativa.
 
-Cada norma dice qué se sabe de ella. Mientras nadie lo compruebe, aparece como
-**«Vigencia sin confirmar»**. Las que dejaron de regir, las anteriores a una ley que
+Cada norma dice qué se sabe de ella. Una ley, un decreto o un código comprobado en Ley
+Chile dice **«Vigente, versión del…»**, con la fecha que trae su propio PDF. Mientras nadie
+lo compruebe, una norma aparece como **«Vigencia sin confirmar»**. Las que dejaron de regir, las anteriores a una ley que
 cambió su materia y los documentos que no son la norma completa llevan un aviso con su
 fuente, en su página y en los resultados. Se declara en
 `20_insumos/curaduria/metadatos_curados.json`.
+
+Bajo el nombre de un artículo puede haber una o dos líneas. Las hay de tres clases:
+
+- **Su última modificación**, según Ley Chile
+  (`20_insumos/curaduria/modificaciones_ley_chile.json`).
+- **De qué norma es**, si una ley lo transcribe para modificar a otra. El artículo 16 B que
+  trae la Ley 21.809 se titula «Artículo 16 B de la Ley General de Educación», que es como
+  se cita.
+- **Que hay otro texto para los establecimientos de los Servicios Locales**, que va debajo
+  del general. Ocurre en cinco artículos. Un sexto, el 4 bis de la Ley de Subvenciones,
+  solo existe para ellos.
 
 Todos provienen de **fuentes oficiales** (Biblioteca del Congreso Nacional,
 Ministerio de Educación, Superintendencia de Educación) y se conservan en el
@@ -66,10 +79,15 @@ slep_normativa_convivencia/
 │   ├── 10_utils.R               bootstrapping (instalar_si_falta, log_msg)
 │   ├── 10_configuracion.R       rutas, constantes, taxonomías
 │   ├── 10_anclas.R              conserva el identificador de cada artículo publicado
-│   ├── 10_curaduria.R           reglas de la vigencia y los avisos
+│   ├── 10_curaduria.R           reglas de la vigencia, los avisos y las selecciones
+│   ├── 10_ley_chile.R           versión de cada norma y qué ley modificó cada artículo
+│   ├── 10_citas.R               cómo se reconoce que un texto cita a una norma
+│   ├── 10_atribucion.R          de qué norma es un artículo transcrito en otra
 │   └── 10_locale.R              guarda de locale UTF-8 (copia del kit)
 ├── 20_insumos/
-│   ├── normativa/               los 25 PDF, read-only
+│   ├── normativa/               los PDF que se publican, read-only
+│   ├── normativa_con_notas/     siete PDF con notas al margen: qué ley modificó qué
+│   ├── normativa_servicio_local/ de dónde sale lo que rige solo en los Servicios Locales
 │   ├── ocr/                     transcripción de los escaneos (curada a mano)
 │   ├── curaduria/               metadatos que aporta el equipo, no un script
 │   └── curaduria/piezas/        fichas, FAQ y glosario (solo se publica lo firmado)
@@ -80,7 +98,7 @@ slep_normativa_convivencia/
 │   ├── sitio_src/               .qmd generados (no versionado)
 │   └── sitio/                   HTML renderizado + índice Pagefind (no versionado)
 ├── 50_documentacion/            política, decisiones, andamios, estructura
-└── tests/                       pruebas de anclas, curaduría, buscador e interfaz
+└── tests/                       pruebas de los datos, el buscador y la interfaz
 ```
 
 La convención de carpetas y su justificación viven en
@@ -97,7 +115,7 @@ cd /ruta/a/slep_normativa_convivencia
 Rscript -e 'source("00_run_all.R"); run_all()'
 ```
 
-`run_all()` reconstruye **todo** `40_salidas/` desde `20_insumos/normativa/` sin
+`run_all()` reconstruye **todo** `40_salidas/` desde `20_insumos/` sin
 ningún paso manual: extrae el texto de cada PDF, lo segmenta por artículo, escribe
 el JSON, genera los `.qmd`, renderiza el sitio y construye el índice de búsqueda.
 
@@ -114,7 +132,8 @@ Rscript -e 'source("00_run_all.R"); run_all(from = 34)'   # desde la generación
 
 1. Dejar el PDF en `20_insumos/normativa/` con nombre canónico
    `<tipo>_<numero>_<materia>.pdf`, donde `<tipo>` es uno de `ley`, `dfl`,
-   `dto`, `circular`, `rex`, `dictamen`.
+   `dto`, `circular`, `rex`, `dictamen`. Un código no lleva número: `codigo_penal.pdf`.
+   Lo que se baja de Ley Chile va **sin notas al margen**.
 2. Correr el pipeline:
 
    ```bash
@@ -127,7 +146,8 @@ Rscript -e 'source("00_run_all.R"); run_all(from = 34)'   # desde la generación
 4. Curar lo que falte en `20_insumos/curaduria/metadatos_curados.json`, siempre
    con su campo `fuente_*`.
 5. Declarar su vigencia en el mismo archivo, si se comprobó. Si no, el sitio la publica
-   como «Vigencia sin confirmar».
+   como «Vigencia sin confirmar». Si es una ley, un decreto o un código, agregar qué norma
+   modificó cada artículo en `20_insumos/curaduria/modificaciones_ley_chile.json`.
 6. Volver a correr, correr las pruebas y commitear, con `40_salidas/datos/` incluido.
 
 No hay más pasos manuales. El **paso 30** compara la huella de cada documento
@@ -136,7 +156,8 @@ modificado*; solo lo nuevo y lo modificado se vuelve a extraer.
 
 La huella **no es solo el PDF**: incluye la transcripción OCR cuando existe, de
 modo que corregir una página de OCR también marca el documento como modificado y
-la corrección llega al sitio. Y **la fecha de modificación no cuenta, manda el
+la corrección llega al sitio. Incluye además el programa que lee los PDF: si cambia la
+forma de leer, se vuelve a leer todo. Y **la fecha de modificación no cuenta, manda el
 hash**: clonar el repositorio o restaurar un respaldo cambia el mtime de todo sin
 cambiar un byte, y eso no es motivo para reprocesar nada.
 
@@ -157,12 +178,17 @@ dice cuál. La lista solo crece y no se edita a mano.
 ```bash
 Rscript tests/probar_anclas.R       # la regla que conserva las anclas
 Rscript tests/probar_curaduria.R    # las reglas de vigencia y avisos
+Rscript tests/probar_modificaciones.R   # lo guardado de Ley Chile, contra los PDF con notas
+Rscript tests/probar_encabezados.R  # todo artículo se reconoce y ninguna nota quedó en el texto
+Rscript tests/probar_atribucion.R   # cada artículo transcrito dice de qué norma es
+Rscript tests/probar_servicio_local.R   # los textos que rigen solo en los Servicios Locales
+Rscript tests/revisar_lista_maestra.R   # la lista maestra, contra el sitio y los archivos
 Rscript tests/inventario_anclas.R   # toda cita publicada sigue llevando a su artículo
 Rscript tests/medir_buscador.R      # diez consultas de evaluación
 Rscript tests/medir_interfaz.R      # el sitio en un navegador, claro y oscuro (usa Chrome)
 ```
 
-Las tres últimas miran el sitio ya construido. Cómo se ve el sitio lo decide la guía de
+`probar_atribucion.R` y las tres últimas miran el sitio ya construido. Cómo se ve el sitio lo decide la guía de
 estilo gráfico del Área; lo que hay que respetar está al comienzo de
 `30_procesamiento/34_plantillas_sitio/estilo.css`.
 
@@ -179,7 +205,7 @@ de una carpeta subida a mano.
 
 ## Documentos escaneados: OCR y su revisión
 
-Cuatro de los 25 PDF son escaneos de imagen (medido el 2026-08-25):
+Cuatro de los PDF son escaneos de imagen (medido el 2026-08-25):
 `circular_193`, `circular_586`, `circular_812` y `rex_482_reglamentos_b`. De
 ellos se obtuvo una transcripción automática con `00_ocr_documentos.R`, que
 **no es parte del pipeline** y se corre una sola vez por documento nuevo.
@@ -251,5 +277,6 @@ se versiona como insumo en vez de reconstruirse en cada corrida.
 ## Licencia
 
 El **código** de este repositorio es MIT. La licencia **no alcanza** a los
-documentos normativos de `20_insumos/normativa/`: son normas jurídicas chilenas
+documentos normativos de `20_insumos/normativa/`, `20_insumos/normativa_con_notas/` y
+`20_insumos/normativa_servicio_local/`: son normas jurídicas chilenas
 de acceso público, cuyo régimen lo fija la ley, no este repositorio.
