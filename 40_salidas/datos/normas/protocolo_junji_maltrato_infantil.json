@@ -1,0 +1,63 @@
+{
+  "slug": "protocolo_junji_maltrato_infantil",
+  "tipo": "protocolo",
+  "tipo_etiqueta": "Protocolo",
+  "fuente_tipo": null,
+  "tipo_fuente": "orientación",
+  "emisor": "Junta Nacional de Jardines Infantiles",
+  "fuente_emisor": "el propio documento, en su portada",
+  "numero": null,
+  "nombre": "Protocolo de JUNJI ante el maltrato infantil y las agresiones sexuales",
+  "fuente_nombre": "su título, abreviado",
+  "titulo": "Protocolo de actuación frente a hechos de maltrato infantil, connotación sexual o agresiones sexuales",
+  "anio": 2025,
+  "tema": [],
+  "fuente_anio": "el propio documento: edición digital de julio de 2025",
+  "anios_alternativos": [],
+  "fuente_anios_alternativos": null,
+  "vigencia": {
+    "estado": "no_es_norma",
+    "rotulo": "No es una norma",
+    "sustituye_a": []
+  },
+  "avisos": [
+    {
+      "clase": "vigencia",
+      "rotulo": "No es una norma",
+      "texto": "JUNJI lo escribió para sus propios jardines. En un jardín de otro sostenedor sirve de referencia. Lo que se aplica ahí es el protocolo de su reglamento interno.",
+      "corto": "JUNJI lo escribió para sus propios jardines.",
+      "antes_de_fuentes": "Consta en:",
+      "fuentes": [
+        {
+          "texto": "El propio documento, página 13",
+          "url": "https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-maltrato-infantil.pdf"
+        }
+      ]
+    }
+  ],
+  "grupo_acto": null,
+  "completo_en": null,
+  "modificada_por": [],
+  "version": null,
+  "promulgada": null,
+  "publicada": null,
+  "paginas": 81,
+  "pdf": null,
+  "enlace_oficial": "https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-maltrato-infantil.pdf",
+  "solo_ficha": "Su texto no está aquí: JUNJI pide permiso escrito para reproducirlo. Los números son los que cada página lleva impresos.",
+  "sin_capa_texto": false,
+  "origen_texto": "solo_ficha",
+  "fuente_origen_texto": null,
+  "notas_ficha": [],
+  "marca_revisar": ["tema"],
+  "n_articulos": 0,
+  "n_segmentos": 1,
+  "articulos": [
+    {
+      "id": "indice",
+      "etiqueta": "Qué trae y en qué página",
+      "es_articulo": false,
+      "texto": "Presentación, página 9\n\nIntroducción y objetivos, página 12\n\nPrincipios orientadores, página 15\n\nDefiniciones generales, página 19\n\nContextos en que ocurren las situaciones, página 23\n\nProcedimientos, página 24\n\nEtapa 1: Detección y activación del protocolo, página 25\n\nEtapa 2: Actuación inmediata, página 27\n\nEtapa 3: Medidas de resguardo y apoyo a la familia, página 40\n\nEtapa 4: Seguimiento, página 55\n\nEtapa 5: Cierre, página 56\n\nTrabajo con redes, página 59\n\nRoles de la comunidad, página 62\n\nFlujograma, página 78"
+    }
+  ]
+}

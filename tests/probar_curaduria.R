@@ -96,6 +96,15 @@ comprobar("una fuente del propio sitio lleva a una página y un artículo que ex
             all(vapply(c("ley_10.html", "ley_9.html#art-2", "ley_9"), function(u)
               grepl("que no está en el sitio", dos(url = u), fixed = TRUE), logical(1))))
 
+ficha <- function(enlace = "https://www.junji.cl/x.pdf", indice = list(list(titulo = "Roles", pagina = 58L)))
+  leer_solo_ficha(list(motivo = "Pide permiso.", paginas = 77L, indice = indice), enlace, "prueba")
+comprobar("de un documento que no se puede reproducir va su índice, con las páginas, y el enlace es obligatorio",
+          identical(ficha()[["texto"]], "Roles, página 58") && grepl("sin `enlace_oficial`", reparo(ficha(NULL)), fixed = TRUE) &&
+            grepl("`paginas` e `indice`", reparo(ficha(indice = list())), fixed = TRUE))
+comprobar("un enlace oficial es una dirección completa",
+          identical(leer_enlace_oficial("https://www.junji.cl/x.pdf", "prueba"), "https://www.junji.cl/x.pdf") &&
+            grepl("https://", reparo(leer_enlace_oficial("www.junji.cl", "prueba")), fixed = TRUE))
+
 cat("Datos publicados\n")
 normas <- lapply(sort(list.files(ruta_normas(), "[.]json$", full.names = TRUE)),
                  jsonlite::fromJSON, simplifyVector = FALSE)
@@ -115,6 +124,23 @@ comprobar("toda norma sustituida, sin efecto o anterior trae su aviso",
           all(con_aviso[estado %in% ESTADOS_CON_AVISO]))
 comprobar("y solo esas", !any(con_aviso[!estado %in% ESTADOS_CON_AVISO]))
 orienta <- vapply(normas, function(n) n[["tipo"]] %in% TIPOS_QUE_ORIENTAN, logical(1))
+con_ficha <- Filter(function(n) !is.null(n[["solo_ficha"]]), normas)
+slugs_ficha <- vapply(con_ficha, function(n) n[["slug"]], character(1))
+comprobar(sprintf("los que solo tienen ficha (%d) no traen su PDF ni su texto, y llevan al oficial", length(con_ficha)),
+          length(con_ficha) > 0L && !any(fs::file_exists(ruta_normativa(paste0(slugs_ficha, ".pdf")))) &&
+            !any(fs::dir_exists(ruta_insumos("ocr", slugs_ficha))) &&
+            all(vapply(con_ficha, function(n) startsWith(n[["enlace_oficial"]], "https://") && length(n[["articulos"]]) == 1L &&
+                         identical(n[["articulos"]][[1]][["id"]], "indice") && is.null(n[["pdf"]]), logical(1))))
+enlazado <- vapply(normas, function(n) {
+  html <- paste(readLines(ruta_sitio(paste0(n[["slug"]], ".html")), encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  destino <- if (is.null(n[["enlace_oficial"]])) paste0("pdf/", n[["pdf"]]) else n[["enlace_oficial"]]
+  grepl(sprintf('href="%s">Ver el documento oficial', destino), html, fixed = TRUE) &&
+    (startsWith(destino, "https") || fs::file_exists(ruta_sitio(destino)))
+}, logical(1))
+comprobar("cada página lleva a su documento oficial, y el que está en el sitio existe", all(enlazado))
+en_el_sitio <- basename(fs::dir_ls(ruta_sitio("pdf"), glob = "*.pdf"))
+comprobar("ningún PDF se publica sin que su página lo enlace", setequal(en_el_sitio,
+          unlist(lapply(Filter(function(n) is.null(n[["enlace_oficial"]]), normas), function(n) n[["pdf"]]))))
 comprobar("lo que orienta, y nada más, dice «No es una norma»", identical(orienta, unname(estado == "no_es_norma")))
 
 cat(sprintf("\nfallas: %d\n", fallas))

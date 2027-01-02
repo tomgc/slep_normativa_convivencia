@@ -481,6 +481,223 @@
           "transcrita": true
         }
       ]
+    },
+    "orientacion_ley_21809": {
+      "notas": 9,
+      "llamadas": [
+        {
+          "pagina": 3,
+          "nota": 1,
+          "tras": "directiva”"
+        },
+        {
+          "pagina": 3,
+          "nota": 2,
+          "tras": "Dimensiones de la Política"
+        },
+        {
+          "pagina": 3,
+          "nota": 3,
+          "tras": "Escuela Total Multinivel"
+        },
+        {
+          "pagina": 4,
+          "nota": 4,
+          "tras": "excepciones."
+        },
+        {
+          "pagina": 4,
+          "nota": 5,
+          "tras": "equipo de convivencia"
+        },
+        {
+          "pagina": 13,
+          "nota": 6,
+          "tras": "p. 13"
+        },
+        {
+          "pagina": 14,
+          "nota": 7,
+          "tras": "(ETM)"
+        },
+        {
+          "pagina": 14,
+          "nota": 8,
+          "tras": "requieran"
+        },
+        {
+          "pagina": 14,
+          "nota": 9,
+          "tras": "CEAL-SM/SUSESO"
+        }
+      ],
+      "parrafos_seguidos": true,
+      "pies": [
+        "POLÍTICA NACIONAL DE CONVIVENCIA EDUCATIVA 2024 – 2030"
+      ],
+      "tablas": [
+        {
+          "pagina": 6,
+          "entre": [
+            null,
+            "El equipo de convivencia educativa, además del coordinador"
+          ],
+          "celdas": [
+            "Función Fundamento en la Ley N.° 21.809",
+            "Art. 16 H."
+          ],
+          "une": [
+            "Educativa...\"",
+            "Escolar o Comité de Buena Convivencia Educativa durante el",
+            "Educativa y respecto de las demás materias relacionadas que",
+            "Interno."
+          ]
+        },
+        {
+          "pagina": 6,
+          "entre": [
+            "para dicha actualización.",
+            null
+          ],
+          "celdas": [
+            "Aspecto de",
+            "inciso segundo."
+          ]
+        },
+        {
+          "pagina": 7,
+          "entre": [
+            null,
+            "¿Qué requerimientos se establecen en materia de Reglamentos"
+          ],
+          "celdas": [
+            "Aspecto de",
+            "séptimo."
+          ]
+        },
+        {
+          "pagina": 8,
+          "entre": [
+            null,
+            null
+          ],
+          "celdas": [
+            "Ámbito Requerimiento establecido por la Ley N.° 21.809",
+            "Artículo 16 H."
+          ],
+          "une": [
+            "Interno"
+          ]
+        },
+        {
+          "pagina": 13,
+          "entre": [
+            "Rol de equipos educativos, familias y servicios de salud.",
+            "Fuente: MINEDUC (2025)."
+          ],
+          "celdas": [
+            "ESTABLECIMIENTO",
+            "la familia"
+          ],
+          "une": [
+            "EDUCACIONAL (EE)",
+            "O CUIDADOR/A",
+            "DE SALUD"
+          ]
+        }
+      ],
+      "secciones": [
+        {
+          "id": "presentacion",
+          "pagina": 2,
+          "titulo": "Presentación",
+          "etiqueta": "Presentación"
+        },
+        {
+          "id": "punto-i",
+          "pagina": 3,
+          "titulo": "I. ¿Cómo se relaciona la nueva ley con la Política Nacional de Convivencia Educativa 2024 – 2030?",
+          "etiqueta": "I. Relación con la Política Nacional de Convivencia Educativa 2024 a 2030"
+        },
+        {
+          "id": "que-es-convivencia-educativa",
+          "pagina": 3,
+          "titulo": "¿Qué se entiende por convivencia educativa?",
+          "etiqueta": "Qué se entiende por convivencia educativa"
+        },
+        {
+          "id": "que-es-lo-nuevo",
+          "pagina": 3,
+          "titulo": "¿Qué es lo nuevo de la Ley que se debe empezar a implementar?",
+          "etiqueta": "Qué es lo nuevo de la ley"
+        },
+        {
+          "id": "punto-ii",
+          "pagina": 5,
+          "titulo": "II. ¿Cómo organizar al equipo educativo para cumplir con los nuevos lineamientos?",
+          "etiqueta": "II. Cómo organizar al equipo educativo"
+        },
+        {
+          "id": "rol-del-coordinador",
+          "pagina": 5,
+          "titulo": "Sobre el rol de Coordinador de convivencia, la ley señala:",
+          "etiqueta": "Rol del coordinador de convivencia"
+        },
+        {
+          "id": "equipo-de-convivencia",
+          "pagina": 5,
+          "titulo": "Equipo de Convivencia",
+          "etiqueta": "Equipo de convivencia"
+        },
+        {
+          "id": "procesos-participativos",
+          "pagina": 6,
+          "titulo": "Sobre el desarrollo de procesos participativos con la comunidad para dicha actualización.",
+          "etiqueta": "Procesos participativos para actualizar el plan y el reglamento"
+        },
+        {
+          "id": "reglamentos-y-protocolos",
+          "pagina": 7,
+          "titulo": "¿Qué requerimientos se establecen en materia de Reglamentos Internos y protocolos de actuación?",
+          "etiqueta": "Reglamentos internos y protocolos de actuación"
+        },
+        {
+          "id": "expulsiones",
+          "pagina": 9,
+          "titulo": "¿Qué dice la ley sobre las expulsiones de estudiantes?",
+          "etiqueta": "Expulsiones de estudiantes"
+        },
+        {
+          "id": "punto-iii",
+          "pagina": 10,
+          "titulo": "III. ¿Qué rol se le asigna al Consejo Escolar con la nueva Ley de Convivencia y buen trato?",
+          "etiqueta": "III. Rol del Consejo Escolar"
+        },
+        {
+          "id": "punto-iv",
+          "pagina": 11,
+          "titulo": "IV. ¿Cómo articular el territorio para la Convivencia Educativa?",
+          "etiqueta": "IV. Cómo articular el territorio"
+        },
+        {
+          "id": "punto-v",
+          "pagina": 12,
+          "titulo": "V. ¿Qué dice la ley N° 21.809 sobre salud mental y bienestar de la comunidad educativa?",
+          "etiqueta": "V. Salud mental y bienestar de la comunidad educativa"
+        },
+        {
+          "id": "salud-mental-en-el-plan",
+          "pagina": 12,
+          "titulo": "Incorporación al Plan de Gestión de la Convivencia Educativa",
+          "etiqueta": "Salud mental en el Plan de Gestión de la Convivencia Educativa"
+        },
+        {
+          "id": "acoso-y-violencia-en-el-trabajo",
+          "pagina": 14,
+          "titulo": "Incorporación al Plan de Gestión de la Convivencia Educativa",
+          "etiqueta": "Acoso y violencia en el trabajo"
+        }
+      ]
     }
   }
 }

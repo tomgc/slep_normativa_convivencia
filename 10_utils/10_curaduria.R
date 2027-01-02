@@ -30,7 +30,7 @@ exigir_objeto <- function(x, donde, campo) {
 # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
 CLAVES_CURADURIA <- c("origen_texto", "paginas_de_resolucion", "anio", "anios_alternativos", "titulo", "tipo",
                       "nombre", "emisor", "vigencia", "aviso_documento", "modificada_por", "alcance_texto",
-                      "seleccion", "servicio_local", "avisos_articulos", "notas_ficha")
+                      "enlace_oficial", "solo_ficha", "seleccion", "servicio_local", "avisos_articulos", "notas_ficha")
 
 # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
 # «sin efecto» declarado para una norma que no existe no se publica nunca.
@@ -181,6 +181,29 @@ leer_modificada_por <- function(declarados, donde) lapply(declarados, function(m
   for (k in c("norma", "cambio", "fuente")) exigir_texto(m[[k]], donde, sprintf("una de `modificada_por` no trae `%s`", k))
   m[c("norma", "cambio", "fuente")]
 })
+
+# ---- Un documento que solo tiene su ficha --------------------------------------
+# Hay quien no deja reproducir un documento sin su permiso escrito. De ese se publica la
+# ficha: qué es, quién lo publica, dónde se lee y en qué página trata cada cosa. Ni su PDF
+# ni su texto entran al repositorio.
+leer_enlace_oficial <- function(url, donde) {
+  if (is.null(url)) return(NULL)
+  if (!is.character(url) || length(url) != 1L || !grepl("^https://[^ ]+$", url))
+    stop(sprintf("Curaduria, '%s': `enlace_oficial` tiene que ser una direccion que empiece con https://.", donde), call. = FALSE)
+  url
+}
+leer_solo_ficha <- function(f, enlace, donde) {
+  exigir_objeto(f, donde, "`solo_ficha`")
+  exigir_texto(f[["motivo"]], donde, "`solo_ficha` no trae `motivo`")
+  exigir_texto(enlace, donde, "`solo_ficha` sin `enlace_oficial`")
+  if (!is.numeric(f[["paginas"]]) || length(f[["indice"]]) == 0L)
+    stop(sprintf("Curaduria, '%s': `solo_ficha` lleva `paginas` e `indice`.", donde), call. = FALSE)
+  lineas <- vapply(f[["indice"]], function(x) {
+    exigir_texto(x[["titulo"]], donde, "una línea de `indice` no trae `titulo`")
+    sprintf("%s, página %d", x[["titulo"]], as.integer(x[["pagina"]]))
+  }, character(1))
+  list(motivo = f[["motivo"]], paginas = as.integer(f[["paginas"]]), texto = paste(lineas, collapse = "\n\n"))
+}
 
 # ---- Enlaces de los avisos ----------------------------------------------------
 # Un aviso que lleva a otra parte del sitio tiene que llegar: la norma que dice enlazar

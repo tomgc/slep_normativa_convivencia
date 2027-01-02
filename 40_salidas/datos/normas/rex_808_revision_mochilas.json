@@ -30,6 +30,8 @@
   "publicada": null,
   "paginas": 11,
   "pdf": "rex_808_revision_mochilas.pdf",
+  "enlace_oficial": null,
+  "solo_ficha": null,
   "sin_capa_texto": true,
   "origen_texto": "ocr_pendiente_revision",
   "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2027-01-02. Las líneas y los signos que no leyó se completaron a la vista del PDF; sin revisar por convivencia",

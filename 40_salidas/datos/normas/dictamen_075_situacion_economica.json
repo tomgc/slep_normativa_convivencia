@@ -30,6 +30,8 @@
   "publicada": null,
   "paginas": 10,
   "pdf": "dictamen_075_situacion_economica.pdf",
+  "enlace_oficial": null,
+  "solo_ficha": null,
   "sin_capa_texto": false,
   "origen_texto": "ocr_pendiente_revision",
   "fuente_origen_texto": "la capa de texto del PDF la produjo un reconocedor en el origen y arrastra sus errores («Óhile» por «Chile», «matricula» por «matrícula»). No se publica como cita textual hasta que una persona la revise",

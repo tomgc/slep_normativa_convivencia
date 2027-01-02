@@ -35,6 +35,9 @@
     "ley_21801_celulares",
     "ley_21809_convivencia_educativa",
     "ley_21827_seguridad_orden_respeto",
+    "orientacion_ley_21809",
+    "protocolo_junji_maltrato_infantil",
+    "protocolo_junji_vulneracion_derechos",
     "rex_181_celulares",
     "rex_482_instrucciones_reglamentos_internos",
     "rex_482_reglamentos_b",
@@ -1723,6 +1726,30 @@
       {"id":"art-6","base":"art-6","inicio":"articulo6aquellapersonaadultaqueseacondenadaporsentenciafirmeyejecutoriadapordelitoscometidosencontradeunprofesionaldelaeducacionoasistentedelaeducacionenelejer"},
       {"id":"art-7","base":"art-7","inicio":"articulo7losreglamentosinternosdelosestablecimientoseducacionalespodranestablecerunprocedimientoadministrativoparasuspenderelderechodeingresoalestablecimientode"},
       {"id":"art-transitorio","base":"art-transitorio","inicio":"articulotransitoriolasdisposicionesdelapresenteleyentraranenvigenciadesdelafechadesupublicacioneneldiariooficialconexcepciondelodispuestoenlosincisossiguientesl"}
+    ],
+    "orientacion_ley_21809": [
+      {"id":"preambulo","base":"preambulo","inicio":"orientacionesparalaimplementaciondelaleydeconvivenciaeducativabuentratoybienestardelascomunidadeseducativasleyn21809ministeriodeeducacion"},
+      {"id":"presentacion","base":"presentacion","inicio":"presentacionlanuevaleydeconvivenciaeducativaybuentratoleyn21809promulgadaduranteelmesdeabrilde2026estableceunmarcodeaccionparaelsistemaeducativorespectodecomoar"},
+      {"id":"punto-i","base":"punto-i","inicio":"icomoserelacionalanuevaleyconlapoliticanacionaldeconvivenciaeducativa20242030"},
+      {"id":"que-es-convivencia-educativa","base":"que-es-convivencia-educativa","inicio":"queseentiendeporconvivenciaeducativadeacuerdoalanuevanormativalaconvivenciaeducativasedefinecomolacoexistenciaarmonicadelosmiembrosdelacomunidadeducativaenquese"},
+      {"id":"que-es-lo-nuevo","base":"que-es-lo-nuevo","inicio":"queeslonuevodelaleyquesedebeempezaraimplementardeacuerdoconlanuevanormativaexistennuevasobligacionesparatodoelsistemaeducativoenmateriadeconvivenciaasimismolale"},
+      {"id":"punto-ii","base":"punto-ii","inicio":"iicomoorganizaralequipoeducativoparacumplirconlosnuevoslineamientosparadarrespuestaalosnuevosdesafiosqueplantealaleyn21809enmateriadeconvivenciaeducativaresulta"},
+      {"id":"rol-del-coordinador","base":"rol-del-coordinador","inicio":"sobreelroldecoordinadordeconvivencialaleysenalaadebeserunprofesionaldelaeducacionodelareapsicosocialopsicopedagogicabdebecontarconformacionoexperienciaenconvive"},
+      {"id":"equipo-de-convivencia","base":"equipo-de-convivencia","inicio":"equipodeconvivenciadeconformidadconlaleyelequipodeconvivenciaeducativatieneporfinalidadimplementarelplandegestiondeconvivenciaeducativadelestablecimientoyapoyar"},
+      {"id":"procesos-participativos","base":"procesos-participativos","inicio":"sobreeldesarrollodeprocesosparticipativosconlacomunidadparadichaactualizacionaspectodelosprocesosparticipativosloqueestablecelaleyn21809fundamentonormativoperio"},
+      {"id":"reglamentos-y-protocolos","base":"reglamentos-y-protocolos","inicio":"querequerimientosseestablecenenmateriadereglamentosinternosyprotocolosdeactuacionelnuevomarconormativoestablececiertoscambiosenlosprocedimientosreglamentariosde"},
+      {"id":"expulsiones","base":"expulsiones","inicio":"quedicelaleysobrelasexpulsionesdeestudiantesrespectodelasexpulsionesycancelacionesdematriculaslanormativaeducativasenalaquesonunamedidadecaracterextremoyqueseap"},
+      {"id":"punto-iii","base":"punto-iii","inicio":"iiiquerolseleasignaalconsejoescolarconlanuevaleydeconvivenciaybuentratorespectodelconsejoescolarlaleyrefrendaqueencadaestablecimientoeducacionaldependientedeuns"},
+      {"id":"punto-iv","base":"punto-iv","inicio":"ivcomoarticularelterritorioparalaconvivenciaeducativadadoquelosfocosdelanuevaleysonelbienestaryelcuidadodelascomunidadeseducativaslanuevanormativaestablececomoo"},
+      {"id":"punto-v","base":"punto-v","inicio":"vquedicelaleyn21809sobresaludmentalybienestardelacomunidadeducativa"},
+      {"id":"salud-mental-en-el-plan","base":"salud-mental-en-el-plan","inicio":"incorporacionalplandegestiondelaconvivenciaeducativalaley21809sobreconvivenciabuentratoybienestardelascomunidadeseducativasestablecequeelplandegestiondelaconviv"},
+      {"id":"acoso-y-violencia-en-el-trabajo","base":"acoso-y-violencia-en-el-trabajo","inicio":"incorporacionalplandegestiondelaconvivenciaeducativaelarticulo5delaley21809introducemodificacionesenlaleyn19070queapruebaelestatutodelosprofesionalesdelaeducaci"}
+    ],
+    "protocolo_junji_maltrato_infantil": [
+      {"id":"indice","base":"indice","inicio":"presentacionpagina9introduccionyobjetivospagina12principiosorientadorespagina15definicionesgeneralespagina19contextosenqueocurrenlassituacionespagina23procedimi"}
+    ],
+    "protocolo_junji_vulneracion_derechos": [
+      {"id":"indice","base":"indice","inicio":"presentacionpagina9introduccionyobjetivospagina12principiosorientadorespagina15definicionesgeneralespagina19contextosenqueocurrenlassituacionespagina23procedimi"}
     ],
     "rex_181_celulares": [
       {"id":"documento","base":"documento","inicio":"resolucion181exentaeducacion2026resolucion181exentaresolucionn181exentadefecha26022026queapruebacircularqueimparteinstruccionessobreelusodedispositivosmovilesel"}

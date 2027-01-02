@@ -15,6 +15,7 @@
     "emisor dice quién escribió un documento, con su 'fuente_emisor'. Es obligatorio en lo que orienta y no obliga (orientaciones y protocolos), que lleva además vigencia.estado 'no_es_norma' con su aviso.",
     "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada.",
     "nombre declara cómo se llama una norma que nadie cita por su número (Código Penal, Ley General de Educación), con su 'fuente_nombre'. Un código siempre lo lleva, porque su archivo no trae número.",
+    "enlace_oficial dice dónde se lee el documento cuando no es en el PDF de este repositorio. Con 'solo_ficha' el PDF no está aquí, porque quien lo escribió no deja reproducirlo: lleva el 'motivo', sus 'paginas' y su 'indice'.",
     "seleccion deja solo algunos artículos de una norma muy larga. Lleva 'articulos' (sus identificadores), 'texto' y 'corto', donde {n} y {total} los cuenta la corrida, y 'fuentes'. Un artículo derogado o que no existe detiene la corrida.",
     "vigencia.texto_refundido dice que la norma que la sustituye es su texto refundido: toda cita a la antigua se dirige a ella.",
     "servicio_local declara los artículos que rigen con otro texto en los establecimientos de los Servicios Locales, desde el traspaso. En 'articulos', cada uno con las 'fuentes' que lo dicen; el texto no se escribe aquí: sale del PDF de 20_insumos/normativa_servicio_local/. 'incluye' nombra la ley posterior al traspaso cuyo cambio también trae ese texto. Con 'aviso' en vez de 'articulos', la página solo lo advierte, y ese aviso lleva además su 'rotulo'."
@@ -258,6 +259,148 @@
       "vigencia": {
         "estado": "vigente",
         "fuente": "la Resolución Exenta 580, de 2025, da instrucciones para aplicarlo, y la Resolución Exenta 852, de 2026, manda aplicar la 580. Revisado el 1 de enero de 2027"
+      }
+    },
+    "orientacion_ley_21809": {
+      "nombre": "Orientaciones para implementar la Ley 21.809",
+      "fuente_nombre": "su título, abreviado",
+      "titulo": "Orientaciones para la implementación de la Ley de Convivencia Educativa, Buen Trato y Bienestar de las Comunidades Educativas (Ley N° 21.809)",
+      "fuente_titulo": "el propio documento, en su portada",
+      "anio": 2026,
+      "fuente_anio": "la dirección oficial del archivo, publicado en agosto de 2026; el documento no trae fecha",
+      "emisor": "Ministerio de Educación",
+      "fuente_emisor": "el propio documento, en su portada",
+      "vigencia": {
+        "estado": "no_es_norma",
+        "aviso": {
+          "texto": "El Ministerio explica aquí cómo aplicar la Ley 21.809. Lo que obliga es la ley. Para citar una obligación, use la Ley General de Educación.",
+          "corto": "El Ministerio explica aquí cómo aplicar la Ley 21.809. Lo que obliga es la ley.",
+          "enlaza": ["ley_21809_convivencia_educativa", "dfl_2_ley_general_educacion"],
+          "fuentes": [
+            {
+              "texto": "El propio documento, en su presentación"
+            }
+          ]
+        }
+      },
+      "notas_ficha": [
+        "La figura de la página 13 se entiende mejor en el PDF. Aquí va el texto de cada cuadro."
+      ],
+      "avisos_articulos": {
+        "expulsiones": {
+          "rotulo": "Falta un paso que pide la ley",
+          "texto": "En un establecimiento subvencionado, antes de expulsar o de cancelar la matrícula tiene que haber un informe de una comisión. La forman el profesor jefe, el coordinador de convivencia educativa y un integrante del equipo técnico pedagógico. Lo dice la letra d) del artículo 6 de la Ley de Subvenciones.",
+          "enlaza": ["dfl_2_subvenciones"],
+          "fuentes": [
+            {
+              "texto": "Ley de Subvenciones, artículo 6",
+              "url": "dfl_2_subvenciones.html#art-6"
+            },
+            {
+              "texto": "Ley 21.809, de 2026, artículo 2",
+              "url": "ley_21809_convivencia_educativa.html#art-2"
+            }
+          ]
+        },
+        "salud-mental-en-el-plan": {
+          "rotulo": "Cita una circular que ya no rige",
+          "texto": "La Circular 482, sobre reglamentos internos, quedó sin efecto en diciembre de 2026. Rige la Resolución Exenta 852.",
+          "enlaza": ["rex_852_reglamentos_internos"],
+          "fuentes": [
+            {
+              "texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto",
+              "url": "rex_852_reglamentos_internos.html#ocr-pagina-025"
+            }
+          ]
+        }
+      }
+    },
+    "protocolo_junji_vulneracion_derechos": {
+      "nombre": "Protocolo de JUNJI ante la vulneración de derechos",
+      "fuente_nombre": "su título, abreviado",
+      "titulo": "Protocolo de actuación frente a la detección de situaciones de vulneración de derechos en niños y niñas",
+      "fuente_titulo": "el propio documento, en su portada",
+      "anio": 2025,
+      "fuente_anio": "el propio documento: edición digital de julio de 2025",
+      "emisor": "Junta Nacional de Jardines Infantiles",
+      "fuente_emisor": "el propio documento, en su portada",
+      "enlace_oficial": "https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-vulneracion-infantil.pdf",
+      "solo_ficha": {
+        "motivo": "Su texto no está aquí: JUNJI pide permiso escrito para reproducirlo. Los números son los que cada página lleva impresos.",
+        "paginas": 77,
+        "indice": [
+          {"titulo": "Presentación", "pagina": 9},
+          {"titulo": "Introducción y objetivos", "pagina": 12},
+          {"titulo": "Principios orientadores", "pagina": 15},
+          {"titulo": "Definiciones generales", "pagina": 19},
+          {"titulo": "Contextos en que ocurren las situaciones", "pagina": 23},
+          {"titulo": "Procedimientos", "pagina": 24},
+          {"titulo": "Etapa 1: Detección y activación del protocolo", "pagina": 25},
+          {"titulo": "Etapa 2: Actuación inmediata", "pagina": 27},
+          {"titulo": "Etapa 3: Medidas de resguardo y apoyo a la familia", "pagina": 37},
+          {"titulo": "Etapa 4: Seguimiento", "pagina": 51},
+          {"titulo": "Etapa 5: Cierre", "pagina": 52},
+          {"titulo": "Trabajo con redes", "pagina": 55},
+          {"titulo": "Roles de la comunidad", "pagina": 58},
+          {"titulo": "Flujograma", "pagina": 74}
+        ]
+      },
+      "vigencia": {
+        "estado": "no_es_norma",
+        "aviso": {
+          "texto": "JUNJI lo escribió para sus propios jardines. En un jardín de otro sostenedor sirve de referencia. Lo que se aplica ahí es el protocolo de su reglamento interno.",
+          "corto": "JUNJI lo escribió para sus propios jardines.",
+          "fuentes": [
+            {
+              "texto": "El propio documento, página 13",
+              "url": "https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-vulneracion-infantil.pdf"
+            }
+          ]
+        }
+      }
+    },
+    "protocolo_junji_maltrato_infantil": {
+      "nombre": "Protocolo de JUNJI ante el maltrato infantil y las agresiones sexuales",
+      "fuente_nombre": "su título, abreviado",
+      "titulo": "Protocolo de actuación frente a hechos de maltrato infantil, connotación sexual o agresiones sexuales",
+      "fuente_titulo": "el propio documento, en su portada",
+      "anio": 2025,
+      "fuente_anio": "el propio documento: edición digital de julio de 2025",
+      "emisor": "Junta Nacional de Jardines Infantiles",
+      "fuente_emisor": "el propio documento, en su portada",
+      "enlace_oficial": "https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-maltrato-infantil.pdf",
+      "solo_ficha": {
+        "motivo": "Su texto no está aquí: JUNJI pide permiso escrito para reproducirlo. Los números son los que cada página lleva impresos.",
+        "paginas": 81,
+        "indice": [
+          {"titulo": "Presentación", "pagina": 9},
+          {"titulo": "Introducción y objetivos", "pagina": 12},
+          {"titulo": "Principios orientadores", "pagina": 15},
+          {"titulo": "Definiciones generales", "pagina": 19},
+          {"titulo": "Contextos en que ocurren las situaciones", "pagina": 23},
+          {"titulo": "Procedimientos", "pagina": 24},
+          {"titulo": "Etapa 1: Detección y activación del protocolo", "pagina": 25},
+          {"titulo": "Etapa 2: Actuación inmediata", "pagina": 27},
+          {"titulo": "Etapa 3: Medidas de resguardo y apoyo a la familia", "pagina": 40},
+          {"titulo": "Etapa 4: Seguimiento", "pagina": 55},
+          {"titulo": "Etapa 5: Cierre", "pagina": 56},
+          {"titulo": "Trabajo con redes", "pagina": 59},
+          {"titulo": "Roles de la comunidad", "pagina": 62},
+          {"titulo": "Flujograma", "pagina": 78}
+        ]
+      },
+      "vigencia": {
+        "estado": "no_es_norma",
+        "aviso": {
+          "texto": "JUNJI lo escribió para sus propios jardines. En un jardín de otro sostenedor sirve de referencia. Lo que se aplica ahí es el protocolo de su reglamento interno.",
+          "corto": "JUNJI lo escribió para sus propios jardines.",
+          "fuentes": [
+            {
+              "texto": "El propio documento, página 13",
+              "url": "https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-maltrato-infantil.pdf"
+            }
+          ]
+        }
       }
     },
     "rex_482_reglamentos_b": {

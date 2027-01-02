@@ -158,8 +158,9 @@ OCR_DPI <- 300L
 #                          convivencia. Solo el equipo mueve un documento a este
 #                          estado, editando 20_insumos/curaduria/.
 #   sin_texto              ni capa de texto ni reconocimiento disponible.
+#   solo_ficha             quien lo escribio no deja reproducirlo: van su ficha y su indice.
 ORIGENES_TEXTO <- c("capa_texto_pdf", "ocr_pendiente_revision",
-                    "ocr_revisado", "sin_texto")
+                    "ocr_revisado", "sin_texto", "solo_ficha")
 
 # Aviso que el sitio muestra antes del texto mientras la transcripcion no este
 # validada. Literal fijado por el equipo el 2026-08-25, sin su «en revisión» desde el

@@ -365,6 +365,10 @@ aviso_articulo <- function(a) {
     "</div>")
 }
 
+# Donde se lee el documento oficial: el PDF que copia el sitio, o la direccion de quien lo
+# publico cuando ese archivo no es el que hay que leer o no esta aqui.
+pdf_de <- function(n) if (is.null(n[["enlace_oficial"]])) paste0("pdf/", n[["pdf"]]) else n[["enlace_oficial"]]
+
 # ---- Pagina de una norma ----------------------------------------------------
 pagina_norma <- function(n) {
   corto <- nombre_corto(n)
@@ -388,7 +392,7 @@ pagina_norma <- function(n) {
     paste0("tipo:", n$tipo_etiqueta),
     paste0("anio:", if (is.null(n$anio)) "sin año determinado" else as.character(n$anio)),
     paste0("fuente:", n$tipo_fuente),
-    paste0("texto:", if (ocr_sin_revisar) "OCR sin revisar" else "verificado"),
+    paste0("texto:", if (ocr_sin_revisar) "OCR sin revisar" else if (!is.null(n[["solo_ficha"]])) "solo la ficha" else "verificado"),
     paste0("vigencia:", n$vigencia$rotulo),
     paste0("rige:", if (dejo_de_regir(n)) "no" else "si")
   )
@@ -422,7 +426,7 @@ pagina_norma <- function(n) {
     # El titulo del Código Penal es su nombre: no se escribe dos veces.
     if (!identical(tolower(titulo), tolower(corto))) sprintf('<p class="norma-titulo">%s</p>',
       if (is.null(titulo)) "Título pendiente de revisión" else escapar_html(titulo)),
-    sprintf('<p class="documento"><a href="pdf/%s">Ver el documento oficial (PDF)</a></p>', n$pdf),
+    sprintf('<p class="documento"><a href="%s">Ver el documento oficial (PDF)</a></p>', escapar_html(pdf_de(n))),
     "```",
     "")
 
@@ -586,6 +590,7 @@ pagina_norma <- function(n) {
     c(encabezado_articulo(a),
       "",
       "```{=html}",
+      if (!is.null(n[["solo_ficha"]])) sprintf('<p class="linea" data-pagefind-ignore>%s</p>', escapar_html(n[["solo_ficha"]])),
       # Un PDF digital puede traer paginas escaneadas, como las firmadas.
       if (isTRUE(a$transcrita)) '<p class="linea" data-pagefind-ignore>Transcripción sin revisar</p>',
       linea_ajeno(a),
@@ -1281,6 +1286,15 @@ pagina_indice <- function(titulo, subtitulo, grupos) {
 pagina_acerca <- function(cat) {
   n_ocr <- Filter(function(x)
     identical(x$origen_texto, "ocr_pendiente_revision"), cat$normas)
+  con_ficha <- Filter(function(x) !is.null(x[["solo_ficha"]]), cat$normas)
+  solo_ficha <- if (length(con_ficha) > 0L) c(
+    "## Documentos de los que solo está la ficha",
+    "",
+    "Dicen qué es el documento, quién lo publica, en qué página trata cada cosa y dónde se lee.",
+    "El texto no está aquí, porque quien lo escribió pide permiso para reproducirlo:",
+    "",
+    "```{=html}", "<ul>", vapply(con_ficha, function(n) sprintf("<li>%s</li>", enlace_norma(n$slug)), character(1)), "</ul>", "```",
+    "")
   n_escaneos <- sum(vapply(n_ocr, function(x) isTRUE(x$sin_capa_texto), logical(1)))
   c("---",
     'title: "Acerca de este sitio"',
@@ -1362,6 +1376,7 @@ pagina_acerca <- function(cat) {
     "orientaciones, cada nota al pie va al final de la sección que la llama, las tablas se leen",
     "celda por celda, y el nombre de una sección abrevia un título largo.",
     "",
+    solo_ficha,
     "## Documentos escaneados y transcripción automática",
     "",
     sprintf("Hay %d documentos cuyo texto no se puede citar. %s",
@@ -1423,7 +1438,8 @@ fs::dir_create(destino)
 # Los PDF viajan al sitio: la ficha de cada norma enlaza el documento oficial y
 # ese enlace tiene que resolver en GitHub Pages, no solo en el repositorio.
 fs::dir_create(file.path(destino, "pdf"))
-fs::file_copy(fs::dir_ls(ruta_normativa(), glob = "*.pdf"), file.path(destino, "pdf"))
+fs::file_copy(ruta_normativa(unlist(lapply(Filter(function(n) is.null(n[["enlace_oficial"]]), normas), function(n) n[["pdf"]]))),
+              file.path(destino, "pdf"))
 
 fs::file_copy(here::here("_quarto.yml"), file.path(destino, "_quarto.yml"))
 fs::file_copy(

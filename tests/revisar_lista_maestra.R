@@ -69,7 +69,7 @@ VALORES <- list(
   estado_transcripcion = c("No requiere", "Por transcribir", "Sin revisar", "Revisada"),
   aprobacion_convivencia = c("No requiere", "Pendiente", "Con observaciones", "Aprobada"),
   estado_biblioteca = c("En el sitio, al día", "En el sitio, con una versión anterior",
-                        "En el sitio, incompleto", "En el sitio, como histórico",
+                        "En el sitio, incompleto", "En el sitio, solo su ficha", "En el sitio, como histórico",
                         "Incorporado en otra ficha",
                         "Por incorporar", "Falta el documento", "No se incorpora")
 )

@@ -48,6 +48,8 @@
   "publicada": null,
   "paginas": 9,
   "pdf": "dictamen_078_detectores_revision_mochilas.pdf",
+  "enlace_oficial": null,
+  "solo_ficha": null,
   "sin_capa_texto": false,
   "origen_texto": "ocr_pendiente_revision",
   "fuente_origen_texto": "la capa de texto del PDF la produjo un reconocedor en el origen y arrastra sus errores (\"á Ley\" por \"la Ley\", \"artículos incendiados\" por \"incendiarios\", \"Resolución Exenta Ir 413\" por \"N° 413\"). Decisión del equipo, 2026-08-25: no se publica como cita textual hasta revisión humana.",

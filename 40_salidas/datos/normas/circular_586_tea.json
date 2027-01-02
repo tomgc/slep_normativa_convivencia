@@ -43,6 +43,8 @@
   "publicada": null,
   "paginas": 1,
   "pdf": "circular_586_tea.pdf",
+  "enlace_oficial": null,
+  "solo_ficha": null,
   "sin_capa_texto": true,
   "origen_texto": "ocr_pendiente_revision",
   "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar",

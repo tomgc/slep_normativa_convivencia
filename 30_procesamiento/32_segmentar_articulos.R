@@ -447,6 +447,9 @@ construir_norma <- function(meta) {
 
   cabecera <- if (is.null(meta$cabecera)) character(0) else as.character(meta$cabecera)
   curado <- if (!is.null(CURADURIA[[slug]])) CURADURIA[[slug]] else list()
+  enlace_oficial <- leer_enlace_oficial(curado[["enlace_oficial"]], slug)
+  ficha <- if (!is.null(curado[["solo_ficha"]])) leer_solo_ficha(curado[["solo_ficha"]], enlace_oficial, slug)
+  if (!is.null(ficha)) texto <- ficha[["texto"]]
   d <- derivar_de_nombre(slug, curado)
   vigencia <- vigencia_de(slug, vigencia_curada(slug, curado, CURADURIA_GRUPOS))
   exigir_que_orienta(slug, d$tipo, vigencia, curado[["emisor"]], curado[["fuente_emisor"]])
@@ -464,6 +467,8 @@ construir_norma <- function(meta) {
   es_ocr <- origen_texto %in% c("ocr_pendiente_revision", "ocr_revisado")
 
   arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto, curado[["paginas_de_resolucion"]], slug)
+          else if (!is.null(ficha)) list(list(id = "indice", base = "indice", etiqueta = "Qué trae y en qué página",
+                                              es_articulo = FALSE, texto = texto))
           else if (!is.null(SECCIONES[[slug]])) segmentar_declaradas(texto, SECCIONES[[slug]], slug)
           else segmentar(texto)
   texto <- gsub(paste0("(?m)", REGEX_MARCA_SECCION), "", texto, perl = TRUE)
@@ -564,8 +569,11 @@ construir_norma <- function(meta) {
     version = fecha_de_ficha(cabecera, "version"),
     promulgada = fecha_de_ficha(cabecera, "promulgacion"),
     publicada = fecha_de_ficha(cabecera, "publicacion"),
-    paginas = meta$paginas,
-    pdf = paste0(slug, ".pdf"),
+    paginas = if (is.null(ficha)) meta$paginas else ficha[["paginas"]],
+    # El archivo del repositorio y, si no es el que hay que leer, la direccion del oficial.
+    pdf = if (is.null(ficha)) paste0(slug, ".pdf"),
+    enlace_oficial = enlace_oficial,
+    solo_ficha = ficha[["motivo"]],
     sin_capa_texto = isTRUE(meta$sin_capa_texto),
     # Estado del texto publicado. Gobierna como lo presenta el sitio: solo
     # capa_texto_pdf y ocr_revisado se muestran como cita textual.
@@ -582,6 +590,15 @@ construir_norma <- function(meta) {
 # ---- Corrida ----------------------------------------------------------------
 manifiesto <- jsonlite::fromJSON(ruta_salidas("intermedios", "extraccion.json"),
                                  simplifyDataFrame = FALSE)
+# Los que solo tienen ficha no pasan por 30 ni por 31: no hay PDF que leer.
+solo_ficha <- names(Filter(function(n) !is.null(n[["solo_ficha"]]), CURADURIA))
+con_pdf <- intersect(solo_ficha, vapply(manifiesto, function(m) m$slug, character(1)))
+if (length(con_pdf) > 0L) {
+  stop("Curaduria: de este documento solo va su ficha, y su PDF esta en el repositorio: ",
+       paste(con_pdf, collapse = ", "), call. = FALSE)
+}
+manifiesto <- c(manifiesto, lapply(solo_ficha, function(s)
+  list(slug = s, sin_capa_texto = FALSE, origen_texto = "solo_ficha", cabecera = character(0))))
 revisar_claves(CURADURIA, vapply(manifiesto, function(m) m$slug, character(1)))
 validar_grupos_acto(CURADURIA_GRUPOS,
                     vapply(manifiesto, function(m) m$slug, character(1)))
