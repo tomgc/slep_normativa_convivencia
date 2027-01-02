@@ -22,7 +22,8 @@
 #                cambia que norma hay que aplicar.
 #   modificacion La norma B cambio articulos de la norma A. Lo dicen las notas al margen
 #                de Ley Chile, guardadas como dato (10_utils/10_ley_chile.R). Antes se
-#                leia de rebote, como una cita, porque la nota venia dentro del texto.
+#                leia de rebote, como una cita, porque la nota venia dentro del texto. Entre
+#                resoluciones, que no estan en Ley Chile, lo declara la curaduria.
 #   remision     La norma A cita el numero de la norma B en el texto de uno de
 #                sus articulos. Se mide con un patron por norma que exige la
 #                PALABRA del tipo junto al numero ("ley 20.370", "dictamen N° 65"),
@@ -132,6 +133,12 @@ for (a in normas) {
            explicacion = sprintf("Esta norma modificó %s.", cuales[2]))))
   }
 }
+
+for (a in normas) for (m in a$modificada_por) rel_modificacion <- c(rel_modificacion, list(
+  list(desde = a$slug, hacia = m$norma, tipo = "modificacion",
+       explicacion = sprintf("Modificó esta norma: %s.", con_mayuscula(m$cambio)), fuente = m$fuente),
+  list(desde = m$norma, hacia = a$slug, tipo = "modificacion",
+       explicacion = sprintf("Esta norma la modificó: %s.", con_mayuscula(m$cambio)), fuente = m$fuente)))
 
 # ---- (2) Remision textual ----------------------------------------------------
 # Se recorre articulo por articulo para poder decir EN CUAL se cita, que es la

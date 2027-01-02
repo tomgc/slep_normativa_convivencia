@@ -85,6 +85,12 @@ dos <- function(texto = "Lo cambió la Ley 9.", enlaza = "ley_9", url = "ley_9.h
 comprobar("un aviso que enlaza a una norma del sitio tiene que nombrarla",
           !nzchar(dos()) && grepl("no nombra a «Ley 9»", dos(texto = "Cambió."), fixed = TRUE) &&
             grepl("no es otra norma", dos(enlaza = "ley_10"), fixed = TRUE))
+comprobar("quien modificó a una resolución es otra norma del sitio, y dice qué le hizo", {
+  con <- function(norma) reparo(comprobar_enlaces(list(
+    list(slug = "rex_1", modificada_por = list(list(norma = norma, cambio = "x", fuente = "y"))), list(slug = "rex_2"))))
+  !nzchar(con("rex_2")) && grepl("'rex_3', que no es otra norma", con("rex_3"), fixed = TRUE) &&
+    grepl("no trae `cambio`", reparo(leer_modificada_por(list(list(norma = "rex_2", fuente = "y")), "rex_1")), fixed = TRUE)
+})
 comprobar("una fuente del propio sitio lleva a una página y un artículo que existen",
           !nzchar(dos(url = "ley_9.html")) && !nzchar(dos(url = "https://www.bcn.cl/x")) &&
             all(vapply(c("ley_10.html", "ley_9.html#art-2", "ley_9"), function(u)

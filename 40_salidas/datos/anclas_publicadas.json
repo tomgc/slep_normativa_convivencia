@@ -38,8 +38,11 @@
     "rex_181_celulares",
     "rex_482_instrucciones_reglamentos_internos",
     "rex_482_reglamentos_b",
+    "rex_594_salidas_pedagogicas_parvularia",
+    "rex_651_baja_matricula_parvularia",
     "rex_808_revision_mochilas",
     "rex_852_reglamentos_internos",
+    "rex_860_reglamentos_parvularia",
     "tema-convivencia-escolar",
     "tema-derechos-de-la-ninez",
     "tema-embarazo-y-maternidad",
@@ -1775,6 +1778,19 @@
       {"id":"ocr-pagina-047","base":"ocr-pagina-047","inicio":"superintendenciadeeducacionano2018fechaemision20062018superintendenciadeeducacioncircularqueimparteinstruccionessobrereglamentosinternosdelosestablecimientosedu"},
       {"id":"ocr-pagina-048","base":"ocr-pagina-048","inicio":"superintendenciadeeducacionsabiernano2018fechaemision20062018superintendenciadeeducacioncircularqueimparteinstruccionessobrereglamentosinternosdelosestablecimie"}
     ],
+    "rex_594_salidas_pedagogicas_parvularia": [
+      {"id":"ocr-pagina-001","base":"ocr-pagina-001","inicio":"deeducacionministertouemodifiqueseresolucionexentan860de2018queapruebalacircularqueimparteinstruccionessobrereglamentosinternosdelosestablecimientossuperintende"},
+      {"id":"ocr-pagina-002","base":"ocr-pagina-002","inicio":"deeducacianministertodegobiernodechile2quedeacuerdoalodispuestoenelarticulo48delaleyn20529correspondeaestasuperintendenciafiscalizardeconformidadalaleyquelossos"},
+      {"id":"ocr-pagina-003","base":"ocr-pagina-003","inicio":"deeducacionreemplaceseelcontenidodelpuntoiidelanexo5regulacionessobresalidaspedagogicasdelcapituloxiporelsiguientelaindividualizaciondelgrupodeadultosquepartici"}
+    ],
+    "rex_651_baja_matricula_parvularia": [
+      {"id":"ocr-pagina-001","base":"ocr-pagina-001","inicio":"superintendenciadeeducaciontotalmentetramitadodejasinefectoresolucionexentan349de10deagostode2023ymodificaresolucionexentan860de2018queapruebalacircularqueimpar"},
+      {"id":"ocr-pagina-002","base":"ocr-pagina-002","inicio":"considerando1quedeacuerdoalodispuestoenelarticulo47delaleyn20529secrealasuperintendenciadeeducacionenadelantelasuperintendenciacomounserviciopublicofuncionalmen"},
+      {"id":"ocr-pagina-003","base":"ocr-pagina-003","inicio":"alcumplimientodelosrequisitosquedieronorigenasurespectivaautorizaciondefuncionamiento7queademasdeloestablecidoenlosconsiderandos2y5laleyn20832ensuarticulocuarto"},
+      {"id":"ocr-pagina-004","base":"ocr-pagina-004","inicio":"12queluegodeladictaciondelaresolucionexentan349de2023estasuperintendenciadeeducacionhareparadoqueelprocedimientoparadardebajalamatriculadeunninooninaporausencia"},
+      {"id":"ocr-pagina-005","base":"ocr-pagina-005","inicio":"oninaestacomunicaciondeberarealizarsemediantecorreoelectronicoocartacertificadadirigidaalosdatosconsignadosenelregistrodematriculabsidentrodelos5diashabilessigu"},
+      {"id":"ocr-pagina-006","base":"ocr-pagina-006","inicio":"3tengasepresentequeentodolonomodificadoporelpresenteactoadministrativosemantieneintegramentevigentelodispuestoenlacircularqueimparteinstruccionessobrereglamento"}
+    ],
     "rex_808_revision_mochilas": [
       {"id":"ocr-pagina-001","base":"ocr-pagina-001","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
       {"id":"ocr-pagina-002","base":"ocr-pagina-002","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
@@ -1814,6 +1830,40 @@
       {"id":"ocr-pagina-023","base":"ocr-pagina-023","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechileanexon5contenidominimodelprotocolodevulneraciondederechosdeestudianteselprotocolonume"},
       {"id":"ocr-pagina-024","base":"ocr-pagina-024","inicio":"deeducacionreglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechileanexon6contenidominimodelprotocolodesituacionesrelacionadascondrogasalcoho"},
       {"id":"ocr-pagina-025","base":"ocr-pagina-025","inicio":"deeducacionreglamentosinternosenestablecimientosdeensenanzabasicaymedianodehill2publiqueseenelsitiowebinstitucionalyunextractoeneldiariooficial3dejeseconstancia"}
+    ],
+    "rex_860_reglamentos_parvularia": [
+      {"id":"ocr-resolucion-001","base":"ocr-resolucion-001","inicio":"gobiernodechilesuperintendenciadeeducaciontotalmentetramitadosuperintendenciadeeducacionheusineapruebacircularqueimparteinstruccionessobrereglamentosinternosdel"},
+      {"id":"ocr-resolucion-002","base":"ocr-resolucion-002","inicio":"sobiernodechilesuperintendenciadeeducacionmodelodefiscalizacionconenfoqueenderechosydejasinefectoparcialmenteeloficion0182de8deabrilde2014delsuperintendentedeed"},
+      {"id":"ocr-resolucion-003","base":"ocr-resolucion-003","inicio":"gobiernodechilesuperintendenciadeeducacion8queenestecontextoresultanecesarioimpartirinstruccionesdecaractergeneralrespectodeaquellasmateriasquenohansidoregulada"},
+      {"id":"ocr-resolucion-004","base":"ocr-resolucion-004","inicio":"sobiernolechitesuperintendenciadeeducacionvicontenidominimodelosreglamentosinternos1derechosydeberesdelacomunidadeducativa2regulacionestecnicoadministrativassob"},
+      {"id":"ocr-resolucion-005","base":"ocr-resolucion-005","inicio":"gobiernodechilesuperintendenciadeeducacion3protocolodeactuacionfrenteasituacionesdemaltratoentremiembrosadultosdelacomunidadeducativa4protocolodeactuacionfrente"},
+      {"id":"ocr-pagina-001","base":"ocr-pagina-001","inicio":"gobiernodechilesuperintendenciadeeducacioniintroduccionatravesdelapresentecircularseimparteninstruccionesgeneralesalossostenedoresdeestablecimientosdeeducacionp"},
+      {"id":"ocr-pagina-002","base":"ocr-pagina-002","inicio":"gobiernodechilesuperintendenciadeeducacion11decreton100de2005delministeriosecretariageneraldelapresidenciaquefijaeltextorefundidocoordinadoysistematizadodelacon"},
+      {"id":"ocr-pagina-003","base":"ocr-pagina-003","inicio":"sobiernolechilesuperintendenciadeeducacionivmodelodefiscalizacionconenfoqueenderechosylibertadeselmodelodefiscalizacionconenfoqueenderechosylibertadesimplementa"},
+      {"id":"ocr-pagina-004","base":"ocr-pagina-004","inicio":"sobiernodechilesuperintendenciadeeducacion21dignidaddelserhumanoelsistemaeducativodebeorientarsehaciaelplenodesarrollodelapersonalidadhumanaydelsentidodesudigni"},
+      {"id":"ocr-pagina-005","base":"ocr-pagina-005","inicio":"obiernchilsuperintendenciadeeducacionenmateriaeducacionalesteprincipiosemanifiestaeneldeberespecialdecuidadodelosparvulosasociadoalobjetodelprocesoeducativocuyo"},
+      {"id":"ocr-pagina-006","base":"ocr-pagina-006","inicio":"sobiernolechilesuperintendenciadeeducacioncontenidasenlostratadosinternacionalesratificadosporchileenlamateriayqueseencuentrenvigentes14laleygeneraldeeducacionc"},
+      {"id":"ocr-pagina-007","base":"ocr-pagina-007","inicio":"obiernechilesuperintendenciadeeducacion27responsabilidad24laeducacionesunafuncionsocialesdeciresdeberdetodalacomunidadcontribuirasudesarrolloyperfeccionamientod"},
+      {"id":"ocr-pagina-008","base":"ocr-pagina-008","inicio":"gobiernodechilesuperintendenciadeeducacionyenunplazorazonableyquegaranticeelderechoasolicitarlarevisiondelamedidaantesdesuaplicacionsinperjuiciodelrespetoalrest"},
+      {"id":"ocr-pagina-009","base":"ocr-pagina-009","inicio":"gobiernodechilesuperintendenciadeeducacionasimismoenelcasodelosestablecimientosdeeducacionparvulariaquenopercibenaportesdelestadoelarticulo3numeral5delaleyn2083"},
+      {"id":"ocr-pagina-010","base":"ocr-pagina-010","inicio":"gobiernodechilesuperintendenciadeeducacionactividadesademasdelosprocedimientosanteelatrasooretiroanticipadodelosninosoninasccontenidoyfuncionariosresponsablesde"},
+      {"id":"ocr-pagina-011","base":"ocr-pagina-011","inicio":"cobiernodechilesuperintendenciadeeducacionsancionaraningunninooninaconlaprohibiciondeingresaralestablecimientoeducacionallasuspensionolaexclusiondelasactividade"},
+      {"id":"ocr-pagina-012","base":"ocr-pagina-012","inicio":"obiernechitsuperintendenciadeeducaciondplanodeplantaocroquisquesenalelasviasdeevacuacionhorizontalesyverticaleszonasdeseguridadubicaciondelassalasysusnivelesubi"},
+      {"id":"ocr-pagina-013","base":"ocr-pagina-013","inicio":"gobiernodechilesuperintendenciadeeducacion62medidasorientadasagarantizarlahigieneyresguardarlasaludenelestablecimiento621medidasorientadasagarantizarlahigieneen"},
+      {"id":"ocr-pagina-014","base":"ocr-pagina-014","inicio":"gobiernodechilesuperintendenciadeeducaciondelasninasyninosloanteriorconelobjetivoderesguardarelinteressuperiordelninoylaninadirectamenteafectadooafectadaydesusp"},
+      {"id":"ocr-pagina-015","base":"ocr-pagina-015","inicio":"obiernechitsuperintendenciadeeducacion8regulacionesreferidasalambitodelaconvivenciaybuentratolanormativaeducacionaldefinelabuenaconvivenciacomolacoexistenciaarm"},
+      {"id":"ocr-pagina-016","base":"ocr-pagina-016","inicio":"sobiernolechitesuperintendenciadeeducacionelreglamentointernodeberacontenerdisposicionesreferidasalacomposicionyfuncionamientodelconsejoescolarconsejodeeducacio"},
+      {"id":"ocr-pagina-017","base":"ocr-pagina-017","inicio":"obiernechilsuperintendenciadeeducaciondesarrollencorrectamentegenerandoespaciosparasufuncionamientoeimpidiendotodoobstaculoalmismo57asimismolosreglamentosintern"},
+      {"id":"ocr-pagina-018","base":"ocr-pagina-018","inicio":"gobiernodechilesuperintendenciadeeducacion86descripciondeloshechosqueconstituyenfaltasalabuenaconvivenciamedidasyprocedimientosdeconformidadalprincipiodelegalid"},
+      {"id":"ocr-pagina-019","base":"ocr-pagina-019","inicio":"gobiernodechilesuperintendenciadeeducacionalrespectoexistenlossiguientesprotocolos1protocolodeactuacionfrentealadetecciondesituacionesdevulneraciondederechosdel"},
+      {"id":"ocr-pagina-020","base":"ocr-pagina-020","inicio":"obiernechitsuperintendenciadeeducacion3protocolodeactuacionfrenteasituacionesdemaltratoentremiembrosadultosdelacomunidadeducativaesteprotocolodeactuacionconside"},
+      {"id":"ocr-pagina-021","base":"ocr-pagina-021","inicio":"gobiernodechilesuperintendenciadeeducacionenelcasodelosestablecimientosdependientesdeservicioslocalesdeeducacionpublicaelreglamentointernosiempredeberaseraproba"},
+      {"id":"ocr-pagina-022","base":"ocr-pagina-022","inicio":"gobiernodechilesuperintendenciadeeducacionestablecidoenlapresentecircularonohacumplidoconlodispuestoensupropioreglamentointernopodraordenarlainstrucciondeunproc"},
+      {"id":"ocr-pagina-023","base":"ocr-pagina-023","inicio":"gobiernodechitesuperintendenciadeeducacionanexo2contenidominimodelprotocolodeactuacionfrenteahechosdemaltratoinfantilconnotacionsexualoagresionessexualeselproto"},
+      {"id":"ocr-pagina-024","base":"ocr-pagina-024","inicio":"gobiernodechilesuperintendenciadeeducacionanexo3contenidominimodelprotocolodeactuacionfrenteasituacionesdemaltratoentremiembrosadultosdelacomunidadeducativaelpr"},
+      {"id":"ocr-pagina-025","base":"ocr-pagina-025","inicio":"gobiernodechilesuperintendenciadeeducacionanexo5regulacionessobresalidaspedagogicastodaactividadfueradelestablecimientodebeconsiderarcomominimolossiguientesaspe"},
+      {"id":"ocr-pagina-026","base":"ocr-pagina-026","inicio":"sobiernosuperintendenciadeeducacionanexo6disposicionesquenopuedenincluirseenlosreglamentosinternosporsercontrariasalalegislacionvigentenormasdecaractergeneralqu"},
+      {"id":"ocr-pagina-027","base":"ocr-pagina-027","inicio":"gobiernodechilesuperintendenciadeeducacioniimedidasdisciplinariasporrazonesderazaoetnianacionalidadsituacionsocioeconomicaidiomaideologiauopinionpoliticareligio"}
     ]
   }
 }

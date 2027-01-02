@@ -110,5 +110,19 @@ r7 <- congelar_anclas(como_segmentador(arts, base7), previas)
 comprobar("un artículo que cambia de numeración conserva su ancla",
           identical(ids(r7[["segs"]]), ids(arts)) && length(r7[["movidas"]]) == 1L)
 
+# 8. Un escaneo que trae antes la resolucion que lo aprueba: cada pagina se cita por el
+#    numero que lleva impreso, y las de la resolucion tienen el suyo.
+cur <- jsonlite::read_json(ruta_insumos("curaduria", "metadatos_curados.json"))[["normas"]]
+for (s in names(Filter(function(n) !is.null(n[["paginas_de_resolucion"]]), cur))) {
+  paginas <- jsonlite::read_json(ruta_normas(paste0(s, ".json")))[["articulos"]]
+  ultima <- vapply(paginas, function(a) tail(strsplit(trimws(a[["texto"]]), "\n", fixed = TRUE)[[1]], 1L), "")
+  con_numero <- grepl("^[0-9]+$", ultima) & !startsWith(ids(paginas), "ocr-resolucion-")
+  comprobar(sprintf("%s: las %d páginas con número impreso llevan ese número", s, sum(con_numero)),
+            sum(con_numero) > length(paginas) / 2 &&
+              identical(ids(paginas)[con_numero], sprintf("ocr-pagina-%03d", as.integer(ultima[con_numero]))))
+  comprobar(sprintf("%s: y las %d de la resolución van primero", s, cur[[s]][["paginas_de_resolucion"]]),
+            identical(which(startsWith(ids(paginas), "ocr-resolucion-")), seq_len(cur[[s]][["paginas_de_resolucion"]])))
+}
+
 cat(sprintf("\nfallas: %d\n", fallas))
 if (fallas > 0L) quit(status = 1L)

@@ -123,6 +123,35 @@
       }
     },
     {
+      "slug": "rex_594_salidas_pedagogicas_parvularia",
+      "paginas": 3,
+      "paginas_pdf": 3,
+      "caracteres": 8362,
+      "paginas_vacias": 0,
+      "md5_pdf": "b7e9b70fa1ba3e5bf4b2c26acb6abbea",
+      "hashes_paginas": {
+        "pagina_001.txt": "07ecafd0b6da50e77fe966d00f919e6b",
+        "pagina_002.txt": "cea455ab1fcddda4cc99564d7dc8a1a5",
+        "pagina_003.txt": "a95f388aaeab247c366b842b3fa5dab7"
+      }
+    },
+    {
+      "slug": "rex_651_baja_matricula_parvularia",
+      "paginas": 6,
+      "paginas_pdf": 6,
+      "caracteres": 15365,
+      "paginas_vacias": 0,
+      "md5_pdf": "707bd9fa01b863512a8fb8472cf30aa1",
+      "hashes_paginas": {
+        "pagina_001.txt": "e32d0fa3b8418ca78fd9ac2608fb5148",
+        "pagina_002.txt": "11d4a5f254de46ceb3406529040d3b3d",
+        "pagina_003.txt": "187d0b68433c63e5a788b2626277e01e",
+        "pagina_004.txt": "21de57097d94f38168dc634ca1251268",
+        "pagina_005.txt": "1a4ee084ebaef55dbe233fdf24bfa69d",
+        "pagina_006.txt": "5c7ec1ee000a050960aff192dc3f7119"
+      }
+    },
+    {
       "slug": "rex_808_revision_mochilas",
       "paginas": 11,
       "paginas_pdf": 11,
@@ -176,6 +205,48 @@
         "pagina_023.txt": "95f32c43eb6c6a1fbc49648da7f7a920",
         "pagina_024.txt": "d2c234caafc52eb9c5989cf4f19235fc",
         "pagina_025.txt": "54612777da2f4da770513d629b4463f0"
+      }
+    },
+    {
+      "slug": "rex_860_reglamentos_parvularia",
+      "paginas": 32,
+      "paginas_pdf": 32,
+      "caracteres": 106085,
+      "paginas_vacias": 0,
+      "md5_pdf": "ebd255a04b9a26d9c81a2a30b0756060",
+      "hashes_paginas": {
+        "pagina_001.txt": "9de287bc54159b5be365d792535b631c",
+        "pagina_002.txt": "af1df988a5b4ef7cc88a3fa380651b59",
+        "pagina_003.txt": "fc55fd0532dd3151348ac7bfb2e13165",
+        "pagina_004.txt": "5efbea7671d36ff6b33165b39894499a",
+        "pagina_005.txt": "88cf514177457f1611943a73b88bdf1c",
+        "pagina_006.txt": "e235b6fd1fbe88acd1c31f9ade675e9d",
+        "pagina_007.txt": "e851074b7a88aa3c27d35064a73a0755",
+        "pagina_008.txt": "d37fd08eb51e9361c7bddb0e5613bc5c",
+        "pagina_009.txt": "ae9f61aadc2f0b7a4ebcaa2f9dcd9ab8",
+        "pagina_010.txt": "9e4fde175458dc12b37ee0c3f12cfec5",
+        "pagina_011.txt": "5a9bee8d3be5611cd37eb4107fcc9687",
+        "pagina_012.txt": "382ca0d0784211892ab9e66a20ab56fa",
+        "pagina_013.txt": "ab6afe9e77c0ca1ea0338b41f695836d",
+        "pagina_014.txt": "ab8eed882e37715b7c3b4fd818a962d0",
+        "pagina_015.txt": "6cd8b23acd5cdd74c3828dbb685c3ffb",
+        "pagina_016.txt": "3da47033310e65f87ff9e7372f473678",
+        "pagina_017.txt": "fae373133d46d0743d04c6bffbed973d",
+        "pagina_018.txt": "86a7814adb15dbcad211427079defa31",
+        "pagina_019.txt": "3ddf40ffed6f62d9d64d198ed135ceb9",
+        "pagina_020.txt": "c07783a33164d85f5e1ac9403aefc62b",
+        "pagina_021.txt": "2c3b5390a2d3b67860b3e0b1805430c8",
+        "pagina_022.txt": "990af78991159de9037c6cc9fe02e77b",
+        "pagina_023.txt": "796d4a55ffcaaaba09a96c41e26d9f43",
+        "pagina_024.txt": "d567900b451ab0039cd8aff0d5df4054",
+        "pagina_025.txt": "a78f3a41fc6b991ff5352c85be98edac",
+        "pagina_026.txt": "b75624d56013966b745f6e702d8c6363",
+        "pagina_027.txt": "48d06a3a8882499fd745623a7104688f",
+        "pagina_028.txt": "303301a2952e037f3de9dc7fd88b56b1",
+        "pagina_029.txt": "799e4d046bb18657696b96e8dc1e2674",
+        "pagina_030.txt": "44455598f7a20bcf2d57dcfb7a3a99cf",
+        "pagina_031.txt": "e12e2f7a23add8b227b1c4b14bfb8160",
+        "pagina_032.txt": "265835a5c33f46089a92ad7d82b94a4d"
       }
     }
   ]

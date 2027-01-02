@@ -8,6 +8,8 @@
     "vigencia declara el estado de una norma: 'vigente' (comprobada, con 'fuente'), 'sustituido' (con 'sustituido_por' y 'fuente'), 'sin_efecto' o 'anterior' (con 'rotulo', que nombra la ley posterior). Una norma sin este campo se publica como «Vigencia sin confirmar». Si el acto vive en dos archivos, se declara una sola vez, en su grupo de 'grupos_acto'.",
     "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige. Si la completa también está en el sitio, 'completo' la nombra, y las citas van a ella.",
     "aviso_documento dice lo que hay que saber antes de leer una norma que rige: un plazo que todavía corre, un cambio posterior, una figura que ya no existe. Lleva su 'rotulo'.",
+    "paginas_de_resolucion dice cuántas páginas trae un escaneo antes de la página 1 del documento: las de la resolución que lo aprueba. Las demás conservan el número que llevan impreso, que es la dirección de sus citas.",
+    "modificada_por dice qué otra resolución cambió a esta, cuando no lo informa Ley Chile: 'norma' (el nombre de su archivo), 'cambio' (qué le hizo) y 'fuente'. El sitio lo muestra en las dos.",
     "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento. 'antes_de_fuentes' cambia la frase que las presenta («Consta en:»), si no calza.",
     "En un aviso, 'enlaza' lista las normas del sitio que su texto nombra, para que ese nombre sea un enlace. Y una fuente puede llevar a otra página del sitio, con 'url' igual a «norma.html» o «norma.html#articulo». Si no existe, la corrida se detiene.",
     "emisor dice quién escribió un documento, con su 'fuente_emisor'. Es obligatorio en lo que orienta y no obliga (orientaciones y protocolos), que lleva además vigencia.estado 'no_es_norma' con su aviso.",
@@ -105,6 +107,100 @@
         "texto": "Es el plazo para adecuar el reglamento interno a esta circular, con un proceso participativo. En los seis meses que siguen, la Superintendencia observa o recomienda en vez de sancionar lo nuevo, salvo un hecho grave.",
         "corto": "Es el plazo para adecuar el reglamento interno.",
         "fuentes": [{"texto": "Esta misma circular, puntos VIII y IX", "url": "rex_852_reglamentos_internos.html#ocr-pagina-018"}]
+      }
+    },
+    "rex_860_reglamentos_parvularia": {
+      "origen_texto": "ocr_pendiente_revision",
+      "paginas_de_resolucion": 5,
+      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2027-01-02. Las líneas y los signos que no leyó se completaron a la vista del PDF; sin revisar por convivencia",
+      "titulo": "Circular que imparte instrucciones sobre reglamentos internos de los establecimientos educacionales parvularios",
+      "fuente_titulo": "el propio documento, en su encabezado",
+      "anio": 2018,
+      "fuente_anio": "el propio documento, que lleva el timbre del 26 de noviembre de 2018",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "la Resolución Exenta 324, de 2026, la dejó vigente al derogar la 202, y la Resolución Exenta 651, de septiembre de 2026, la mantiene en todo lo que no modifica. Revisado el 1 de enero de 2027"
+      },
+      "notas_ficha": [
+        "El PDF trae primero la resolución que aprueba la circular, de cinco páginas, y después la circular, con su propia numeración. Aquí cada página lleva el número que tiene impreso: la página 9 es la 14 del PDF."
+      ],
+      "modificada_por": [
+        {"norma": "rex_594_salidas_pedagogicas_parvularia", "cambio": "reemplazó el punto ii del anexo 5, sobre salidas pedagógicas", "fuente": "Resolución Exenta 594, de 2019, resuelvo 1"},
+        {"norma": "rex_651_baja_matricula_parvularia", "cambio": "fijó el texto del punto 2.2 del capítulo VI, sobre la baja de la matrícula", "fuente": "Resolución Exenta 651, de 2026, resuelvo 2"}
+      ],
+      "aviso_documento": {
+        "rotulo": "Cambió en dos puntos",
+        "texto": "Es el texto de 2018. Después se le agregó un procedimiento para dar de baja la matrícula (punto 2.2) y se reemplazó una regla sobre las salidas pedagógicas (anexo 5, punto ii). En cada página va el aviso. Además, la Ley 21.809 cambió en 2026 el cargo y el plan de que hablan los puntos 8.2 y 8.4.",
+        "corto": "Es el texto de 2018. Cambió en dos puntos, y cada uno lleva su aviso.",
+        "enlaza": ["ley_21809_convivencia_educativa"],
+        "fuentes": [
+          {"texto": "Resolución Exenta 594, de 2019", "url": "rex_594_salidas_pedagogicas_parvularia.html#ocr-pagina-003"},
+          {"texto": "Resolución Exenta 651, de 2026", "url": "rex_651_baja_matricula_parvularia.html#ocr-pagina-004"},
+          {"texto": "Ley 21.809, de 2026, artículo 1", "url": "ley_21809_convivencia_educativa.html#art-1"}
+        ]
+      },
+      "avisos_articulos": {
+        "ocr-pagina-002": {
+          "rotulo": "Cita una circular que ya no rige",
+          "texto": "La Resolución Exenta 381, de 2017, quedó sin efecto en 2021. La reemplazó la Resolución Exenta 567, de ese año, que todavía no está aquí.",
+          "fuentes": [{"texto": "Circular 586, punto II, número 20", "url": "circular_586_autismo.html#punto-ii"}, {"texto": "Resolución Exenta 651, de 2026, página 3", "url": "rex_651_baja_matricula_parvularia.html#ocr-pagina-003"}]
+        },
+        "ocr-pagina-009": {
+          "rotulo": "Cita una circular que ya no rige",
+          "texto": "La Resolución Exenta 381, de 2017, quedó sin efecto en 2021. La reemplazó la Resolución Exenta 567, de ese año, que todavía no está aquí.",
+          "fuentes": [{"texto": "Circular 586, punto II, número 20", "url": "circular_586_autismo.html#punto-ii"}, {"texto": "Resolución Exenta 651, de 2026, página 3", "url": "rex_651_baja_matricula_parvularia.html#ocr-pagina-003"}]
+        },
+        "ocr-pagina-010": {
+          "rotulo": "Aquí falta el punto 2.2, que se agregó después",
+          "texto": "Dice cómo dar de baja la matrícula de un niño o niña que se ausenta sin justificación. Va antes del punto 3.",
+          "fuentes": [{"texto": "Resolución Exenta 651, de 2026, página 4", "url": "rex_651_baja_matricula_parvularia.html#ocr-pagina-004"}]
+        },
+        "ocr-pagina-016": {
+          "rotulo": "El cargo del punto 8.2 ahora es otro",
+          "texto": "Desde el 1 de julio de 2026 es el coordinador de convivencia educativa. En educación parvularia se designa entre los profesionales del establecimiento, con una jornada acorde a sus funciones. El texto que rige es el artículo 15 de la Ley General de Educación.",
+          "enlaza": ["dfl_2_ley_general_educacion"],
+          "fuentes": [{"texto": "Ley General de Educación, artículo 15", "url": "dfl_2_ley_general_educacion.html#art-15"}, {"texto": "Ley 21.809, de 2026, artículo 1", "url": "ley_21809_convivencia_educativa.html#art-1"}]
+        },
+        "ocr-pagina-017": {
+          "rotulo": "El plan del punto 8.4 tiene otro contenido mínimo",
+          "texto": "Ahora lo fija el artículo 16 D de la Ley General de Educación. Los establecimientos subvencionados o que reciben aportes del Estado tienen plazo hasta el 1 de abril de 2027 para implementarlo.",
+          "enlaza": ["dfl_2_ley_general_educacion"],
+          "fuentes": [{"texto": "Ley General de Educación, artículo 16 D", "url": "dfl_2_ley_general_educacion.html#art-16-d"}, {"texto": "Ley 21.809, de 2026, artículos primero, quinto y duodécimo transitorios", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"}]
+        },
+        "ocr-pagina-025": {
+          "rotulo": "El punto ii cambió en 2019",
+          "texto": "El texto que sigue muestra el anterior. El que rige dice que acompaña la salida el personal de aula, y que las familias pueden participar siempre que lo pidan y no alteren la organización.",
+          "fuentes": [{"texto": "Resolución Exenta 594, de 2019, página 3", "url": "rex_594_salidas_pedagogicas_parvularia.html#ocr-pagina-003"}]
+        },
+        "ocr-pagina-027": {
+          "rotulo": "El resuelvo 2 dejó de valer en 2021",
+          "texto": "Dice que la Resolución Exenta 381, de 2017, sigue vigente en lo demás. Quedó sin efecto en 2021. La reemplazó la Resolución Exenta 567, de ese año, que todavía no está aquí.",
+          "fuentes": [{"texto": "Circular 586, punto II, número 20", "url": "circular_586_autismo.html#punto-ii"}, {"texto": "Resolución Exenta 651, de 2026, página 3", "url": "rex_651_baja_matricula_parvularia.html#ocr-pagina-003"}]
+        }
+      }
+    },
+    "rex_594_salidas_pedagogicas_parvularia": {
+      "origen_texto": "ocr_pendiente_revision",
+      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2027-01-02. Las líneas y los signos que no leyó se completaron a la vista del PDF; sin revisar por convivencia",
+      "titulo": "Modifica la Resolución Exenta 860, de 2018, que aprueba la circular sobre reglamentos internos de los establecimientos educacionales parvularios",
+      "fuente_titulo": "el propio documento, en su encabezado, con el número abreviado en palabras completas",
+      "anio": 2019,
+      "fuente_anio": "el propio documento, que lleva el timbre del 8 de octubre de 2019",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "no se encontró otra resolución que cambie el anexo 5 de la 860. Se revisaron la 349, de 2023, y la 651, de 2026, que solo tocan su capítulo VI. Revisado el 1 de enero de 2027"
+      }
+    },
+    "rex_651_baja_matricula_parvularia": {
+      "origen_texto": "ocr_pendiente_revision",
+      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2027-01-02. Las líneas y los signos que no leyó se completaron a la vista del PDF; sin revisar por convivencia",
+      "titulo": "Deja sin efecto la Resolución Exenta 349, de 2023, y modifica la Resolución Exenta 860, de 2018, que aprueba la circular sobre reglamentos internos de los establecimientos educacionales parvularios",
+      "fuente_titulo": "el propio documento, en su encabezado, con el número abreviado en palabras completas",
+      "anio": 2026,
+      "fuente_anio": "el propio documento, que lleva el timbre del 16 de septiembre de 2026",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "el propio documento, dictado en septiembre de 2026. Revisado el 1 de enero de 2027"
       }
     },
     "rex_808_revision_mochilas": {

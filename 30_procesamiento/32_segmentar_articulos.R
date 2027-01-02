@@ -320,12 +320,21 @@ segmentar_por_secciones <- function(bloques, es_seccion) {
 # "art-5" que lo hagan indistinguible de una cita textual verificada; la pagina,
 # en cambio, es una unidad que la transcripcion si tiene y que ademas es la que
 # usa quien la revisa contra el PDF.
-segmentar_ocr <- function(texto) {
+#
+# `de_resolucion`: cuantas paginas trae el PDF antes de la pagina 1 del documento, que son
+# las de la resolucion que lo aprueba. La pagina se cita por el numero que lleva impreso.
+segmentar_ocr <- function(texto, de_resolucion = NULL, slug = "") {
   paginas <- strsplit(texto, SEPARADOR_PAGINA_OCR, fixed = TRUE)[[1]]
+  antes <- if (is.null(de_resolucion)) 0L else de_resolucion
+  if (!is.numeric(antes) || length(antes) != 1L || antes != round(antes) || antes < 0 || antes >= length(paginas)) {
+    stop(sprintf("Curaduria, '%s': `paginas_de_resolucion` tiene que ser un numero menor que las %d del PDF.",
+                 slug, length(paginas)), call. = FALSE)
+  }
   lapply(seq_along(paginas), function(i) {
-    list(id = sprintf("ocr-pagina-%03d", i),
-         base = sprintf("ocr-pagina-%03d", i),
-         etiqueta = sprintf("Página %d", i),
+    id <- if (i <= antes) sprintf("ocr-resolucion-%03d", i) else sprintf("ocr-pagina-%03d", i - as.integer(antes))
+    list(id = id,
+         base = id,
+         etiqueta = if (i <= antes) sprintf("Resolución, página %d", i) else sprintf("Página %d", i - as.integer(antes)),
          es_articulo = FALSE,
          texto = paginas[i])
   })
@@ -454,7 +463,7 @@ construir_norma <- function(meta) {
   }
   es_ocr <- origen_texto %in% c("ocr_pendiente_revision", "ocr_revisado")
 
-  arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto)
+  arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto, curado[["paginas_de_resolucion"]], slug)
           else if (!is.null(SECCIONES[[slug]])) segmentar_declaradas(texto, SECCIONES[[slug]], slug)
           else segmentar(texto)
   texto <- gsub(paste0("(?m)", REGEX_MARCA_SECCION), "", texto, perl = TRUE)
@@ -549,6 +558,8 @@ construir_norma <- function(meta) {
     grupo_acto = grupo_acto_de(slug),
     # El documento completo, si este es una lamina o un extracto y el completo esta aqui.
     completo_en = curado[["alcance_texto"]][["completo"]],
+    # Las resoluciones que la cambiaron, si la curaduria las declara.
+    modificada_por = I(leer_modificada_por(curado[["modificada_por"]], slug)),
     # De la ficha de Ley Chile, en la primera pagina: desde cuando rige esta version.
     version = fecha_de_ficha(cabecera, "version"),
     promulgada = fecha_de_ficha(cabecera, "promulgacion"),

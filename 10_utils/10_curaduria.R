@@ -28,9 +28,9 @@ exigir_objeto <- function(x, donde, campo) {
 }
 
 # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
-CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo", "nombre",
-                      "emisor", "vigencia", "aviso_documento", "alcance_texto", "seleccion", "servicio_local", "avisos_articulos",
-                      "notas_ficha")
+CLAVES_CURADURIA <- c("origen_texto", "paginas_de_resolucion", "anio", "anios_alternativos", "titulo", "tipo",
+                      "nombre", "emisor", "vigencia", "aviso_documento", "modificada_por", "alcance_texto",
+                      "seleccion", "servicio_local", "avisos_articulos", "notas_ficha")
 
 # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
 # «sin efecto» declarado para una norma que no existe no se publica nunca.
@@ -171,6 +171,17 @@ exigir_que_orienta <- function(donde, tipo, vigencia, emisor, fuente_emisor) {
   invisible(TRUE)
 }
 
+# ---- Una resolucion que modifica a otra -----------------------------------------
+# De las leyes lo dice Ley Chile (10_utils/10_ley_chile.R). De una resolucion de la
+# Superintendencia no lo dice nadie mas que la que la cambio, asi que lo declara la
+# curaduria en la modificada: quien la cambio, que le hizo y donde consta. 33 lo vuelve una
+# relacion en las dos direcciones.
+leer_modificada_por <- function(declarados, donde) lapply(declarados, function(m) {
+  exigir_objeto(m, donde, "cada una de `modificada_por`")
+  for (k in c("norma", "cambio", "fuente")) exigir_texto(m[[k]], donde, sprintf("una de `modificada_por` no trae `%s`", k))
+  m[c("norma", "cambio", "fuente")]
+})
+
 # ---- Enlaces de los avisos ----------------------------------------------------
 # Un aviso que lleva a otra parte del sitio tiene que llegar: la norma que dice enlazar
 # existe y el texto la nombra, y la direccion de una fuente del propio sitio
@@ -182,6 +193,10 @@ comprobar_enlaces <- function(normas) {
     if (!is.null(n[["completo_en"]]) && !n[["completo_en"]] %in% setdiff(names(ids), n[["slug"]])) {
       stop(sprintf("Curaduria, '%s': `alcance_texto.completo` nombra a '%s', que no es otra norma del sitio.",
                    n[["slug"]], n[["completo_en"]]), call. = FALSE)
+    }
+    for (m in n[["modificada_por"]]) if (!m[["norma"]] %in% setdiff(names(ids), n[["slug"]])) {
+      stop(sprintf("Curaduria, '%s': `modificada_por` nombra a '%s', que no es otra norma del sitio.",
+                   n[["slug"]], m[["norma"]]), call. = FALSE)
     }
     de_articulo <- Filter(Negate(is.null), lapply(n[["articulos"]], function(a) a[["aviso"]]))
     for (a in c(n[["avisos"]], de_articulo)) {

@@ -1,6 +1,6 @@
 {
   "generado_por": "30_procesamiento/30_manifiesto_corpus.R",
-  "n_documentos": 39,
+  "n_documentos": 42,
   "documentos": [
     {
       "slug": "circular_193_estudiantes_embarazadas",
@@ -301,6 +301,22 @@
       "estado": "sin_cambio"
     },
     {
+      "slug": "rex_594_salidas_pedagogicas_parvularia",
+      "md5_pdf": "b7e9b70fa1ba3e5bf4b2c26acb6abbea",
+      "md5_ocr": "5f96266b06e64e8750efdea500164fc7",
+      "origen_declarado": "ocr_pendiente_revision",
+      "huella": "b7e9b70fa1ba3e5bf4b2c26acb6abbea:5f96266b06e64e8750efdea500164fc7:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "rex_651_baja_matricula_parvularia",
+      "md5_pdf": "707bd9fa01b863512a8fb8472cf30aa1",
+      "md5_ocr": "577454225a01effa21274770349e80a8",
+      "origen_declarado": "ocr_pendiente_revision",
+      "huella": "707bd9fa01b863512a8fb8472cf30aa1:577454225a01effa21274770349e80a8:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
+      "estado": "sin_cambio"
+    },
+    {
       "slug": "rex_808_revision_mochilas",
       "md5_pdf": "d3501119e71e794634885480785acece",
       "md5_ocr": "a52e936d9f2954f67ac7350c871fd20c",
@@ -314,6 +330,14 @@
       "md5_ocr": "68c81a131034a381c291e7ddc8d9f8c6",
       "origen_declarado": "ocr_pendiente_revision",
       "huella": "dc6d8920ba9efd6154e0e8e1f355e752:68c81a131034a381c291e7ddc8d9f8c6:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "rex_860_reglamentos_parvularia",
+      "md5_pdf": "ebd255a04b9a26d9c81a2a30b0756060",
+      "md5_ocr": "719f8453dfc483b4b3e7c9db8c48d2c1",
+      "origen_declarado": "ocr_pendiente_revision",
+      "huella": "ebd255a04b9a26d9c81a2a30b0756060:719f8453dfc483b4b3e7c9db8c48d2c1:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     }
   ]
