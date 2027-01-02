@@ -1,6 +1,6 @@
 {
   "generado_por": "30_procesamiento/32_segmentar_articulos.R",
-  "n_normas": 37,
+  "n_normas": 39,
   "n_articulos": 1434,
   "normas": [
     {
@@ -28,6 +28,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-07-22",
       "promulgada": "2004-08-25",
       "publicada": "2004-08-30",
@@ -67,6 +68,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-07-01",
       "promulgada": "2004-10-28",
       "publicada": "2004-11-06",
@@ -122,6 +124,7 @@
         }
       ],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2009-09-12",
       "promulgada": "2009-08-17",
       "publicada": "2009-09-12",
@@ -160,6 +163,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2011-09-17",
       "promulgada": "2011-09-08",
       "publicada": "2011-09-17",
@@ -199,6 +203,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2019-04-25",
       "promulgada": "2015-05-29",
       "publicada": "2015-06-08",
@@ -238,6 +243,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2016-03-03",
       "promulgada": "2016-03-28",
       "publicada": "2016-04-02",
@@ -277,6 +283,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-04-02",
       "promulgada": "2018-01-09",
       "publicada": "2018-01-20",
@@ -316,6 +323,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2018-12-27",
       "promulgada": "2018-12-19",
       "publicada": "2018-12-27",
@@ -355,6 +363,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2022-03-15",
       "promulgada": "2022-03-06",
       "publicada": "2022-03-15",
@@ -394,6 +403,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2023-03-10",
       "promulgada": "2023-03-02",
       "publicada": "2023-03-10",
@@ -433,6 +443,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2025-01-03",
       "promulgada": "2024-01-05",
       "publicada": "2024-01-15",
@@ -472,6 +483,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-02-11",
       "promulgada": "2026-01-30",
       "publicada": "2026-02-11",
@@ -511,6 +523,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-07-01",
       "promulgada": "2026-03-25",
       "publicada": "2026-04-01",
@@ -550,6 +563,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-08-12",
       "promulgada": "2026-07-09",
       "publicada": "2026-08-12",
@@ -603,6 +617,7 @@
         }
       ],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-12-18",
       "promulgada": "1874-11-12",
       "publicada": "1874-11-12",
@@ -656,6 +671,7 @@
         }
       ],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-10-16",
       "promulgada": "2000-09-29",
       "publicada": "2000-10-12",
@@ -713,6 +729,7 @@
         }
       ],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-07-01",
       "promulgada": "1996-09-10",
       "publicada": "1997-01-22",
@@ -752,6 +769,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-08-12",
       "promulgada": "1998-08-20",
       "publicada": "1998-11-28",
@@ -791,6 +809,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-08-12",
       "promulgada": "2009-12-16",
       "publicada": "2010-07-02",
@@ -830,6 +849,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2016-03-29",
       "promulgada": "2005-01-27",
       "publicada": "2005-03-11",
@@ -869,6 +889,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2009-10-08",
       "promulgada": "2009-06-11",
       "publicada": "2009-10-08",
@@ -908,6 +929,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-03-03",
       "promulgada": "2010-08-09",
       "publicada": "2011-06-29",
@@ -947,6 +969,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2022-03-07",
       "promulgada": "1991-11-26",
       "publicada": "1992-09-03",
@@ -986,6 +1009,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "1996-01-19",
       "promulgada": "1990-06-06",
       "publicada": "1990-11-08",
@@ -1024,6 +1048,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": null,
       "promulgada": null,
       "publicada": null,
@@ -1046,8 +1071,8 @@
       "emisor": null,
       "fuente_emisor": null,
       "numero": "586",
-      "nombre": null,
-      "fuente_nombre": null,
+      "nombre": "Lámina de la Circular 586",
+      "fuente_nombre": "el propio documento, una lámina de una página que resume la circular",
       "titulo": null,
       "anio": null,
       "tema": ["inclusión y no discriminación", "trastorno del espectro autista", "reconocimiento oficial"],
@@ -1063,17 +1088,19 @@
         {
           "clase": "alcance_texto",
           "rotulo": "Lámina informativa",
-          "texto": "Es un resumen de una página, no la circular. La circular completa todavía no está en esta biblioteca.",
-          "corto": "Es un resumen de una página, no la circular.",
+          "texto": "Es un resumen de una página. Lo que obliga está en la Circular 586, completa.",
+          "corto": "Es un resumen de una página. La completa es la Circular 586.",
           "antes_de_fuentes": "Consta en:",
           "fuentes": [
             {
               "texto": "El propio documento, de una página"
             }
-          ]
+          ],
+          "enlaza": ["circular_586_autismo"]
         }
       ],
       "grupo_acto": null,
+      "completo_en": "circular_586_autismo",
       "version": null,
       "promulgada": null,
       "publicada": null,
@@ -1086,6 +1113,118 @@
       "marca_revisar": ["titulo", "anio", "texto_ocr"],
       "n_articulos": 0,
       "n_segmentos": 1
+    },
+    {
+      "slug": "circular_586_autismo",
+      "tipo": "circular",
+      "tipo_etiqueta": "Circular",
+      "fuente_tipo": null,
+      "tipo_fuente": "normativa",
+      "emisor": null,
+      "fuente_emisor": null,
+      "numero": "586",
+      "nombre": null,
+      "fuente_nombre": null,
+      "titulo": "Circular que imparte instrucciones referidas a la promoción de la inclusión, la atención integral y la protección de los derechos de párvulos y estudiantes con trastorno del espectro autista",
+      "anio": 2023,
+      "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "formación ciudadana", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "fuente_anio": "la Resolución Exenta 852, de 2026, punto II, que la cita como «Resolución Exenta N° 586, de 2023»; el PDF publicado no trae número ni fecha",
+      "anios_alternativos": [],
+      "fuente_anios_alternativos": null,
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "la Resolución Exenta 852, de 2026, la cita entre sus fuentes, sin modificaciones. Revisado el 1 de enero de 2027",
+        "rotulo": "Vigente",
+        "sustituye_a": []
+      },
+      "avisos": [
+        {
+          "clase": "aviso_documento",
+          "rotulo": "Cita una circular que ya no rige",
+          "texto": "La de reglamentos internos de enseñanza básica y media que nombra es la Resolución Exenta 482, que quedó sin efecto en diciembre de 2026. Rige la Resolución Exenta 852.",
+          "corto": "La de reglamentos internos que cita es ahora la Resolución Exenta 852.",
+          "antes_de_fuentes": "Consta en:",
+          "fuentes": [
+            {
+              "texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto",
+              "url": "rex_852_reglamentos_internos.html#ocr-pagina-025"
+            }
+          ],
+          "enlaza": ["rex_852_reglamentos_internos"]
+        }
+      ],
+      "grupo_acto": null,
+      "completo_en": null,
+      "version": null,
+      "promulgada": null,
+      "publicada": null,
+      "paginas": 26,
+      "pdf": "circular_586_autismo.pdf",
+      "sin_capa_texto": false,
+      "origen_texto": "capa_texto_pdf",
+      "fuente_origen_texto": null,
+      "notas_ficha": [],
+      "marca_revisar": [],
+      "n_articulos": 0,
+      "n_segmentos": 20
+    },
+    {
+      "slug": "circular_707_no_discriminacion",
+      "tipo": "circular",
+      "tipo_etiqueta": "Circular",
+      "fuente_tipo": null,
+      "tipo_fuente": "normativa",
+      "emisor": null,
+      "fuente_emisor": null,
+      "numero": "707",
+      "nombre": null,
+      "fuente_nombre": null,
+      "titulo": "Circular sobre la aplicación de los principios de no discriminación e igualdad de trato en el ámbito educativo",
+      "anio": 2022,
+      "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uniforme y presentación personal", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "fuente_anio": "la Circular 586, punto II, número 21, que la cita como «Resolución Exenta N° 707, de 14 de diciembre de 2022»; en el PDF la fecha es un timbre",
+      "anios_alternativos": [],
+      "fuente_anios_alternativos": null,
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile publica su extracto en versión única, del 28 de diciembre de 2022, y la Resolución Exenta 808, de 2026, la cita entre sus fuentes. Revisado el 1 de enero de 2027",
+        "rotulo": "Vigente",
+        "sustituye_a": []
+      },
+      "avisos": [
+        {
+          "clase": "aviso_documento",
+          "rotulo": "Nombra una circular y un cargo que cambiaron en 2026",
+          "texto": "La circular de reglamentos internos de enseñanza básica y media, que era la Resolución Exenta 482, es ahora la Resolución Exenta 852. Y el encargado de convivencia es ahora el coordinador de convivencia educativa.",
+          "corto": "La circular de reglamentos internos que cita es ahora la Resolución Exenta 852.",
+          "antes_de_fuentes": "Consta en:",
+          "fuentes": [
+            {
+              "texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto",
+              "url": "rex_852_reglamentos_internos.html#ocr-pagina-025"
+            },
+            {
+              "texto": "Ley 21.809, de 2026, artículo 1, número 4",
+              "url": "ley_21809_convivencia_educativa.html#art-1"
+            }
+          ],
+          "enlaza": ["rex_852_reglamentos_internos"]
+        }
+      ],
+      "grupo_acto": null,
+      "completo_en": null,
+      "version": null,
+      "promulgada": null,
+      "publicada": null,
+      "paginas": 44,
+      "pdf": "circular_707_no_discriminacion.pdf",
+      "sin_capa_texto": false,
+      "origen_texto": "capa_texto_pdf",
+      "fuente_origen_texto": null,
+      "notas_ficha": ["Las páginas 1, 43 y 44 del PDF son escaneos con un reconocimiento automático anterior. Su texto puede traer errores, y cada sección que sale de ellas lo dice."],
+      "marca_revisar": [],
+      "n_articulos": 0,
+      "n_segmentos": 47
     },
     {
       "slug": "circular_812_identidad_genero",
@@ -1111,6 +1250,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": null,
       "promulgada": null,
       "publicada": null,
@@ -1161,6 +1301,7 @@
         }
       ],
       "grupo_acto": null,
+      "completo_en": null,
       "version": "2026-03-11",
       "promulgada": "2026-02-26",
       "publicada": "2026-03-11",
@@ -1220,6 +1361,7 @@
         "nota_colapso": "incluye el cuerpo del reglamento",
         "fuente": "indagación del 2026-08-25 (50_documentacion/andamios/20260825_indagacion_pre_cierre.md, §1.3): los dos PDF son el mismo acto administrativo, la Resolución Exenta N° 482, de 22 de junio de 2018, de la Superintendencia de Educación. rex_482_instrucciones_reglamentos_internos es la resolución propiamente tal (1 página, con capa de texto) y rex_482_reglamentos_b es el cuerpo de la circular que ella aprueba (48 páginas, escaneadas). Declarado por el equipo el 2026-08-26."
       },
+      "completo_en": null,
       "version": "2026-05-07",
       "promulgada": "2018-06-22",
       "publicada": "2018-07-28",
@@ -1279,6 +1421,7 @@
         "nota_colapso": "incluye el cuerpo del reglamento",
         "fuente": "indagación del 2026-08-25 (50_documentacion/andamios/20260825_indagacion_pre_cierre.md, §1.3): los dos PDF son el mismo acto administrativo, la Resolución Exenta N° 482, de 22 de junio de 2018, de la Superintendencia de Educación. rex_482_instrucciones_reglamentos_internos es la resolución propiamente tal (1 página, con capa de texto) y rex_482_reglamentos_b es el cuerpo de la circular que ella aprueba (48 páginas, escaneadas). Declarado por el equipo el 2026-08-26."
       },
+      "completo_en": null,
       "version": null,
       "promulgada": null,
       "publicada": null,
@@ -1317,6 +1460,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": null,
       "promulgada": null,
       "publicada": null,
@@ -1369,6 +1513,7 @@
         }
       ],
       "grupo_acto": null,
+      "completo_en": null,
       "version": null,
       "promulgada": null,
       "publicada": null,
@@ -1424,6 +1569,7 @@
         }
       ],
       "grupo_acto": null,
+      "completo_en": null,
       "version": null,
       "promulgada": null,
       "publicada": null,
@@ -1480,6 +1626,7 @@
         }
       ],
       "grupo_acto": null,
+      "completo_en": null,
       "version": null,
       "promulgada": null,
       "publicada": null,
@@ -1517,6 +1664,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": null,
       "promulgada": null,
       "publicada": null,
@@ -1555,6 +1703,7 @@
       },
       "avisos": [],
       "grupo_acto": null,
+      "completo_en": null,
       "version": null,
       "promulgada": null,
       "publicada": null,
@@ -1611,6 +1760,7 @@
         }
       ],
       "grupo_acto": null,
+      "completo_en": null,
       "version": null,
       "promulgada": null,
       "publicada": null,

@@ -152,6 +152,7 @@ jobs:
           Rscript tests/probar_encabezados.R
           Rscript tests/probar_atribucion.R
           Rscript tests/probar_servicio_local.R
+          Rscript tests/probar_secciones.R
 
       - name: Comprobar la lista maestra de documentos
         # La lista dice que hay en el sitio y que esta aprobado. Si no coincide con lo

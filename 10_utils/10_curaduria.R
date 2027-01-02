@@ -60,7 +60,8 @@ revisar_claves <- function(curadas, slugs) {
 # del sitio, `enlaza` dice a cual, y ese nombre se vuelve un enlace. Hay tres clases:
 #   vigencia        la norma dejo de regir, fue sustituida o quedo anterior a una ley.
 #   alcance_texto   el documento cargado no es la norma completa (un extracto, una
-#                   lamina). No dice nada sobre si rige.
+#                   lamina). No dice nada sobre si rige. Si la completa esta en el sitio,
+#                   `completo` la nombra y las citas van a ella.
 #   aviso_documento la norma rige, y antes de leerla hay que saber algo: que todavia corre
 #                   un plazo, que cambio despues, que nombra algo que ya no existe.
 leer_fuentes <- function(fuentes, donde, campo) {
@@ -178,6 +179,10 @@ comprobar_enlaces <- function(normas) {
   ids <- lapply(normas, function(n) vapply(n[["articulos"]], function(a) a[["id"]], character(1)))
   names(ids) <- vapply(normas, function(n) n[["slug"]], character(1))
   for (n in normas) {
+    if (!is.null(n[["completo_en"]]) && !n[["completo_en"]] %in% setdiff(names(ids), n[["slug"]])) {
+      stop(sprintf("Curaduria, '%s': `alcance_texto.completo` nombra a '%s', que no es otra norma del sitio.",
+                   n[["slug"]], n[["completo_en"]]), call. = FALSE)
+    }
     de_articulo <- Filter(Negate(is.null), lapply(n[["articulos"]], function(a) a[["aviso"]]))
     for (a in c(n[["avisos"]], de_articulo)) {
       for (destino in a[["enlaza"]]) {

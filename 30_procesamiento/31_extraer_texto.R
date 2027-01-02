@@ -18,8 +18,9 @@
 # =============================================================================
 
 source(here::here("10_utils", "10_utils.R"))
-instalar_si_falta(c("pdftools", "jsonlite", "fs", "here"))
+instalar_si_falta(c("pdftools", "jsonlite", "fs", "here", "stringi"))
 source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_secciones.R"))
 
 ORIGEN <- "31_extraer_texto"
 
@@ -231,10 +232,24 @@ extraer_documento <- function(ruta_pdf) {
   }
 
   repetidos <- detectar_repetidos(paginas)
+  secciones <- leer_secciones()[[slug]]
+  # Ahi una linea con un solo numero puede ser el de una nota: el de la pagina lo quita
+  # quitar_folio(), que mira cual es.
+  if (!is.null(secciones)) repetidos <- setdiff(repetidos, "#")
   limpias   <- vapply(paginas, quitar_repetidos, character(1), repetidos = repetidos,
                       USE.NAMES = FALSE)
 
   declarado <- origen_curado(slug)
+  if (!is.null(secciones)) {
+    if (!is.na(declarado)) stop(slug, ": declara secciones, que son de un texto digital, y su origen_texto dice '", declarado, "'.")
+    texto <- leer_por_secciones(ruta_pdf, limpias, secciones, slug)
+    log_msg(sprintf("%s: %d paginas, leído por sus %d secciones, %d caracteres.",
+                    slug, info[["pages"]], length(secciones[["secciones"]]), nchar(texto)), origen = ORIGEN)
+    return(list(slug = slug, paginas = info$pages, chars_alfabeticos = alfabeticos,
+                sin_capa_texto = FALSE, origen_texto = "capa_texto_pdf", chars_limpio = nchar(texto),
+                lineas_maquetacion = length(repetidos), cabecera = cabecera, texto = texto))
+  }
+
   if (!is.na(declarado) && declarado %in% c("ocr_pendiente_revision", "ocr_revisado")) {
     # Tiene capa de texto, pero la curaduria la declara transcripcion automatica.
     # Se conserva el salto de linea original y se separa por pagina: mismo trato

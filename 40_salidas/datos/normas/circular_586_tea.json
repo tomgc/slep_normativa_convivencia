@@ -7,8 +7,8 @@
   "emisor": null,
   "fuente_emisor": null,
   "numero": "586",
-  "nombre": null,
-  "fuente_nombre": null,
+  "nombre": "Lámina de la Circular 586",
+  "fuente_nombre": "el propio documento, una lámina de una página que resume la circular",
   "titulo": null,
   "anio": null,
   "tema": ["inclusión y no discriminación", "trastorno del espectro autista", "reconocimiento oficial"],
@@ -24,17 +24,19 @@
     {
       "clase": "alcance_texto",
       "rotulo": "Lámina informativa",
-      "texto": "Es un resumen de una página, no la circular. La circular completa todavía no está en esta biblioteca.",
-      "corto": "Es un resumen de una página, no la circular.",
+      "texto": "Es un resumen de una página. Lo que obliga está en la Circular 586, completa.",
+      "corto": "Es un resumen de una página. La completa es la Circular 586.",
       "antes_de_fuentes": "Consta en:",
       "fuentes": [
         {
           "texto": "El propio documento, de una página"
         }
-      ]
+      ],
+      "enlaza": ["circular_586_autismo"]
     }
   ],
   "grupo_acto": null,
+  "completo_en": "circular_586_autismo",
   "version": null,
   "promulgada": null,
   "publicada": null,

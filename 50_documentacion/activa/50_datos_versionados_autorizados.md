@@ -22,6 +22,7 @@
 40_salidas/datos/**/*.json     # una norma por archivo, en normas/
 20_insumos/curaduria/metadatos_curados.json    # ficha de cada norma, escrita a mano (2026-12-25)
 20_insumos/curaduria/modificaciones_ley_chile.json    # qué norma modificó cada artículo, según Ley Chile (2027-01-01)
+20_insumos/curaduria/secciones_documentos.json        # dónde empieza cada sección de una circular larga (2027-01-02)
 20_insumos/ocr/manifiesto_ocr.json             # qué páginas se leyeron con OCR y con qué motor (2026-12-25)
 50_documentacion/andamios/cruce_referencia_instrumentos.csv    # qué instrumento cita cada norma; 25 filas (2026-12-25)
 50_documentacion/activa/50_lista_maestra_documentos.csv        # estado de cada documento de la biblioteca (2027-01-01)
@@ -40,6 +41,9 @@ package-lock.json                              # configuración (2026-12-25)
 >
 > **Y las modificaciones que informa Ley Chile:** qué ley o decreto cambió cada artículo,
 > con su fecha. Son datos de normas publicadas.
+>
+> **Desde el 2027-01-02,** las secciones de las circulares largas y las orientaciones: su
+> título, su página y su dirección en el sitio.
 >
 > **Ampliada el 2026-12-25** (U-04 del kit) con seis archivos que ya estaban
 > versionados y publicados, y que ninguna lista cubría. Se abrió cada uno: hablan de

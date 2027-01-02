@@ -27,8 +27,13 @@ PALABRAS_TIPO <- c(
   rex      = "resoluci[oó]n(?:\\s+exenta)?|rex\\.?",
   dictamen = "dict[aá]men(?:es)?"
 )
+# Una circular de la Superintendencia lleva el numero de la resolucion exenta que la
+# aprueba, y se cita de las dos maneras, este cargada como circular o como resolucion.
+APRUEBA_CIRCULAR <- "(?i)^(?:aprueba\\s+)?(?:la\\s+)?circular\\b"
+palabras_de <- function(tipo, circular = FALSE)
+  paste(PALABRAS_TIPO[if (identical(tipo, "circular") || circular) c("circular", "rex") else tipo], collapse = "|")
 
-patron_cita <- function(tipo, numero) {
+patron_cita <- function(tipo, numero, circular = FALSE) {
   n <- suppressWarnings(as.integer(numero))
   if (is.na(n)) return(NULL)
   # 20370 -> "20\.?370"; 24 -> "24". Se admite el punto de millar opcional.
@@ -37,7 +42,7 @@ patron_cita <- function(tipo, numero) {
     paste0(substr(digitos, 1, nchar(digitos) - 3L), "\\.?",
            substr(digitos, nchar(digitos) - 2L, nchar(digitos)))
   } else digitos
-  paste0("(?i)\\b(?:", PALABRAS_TIPO[[tipo]], ")\\s*",
+  paste0("(?i)\\b(?:", palabras_de(tipo, circular), ")\\s*",
          "(?:n\\s*[°ºo]?\\s*|n[°º]\\s*|num\\.?\\s*)?",
          "0*", con_punto, "(?!\\d)(?!\\.\\d)")
 }
@@ -59,14 +64,18 @@ patron_nombre <- function(nombre) {
 # mas de una fecha legitima: el dictamen 52/77 refunde uno de 2020 y otro de 2025, y una
 # cita al "Dictamen N° 52, de 2020" apunta a ese mismo documento aunque el catalogo lo
 # ubique en 2025.
+# Una lamina o un extracto cuya version completa esta en el sitio no recibe citas: quien cita
+# la Circular 586 habla de la circular.
 formas_de_cita <- function(normas) {
+  normas <- Filter(function(n) is.null(n[["completo_en"]]), normas)
   names(normas) <- vapply(normas, function(n) n[["slug"]], character(1))
   refundida_en <- unlist(lapply(normas, function(n)
     if (isTRUE(n[["vigencia"]][["texto_refundido"]])) n[["vigencia"]][["sustituido_por"]]))
   formas <- lapply(normas, function(n) {
     if (n[["slug"]] %in% names(refundida_en)) return(list(patrones = NULL))
     refunde <- normas[names(refundida_en)[refundida_en == n[["slug"]]]]
-    numero <- if (is.null(n[["numero"]])) NULL else patron_cita(n[["tipo"]], n[["numero"]])
+    numero <- if (is.null(n[["numero"]])) NULL else patron_cita(n[["tipo"]], n[["numero"]],
+      circular = identical(n[["tipo"]], "rex") && grepl(APRUEBA_CIRCULAR, paste0(n[["titulo"]], ""), perl = TRUE))
     otras <- Filter(function(o) !identical(o[["slug"]], n[["slug"]]) &&
                       identical(o[["tipo"]], n[["tipo"]]) && identical(o[["numero"]], n[["numero"]]), normas)
     list(numero = numero, homonima = !is.null(numero) && length(otras) > 0L,

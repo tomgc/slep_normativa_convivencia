@@ -34,6 +34,7 @@
 source(here::here("10_utils", "10_utils.R"))
 instalar_si_falta(c("jsonlite", "fs", "here", "tools"))
 source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_secciones.R"))
 
 ORIGEN <- "30_manifiesto"
 
@@ -45,10 +46,8 @@ ORIGEN <- "30_manifiesto"
 # todo de nuevo.
 PARAMETROS_LECTURA <- c("MIN_CHARS_ALFABETICOS", "SEPARADOR_PAGINA_OCR", "MAX_BLOQUES_FICHA",
                         "REGEX_FICHA_ORIGEN", "REGEX_PIE_ORIGEN", "REGEX_ENCABEZADO_ARTICULO")
-huella_codigo <- function() {
-  lineas <- c(
-    readLines(here::here("30_procesamiento", "31_extraer_texto.R"), warn = FALSE, encoding = "UTF-8"),
-    vapply(PARAMETROS_LECTURA, function(p) paste(p, get(p), sep = "="), character(1)))
+leer_codigo <- function(...) readLines(here::here(...), warn = FALSE, encoding = "UTF-8")
+huella_lineas <- function(lineas) {
   tmp <- tempfile()
   on.exit(unlink(tmp), add = TRUE)
   con <- file(tmp, open = "wb")
@@ -56,7 +55,13 @@ huella_codigo <- function() {
   close(con)
   unname(tools::md5sum(tmp))
 }
-HUELLA_CODIGO <- huella_codigo()
+HUELLA_CODIGO <- huella_lineas(c(
+  leer_codigo("30_procesamiento", "31_extraer_texto.R"),
+  vapply(PARAMETROS_LECTURA, function(p) paste(p, get(p), sep = "="), character(1))))
+
+# Un documento que se lee por sus secciones depende ademas de lo que declara de ellas y del
+# codigo que las aplica. Solo esos: cambiar ese codigo no obliga a leer de nuevo las leyes.
+SECCIONES <- leer_secciones()
 
 # ---- Huella de un documento --------------------------------------------------
 # El PDF, su transcripcion si existe, lo que declara la curaduria y el codigo que lee.
@@ -93,8 +98,13 @@ huella_documento <- function(slug) {
     if (is.null(cur[["origen_texto"]])) "-" else cur[["origen_texto"]]
   } else "-"
 
-  list(slug = slug, md5_pdf = h_pdf, md5_ocr = h_ocr, origen_declarado = h_origen,
-       huella = paste(h_pdf, if (is.na(h_ocr)) "-" else h_ocr, h_origen, HUELLA_CODIGO, sep = ":"))
+  h_secciones <- if (!is.null(SECCIONES[[slug]])) huella_lineas(c(
+    leer_codigo("10_utils", "10_secciones.R"), jsonlite::toJSON(SECCIONES[[slug]], auto_unbox = TRUE)))
+
+  c(list(slug = slug, md5_pdf = h_pdf, md5_ocr = h_ocr, origen_declarado = h_origen),
+    if (!is.null(h_secciones)) list(secciones = h_secciones),
+    list(huella = paste(c(h_pdf, if (is.na(h_ocr)) "-" else h_ocr, h_origen, HUELLA_CODIGO, h_secciones),
+                        collapse = ":")))
 }
 
 # ---- Clasificacion -----------------------------------------------------------
@@ -122,6 +132,8 @@ previo <- if (fs::file_exists(RUTA_MANIFIESTO_CORPUS)) {
 } else list()
 
 slugs <- sort(sub("\\.pdf$", "", basename(fs::dir_ls(ruta_normativa(), glob = "*.pdf"))))
+sin_pdf <- setdiff(names(SECCIONES), slugs)
+if (length(sin_pdf) > 0L) stop("secciones_documentos.json nombra un documento sin PDF: ", paste(sin_pdf, collapse = ", "))
 if (length(slugs) == 0L) stop("No hay PDF en ", ruta_normativa())
 
 clasificacion <- clasificar_corpus(slugs, previo)

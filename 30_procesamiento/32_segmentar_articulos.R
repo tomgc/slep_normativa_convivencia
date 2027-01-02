@@ -19,6 +19,7 @@ source(here::here("10_utils", "10_utils.R"))
 instalar_si_falta(c("jsonlite", "fs", "stringi", "here"))
 source(here::here("10_utils", "10_configuracion.R"))
 source(here::here("10_utils", "10_curaduria.R"))
+source(here::here("10_utils", "10_secciones.R"))
 source(here::here("10_utils", "10_anclas.R"))
 source(here::here("10_utils", "10_ley_chile.R"))
 source(here::here("10_utils", "10_citas.R"))
@@ -48,6 +49,9 @@ CURADURIA <- if (is.null(.CUR[["normas"]])) list() else .CUR[["normas"]]
 # por el mismo motivo que la sustitucion: dos mitades editables por separado
 # pueden afirmar cosas incompatibles y el sitio no tendria como saber cual vale.
 CURADURIA_GRUPOS <- if (is.null(.CUR[["grupos_acto"]])) list() else .CUR[["grupos_acto"]]
+
+# Las secciones de los documentos que no se cortan solos (10_utils/10_secciones.R).
+SECCIONES <- leer_secciones()
 
 # ---- Derivacion desde el nombre canonico ------------------------------------
 # El nombre es <tipo>_<numero>_<materia>.pdf y T2 lo fijo con verificacion de
@@ -450,7 +454,10 @@ construir_norma <- function(meta) {
   }
   es_ocr <- origen_texto %in% c("ocr_pendiente_revision", "ocr_revisado")
 
-  arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto) else segmentar(texto)
+  arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto)
+          else if (!is.null(SECCIONES[[slug]])) segmentar_declaradas(texto, SECCIONES[[slug]], slug)
+          else segmentar(texto)
+  texto <- gsub(paste0("(?m)", REGEX_MARCA_SECCION), "", texto, perl = TRUE)
   # Los articulos que en los Servicios Locales rigen con otro texto.
   local <- curado[["servicio_local"]]
   if (!is.null(local[["articulos"]])) {
@@ -540,6 +547,8 @@ construir_norma <- function(meta) {
     # acto. Lo consume 33_relaciones.R para no emitir vinculos dentro del grupo
     # y para dirigir a la resolucion toda cita de terceros al acto.
     grupo_acto = grupo_acto_de(slug),
+    # El documento completo, si este es una lamina o un extracto y el completo esta aqui.
+    completo_en = curado[["alcance_texto"]][["completo"]],
     # De la ficha de Ley Chile, en la primera pagina: desde cuando rige esta version.
     version = fecha_de_ficha(cabecera, "version"),
     promulgada = fecha_de_ficha(cabecera, "promulgacion"),

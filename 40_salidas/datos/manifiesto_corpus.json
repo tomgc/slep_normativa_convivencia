@@ -1,13 +1,22 @@
 {
   "generado_por": "30_procesamiento/30_manifiesto_corpus.R",
-  "n_documentos": 37,
+  "n_documentos": 39,
   "documentos": [
     {
       "slug": "circular_193_estudiantes_embarazadas",
       "md5_pdf": "91a0bb6ca82ba46064752c2e9a023ad8",
       "md5_ocr": "d280ae5c669d6d3883a03efa0ea47624",
       "origen_declarado": "ocr_pendiente_revision",
-      "huella": "91a0bb6ca82ba46064752c2e9a023ad8:d280ae5c669d6d3883a03efa0ea47624:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
+      "huella": "91a0bb6ca82ba46064752c2e9a023ad8:d280ae5c669d6d3883a03efa0ea47624:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "circular_586_autismo",
+      "md5_pdf": "810eee87c0b5ecf6530c9aaa0757ea1f",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "secciones": "38cb80ea450d959e732c3b8b54e3baf4",
+      "huella": "810eee87c0b5ecf6530c9aaa0757ea1f:-:-:bbd386bc721863350c9e5df0c7f12d8f:38cb80ea450d959e732c3b8b54e3baf4",
       "estado": "sin_cambio"
     },
     {
@@ -15,7 +24,16 @@
       "md5_pdf": "ece5c0fccfb802be65fc10cd49fc4429",
       "md5_ocr": "253c781c85b7d4d7f50a3e1bd38eacd6",
       "origen_declarado": "ocr_pendiente_revision",
-      "huella": "ece5c0fccfb802be65fc10cd49fc4429:253c781c85b7d4d7f50a3e1bd38eacd6:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
+      "huella": "ece5c0fccfb802be65fc10cd49fc4429:253c781c85b7d4d7f50a3e1bd38eacd6:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "circular_707_no_discriminacion",
+      "md5_pdf": "5776417f2308a515a72b5e25397c99ff",
+      "md5_ocr": null,
+      "origen_declarado": "-",
+      "secciones": "fbbe821a911a28e66c5d991643c4f5fc",
+      "huella": "5776417f2308a515a72b5e25397c99ff:-:-:bbd386bc721863350c9e5df0c7f12d8f:fbbe821a911a28e66c5d991643c4f5fc",
       "estado": "sin_cambio"
     },
     {
@@ -23,7 +41,7 @@
       "md5_pdf": "26187828e3bcad20400fa40ee86680b1",
       "md5_ocr": "7e00f57ff9a1015652c5a1740f2f78ab",
       "origen_declarado": "ocr_pendiente_revision",
-      "huella": "26187828e3bcad20400fa40ee86680b1:7e00f57ff9a1015652c5a1740f2f78ab:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
+      "huella": "26187828e3bcad20400fa40ee86680b1:7e00f57ff9a1015652c5a1740f2f78ab:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -31,7 +49,7 @@
       "md5_pdf": "7c331970b3d917869298c58fe4b82da0",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "7c331970b3d917869298c58fe4b82da0:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "7c331970b3d917869298c58fe4b82da0:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -39,7 +57,7 @@
       "md5_pdf": "cc8c79a0f5ac3fac5ad63b1bfa826821",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "cc8c79a0f5ac3fac5ad63b1bfa826821:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "cc8c79a0f5ac3fac5ad63b1bfa826821:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -47,7 +65,7 @@
       "md5_pdf": "379c0c8bc98fd08e9173a44d5753f88e",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "379c0c8bc98fd08e9173a44d5753f88e:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "379c0c8bc98fd08e9173a44d5753f88e:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -55,7 +73,7 @@
       "md5_pdf": "a67c97652995ab4c0082fff8a1a2c682",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "a67c97652995ab4c0082fff8a1a2c682:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "a67c97652995ab4c0082fff8a1a2c682:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -63,7 +81,7 @@
       "md5_pdf": "ca7ceee69f47f9b07dceeab42a16da9c",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "ca7ceee69f47f9b07dceeab42a16da9c:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "ca7ceee69f47f9b07dceeab42a16da9c:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -71,7 +89,7 @@
       "md5_pdf": "bfbe0468770ac17d9947d3c1478a4281",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "bfbe0468770ac17d9947d3c1478a4281:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "bfbe0468770ac17d9947d3c1478a4281:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -79,7 +97,7 @@
       "md5_pdf": "637a11c73e0008858aba6b28411a1e9d",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "637a11c73e0008858aba6b28411a1e9d:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "637a11c73e0008858aba6b28411a1e9d:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -87,7 +105,7 @@
       "md5_pdf": "96a00652e7dd498a9523facf17cab8d5",
       "md5_ocr": null,
       "origen_declarado": "ocr_pendiente_revision",
-      "huella": "96a00652e7dd498a9523facf17cab8d5:-:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
+      "huella": "96a00652e7dd498a9523facf17cab8d5:-:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -95,7 +113,7 @@
       "md5_pdf": "f00c2080fa73f85243be1896e92c3289",
       "md5_ocr": null,
       "origen_declarado": "ocr_pendiente_revision",
-      "huella": "f00c2080fa73f85243be1896e92c3289:-:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
+      "huella": "f00c2080fa73f85243be1896e92c3289:-:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -103,7 +121,7 @@
       "md5_pdf": "69d5c91d949fd664f85e1b78dbf4bf37",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "69d5c91d949fd664f85e1b78dbf4bf37:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "69d5c91d949fd664f85e1b78dbf4bf37:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -111,7 +129,7 @@
       "md5_pdf": "8cd1aada39ab7bc49c9e21da73335245",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "8cd1aada39ab7bc49c9e21da73335245:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "8cd1aada39ab7bc49c9e21da73335245:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -119,7 +137,7 @@
       "md5_pdf": "e8077145a42fe44f2e42c60ed0a82b64",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "e8077145a42fe44f2e42c60ed0a82b64:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "e8077145a42fe44f2e42c60ed0a82b64:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -127,7 +145,7 @@
       "md5_pdf": "d512c4f052045530c434a0c68ea923d4",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "d512c4f052045530c434a0c68ea923d4:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "d512c4f052045530c434a0c68ea923d4:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -135,7 +153,7 @@
       "md5_pdf": "bdccfe8087415cca3cb66c0bd39f2c39",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "bdccfe8087415cca3cb66c0bd39f2c39:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "bdccfe8087415cca3cb66c0bd39f2c39:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -143,7 +161,7 @@
       "md5_pdf": "c7a12584c6f4ab09e4b0149c65c88e96",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "c7a12584c6f4ab09e4b0149c65c88e96:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "c7a12584c6f4ab09e4b0149c65c88e96:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -151,7 +169,7 @@
       "md5_pdf": "1e7be15956703a222dcdfc3aff7088fa",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "1e7be15956703a222dcdfc3aff7088fa:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "1e7be15956703a222dcdfc3aff7088fa:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -159,7 +177,7 @@
       "md5_pdf": "30b6918d15d757dbb9eea372fb6a3789",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "30b6918d15d757dbb9eea372fb6a3789:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "30b6918d15d757dbb9eea372fb6a3789:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -167,7 +185,7 @@
       "md5_pdf": "9cce250b79be4589230494092f3c0824",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "9cce250b79be4589230494092f3c0824:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "9cce250b79be4589230494092f3c0824:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -175,7 +193,7 @@
       "md5_pdf": "04f519c5137751c158ab84abce04eed1",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "04f519c5137751c158ab84abce04eed1:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "04f519c5137751c158ab84abce04eed1:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -183,7 +201,7 @@
       "md5_pdf": "aa33bda83bec788a19e656c308740192",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "aa33bda83bec788a19e656c308740192:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "aa33bda83bec788a19e656c308740192:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -191,7 +209,7 @@
       "md5_pdf": "43ce1c47dc3513c4dbec6c19e9995ef0",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "43ce1c47dc3513c4dbec6c19e9995ef0:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "43ce1c47dc3513c4dbec6c19e9995ef0:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -199,7 +217,7 @@
       "md5_pdf": "3ad0075ef4b2dbe47c69c0c8e5c91a72",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "3ad0075ef4b2dbe47c69c0c8e5c91a72:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "3ad0075ef4b2dbe47c69c0c8e5c91a72:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -207,7 +225,7 @@
       "md5_pdf": "0263e7019976281eee2ddb34b072d601",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "0263e7019976281eee2ddb34b072d601:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "0263e7019976281eee2ddb34b072d601:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -215,7 +233,7 @@
       "md5_pdf": "6c36e186f637276082320fa25092319a",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "6c36e186f637276082320fa25092319a:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "6c36e186f637276082320fa25092319a:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -223,7 +241,7 @@
       "md5_pdf": "cda7d5adf93687886c6531d4dd66a824",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "cda7d5adf93687886c6531d4dd66a824:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "cda7d5adf93687886c6531d4dd66a824:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -231,7 +249,7 @@
       "md5_pdf": "ec2b8ffeeac6c4fc6093d3392813c43b",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "ec2b8ffeeac6c4fc6093d3392813c43b:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "ec2b8ffeeac6c4fc6093d3392813c43b:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -239,7 +257,7 @@
       "md5_pdf": "fb68fa782738d9f61b95769c322fbe05",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "fb68fa782738d9f61b95769c322fbe05:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "fb68fa782738d9f61b95769c322fbe05:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -247,7 +265,7 @@
       "md5_pdf": "391ac32794fbcd8f03b8b3f488763d09",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "391ac32794fbcd8f03b8b3f488763d09:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "391ac32794fbcd8f03b8b3f488763d09:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -255,7 +273,7 @@
       "md5_pdf": "8d09cef913ee321c1fa0622c0678e900",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "8d09cef913ee321c1fa0622c0678e900:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "8d09cef913ee321c1fa0622c0678e900:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -263,7 +281,7 @@
       "md5_pdf": "a8a536f93e9d1d32730d3b909c57b79b",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "a8a536f93e9d1d32730d3b909c57b79b:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "a8a536f93e9d1d32730d3b909c57b79b:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -271,7 +289,7 @@
       "md5_pdf": "947a35e02f386692a0d0a41aee06f364",
       "md5_ocr": null,
       "origen_declarado": "-",
-      "huella": "947a35e02f386692a0d0a41aee06f364:-:-:3adad40e91e940435c31337aaba6fc22",
+      "huella": "947a35e02f386692a0d0a41aee06f364:-:-:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -279,7 +297,7 @@
       "md5_pdf": "fb6d0ed59ea2e9fbe374c06bffa0b381",
       "md5_ocr": "26bc45ed7e942a7760813325fde1fb98",
       "origen_declarado": "ocr_pendiente_revision",
-      "huella": "fb6d0ed59ea2e9fbe374c06bffa0b381:26bc45ed7e942a7760813325fde1fb98:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
+      "huella": "fb6d0ed59ea2e9fbe374c06bffa0b381:26bc45ed7e942a7760813325fde1fb98:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -287,7 +305,7 @@
       "md5_pdf": "d3501119e71e794634885480785acece",
       "md5_ocr": "a52e936d9f2954f67ac7350c871fd20c",
       "origen_declarado": "ocr_pendiente_revision",
-      "huella": "d3501119e71e794634885480785acece:a52e936d9f2954f67ac7350c871fd20c:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
+      "huella": "d3501119e71e794634885480785acece:a52e936d9f2954f67ac7350c871fd20c:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     },
     {
@@ -295,7 +313,7 @@
       "md5_pdf": "dc6d8920ba9efd6154e0e8e1f355e752",
       "md5_ocr": "68c81a131034a381c291e7ddc8d9f8c6",
       "origen_declarado": "ocr_pendiente_revision",
-      "huella": "dc6d8920ba9efd6154e0e8e1f355e752:68c81a131034a381c291e7ddc8d9f8c6:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
+      "huella": "dc6d8920ba9efd6154e0e8e1f355e752:68c81a131034a381c291e7ddc8d9f8c6:ocr_pendiente_revision:bbd386bc721863350c9e5df0c7f12d8f",
       "estado": "sin_cambio"
     }
   ]

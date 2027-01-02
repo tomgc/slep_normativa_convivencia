@@ -1,7 +1,7 @@
 {
   "generado_por": "30_procesamiento/33_relaciones.R",
   "min_temas_compartidos": 2,
-  "remisiones_descartadas_por_anio": 138,
+  "remisiones_descartadas_por_anio": 144,
   "descartadas": [
     {
       "desde": "ley_19968_tribunales_familia",
@@ -1111,6 +1111,60 @@
       "articulo": "ocr-pagina-004"
     },
     {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "cita": "Decreto con Fuerza de Ley N° 1",
+      "anio_cita": 2000,
+      "forma_anio": "de_aaaa",
+      "anios_norma": [1997, 1996],
+      "articulo": "preambulo"
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "cita": "Decreto con Fuerza de Ley N° 1",
+      "anio_cita": 2005,
+      "forma_anio": "de_aaaa",
+      "anios_norma": [1997, 1996],
+      "articulo": "punto-ii"
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_2_subvenciones",
+      "cita": "Decreto con Fuerza de Ley N° 2",
+      "anio_cita": 2009,
+      "forma_anio": "de_aaaa",
+      "anios_norma": [1998],
+      "articulo": "punto-i"
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "cita": "Decreto con Fuerza de Ley N°1",
+      "anio_cita": 2000,
+      "forma_anio": "de_aaaa",
+      "anios_norma": [1997, 1996],
+      "articulo": "preambulo"
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "cita": "Decreto con Fuerza de Ley N° 1",
+      "anio_cita": 2005,
+      "forma_anio": "de_aaaa",
+      "anios_norma": [1997, 1996],
+      "articulo": "punto-ii"
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dfl_2_subvenciones",
+      "cita": "Decreto con Fuerza de Ley N°2",
+      "anio_cita": 2009,
+      "forma_anio": "de_aaaa",
+      "anios_norma": [1998],
+      "articulo": "preambulo"
+    },
+    {
       "desde": "circular_812_identidad_genero",
       "hacia": "dfl_1_estatuto_asistentes_educacion",
       "cita": "Decreto con Fuerza de Ley N°1",
@@ -1265,13 +1319,13 @@
       "explicacion": "Comparten 2 temas: Medidas disciplinarias, reconocimiento oficial."
     }
   ],
-  "n_relaciones": 1270,
+  "n_relaciones": 1437,
   "por_tipo": {
     "sustitucion": 4,
     "grupo_acto": 2,
     "modificacion": 30,
-    "remision": 142,
-    "tema": 1092
+    "remision": 167,
+    "tema": 1234
   },
   "relaciones": [
     {
@@ -2237,6 +2291,208 @@
       "explicacion": "Cita «Ley\nNº 21.545» en Página 1."
     },
     {
+      "desde": "circular_586_tea",
+      "hacia": "circular_586_autismo",
+      "tipo": "remision",
+      "articulo": "ocr-pagina-001",
+      "etiqueta_articulo": "Página 1",
+      "cita_literal": "Circular Nº 586",
+      "n_citas": 1,
+      "explicacion": "Cita «Circular Nº 586» en Página 1."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_20845_inclusion_escolar",
+      "tipo": "remision",
+      "articulo": "preambulo",
+      "etiqueta_articulo": "Encabezado",
+      "cita_literal": "Ley N° 20.845",
+      "n_citas": 1,
+      "explicacion": "Cita «Ley N° 20.845» en Encabezado."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_21430_garantias_ninez",
+      "tipo": "remision",
+      "articulo": "preambulo",
+      "etiqueta_articulo": "Encabezado",
+      "cita_literal": "Ley N° 21.430",
+      "n_citas": 4,
+      "explicacion": "Cita «Ley N° 21.430» en Encabezado y en otros 3 fragmentos."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_21545_tea",
+      "tipo": "remision",
+      "articulo": "preambulo",
+      "etiqueta_articulo": "Encabezado",
+      "cita_literal": "Ley N° 21.545",
+      "n_citas": 13,
+      "explicacion": "Cita «Ley N° 21.545» en Encabezado y en otros 12 fragmentos."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "tipo": "remision",
+      "articulo": "punto-v-2-6",
+      "etiqueta_articulo": "V.2.6 Formación de los funcionarios, profesionales, técnicos y auxiliares",
+      "cita_literal": "Estatuto Docente",
+      "n_citas": 1,
+      "explicacion": "Cita «Estatuto Docente» en V.2.6 Formación de los funcionarios, profesionales, técnicos y auxiliares."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_2_subvenciones",
+      "tipo": "remision",
+      "articulo": "preambulo",
+      "etiqueta_articulo": "Encabezado",
+      "cita_literal": "Decreto con Fuerza de Ley N° 2",
+      "n_citas": 5,
+      "explicacion": "Cita «Decreto con Fuerza de Ley N° 2» en Encabezado y en otros 4 fragmentos."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_2_ley_general_educacion",
+      "tipo": "remision",
+      "articulo": "preambulo",
+      "etiqueta_articulo": "Encabezado",
+      "cita_literal": "Decreto con Fuerza de Ley N° 2",
+      "n_citas": 9,
+      "explicacion": "Cita «Decreto con Fuerza de Ley N° 2» en Encabezado y en otros 8 fragmentos."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_315_perdida_reconocimiento_oficial",
+      "tipo": "remision",
+      "articulo": "punto-v-2-3",
+      "etiqueta_articulo": "V.2.3 Aplicación de medidas disciplinarias",
+      "cita_literal": "Decreto N° 315",
+      "n_citas": 1,
+      "explicacion": "Cita «Decreto N° 315» en V.2.3 Aplicación de medidas disciplinarias."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "remision",
+      "articulo": "punto-ii",
+      "etiqueta_articulo": "II. Fuentes normativas",
+      "cita_literal": "Resolución Exenta N° 707",
+      "n_citas": 3,
+      "explicacion": "Cita «Resolución Exenta N° 707» en II. Fuentes normativas y en otros 2 fragmentos."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "rex_482_instrucciones_reglamentos_internos",
+      "tipo": "remision",
+      "articulo": "punto-ii",
+      "etiqueta_articulo": "II. Fuentes normativas",
+      "cita_literal": "Resolución Exenta N° 482",
+      "n_citas": 2,
+      "explicacion": "Cita «Resolución Exenta N° 482» en II. Fuentes normativas y en otro fragmento.",
+      "nota": "incluye el cuerpo del reglamento"
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_19979_jornada_escolar_completa",
+      "tipo": "remision",
+      "articulo": "punto-ii",
+      "etiqueta_articulo": "II. Fuentes normativas",
+      "cita_literal": "Ley Nº 19.979",
+      "n_citas": 1,
+      "explicacion": "Cita «Ley Nº 19.979» en II. Fuentes normativas."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_20845_inclusion_escolar",
+      "tipo": "remision",
+      "articulo": "preambulo",
+      "etiqueta_articulo": "Encabezado",
+      "cita_literal": "Ley N°20.845",
+      "n_citas": 3,
+      "explicacion": "Cita «Ley N°20.845» en Encabezado y en otros 2 fragmentos."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_21430_garantias_ninez",
+      "tipo": "remision",
+      "articulo": "punto-ii",
+      "etiqueta_articulo": "II. Fuentes normativas",
+      "cita_literal": "Ley N° 21.430",
+      "n_citas": 3,
+      "explicacion": "Cita «Ley N° 21.430» en II. Fuentes normativas y en otros 2 fragmentos."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dfl_2_subvenciones",
+      "tipo": "remision",
+      "articulo": "punto-ii",
+      "etiqueta_articulo": "II. Fuentes normativas",
+      "cita_literal": "Decreto con Fuerza de Ley N° 2",
+      "n_citas": 8,
+      "explicacion": "Cita «Decreto con Fuerza de Ley N° 2» en II. Fuentes normativas y en otros 7 fragmentos."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dfl_2_ley_general_educacion",
+      "tipo": "remision",
+      "articulo": "preambulo",
+      "etiqueta_articulo": "Encabezado",
+      "cita_literal": "Decreto con Fuerza de Ley N°2",
+      "n_citas": 10,
+      "explicacion": "Cita «Decreto con Fuerza de Ley N°2» en Encabezado y en otros 9 fragmentos."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dto_215_uniforme_escolar",
+      "tipo": "remision",
+      "articulo": "punto-ii",
+      "etiqueta_articulo": "II. Fuentes normativas",
+      "cita_literal": "Decreto Supremo N° 215",
+      "n_citas": 2,
+      "explicacion": "Cita «Decreto Supremo N° 215» en II. Fuentes normativas y en otro fragmento."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dfl_315_perdida_reconocimiento_oficial",
+      "tipo": "remision",
+      "articulo": "punto-ii",
+      "etiqueta_articulo": "II. Fuentes normativas",
+      "cita_literal": "Decreto Supremo N° 315",
+      "n_citas": 3,
+      "explicacion": "Cita «Decreto Supremo N° 315» en II. Fuentes normativas y en otros 2 fragmentos."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "circular_193_estudiantes_embarazadas",
+      "tipo": "remision",
+      "articulo": "punto-ii",
+      "etiqueta_articulo": "II. Fuentes normativas",
+      "cita_literal": "Resolución Exenta N° 193",
+      "n_citas": 5,
+      "explicacion": "Cita «Resolución Exenta N° 193» en II. Fuentes normativas y en otros 4 fragmentos."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "circular_812_identidad_genero",
+      "tipo": "remision",
+      "articulo": "preambulo",
+      "etiqueta_articulo": "Encabezado",
+      "cita_literal": "Circular N° 812",
+      "n_citas": 5,
+      "explicacion": "Cita «Circular N° 812» en Encabezado y en otros 4 fragmentos."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "rex_482_instrucciones_reglamentos_internos",
+      "tipo": "remision",
+      "articulo": "punto-ii",
+      "etiqueta_articulo": "II. Fuentes normativas",
+      "cita_literal": "Resolución Exenta N° 482",
+      "n_citas": 1,
+      "explicacion": "Cita «Resolución Exenta N° 482» en II. Fuentes normativas.",
+      "nota": "incluye el cuerpo del reglamento"
+    },
+    {
       "desde": "circular_812_identidad_genero",
       "hacia": "ley_20845_inclusion_escolar",
       "tipo": "remision",
@@ -2367,6 +2623,16 @@
       "explicacion": "Cita «Decreto Supremo N° 565» en Página 7 y en otro fragmento."
     },
     {
+      "desde": "rex_482_reglamentos_b",
+      "hacia": "circular_193_estudiantes_embarazadas",
+      "tipo": "remision",
+      "articulo": "ocr-pagina-007",
+      "etiqueta_articulo": "Página 7",
+      "cita_literal": "Resolución Exenta N° 193",
+      "n_citas": 3,
+      "explicacion": "Cita «Resolución Exenta N° 193» en Página 7 y en otros 2 fragmentos."
+    },
+    {
       "desde": "rex_808_revision_mochilas",
       "hacia": "ley_21430_garantias_ninez",
       "tipo": "remision",
@@ -2445,6 +2711,26 @@
       "cita_literal": "Decreto Supremo N° 315",
       "n_citas": 1,
       "explicacion": "Cita «Decreto Supremo N° 315» en Página 4."
+    },
+    {
+      "desde": "rex_808_revision_mochilas",
+      "hacia": "circular_586_autismo",
+      "tipo": "remision",
+      "articulo": "ocr-pagina-004",
+      "etiqueta_articulo": "Página 4",
+      "cita_literal": "Resolución Exenta N° 586",
+      "n_citas": 1,
+      "explicacion": "Cita «Resolución Exenta N° 586» en Página 4."
+    },
+    {
+      "desde": "rex_808_revision_mochilas",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "remision",
+      "articulo": "ocr-pagina-004",
+      "etiqueta_articulo": "Página 4",
+      "cita_literal": "Resolución Exenta N° 707",
+      "n_citas": 1,
+      "explicacion": "Cita «Resolución Exenta N° 707» en Página 4."
     },
     {
       "desde": "rex_808_revision_mochilas",
@@ -2620,31 +2906,31 @@
       "desde": "rex_852_reglamentos_internos",
       "hacia": "circular_193_estudiantes_embarazadas",
       "tipo": "remision",
-      "articulo": "ocr-pagina-011",
-      "etiqueta_articulo": "Página 11",
-      "cita_literal": "Circular N° 193",
-      "n_citas": 1,
-      "explicacion": "Cita «Circular N° 193» en Página 11."
+      "articulo": "ocr-pagina-005",
+      "etiqueta_articulo": "Página 5",
+      "cita_literal": "Resolución Exenta N° 193",
+      "n_citas": 2,
+      "explicacion": "Cita «Resolución Exenta N° 193» en Página 5 y en otro fragmento."
     },
     {
       "desde": "rex_852_reglamentos_internos",
-      "hacia": "circular_586_tea",
+      "hacia": "circular_586_autismo",
       "tipo": "remision",
-      "articulo": "ocr-pagina-013",
-      "etiqueta_articulo": "Página 13",
-      "cita_literal": "Circular N° 586",
-      "n_citas": 1,
-      "explicacion": "Cita «Circular N° 586» en Página 13."
+      "articulo": "ocr-pagina-005",
+      "etiqueta_articulo": "Página 5",
+      "cita_literal": "Resolución Exenta N° 586",
+      "n_citas": 2,
+      "explicacion": "Cita «Resolución Exenta N° 586» en Página 5 y en otro fragmento."
     },
     {
       "desde": "rex_852_reglamentos_internos",
       "hacia": "circular_812_identidad_genero",
       "tipo": "remision",
-      "articulo": "ocr-pagina-011",
-      "etiqueta_articulo": "Página 11",
-      "cita_literal": "Circular N° 812",
-      "n_citas": 1,
-      "explicacion": "Cita «Circular N° 812» en Página 11."
+      "articulo": "ocr-pagina-005",
+      "etiqueta_articulo": "Página 5",
+      "cita_literal": "Resolución Exenta N° 812",
+      "n_citas": 2,
+      "explicacion": "Cita «Resolución Exenta N° 812» en Página 5 y en otro fragmento."
     },
     {
       "desde": "rex_852_reglamentos_internos",
@@ -2674,8 +2960,8 @@
       "articulo": "ocr-pagina-006",
       "etiqueta_articulo": "Página 6",
       "cita_literal": "Resolución Exenta N° 808",
-      "n_citas": 1,
-      "explicacion": "Cita «Resolución Exenta N° 808» en Página 6."
+      "n_citas": 2,
+      "explicacion": "Cita «Resolución Exenta N° 808» en Página 6 y en otro fragmento."
     },
     {
       "desde": "dictamen_52_77_expulsion",
@@ -2820,6 +3106,16 @@
     },
     {
       "desde": "dictamen_71_expulsion_cancelacion_matricula",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "remision",
+      "articulo": "num-1",
+      "etiqueta_articulo": "1. MARCO GENERAL. PROTECCIÓN DE LAS TRAYECTORIAS EDUCATIVAS",
+      "cita_literal": "Resolución Exenta N° 707",
+      "n_citas": 1,
+      "explicacion": "Cita «Resolución Exenta N° 707» en 1. MARCO GENERAL. PROTECCIÓN DE LAS TRAYECTORIAS EDUCATIVAS."
+    },
+    {
+      "desde": "dictamen_71_expulsion_cancelacion_matricula",
       "hacia": "dictamen_52_77_expulsion",
       "tipo": "remision",
       "articulo": "concordancias",
@@ -2867,6 +3163,16 @@
       "cita_literal": "DFL N° 2",
       "n_citas": 7,
       "explicacion": "Cita «DFL N° 2» en Página 1 y en otros 6 fragmentos."
+    },
+    {
+      "desde": "dictamen_075_situacion_economica",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "remision",
+      "articulo": "ocr-pagina-001",
+      "etiqueta_articulo": "Página 1",
+      "cita_literal": "Resolución Exenta N° 707",
+      "n_citas": 1,
+      "explicacion": "Cita «Resolución Exenta N° 707» en Página 1."
     },
     {
       "desde": "dictamen_075_situacion_economica",
@@ -3107,6 +3413,22 @@
       "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez"],
       "n_temas": 3,
       "explicacion": "Comparten 3 temas: Medidas disciplinarias, inclusión y no discriminación, derechos de la niñez."
+    },
+    {
+      "desde": "ley_19968_tribunales_familia",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez."
+    },
+    {
+      "desde": "ley_19968_tribunales_familia",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez."
     },
     {
       "desde": "ley_19968_tribunales_familia",
@@ -3371,6 +3693,22 @@
       "temas": ["inclusión y no discriminación", "reconocimiento oficial"],
       "n_temas": 2,
       "explicacion": "Comparten 2 temas: Inclusión y no discriminación, reconocimiento oficial."
+    },
+    {
+      "desde": "ley_19979_jornada_escolar_completa",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "ley_19979_jornada_escolar_completa",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
     },
     {
       "desde": "ley_19979_jornada_escolar_completa",
@@ -3646,6 +3984,22 @@
     },
     {
       "desde": "ley_20370_general_educacion",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "ley_20370_general_educacion",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "embarazo y maternidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, embarazo y maternidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "ley_20370_general_educacion",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "embarazo y maternidad", "estatuto del personal", "reconocimiento oficial"],
@@ -3907,6 +4261,22 @@
       "temas": ["convivencia escolar", "medidas disciplinarias", "participación de la comunidad"],
       "n_temas": 3,
       "explicacion": "Comparten 3 temas: Convivencia escolar, medidas disciplinarias, participación de la comunidad."
+    },
+    {
+      "desde": "ley_20536_violencia_escolar",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "participación de la comunidad", "estatuto del personal"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, participación de la comunidad, estatuto del personal."
+    },
+    {
+      "desde": "ley_20536_violencia_escolar",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "participación de la comunidad", "estatuto del personal"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, participación de la comunidad, estatuto del personal."
     },
     {
       "desde": "ley_20536_violencia_escolar",
@@ -4174,6 +4544,22 @@
     },
     {
       "desde": "ley_20845_inclusion_escolar",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "formación ciudadana", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, formación ciudadana, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "ley_20845_inclusion_escolar",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "ley_20845_inclusion_escolar",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "estatuto del personal", "reconocimiento oficial"],
@@ -4438,6 +4824,22 @@
     },
     {
       "desde": "ley_20911_formacion_ciudadana",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "formación ciudadana"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, formación ciudadana."
+    },
+    {
+      "desde": "ley_20911_formacion_ciudadana",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "ley_20911_formacion_ciudadana",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad"],
@@ -4686,6 +5088,22 @@
     },
     {
       "desde": "ley_21057_entrevistas_ninez",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "ley_21057_entrevistas_ninez",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "ley_21057_entrevistas_ninez",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["violencia y acoso escolar", "medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
@@ -4915,6 +5333,22 @@
       "temas": ["convivencia escolar", "medidas disciplinarias"],
       "n_temas": 2,
       "explicacion": "Comparten 2 temas: Convivencia escolar, medidas disciplinarias."
+    },
+    {
+      "desde": "ley_21128_aula_segura",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "estatuto del personal"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, estatuto del personal."
+    },
+    {
+      "desde": "ley_21128_aula_segura",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "estatuto del personal"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, estatuto del personal."
     },
     {
       "desde": "ley_21128_aula_segura",
@@ -5163,6 +5597,22 @@
       "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad"],
       "n_temas": 5,
       "explicacion": "Comparten 5 temas: Medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, embarazo y maternidad."
+    },
+    {
+      "desde": "ley_21430_garantias_ninez",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "ley_21430_garantias_ninez",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, embarazo y maternidad."
     },
     {
       "desde": "ley_21430_garantias_ninez",
@@ -5430,6 +5880,22 @@
     },
     {
       "desde": "ley_21545_tea",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "estatuto del personal"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, estatuto del personal."
+    },
+    {
+      "desde": "ley_21545_tea",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, estatuto del personal."
+    },
+    {
+      "desde": "ley_21545_tea",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal"],
@@ -5662,6 +6128,22 @@
     },
     {
       "desde": "ley_21643_acoso_trabajo",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación."
+    },
+    {
+      "desde": "ley_21643_acoso_trabajo",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación."
+    },
+    {
+      "desde": "ley_21643_acoso_trabajo",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación"],
@@ -5871,6 +6353,22 @@
     {
       "desde": "ley_21801_celulares",
       "hacia": "circular_193_estudiantes_embarazadas",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación."
+    },
+    {
+      "desde": "ley_21801_celulares",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación."
+    },
+    {
+      "desde": "ley_21801_celulares",
+      "hacia": "circular_707_no_discriminacion",
       "tipo": "tema",
       "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación"],
       "n_temas": 3,
@@ -6142,6 +6640,22 @@
     },
     {
       "desde": "ley_21809_convivencia_educativa",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "formación ciudadana", "jornada escolar", "estatuto del personal"],
+      "n_temas": 10,
+      "explicacion": "Comparten 10 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, formación ciudadana, jornada escolar, estatuto del personal."
+    },
+    {
+      "desde": "ley_21809_convivencia_educativa",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "jornada escolar", "estatuto del personal"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, jornada escolar, estatuto del personal."
+    },
+    {
+      "desde": "ley_21809_convivencia_educativa",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal"],
@@ -6406,6 +6920,22 @@
     },
     {
       "desde": "ley_21827_seguridad_orden_respeto",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "estatuto del personal"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, estatuto del personal."
+    },
+    {
+      "desde": "ley_21827_seguridad_orden_respeto",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, estatuto del personal."
+    },
+    {
+      "desde": "ley_21827_seguridad_orden_respeto",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal"],
@@ -6651,6 +7181,22 @@
       "temas": ["medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
       "n_temas": 3,
       "explicacion": "Comparten 3 temas: Medidas disciplinarias, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "codigo_penal",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "codigo_penal",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, derechos de la niñez, participación de la comunidad."
     },
     {
       "desde": "codigo_penal",
@@ -6915,6 +7461,22 @@
       "temas": ["inclusión y no discriminación", "reconocimiento oficial"],
       "n_temas": 2,
       "explicacion": "Comparten 2 temas: Inclusión y no discriminación, reconocimiento oficial."
+    },
+    {
+      "desde": "dfl_1_estatuto_asistentes_educacion",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "dfl_1_estatuto_asistentes_educacion",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
     },
     {
       "desde": "dfl_1_estatuto_asistentes_educacion",
@@ -7187,6 +7749,22 @@
       "temas": ["inclusión y no discriminación", "reconocimiento oficial"],
       "n_temas": 2,
       "explicacion": "Comparten 2 temas: Inclusión y no discriminación, reconocimiento oficial."
+    },
+    {
+      "desde": "dfl_2_subvenciones",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "dfl_2_subvenciones",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
     },
     {
       "desde": "dfl_2_subvenciones",
@@ -7462,6 +8040,22 @@
     },
     {
       "desde": "dfl_2_ley_general_educacion",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "formación ciudadana", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 11,
+      "explicacion": "Comparten 11 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, formación ciudadana, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "dfl_2_ley_general_educacion",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 10,
+      "explicacion": "Comparten 10 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, embarazo y maternidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "dfl_2_ley_general_educacion",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "estatuto del personal", "reconocimiento oficial"],
@@ -7726,6 +8320,22 @@
     },
     {
       "desde": "dto_24_consejos_escolares",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "reconocimiento oficial"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, reconocimiento oficial."
+    },
+    {
+      "desde": "dto_24_consejos_escolares",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "reconocimiento oficial"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, reconocimiento oficial."
+    },
+    {
+      "desde": "dto_24_consejos_escolares",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "reconocimiento oficial"],
@@ -7951,6 +8561,22 @@
     {
       "desde": "dto_215_uniforme_escolar",
       "hacia": "circular_193_estudiantes_embarazadas",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad", "uniforme y presentación personal", "reconocimiento oficial"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Medidas disciplinarias, participación de la comunidad, uniforme y presentación personal, reconocimiento oficial."
+    },
+    {
+      "desde": "dto_215_uniforme_escolar",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad", "reconocimiento oficial"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Medidas disciplinarias, participación de la comunidad, reconocimiento oficial."
+    },
+    {
+      "desde": "dto_215_uniforme_escolar",
+      "hacia": "circular_707_no_discriminacion",
       "tipo": "tema",
       "temas": ["medidas disciplinarias", "participación de la comunidad", "uniforme y presentación personal", "reconocimiento oficial"],
       "n_temas": 4,
@@ -8230,6 +8856,22 @@
     },
     {
       "desde": "dfl_315_perdida_reconocimiento_oficial",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "reconocimiento oficial"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, reconocimiento oficial."
+    },
+    {
+      "desde": "dfl_315_perdida_reconocimiento_oficial",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "embarazo y maternidad", "jornada escolar", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, embarazo y maternidad, jornada escolar, reconocimiento oficial."
+    },
+    {
+      "desde": "dfl_315_perdida_reconocimiento_oficial",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "embarazo y maternidad", "reconocimiento oficial"],
@@ -8470,6 +9112,22 @@
     },
     {
       "desde": "dto_453_estatuto_docente",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad", "estatuto del personal"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Medidas disciplinarias, participación de la comunidad, estatuto del personal."
+    },
+    {
+      "desde": "dto_453_estatuto_docente",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad", "embarazo y maternidad", "estatuto del personal"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Medidas disciplinarias, participación de la comunidad, embarazo y maternidad, estatuto del personal."
+    },
+    {
+      "desde": "dto_453_estatuto_docente",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["medidas disciplinarias", "participación de la comunidad", "embarazo y maternidad", "estatuto del personal"],
@@ -8687,6 +9345,22 @@
     {
       "desde": "dto_565_centros_padres_apoderados",
       "hacia": "circular_193_estudiantes_embarazadas",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad"],
+      "n_temas": 2,
+      "explicacion": "Comparten 2 temas: Medidas disciplinarias, participación de la comunidad."
+    },
+    {
+      "desde": "dto_565_centros_padres_apoderados",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad"],
+      "n_temas": 2,
+      "explicacion": "Comparten 2 temas: Medidas disciplinarias, participación de la comunidad."
+    },
+    {
+      "desde": "dto_565_centros_padres_apoderados",
+      "hacia": "circular_707_no_discriminacion",
       "tipo": "tema",
       "temas": ["medidas disciplinarias", "participación de la comunidad"],
       "n_temas": 2,
@@ -8934,6 +9608,22 @@
     },
     {
       "desde": "circular_193_estudiantes_embarazadas",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "reconocimiento oficial"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_193_estudiantes_embarazadas",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "uniforme y presentación personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, embarazo y maternidad, uniforme y presentación personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_193_estudiantes_embarazadas",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "uniforme y presentación personal", "reconocimiento oficial"],
@@ -9110,6 +9800,22 @@
     },
     {
       "desde": "circular_586_tea",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["inclusión y no discriminación", "trastorno del espectro autista", "reconocimiento oficial"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Inclusión y no discriminación, trastorno del espectro autista, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_tea",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["inclusión y no discriminación", "reconocimiento oficial"],
+      "n_temas": 2,
+      "explicacion": "Comparten 2 temas: Inclusión y no discriminación, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_tea",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["inclusión y no discriminación", "reconocimiento oficial"],
@@ -9171,6 +9877,582 @@
       "temas": ["inclusión y no discriminación", "reconocimiento oficial"],
       "n_temas": 2,
       "explicacion": "Comparten 2 temas: Inclusión y no discriminación, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_19968_tribunales_familia",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_19979_jornada_escolar_completa",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_20370_general_educacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_20536_violencia_escolar",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "participación de la comunidad", "estatuto del personal"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, participación de la comunidad, estatuto del personal."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_20845_inclusion_escolar",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "formación ciudadana", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, formación ciudadana, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_20911_formacion_ciudadana",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "formación ciudadana"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, formación ciudadana."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_21057_entrevistas_ninez",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_21128_aula_segura",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "estatuto del personal"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, estatuto del personal."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_21430_garantias_ninez",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_21545_tea",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "estatuto del personal"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, estatuto del personal."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_21643_acoso_trabajo",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_21801_celulares",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_21809_convivencia_educativa",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "formación ciudadana", "jornada escolar", "estatuto del personal"],
+      "n_temas": 10,
+      "explicacion": "Comparten 10 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, formación ciudadana, jornada escolar, estatuto del personal."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "ley_21827_seguridad_orden_respeto",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "estatuto del personal"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, estatuto del personal."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "codigo_penal",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_2_subvenciones",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_2_ley_general_educacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "formación ciudadana", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 11,
+      "explicacion": "Comparten 11 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, formación ciudadana, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dto_24_consejos_escolares",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "reconocimiento oficial"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dto_215_uniforme_escolar",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad", "reconocimiento oficial"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Medidas disciplinarias, participación de la comunidad, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dfl_315_perdida_reconocimiento_oficial",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "reconocimiento oficial"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dto_453_estatuto_docente",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad", "estatuto del personal"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Medidas disciplinarias, participación de la comunidad, estatuto del personal."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dto_565_centros_padres_apoderados",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad"],
+      "n_temas": 2,
+      "explicacion": "Comparten 2 temas: Medidas disciplinarias, participación de la comunidad."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "circular_193_estudiantes_embarazadas",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "reconocimiento oficial"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "circular_586_tea",
+      "tipo": "tema",
+      "temas": ["inclusión y no discriminación", "trastorno del espectro autista", "reconocimiento oficial"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Inclusión y no discriminación, trastorno del espectro autista, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "circular_812_identidad_genero",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "rex_482_instrucciones_reglamentos_internos",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "reconocimiento oficial"],
+      "n_temas": 2,
+      "explicacion": "Comparten 2 temas: Medidas disciplinarias, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "rex_482_reglamentos_b",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "rex_808_revision_mochilas",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "trastorno del espectro autista", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, trastorno del espectro autista, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "rex_852_reglamentos_internos",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 10,
+      "explicacion": "Comparten 10 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dictamen_52_77_expulsion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dictamen_065_revision_mochilas",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "estatuto del personal"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, estatuto del personal."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dictamen_71_expulsion_cancelacion_matricula",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "formación ciudadana", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, formación ciudadana, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dictamen_075_situacion_economica",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "reconocimiento oficial"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_586_autismo",
+      "hacia": "dictamen_078_detectores_revision_mochilas",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Convivencia escolar, violencia y acoso escolar, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_19968_tribunales_familia",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_19979_jornada_escolar_completa",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_20370_general_educacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "embarazo y maternidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, embarazo y maternidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_20536_violencia_escolar",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "participación de la comunidad", "estatuto del personal"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, participación de la comunidad, estatuto del personal."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_20845_inclusion_escolar",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_20911_formacion_ciudadana",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_21057_entrevistas_ninez",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_21128_aula_segura",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "estatuto del personal"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, estatuto del personal."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_21430_garantias_ninez",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, embarazo y maternidad."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_21545_tea",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, estatuto del personal."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_21643_acoso_trabajo",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_21801_celulares",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación"],
+      "n_temas": 3,
+      "explicacion": "Comparten 3 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_21809_convivencia_educativa",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "jornada escolar", "estatuto del personal"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, jornada escolar, estatuto del personal."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "ley_21827_seguridad_orden_respeto",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, estatuto del personal."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "codigo_penal",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "derechos de la niñez", "participación de la comunidad"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Violencia y acoso escolar, medidas disciplinarias, derechos de la niñez, participación de la comunidad."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dfl_2_subvenciones",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dfl_2_ley_general_educacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 10,
+      "explicacion": "Comparten 10 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, embarazo y maternidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dto_24_consejos_escolares",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "reconocimiento oficial"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dto_215_uniforme_escolar",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad", "uniforme y presentación personal", "reconocimiento oficial"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Medidas disciplinarias, participación de la comunidad, uniforme y presentación personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dfl_315_perdida_reconocimiento_oficial",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "embarazo y maternidad", "jornada escolar", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, embarazo y maternidad, jornada escolar, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dto_453_estatuto_docente",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad", "embarazo y maternidad", "estatuto del personal"],
+      "n_temas": 4,
+      "explicacion": "Comparten 4 temas: Medidas disciplinarias, participación de la comunidad, embarazo y maternidad, estatuto del personal."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dto_565_centros_padres_apoderados",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "participación de la comunidad"],
+      "n_temas": 2,
+      "explicacion": "Comparten 2 temas: Medidas disciplinarias, participación de la comunidad."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "circular_193_estudiantes_embarazadas",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "uniforme y presentación personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, embarazo y maternidad, uniforme y presentación personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "circular_586_tea",
+      "tipo": "tema",
+      "temas": ["inclusión y no discriminación", "reconocimiento oficial"],
+      "n_temas": 2,
+      "explicacion": "Comparten 2 temas: Inclusión y no discriminación, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "circular_812_identidad_genero",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uniforme y presentación personal", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 11,
+      "explicacion": "Comparten 11 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, embarazo y maternidad, uniforme y presentación personal, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "rex_482_instrucciones_reglamentos_internos",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "reconocimiento oficial"],
+      "n_temas": 2,
+      "explicacion": "Comparten 2 temas: Medidas disciplinarias, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "rex_482_reglamentos_b",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uniforme y presentación personal", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 12,
+      "explicacion": "Comparten 12 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, embarazo y maternidad, uniforme y presentación personal, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "rex_808_revision_mochilas",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "rex_852_reglamentos_internos",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uniforme y presentación personal", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 12,
+      "explicacion": "Comparten 12 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, embarazo y maternidad, uniforme y presentación personal, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dictamen_52_77_expulsion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, identidad de género, embarazo y maternidad, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dictamen_065_revision_mochilas",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "estatuto del personal"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, estatuto del personal."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dictamen_71_expulsion_cancelacion_matricula",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, embarazo y maternidad, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dictamen_075_situacion_economica",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "reconocimiento oficial"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, embarazo y maternidad, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_707_no_discriminacion",
+      "hacia": "dictamen_078_detectores_revision_mochilas",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, estatuto del personal, reconocimiento oficial."
     },
     {
       "desde": "circular_812_identidad_genero",
@@ -9374,6 +10656,22 @@
     },
     {
       "desde": "circular_812_identidad_genero",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_812_identidad_genero",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uniforme y presentación personal", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 11,
+      "explicacion": "Comparten 11 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, embarazo y maternidad, uniforme y presentación personal, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "circular_812_identidad_genero",
       "hacia": "rex_482_instrucciones_reglamentos_internos",
       "tipo": "tema",
       "temas": ["medidas disciplinarias", "reconocimiento oficial"],
@@ -9519,6 +10817,22 @@
     {
       "desde": "rex_482_instrucciones_reglamentos_internos",
       "hacia": "circular_193_estudiantes_embarazadas",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "reconocimiento oficial"],
+      "n_temas": 2,
+      "explicacion": "Comparten 2 temas: Medidas disciplinarias, reconocimiento oficial."
+    },
+    {
+      "desde": "rex_482_instrucciones_reglamentos_internos",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "reconocimiento oficial"],
+      "n_temas": 2,
+      "explicacion": "Comparten 2 temas: Medidas disciplinarias, reconocimiento oficial."
+    },
+    {
+      "desde": "rex_482_instrucciones_reglamentos_internos",
+      "hacia": "circular_707_no_discriminacion",
       "tipo": "tema",
       "temas": ["medidas disciplinarias", "reconocimiento oficial"],
       "n_temas": 2,
@@ -9771,6 +11085,22 @@
       "temas": ["inclusión y no discriminación", "reconocimiento oficial"],
       "n_temas": 2,
       "explicacion": "Comparten 2 temas: Inclusión y no discriminación, reconocimiento oficial."
+    },
+    {
+      "desde": "rex_482_reglamentos_b",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "rex_482_reglamentos_b",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uniforme y presentación personal", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 12,
+      "explicacion": "Comparten 12 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, embarazo y maternidad, uniforme y presentación personal, jornada escolar, estatuto del personal, reconocimiento oficial."
     },
     {
       "desde": "rex_482_reglamentos_b",
@@ -10027,6 +11357,22 @@
       "temas": ["inclusión y no discriminación", "trastorno del espectro autista", "reconocimiento oficial"],
       "n_temas": 3,
       "explicacion": "Comparten 3 temas: Inclusión y no discriminación, trastorno del espectro autista, reconocimiento oficial."
+    },
+    {
+      "desde": "rex_808_revision_mochilas",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "trastorno del espectro autista", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, trastorno del espectro autista, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "rex_808_revision_mochilas",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, jornada escolar, estatuto del personal, reconocimiento oficial."
     },
     {
       "desde": "rex_808_revision_mochilas",
@@ -10302,6 +11648,22 @@
     },
     {
       "desde": "rex_852_reglamentos_internos",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "trastorno del espectro autista", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 10,
+      "explicacion": "Comparten 10 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, trastorno del espectro autista, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "rex_852_reglamentos_internos",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uniforme y presentación personal", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 12,
+      "explicacion": "Comparten 12 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, embarazo y maternidad, uniforme y presentación personal, jornada escolar, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "rex_852_reglamentos_internos",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uniforme y presentación personal", "estatuto del personal", "reconocimiento oficial"],
@@ -10574,6 +11936,22 @@
     },
     {
       "desde": "dictamen_52_77_expulsion",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "dictamen_52_77_expulsion",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 9,
+      "explicacion": "Comparten 9 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, participación de la comunidad, identidad de género, embarazo y maternidad, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "dictamen_52_77_expulsion",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "estatuto del personal", "reconocimiento oficial"],
@@ -10827,6 +12205,22 @@
       "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez"],
       "n_temas": 4,
       "explicacion": "Comparten 4 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez."
+    },
+    {
+      "desde": "dictamen_065_revision_mochilas",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "estatuto del personal"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, estatuto del personal."
+    },
+    {
+      "desde": "dictamen_065_revision_mochilas",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "estatuto del personal"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Convivencia escolar, violencia y acoso escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, estatuto del personal."
     },
     {
       "desde": "dictamen_065_revision_mochilas",
@@ -11094,6 +12488,22 @@
     },
     {
       "desde": "dictamen_71_expulsion_cancelacion_matricula",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "formación ciudadana", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, formación ciudadana, reconocimiento oficial."
+    },
+    {
+      "desde": "dictamen_71_expulsion_cancelacion_matricula",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Convivencia escolar, medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, embarazo y maternidad, reconocimiento oficial."
+    },
+    {
+      "desde": "dictamen_71_expulsion_cancelacion_matricula",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "reconocimiento oficial"],
@@ -11358,6 +12768,22 @@
     },
     {
       "desde": "dictamen_075_situacion_economica",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "reconocimiento oficial"],
+      "n_temas": 5,
+      "explicacion": "Comparten 5 temas: Medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, reconocimiento oficial."
+    },
+    {
+      "desde": "dictamen_075_situacion_economica",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "reconocimiento oficial"],
+      "n_temas": 6,
+      "explicacion": "Comparten 6 temas: Medidas disciplinarias, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, embarazo y maternidad, reconocimiento oficial."
+    },
+    {
+      "desde": "dictamen_075_situacion_economica",
       "hacia": "circular_812_identidad_genero",
       "tipo": "tema",
       "temas": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "reconocimiento oficial"],
@@ -11619,6 +13045,22 @@
       "temas": ["inclusión y no discriminación", "reconocimiento oficial"],
       "n_temas": 2,
       "explicacion": "Comparten 2 temas: Inclusión y no discriminación, reconocimiento oficial."
+    },
+    {
+      "desde": "dictamen_078_detectores_revision_mochilas",
+      "hacia": "circular_586_autismo",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 7,
+      "explicacion": "Comparten 7 temas: Convivencia escolar, violencia y acoso escolar, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, estatuto del personal, reconocimiento oficial."
+    },
+    {
+      "desde": "dictamen_078_detectores_revision_mochilas",
+      "hacia": "circular_707_no_discriminacion",
+      "tipo": "tema",
+      "temas": ["convivencia escolar", "violencia y acoso escolar", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "estatuto del personal", "reconocimiento oficial"],
+      "n_temas": 8,
+      "explicacion": "Comparten 8 temas: Convivencia escolar, violencia y acoso escolar, inclusión y no discriminación, derechos de la niñez, participación de la comunidad, identidad de género, estatuto del personal, reconocimiento oficial."
     },
     {
       "desde": "dictamen_078_detectores_revision_mochilas",

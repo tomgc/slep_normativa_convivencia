@@ -1,0 +1,486 @@
+{
+  "descripcion": "Dónde empieza cada sección de una circular larga o de una orientación, para poder citarla. Las reglas están en 10_utils/10_secciones.R.",
+  "contrato": [
+    "Este archivo lo edita una persona. NINGUN script lo escribe.",
+    "En 'secciones', cada una con su 'pagina' en el PDF, su 'titulo' tal como lo trae el PDF (basta el comienzo, si es un párrafo), la 'etiqueta' que muestra el sitio (el título, abreviado si es largo, y solo con números que el documento trae) y su 'id'. El 'id' es la dirección de una cita: una vez publicado no cambia. Si un título no está en su página, la corrida se detiene.",
+    "En 'tablas', las que el PDF trae en columnas: 'entre' dice el texto que va antes y el que va después (null si la tabla abre o cierra la página), y 'celdas', la primera y la última línea de la lectura celda por celda, que se ve con pdftools::pdf_text(raw = TRUE). 'une' lista las líneas que siguen la celda anterior aunque empiecen con mayúscula. Si las dos lecturas no traen las mismas letras, la corrida se detiene.",
+    "'notas' es cuántas notas al pie tiene el documento: si se cuentan otras, la corrida se detiene. 'notas_siguen' dice con qué palabras sigue, al final de una página, la última nota de la anterior. La llamada a cada nota se busca por su tamaño; si el PDF la trae del mismo tamaño que el texto, se declara en 'llamadas' con la 'pagina', la 'nota' y las palabras que van antes ('tras'). Cada nota va al final de la sección que la llama.",
+    "'parrafos_seguidos' va en true si el documento no deja una línea en blanco entre sus párrafos.",
+    "'pies' son las líneas de encabezado o de pie que no se repiten lo bastante para reconocerse solas; 'encabezado_transcrito' y 'transcrita' marcan lo que el PDF trae como escaneo con un reconocimiento previo, que puede tener errores."
+  ],
+  "documentos": {
+    "circular_586_autismo": {
+      "notas": 82,
+      "notas_siguen": [
+        {
+          "pagina": 13,
+          "desde": "referidas a los procesos de admisión de los establecimientos particulares pagados"
+        }
+      ],
+      "tablas": [
+        {
+          "pagina": 6,
+          "entre": [
+            "en el ámbito educacional. Los principales son los siguientes:",
+            null
+          ],
+          "celdas": [
+            "Derechos Bien Jurídico Contenido6",
+            "participación de los miembros de la comunidad educativa."
+          ]
+        },
+        {
+          "pagina": 7,
+          "entre": [
+            null,
+            "V. PROMOCIÓN DE LA INCLUSIÓN"
+          ],
+          "celdas": [
+            "A ser",
+            "establecido en su reglamento interno."
+          ]
+        }
+      ],
+      "secciones": [
+        {
+          "id": "resuelvo",
+          "pagina": 3,
+          "titulo": "RESUELVO:",
+          "etiqueta": "Resuelvo"
+        },
+        {
+          "id": "punto-i",
+          "pagina": 3,
+          "titulo": "I. INTRODUCCIÓN",
+          "etiqueta": "I. Introducción"
+        },
+        {
+          "id": "punto-ii",
+          "pagina": 4,
+          "titulo": "II. FUENTES NORMATIVAS",
+          "etiqueta": "II. Fuentes normativas"
+        },
+        {
+          "id": "punto-iii",
+          "pagina": 6,
+          "titulo": "III. ALCANCE",
+          "etiqueta": "III. Alcance"
+        },
+        {
+          "id": "punto-iv",
+          "pagina": 6,
+          "titulo": "IV. DERECHOS Y BIENES JURÍDICOS INVOLUCRADOS EN LA PROMOCIÓN DE LA INCLUSIÓN, LA ATENCIÓN INTEGRAL Y LA PROTECCIÓN DE LOS DERECHOS DE LOS PÁRVULOS Y ESTUDIANTES CON TRASTORNO DEL ESPECTRO AUTISTA EN EL ÁMBITO EDUCACIONAL",
+          "etiqueta": "IV. Derechos y bienes jurídicos involucrados"
+        },
+        {
+          "id": "punto-v",
+          "pagina": 7,
+          "titulo": "V. PROMOCIÓN DE LA INCLUSIÓN, LA ATENCIÓN INTEGRAL Y LA PROTECCIÓN DE LOS DERECHOS DE LOS PÁRVULOS Y ESTUDIANTES CON TRASTORNO DEL ESPECTRO AUTISTA",
+          "etiqueta": "V. Promoción de la inclusión, la atención integral y la protección de los derechos"
+        },
+        {
+          "id": "punto-v-1",
+          "pagina": 7,
+          "titulo": "1. CONSIDERACIONES GENERALES",
+          "etiqueta": "V.1 Consideraciones generales"
+        },
+        {
+          "id": "punto-v-1-1",
+          "pagina": 9,
+          "titulo": "1.1. PERSONA CON TRASTORNO DEL ESPECTRO AUTISTA",
+          "etiqueta": "V.1.1 Persona con trastorno del espectro autista"
+        },
+        {
+          "id": "punto-v-1-2",
+          "pagina": 10,
+          "titulo": "1.2. DIAGNÓSTICO PARA EFECTOS EDUCATIVOS",
+          "etiqueta": "V.1.2 Diagnóstico para efectos educativos"
+        },
+        {
+          "id": "punto-v-1-3",
+          "pagina": 11,
+          "titulo": "1.3. PRINCIPIOS QUE INCORPORA LA LEY N° 21.545",
+          "etiqueta": "V.1.3 Principios que incorpora la Ley 21.545"
+        },
+        {
+          "id": "punto-v-2",
+          "pagina": 11,
+          "titulo": "2. OBLIGACIONES ESPECÍFICAS PARA LOS ESTABLECIMIENTOS EDUCACIONALES RESPECTO DE LOS PÁRVULOS Y ESTUDIANTES CON TRASTORNO DEL ESPECTRO AUTISTA",
+          "etiqueta": "V.2 Obligaciones específicas para los establecimientos educacionales"
+        },
+        {
+          "id": "punto-v-2-1",
+          "pagina": 12,
+          "titulo": "2.1. EN CUANTO A SU ACCESO A LA EDUCACIÓN.",
+          "etiqueta": "V.2.1 Acceso a la educación"
+        },
+        {
+          "id": "punto-v-2-2",
+          "pagina": 13,
+          "titulo": "2.2. SOBRE LA OBLIGACIÓN DE AJUSTAR REGLAMENTOS Y PROCEDIMIENTOS INTERNOS CONSIDERANDO SITUACIONES DE DESREGULACIÓN EMOCIONAL Y CONDUCTUAL .",
+          "etiqueta": "V.2.2 Obligación de ajustar reglamentos y procedimientos internos considerando situaciones de desregulación emocional y conductual"
+        },
+        {
+          "id": "punto-v-2-3",
+          "pagina": 18,
+          "titulo": "2.3. APLICACIÓN DE MEDIDAS DISCIPLINARIAS",
+          "etiqueta": "V.2.3 Aplicación de medidas disciplinarias"
+        },
+        {
+          "id": "punto-v-2-4",
+          "pagina": 19,
+          "titulo": "2.4. CONCURRENCIA DEL PADRE, MADRE, APODERADO O TUTOR LEGAL ANTE EMERGENCIAS RESPECTO A LA INTEGRIDAD DEL PÁRVULO O ESTUDIANTE.",
+          "etiqueta": "V.2.4 Concurrencia del padre, madre, apoderado o tutor legal ante emergencias"
+        },
+        {
+          "id": "punto-v-2-5",
+          "pagina": 21,
+          "titulo": "2.5. PROVEER ESPACIOS EDUCATIVOS INCLUSIVOS, SIN VIOLENCIA Y SIN DISCRIMINACIÓN PARA LAS PERSONAS CON TRASTORNO DEL ESPECTRO AUTISTA",
+          "etiqueta": "V.2.5 Proveer espacios educativos inclusivos, sin violencia y sin discriminación"
+        },
+        {
+          "id": "punto-v-2-6",
+          "pagina": 24,
+          "titulo": "2.6. GARANTIZAR LA EJECUCIÓN DE LAS MEDIDAS PARA LA ADECUADA FORMACIÓN DE SUS FUNCIONARIOS, PROFESIONALES, TÉCNICOS Y AUXILIARES, PARA LA DEBIDA PROTECCIÓN DE LA INTEGRIDAD FÍSICA Y PSÍQUICA DE LOS NIÑOS, NIÑAS, ADOLESCENTES Y PERSONAS ADULTAS AUTISTAS.",
+          "etiqueta": "V.2.6 Formación de los funcionarios, profesionales, técnicos y auxiliares"
+        },
+        {
+          "id": "punto-v-2-7",
+          "pagina": 25,
+          "titulo": "2.7. DERIVACIÓN A ESTABLECIMIENTOS DE SALUD CORRESPONDIENTES CON EL OBJETIVO DE PROMOVER LA DETECCIÓN TEMPRANA DEL TRASTORNO DEL ESPECTRO AUTISTA.",
+          "etiqueta": "V.2.7 Derivación a establecimientos de salud"
+        },
+        {
+          "id": "punto-vi",
+          "pagina": 25,
+          "titulo": "VI. ENTRADA EN VIGENCIA",
+          "etiqueta": "VI. Entrada en vigencia"
+        }
+      ]
+    },
+    "circular_707_no_discriminacion": {
+      "encabezado_transcrito": true,
+      "notas": 109,
+      "pies": [
+        "Superintendencia APRUEBA CIRCULAR SOBRE LA APLICACIÓN DE LOS PRINCIPIOS DE NO",
+        "de Educación DISCRIMINACIÓN E IGUALDAD DE TRATO EN EL ÁMBITO EDUCATIVO",
+        "de Educación"
+      ],
+      "tablas": [
+        {
+          "pagina": 13,
+          "entre": [
+            null,
+            null
+          ],
+          "celdas": [
+            "Derechos Bien Jurídico Contenido23",
+            "derecho del afectado, padre, madre o"
+          ]
+        },
+        {
+          "pagina": 14,
+          "entre": [
+            null,
+            null
+          ],
+          "celdas": [
+            "apoderado a realizar sus descargos y a",
+            "respeto y tolerancia."
+          ]
+        },
+        {
+          "pagina": 15,
+          "entre": [
+            null,
+            null
+          ],
+          "celdas": [
+            "Ser evaluado y",
+            "reglamento interno."
+          ]
+        }
+      ],
+      "secciones": [
+        {
+          "id": "resuelvo",
+          "pagina": 2,
+          "titulo": "RESUELVO:",
+          "etiqueta": "Resuelvo"
+        },
+        {
+          "id": "punto-i",
+          "pagina": 2,
+          "titulo": "I. INTRODUCCIÓN",
+          "etiqueta": "I. Introducción"
+        },
+        {
+          "id": "punto-ii",
+          "pagina": 3,
+          "titulo": "II. FUENTES NORMATIVAS",
+          "etiqueta": "II. Fuentes normativas"
+        },
+        {
+          "id": "punto-iii",
+          "pagina": 6,
+          "titulo": "III. ALCANCE",
+          "etiqueta": "III. Alcance"
+        },
+        {
+          "id": "punto-iv",
+          "pagina": 6,
+          "titulo": "IV. EL PRINCIPIO DE NO DISCRIMINACIÓN EN EL SISTEMA EDUCATIVO",
+          "etiqueta": "IV. El principio de no discriminación en el sistema educativo"
+        },
+        {
+          "id": "punto-iv-1",
+          "pagina": 6,
+          "titulo": "1. CONSIDERACIONES GENERALES",
+          "etiqueta": "IV.1 Consideraciones generales"
+        },
+        {
+          "id": "punto-iv-2",
+          "pagina": 8,
+          "titulo": "2. FUENTE LEGAL DE LA OBLIGACIÓN DE ASEGURAR EL EJERCICIO DEL DERECHO A LA EDUCACIÓN SIN DISCRIMINACIÓN",
+          "etiqueta": "IV.2 Fuente legal de la obligación de asegurar el ejercicio del derecho a la educación sin discriminación"
+        },
+        {
+          "id": "punto-iv-3",
+          "pagina": 12,
+          "titulo": "3. DERECHOS Y BIENES JURÍDICOS INVOLUCRADOS EN LA OBLIGACIÓN DE RESGUARDAR EL PRINCIPIO DE NO DISCRIMINACIÓN EN EL ÁMBITO EDUCATIVO",
+          "etiqueta": "IV.3 Derechos y bienes jurídicos involucrados"
+        },
+        {
+          "id": "punto-iv-4",
+          "pagina": 16,
+          "titulo": "4. OBLIGACIONES ASOCIADAS AL RESGUARDO DE LOS PRINCIPIOS DE NO DISCRIMINACIÓN E IGUALDAD DE TRATO EN EL ÁMBITO EDUCATIVO",
+          "etiqueta": "IV.4 Obligaciones asociadas al resguardo de los principios de no discriminación e igualdad de trato"
+        },
+        {
+          "id": "punto-iv-4-1",
+          "pagina": 16,
+          "titulo": "4.1. SOBRE EL CONTENIDO ESPECÍFICO DEL DERECHO A LA NO DISCRIMINACIÓN ARBITRARIA",
+          "etiqueta": "IV.4.1 Contenido específico del derecho a la no discriminación arbitraria"
+        },
+        {
+          "id": "punto-iv-4-1-i",
+          "pagina": 18,
+          "titulo": "(i) Pueblos originarios",
+          "etiqueta": "IV.4.1 (i) Pueblos originarios"
+        },
+        {
+          "id": "punto-iv-4-1-ii",
+          "pagina": 18,
+          "titulo": "(ii) Sexo",
+          "etiqueta": "IV.4.1 (ii) Sexo"
+        },
+        {
+          "id": "punto-iv-4-1-iii",
+          "pagina": 19,
+          "titulo": "(iii) Orientación sexual, identidad y expresión de género",
+          "etiqueta": "IV.4.1 (iii) Orientación sexual, identidad y expresión de género"
+        },
+        {
+          "id": "punto-iv-4-1-iv",
+          "pagina": 20,
+          "titulo": "(iv) Estado civil y situación familiar",
+          "etiqueta": "IV.4.1 (iv) Estado civil y situación familiar"
+        },
+        {
+          "id": "punto-iv-4-1-v",
+          "pagina": 20,
+          "titulo": "(v) Idioma",
+          "etiqueta": "IV.4.1 (v) Idioma"
+        },
+        {
+          "id": "punto-iv-4-1-vi",
+          "pagina": 20,
+          "titulo": "(vi) Religión",
+          "etiqueta": "IV.4.1 (vi) Religión"
+        },
+        {
+          "id": "punto-iv-4-1-vii",
+          "pagina": 20,
+          "titulo": "(vii) Opinión política o de otra índole",
+          "etiqueta": "IV.4.1 (vii) Opinión política o de otra índole"
+        },
+        {
+          "id": "punto-iv-4-1-viii",
+          "pagina": 21,
+          "titulo": "(viii) Nacimiento o Filiación",
+          "etiqueta": "IV.4.1 (viii) Nacimiento o filiación"
+        },
+        {
+          "id": "punto-iv-4-1-ix",
+          "pagina": 21,
+          "titulo": "(ix) Discapacidad",
+          "etiqueta": "IV.4.1 (ix) Discapacidad"
+        },
+        {
+          "id": "punto-iv-4-1-x",
+          "pagina": 21,
+          "titulo": "(x) Edad",
+          "etiqueta": "IV.4.1 (x) Edad"
+        },
+        {
+          "id": "punto-iv-4-1-xi",
+          "pagina": 21,
+          "titulo": "(xi) Nacionalidad y estatus migratorio",
+          "etiqueta": "IV.4.1 (xi) Nacionalidad y estatus migratorio"
+        },
+        {
+          "id": "punto-iv-4-1-xii",
+          "pagina": 22,
+          "titulo": "(xii) Estado de salud",
+          "etiqueta": "IV.4.1 (xii) Estado de salud"
+        },
+        {
+          "id": "punto-iv-4-1-xiii",
+          "pagina": 22,
+          "titulo": "(xiii) Lugar de residencia",
+          "etiqueta": "IV.4.1 (xiii) Lugar de residencia"
+        },
+        {
+          "id": "punto-iv-4-1-xiv",
+          "pagina": 22,
+          "titulo": "(xiv) Situación económica y social",
+          "etiqueta": "IV.4.1 (xiv) Situación económica y social"
+        },
+        {
+          "id": "punto-iv-4-1-xv",
+          "pagina": 23,
+          "titulo": "(xv) Embarazo, maternidad o paternidad",
+          "etiqueta": "IV.4.1 (xv) Embarazo, maternidad o paternidad"
+        },
+        {
+          "id": "punto-iv-4-1-xvi",
+          "pagina": 24,
+          "titulo": "(xvi) Necesidades educativas especiales",
+          "etiqueta": "IV.4.1 (xvi) Necesidades educativas especiales"
+        },
+        {
+          "id": "punto-iv-4-1-xvii",
+          "pagina": 24,
+          "titulo": "(xvii) Estética",
+          "etiqueta": "IV.4.1 (xvii) Estética o apariencia personal"
+        },
+        {
+          "id": "punto-iv-4-2",
+          "pagina": 25,
+          "titulo": "4.2. OBLIGACIONES MÍNIMAS QUE DEBEN EMPLEAR LOS ESTABLECIMIENTOS EDUCACIONALES RECONOCIDOS OFICIALMENTE POR EL ESTADO, Y LOS ESTABLECIMIENTOS DE EDUCACIÓN PARVULARIA CON AUTORIZACIÓN DE FUNCIONAMIENTO O EN PERÍODO DE ADECUACIÓN, EN RESGUARDO DEL PRINCIPIO DE NO DISCRIMINACIÓN E IGUALDAD DE TRATO EN EL ÁMBITO EDUCATIVO.",
+          "etiqueta": "IV.4.2 Obligaciones mínimas de los establecimientos"
+        },
+        {
+          "id": "punto-iv-4-2-a",
+          "pagina": 26,
+          "titulo": "a) Definir instancias que permitan apoyar y dialogar permanentemente",
+          "etiqueta": "IV.4.2 a) Definir instancias que permitan apoyar y dialogar"
+        },
+        {
+          "id": "punto-iv-4-2-b",
+          "pagina": 27,
+          "titulo": "b) Capacitar a la comunidad educativa",
+          "etiqueta": "IV.4.2 b) Capacitar a la comunidad educativa"
+        },
+        {
+          "id": "punto-iv-4-2-c",
+          "pagina": 27,
+          "titulo": "c) Disponer de mecanismos de admisión objetivos y transparentes",
+          "etiqueta": "IV.4.2 c) Disponer de mecanismos de admisión objetivos y transparentes"
+        },
+        {
+          "id": "punto-iv-4-2-d",
+          "pagina": 30,
+          "titulo": "d) Asegurar que los procedimientos dispuestos en materia de medidas disciplinarias",
+          "etiqueta": "IV.4.2 d) Procedimientos en materia de medidas disciplinarias"
+        },
+        {
+          "id": "punto-iv-4-2-e",
+          "pagina": 31,
+          "titulo": "e) Incorporar medidas de accesibilidad para personas con discapacidad",
+          "etiqueta": "IV.4.2 e) Incorporar medidas de accesibilidad para personas con discapacidad"
+        },
+        {
+          "id": "punto-iv-4-2-f",
+          "pagina": 32,
+          "titulo": "f) Contar con protocolo de retención y apoyo a alumnas embarazadas, madres y padres estudiantes",
+          "etiqueta": "IV.4.2 f) Contar con protocolo de retención y apoyo a alumnas embarazadas, madres y padres estudiantes"
+        },
+        {
+          "id": "punto-iv-4-2-g",
+          "pagina": 33,
+          "titulo": "g) Adoptar las medidas necesarias para que la falta de materiales educativos, textos escolares, útiles escolares, o uniforme escolar",
+          "etiqueta": "IV.4.2 g) Falta de materiales educativos, textos, útiles o uniforme escolar"
+        },
+        {
+          "id": "punto-iv-4-2-h",
+          "pagina": 34,
+          "titulo": "h) Ofrecer clases de religión con carácter optativo",
+          "etiqueta": "IV.4.2 h) Ofrecer clases de religión con carácter optativo"
+        },
+        {
+          "id": "punto-iv-4-2-i",
+          "pagina": 35,
+          "titulo": "i) Respetar y promover el respeto de la orientación sexual, identidad y expresión de género del estudiantado",
+          "etiqueta": "IV.4.2 i) Respetar la orientación sexual, identidad y expresión de género del estudiantado"
+        },
+        {
+          "id": "punto-iv-4-2-j",
+          "pagina": 35,
+          "titulo": "j) Otorgar a los estudiantes de nacionalidad extranjera trato igualitario",
+          "etiqueta": "IV.4.2 j) Otorgar a los estudiantes de nacionalidad extranjera trato igualitario"
+        },
+        {
+          "id": "punto-iv-4-2-k",
+          "pagina": 37,
+          "titulo": "k) Implementar adecuaciones curriculares",
+          "etiqueta": "IV.4.2 k) Implementar adecuaciones curriculares"
+        },
+        {
+          "id": "punto-iv-4-2-l",
+          "pagina": 39,
+          "titulo": "l) En establecimientos que continúan adscritos al régimen de financiamiento compartido",
+          "etiqueta": "IV.4.2 l) Establecimientos con financiamiento compartido"
+        },
+        {
+          "id": "punto-iv-4-2-m",
+          "pagina": 40,
+          "titulo": "m) Asegurar que las regulaciones sobre evaluación y promoción",
+          "etiqueta": "IV.4.2 m) Evaluación y promoción"
+        },
+        {
+          "id": "punto-iv-4-2-n",
+          "pagina": 41,
+          "titulo": "n) Asegurar que las regulaciones sobre salidas pedagógicas o viajes de estudio",
+          "etiqueta": "IV.4.2 n) Salidas pedagógicas o viajes de estudio"
+        },
+        {
+          "id": "punto-iv-4-2-o",
+          "pagina": 41,
+          "titulo": "o) Garantizar que no se restrinja o dificulte el ingreso o permanencia en las instancias de participación",
+          "etiqueta": "IV.4.2 o) Ingreso o permanencia en las instancias de participación"
+        },
+        {
+          "id": "punto-iv-4-2-p",
+          "pagina": 42,
+          "titulo": "p) Adoptar medidas correctivas, pedagógicas o disciplinarias",
+          "etiqueta": "IV.4.2 p) Adoptar medidas correctivas, pedagógicas o disciplinarias"
+        },
+        {
+          "id": "punto-v",
+          "pagina": 42,
+          "titulo": "V. CONSIDERACIONES FINALES",
+          "etiqueta": "V. Consideraciones finales",
+          "transcrita": true
+        },
+        {
+          "id": "punto-vi",
+          "pagina": 43,
+          "titulo": "VI. ENTRADA EN VIGENCIA",
+          "etiqueta": "VI. Entrada en vigencia",
+          "transcrita": true
+        }
+      ]
+    }
+  }
+}

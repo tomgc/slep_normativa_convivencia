@@ -6,9 +6,11 @@
     "origen_texto solo acepta los valores de ORIGENES_TEXTO en 10_utils/10_configuracion.R. Mover un documento de 'ocr_pendiente_revision' a 'ocr_revisado' es el acto por el que el equipo se hace responsable de esa transcripcion: hacerlo sin haberla leido pagina por pagina contra el PDF vacia la garantia que el estado declara.",
     "grupos_acto declara que dos o mas archivos del corpus son el MISMO acto administrativo. Se declara UNA SOLA VEZ por grupo, no una vez por miembro: si cada slug declarara su mitad, bastaria con editar uno para que el sitio afirmara dos cosas incompatibles, que es el mismo motivo por el que la sustitucion se declara una sola vez. El derivador no emite vinculos de remision dentro de un grupo y dirige al slug 'resolucion' toda remision de terceros hacia cualquier miembro.",
     "vigencia declara el estado de una norma: 'vigente' (comprobada, con 'fuente'), 'sustituido' (con 'sustituido_por' y 'fuente'), 'sin_efecto' o 'anterior' (con 'rotulo', que nombra la ley posterior). Una norma sin este campo se publica como «Vigencia sin confirmar». Si el acto vive en dos archivos, se declara una sola vez, en su grupo de 'grupos_acto'.",
-    "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige.",
+    "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige. Si la completa también está en el sitio, 'completo' la nombra, y las citas van a ella.",
     "aviso_documento dice lo que hay que saber antes de leer una norma que rige: un plazo que todavía corre, un cambio posterior, una figura que ya no existe. Lleva su 'rotulo'.",
     "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento. 'antes_de_fuentes' cambia la frase que las presenta («Consta en:»), si no calza.",
+    "En un aviso, 'enlaza' lista las normas del sitio que su texto nombra, para que ese nombre sea un enlace. Y una fuente puede llevar a otra página del sitio, con 'url' igual a «norma.html» o «norma.html#articulo». Si no existe, la corrida se detiene.",
+    "emisor dice quién escribió un documento, con su 'fuente_emisor'. Es obligatorio en lo que orienta y no obliga (orientaciones y protocolos), que lleva además vigencia.estado 'no_es_norma' con su aviso.",
     "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada.",
     "nombre declara cómo se llama una norma que nadie cita por su número (Código Penal, Ley General de Educación), con su 'fuente_nombre'. Un código siempre lo lleva, porque su archivo no trae número.",
     "seleccion deja solo algunos artículos de una norma muy larga. Lleva 'articulos' (sus identificadores), 'texto' y 'corto', donde {n} y {total} los cuenta la corrida, y 'fuentes'. Un artículo derogado o que no existe detiene la corrida.",
@@ -23,16 +25,65 @@
     "circular_586_tea": {
       "origen_texto": "ocr_pendiente_revision",
       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar",
+      "nombre": "Lámina de la Circular 586",
+      "fuente_nombre": "el propio documento, una lámina de una página que resume la circular",
       "alcance_texto": {
+        "completo": "circular_586_autismo",
         "rotulo": "Lámina informativa",
-        "texto": "Es un resumen de una página, no la circular. La circular completa todavía no está en esta biblioteca.",
-        "corto": "Es un resumen de una página, no la circular.",
+        "texto": "Es un resumen de una página. Lo que obliga está en la Circular 586, completa.",
+        "corto": "Es un resumen de una página. La completa es la Circular 586.",
+        "enlaza": ["circular_586_autismo"],
         "fuentes": [
           {
             "texto": "El propio documento, de una página"
           }
         ]
       }
+    },
+    "circular_586_autismo": {
+      "titulo": "Circular que imparte instrucciones referidas a la promoción de la inclusión, la atención integral y la protección de los derechos de párvulos y estudiantes con trastorno del espectro autista",
+      "fuente_titulo": "el propio documento, en su encabezado",
+      "anio": 2023,
+      "fuente_anio": "la Resolución Exenta 852, de 2026, punto II, que la cita como «Resolución Exenta N° 586, de 2023»; el PDF publicado no trae número ni fecha",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "la Resolución Exenta 852, de 2026, la cita entre sus fuentes, sin modificaciones. Revisado el 1 de enero de 2027"
+      },
+      "aviso_documento": {
+        "rotulo": "Cita una circular que ya no rige",
+        "texto": "La de reglamentos internos de enseñanza básica y media que nombra es la Resolución Exenta 482, que quedó sin efecto en diciembre de 2026. Rige la Resolución Exenta 852.",
+        "corto": "La de reglamentos internos que cita es ahora la Resolución Exenta 852.",
+        "enlaza": ["rex_852_reglamentos_internos"],
+        "fuentes": [{"texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto", "url": "rex_852_reglamentos_internos.html#ocr-pagina-025"}]
+      }
+    },
+    "circular_707_no_discriminacion": {
+      "titulo": "Circular sobre la aplicación de los principios de no discriminación e igualdad de trato en el ámbito educativo",
+      "fuente_titulo": "el propio documento, en su encabezado",
+      "anio": 2022,
+      "fuente_anio": "la Circular 586, punto II, número 21, que la cita como «Resolución Exenta N° 707, de 14 de diciembre de 2022»; en el PDF la fecha es un timbre",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "Ley Chile publica su extracto en versión única, del 28 de diciembre de 2022, y la Resolución Exenta 808, de 2026, la cita entre sus fuentes. Revisado el 1 de enero de 2027"
+      },
+      "aviso_documento": {
+        "rotulo": "Nombra una circular y un cargo que cambiaron en 2026",
+        "texto": "La circular de reglamentos internos de enseñanza básica y media, que era la Resolución Exenta 482, es ahora la Resolución Exenta 852. Y el encargado de convivencia es ahora el coordinador de convivencia educativa.",
+        "corto": "La circular de reglamentos internos que cita es ahora la Resolución Exenta 852.",
+        "enlaza": ["rex_852_reglamentos_internos"],
+        "fuentes": [{"texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto", "url": "rex_852_reglamentos_internos.html#ocr-pagina-025"}, {"texto": "Ley 21.809, de 2026, artículo 1, número 4", "url": "ley_21809_convivencia_educativa.html#art-1"}]
+      },
+      "avisos_articulos": {
+        "punto-iv-4-2": {
+          "rotulo": "El encargado de convivencia ahora es otra figura",
+          "texto": "Desde el 1 de julio de 2026 es el coordinador de convivencia educativa, con un equipo. El texto que rige es el artículo 15 de la Ley General de Educación.",
+          "enlaza": ["dfl_2_ley_general_educacion"],
+          "fuentes": [{"texto": "Ley 21.809, de 2026, artículo 1, número 4", "url": "ley_21809_convivencia_educativa.html#art-1"}]
+        }
+      },
+      "notas_ficha": [
+        "Las páginas 1, 43 y 44 del PDF son escaneos con un reconocimiento automático anterior. Su texto puede traer errores, y cada sección que sale de ellas lo dice."
+      ]
     },
     "circular_812_identidad_genero": {
       "origen_texto": "ocr_pendiente_revision",
