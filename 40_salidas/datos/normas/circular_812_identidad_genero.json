@@ -9,10 +9,10 @@
   "numero": "812",
   "nombre": null,
   "fuente_nombre": null,
-  "titulo": null,
-  "anio": null,
+  "titulo": "Sustituye Ordinario N° 0768, del 27 de abril de 2017, de la Superintendencia de Educación y establece nueva circular que garantiza el derecho a la identidad de género de niñas, niños y adolescentes en el ámbito educacional",
+  "anio": 2021,
   "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uniforme y presentación personal", "estatuto del personal", "reconocimiento oficial"],
-  "fuente_anio": null,
+  "fuente_anio": "el propio documento, que lleva el timbre del 21 de diciembre de 2021",
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
@@ -33,7 +33,7 @@
   "origen_texto": "ocr_pendiente_revision",
   "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar",
   "notas_ficha": [],
-  "marca_revisar": ["titulo", "anio", "texto_ocr"],
+  "marca_revisar": ["texto_ocr"],
   "n_articulos": 0,
   "n_segmentos": 10,
   "articulos": [

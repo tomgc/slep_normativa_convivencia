@@ -9,15 +9,16 @@
   "numero": "193",
   "nombre": null,
   "fuente_nombre": null,
-  "titulo": null,
-  "anio": null,
+  "titulo": "Aprueba circular normativa sobre alumnas embarazadas, madres y padres estudiantes",
+  "anio": 2018,
   "tema": ["convivencia escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "uniforme y presentación personal", "reconocimiento oficial"],
-  "fuente_anio": null,
+  "fuente_anio": "el propio documento, que lleva el timbre del 8 de marzo de 2018",
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "sin_confirmar",
-    "rotulo": "Vigencia sin confirmar",
+    "estado": "vigente",
+    "fuente": "la Resolución Exenta 852, de 2026, la cita entre sus fuentes. Revisado el 1 de enero de 2027",
+    "rotulo": "Vigente",
     "sustituye_a": []
   },
   "avisos": [],
@@ -27,16 +28,28 @@
   "version": null,
   "promulgada": null,
   "publicada": null,
-  "paginas": 16,
+  "paginas": 18,
   "pdf": "circular_193_estudiantes_embarazadas.pdf",
   "sin_capa_texto": true,
   "origen_texto": "ocr_pendiente_revision",
-  "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar",
-  "notas_ficha": [],
-  "marca_revisar": ["titulo", "anio", "texto_ocr"],
+  "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25, y el de la resolución que la aprueba, el 2027-01-02; sin revisar",
+  "notas_ficha": ["El PDF trae primero la resolución que aprueba la circular, de dos páginas, y después la circular, con su propia numeración. Aquí cada página lleva el número que tiene impreso."],
+  "marca_revisar": ["texto_ocr"],
   "n_articulos": 0,
-  "n_segmentos": 16,
+  "n_segmentos": 18,
   "articulos": [
+    {
+      "id": "ocr-resolucion-001",
+      "etiqueta": "Resolución, página 1",
+      "es_articulo": false,
+      "texto": "Gobierno\nde Chile\nSuperintendencia\nde Educación\nAPRUEBA\nCIRCULAR\nNORMATIVA\nSOBRE\nALUMNAS\nEMBARAZADAS,\nMADRES Y PADRES ESTUDIANTES\n0193\nRESOLUCIÓN EXENTA N°\nSANTIAGO,\n0 8 MAR 2018\nVISTO:\nLo dispuesto en el Decreto con Fuerza de Ley N°1-19.653, de 2000, del Ministerio Secretaría\nGeneral de la Presidencia, que fija el texto refundido, coordinado y sistematizado de la Ley N°\n18.575, Orgánica Constitucional que de Bases Generales de la Administración del Estado; en la\nLey N° 19.880, que establece las Bases de los Procedimientos Administrativos que rigen los Actos\nde los Organos de la Administración del Estado; en la Ley N° 20.529, sobre el Sistema Nacional\nde Aseguramiento de la Calidad de la Educación Parvularia, Básica y Media y su Fiscalización; en\nla Ley N° 20.845, de Inclusión Escolar, que regula la admisión de los y las estudiantes, elimina el\ntinanciamiento compartido y prohíbe el lucro en establecimientos educacionales que reciben\naportes del estado; en la Ley N° 20.248, que establece la Ley de Subvención Escolar Preferencial;\nen el Decreto con Fuerza de Ley N° 2, del Ministerio de Educación, del año 2009, que fija el texto\nretundido, coordinado y sistematizado de la Ley 20.370 con las normas no derogadas del DFL N°\n1, de 2005; en el Decreto con Fuerza de Ley N° 2, de 1998, del Ministerio de Educación, que fija\nel texto refundido coordinado y sistematizado del Decreto con Fuerza de Ley N° 2, de 1996, sobre\nsubvención del estado a establecimientos educacionales; en el Decreto Supremo N° 79, de 2004,\ndel Ministerio de Educación, que reglamenta inciso tercero del artículo 2 de la Ley N° 18.962, que\nregula el estatuto de las alumnas en situación de embarazo y maternidad; en el Decreto Supremo\nN° 571, de 2014, del Ministerio de Educación, que nombra al Superintendente de Educación; y la\nResolución N° 1600, de 2008, de la Contraloría General de la República, que fija normas sobre\nexención del trámite de Toma de Razón.\nCONSIDERANDO:\n1. Que, en virtud de lo dispuesto en el artículo 47 de la Ley N° 20.529, la Superintendencia de\nEducación, en adelante la \"Superintendencia\", es un servicio público descentralizado y\nterritorialmente desconcentrado, dotado de personalidad jurídica y patrimonio propio y que se\nrelaciona con el Presidente de la República por intermedio del Ministerio de Educación.\n2. Que, de acuerdo a lo dispuesto en el artículo 48 de la ley N° 20.529, corresponde a esta\nSuperintendencia fiscalizar, de conformidad a la ley, que los sostenedores de establecimientos\neducacionales reconocidos oficialmente por el Estado se ajusten a las leyes, reglamentos e\ninstrucciones que dicte la Superintendencia. Asimismo, le corresponde fiscalizar la legalidad\ndel uso de los recursos por los sostenedores de los establecimientos subvencionados y que\nreciban aporte estatal y, respecto de los sostenedores de los establecimientos pagados,\nfiscalizará la referida legalidad sólo en caso de denuncia.\n3. Que, para cumplir con este objetivo, el artículo 49 de la Ley N° 20.529, en sus letras a) y b),\nestablece que son atribuciones de esta Superintendencia fiscalizar que los establecimientos\neducacionales y sus sostenedores reconocidos oficialmente cumplan con la normativa\neducacional, y fiscalizar la rendición de cuenta pública del uso de los recursos, públicos y\nprivados, de acuerdo al Párrafo 3° del Titulo III, conforme a los principios de contabilidad\ngeneralmente aceptados.\n4. Que, el mismo artículo 49, en su letra m), también le otorga la atribución a la Superintendencia\nde aplicar e interpretar administrativamente la normativa educacional cuyo cumplimiento le"
+    },
+    {
+      "id": "ocr-resolucion-002",
+      "etiqueta": "Resolución, página 2",
+      "es_articulo": false,
+      "texto": "en deberno\nde Chile\nSuperintendencia\nde Educación\ncorresponde vigilar, e impartir instrucciones fundadas de general aplicación al sector sujeto a\nsu fiscalización.\n5. Que, la Superintendencia, en el ejercicio de sus atribuciones, mediante Resolución Exenta N°\n137, de 2018, del Superintendente de Educación, aprobó las bases del modelo de fiscalización\ncon enfoque en derechos, construido sobre la protección de los derechos educacionales y los\nbienes jurídicos que inciden en los distintos procesos que se despliegan en las escuelas y\nliceos del pais, que propende a la mejora continua de los establecimientos educacionales,\najustando su objeto a la finalidad legal del Sistema de Aseguramiento de la Calidad de la\nEducación Parvularia, Básica y Media, creado por la referida Ley N° 20.529.\n6. Que, en este contexto, resulta necesario impartir instrucciones de caracter general, respecto\nde aquellas materias que no han sido reguladas detalladamente en la legislación escolar, pero\nhan sido recogidas en las circulares N° 1, 2 y 3 de la Superintendencia, elaboradas en razón\ndel tipo de administración de los establecimientos educacionales,\nlas cuales serán\nsistematizadas en circulares temáticas y especializadas, según los derechos y bienes jurídicos\ninvolucrados en cada caso, convirtiéndose en las herramientas complementarias y de\nmejoramiento a lo ya prescrito en dicha legislación, formando parte de la normativa\neducacional con carácter obligatorio para los sostenedores de establecimientos educacionales\nreconocidos por el Estado.\n7. Que, a su vez, la protección de la maternidad en el ámbito educacional está protegida en el\nartículo 11, del DFL N° 2, del 2010, del Ministerio de Educación y ha sido materia de\norientaciones por parte de la Administración a los sostenedores tendientes a retener a estos y\nestas estudiantes, velando por su permanencia en el sistema educativo. Por ello, sumado a lo\nsenalado en el considerando anterior, se hace imperiosa la tarea de pormenorizar dicha norma\ny orientaciones y presentarlas ordenadamente a la comunidad educativa.\nRESUELVO:\n1° APRUEBASE,\nla Circular normativa sobre alumnas embarazadas, madres y padres\nestudiantes, que imparte instrucciones generales para los establecimientos educacionales\nreconocidos por el Estado, cuyo texto se anexa a la presente Resolución Exenta y se entiende\nparte integrante de la misma.\n2° REMITASE, copia de la presente Resolución Exenta a todas las Direcciones Regionales, con\nla finalidad que conozcan y apliquen la referida Circular.\n3° PUBLÍQUESE, una vez totalmente tramitada la presente Resolución Exenta, un extracto de la\nmisma en el Diario Oficial y en el sitio web institucional.\nANÓTESE, COMUNÍQUESE Y ARCHIVESE,\nREPONEMICIAL DE CHILE\nESPERINTENDENCIA DE EDUCACIÓN\nALEXIS RAMÍREZ ORELLANA\nSUPERINTENDE\nSUPERINTENDENTE DE EDUCACIÓN\nDistribución:\nGabinete\nDivisión Fiscalía\nDivisión Fiscalización.\nDivisión de Promoción y Resguardo de Derechos Educacionales\nIntendencia de Educación Parvularia\n- Departamento de Auditoría\nSuperintendencia de Educación\nITOTALMENTE TRAMITADO"
+    },
     {
       "id": "ocr-pagina-001",
       "etiqueta": "Página 1",
@@ -113,7 +126,17 @@
       "id": "ocr-pagina-013",
       "etiqueta": "Página 13",
       "es_articulo": false,
-      "texto": "Gabierno\nCIRCULAR DE ALUMNAS EMBARAZADAS, MADRES\nY PADRES ESTUDIANTES\nSuperintendencia\nde Educación\nal interior o exterior del establecimiento educacional, en la que participen los y las demás\nestudiantes de manera regular.\niii) Instruir en aquellos establecimientos en que el uso del uniforme escolar sea obligatorio,\nque las alumnas embarazadas tienen derecho a adaptar el uniforme en atención a las\ncondiciones especiales que requiera, según la etapa del embarazo en que se encuentre.\nPor ejemplo, asistir con pantalón en vez de jumper o falda.\niv) Señalar que respecto de las alumnas embarazadas y madres y padres estudiantes, no\ndeberá exigirse el 85% de asistencia durante el año escolar, cuando las inasistencias sean\ndebidamente justificadas. Las inasistencias causadas directamente por situaciones\nderivadas del embarazo, parto, post parto, control del niño sano o enfermedades del hijo\nmenor a un año, se considerarán justificadas cuando vayan acompañadas de la\npresentación de un certificado médico, carnet de salud, tarjeta de control u otro documento\nque indique los motivos o den cuenta de la inasistencia.\nLo anterior, especialmente en consideración a que esto es causa frecuente de deserción\nescolar en la etapa de post parto.\nEn el caso que la asistencia a clases durante el año escolar alcance menos de un 50%, el\ndirector del establecimiento educacional resolverá de conformidad con las normas\nestablecidas en los Decretos Exentos N° 511, de 1997; N° 112 y N° 158, ambos de 1999,\ny N° 83, de 2001, todos del Ministerio de Educación, o los que se dicten en lo futuro en su\nreemplazo, sin perjuicio del derecho de apelación de la alumna ante el Secretario Regional\nMinisterial de Educación respectivo.\nv) Fijar que la asistencia, permisos y horarios de ingreso y salida en los registros que\ncorrespondan, deberán señalar la etapa de embarazo, maternidad o paternidad en que se\nencuentre el o la estudiante.\n13"
+      "texto": "Gabierno\nCIRCULAR DE ALUMNAS EMBARAZADAS, MADRES\nY PADRES ESTUDIANTES\nSuperintendencia\nde Educación\nal interior o exterior del establecimiento educacional, en la que participen los y las demás\nestudiantes de manera regular.\niii) Instruir en aquellos establecimientos en que el uso del uniforme escolar sea obligatorio,\nque las alumnas embarazadas tienen derecho a adaptar el uniforme en atención a las\ncondiciones especiales que requiera, según la etapa del embarazo en que se encuentre.\nPor ejemplo, asistir con pantalón en vez de jumper o falda.\niv) Señalar que respecto de las alumnas embarazadas y madres y padres estudiantes, no\ndeberá exigirse el 85% de asistencia durante el año escolar, cuando las inasistencias sean\ndebidamente justificadas. Las inasistencias causadas directamente por situaciones\nderivadas del embarazo, parto, post parto, control del niño sano o enfermedades del hijo\nmenor a un año, se considerarán justificadas cuando vayan acompañadas de la\npresentación de un certificado médico, carnet de salud, tarjeta de control u otro documento\nque indique los motivos o den cuenta de la inasistencia.\nLo anterior, especialmente en consideración a que esto es causa frecuente de deserción\nescolar en la etapa de post parto.\nEn el caso que la asistencia a clases durante el año escolar alcance menos de un 50%, el\ndirector del establecimiento educacional resolverá de conformidad con las normas\nestablecidas en los Decretos Exentos N° 511, de 1997; N° 112 y N° 158, ambos de 1999,\ny N° 83, de 2001, todos del Ministerio de Educación, o los que se dicten en lo futuro en su\nreemplazo, sin perjuicio del derecho de apelación de la alumna ante el Secretario Regional\nMinisterial de Educación respectivo.\nv) Fijar que la asistencia, permisos y horarios de ingreso y salida en los registros que\ncorrespondan, deberán señalar la etapa de embarazo, maternidad o paternidad en que se\nencuentre el o la estudiante.\n13",
+      "aviso": {
+        "rotulo": "Tres de los decretos que cita ya no rigen",
+        "texto": "El Decreto 67, de 2018, derogó los Decretos 511, 112 y 83, sobre evaluación y promoción. La misma circular manda aplicar el que los reemplace.",
+        "fuentes": [
+          {
+            "texto": "Decreto 67, de 2018, del Ministerio de Educación, artículo segundo",
+            "url": "https://www.bcn.cl/leychile/navegar?idNorma=1127255"
+          }
+        ]
+      }
     },
     {
       "id": "ocr-pagina-014",

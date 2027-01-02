@@ -9,7 +9,7 @@
   "numero": "586",
   "nombre": "Lámina de la Circular 586",
   "fuente_nombre": "el propio documento, una lámina de una página que resume la circular",
-  "titulo": null,
+  "titulo": "Circular que imparte instrucciones sobre promoción, inclusión, atención integral y protección de los derechos de párvulos y estudiantes con trastorno del espectro autista",
   "anio": null,
   "tema": ["inclusión y no discriminación", "trastorno del espectro autista", "reconocimiento oficial"],
   "fuente_anio": null,
@@ -47,7 +47,7 @@
   "origen_texto": "ocr_pendiente_revision",
   "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar",
   "notas_ficha": [],
-  "marca_revisar": ["titulo", "anio", "texto_ocr"],
+  "marca_revisar": ["anio", "texto_ocr"],
   "n_articulos": 0,
   "n_segmentos": 1,
   "articulos": [

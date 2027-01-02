@@ -1,7 +1,7 @@
 {
   "generado_por": "30_procesamiento/33_relaciones.R",
   "min_temas_compartidos": 2,
-  "remisiones_descartadas_por_anio": 148,
+  "remisiones_descartadas_por_anio": 149,
   "descartadas": [
     {
       "desde": "ley_19968_tribunales_familia",
@@ -1100,6 +1100,15 @@
       "forma_anio": "de_aaaa",
       "anios_norma": [2010, 2009, 2009],
       "articulo": "art-170"
+    },
+    {
+      "desde": "circular_193_estudiantes_embarazadas",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "cita": "Decreto con Fuerza de Ley N°1",
+      "anio_cita": 2000,
+      "forma_anio": "de_aaaa",
+      "anios_norma": [1997, 1996],
+      "articulo": "ocr-resolucion-001"
     },
     {
       "desde": "circular_193_estudiantes_embarazadas",
@@ -2308,31 +2317,31 @@
       "desde": "circular_193_estudiantes_embarazadas",
       "hacia": "ley_20845_inclusion_escolar",
       "tipo": "remision",
-      "articulo": "ocr-pagina-004",
-      "etiqueta_articulo": "Página 4",
+      "articulo": "ocr-resolucion-001",
+      "etiqueta_articulo": "Resolución, página 1",
       "cita_literal": "Ley N° 20.845",
-      "n_citas": 1,
-      "explicacion": "Cita «Ley N° 20.845» en Página 4."
+      "n_citas": 2,
+      "explicacion": "Cita «Ley N° 20.845» en Resolución, página 1 y en otro fragmento."
     },
     {
       "desde": "circular_193_estudiantes_embarazadas",
       "hacia": "dfl_2_subvenciones",
       "tipo": "remision",
-      "articulo": "ocr-pagina-004",
-      "etiqueta_articulo": "Página 4",
+      "articulo": "ocr-resolucion-001",
+      "etiqueta_articulo": "Resolución, página 1",
       "cita_literal": "Decreto con Fuerza de Ley N° 2",
-      "n_citas": 2,
-      "explicacion": "Cita «Decreto con Fuerza de Ley N° 2» en Página 4 y en otro fragmento."
+      "n_citas": 3,
+      "explicacion": "Cita «Decreto con Fuerza de Ley N° 2» en Resolución, página 1 y en otros 2 fragmentos."
     },
     {
       "desde": "circular_193_estudiantes_embarazadas",
       "hacia": "dfl_2_ley_general_educacion",
       "tipo": "remision",
-      "articulo": "ocr-pagina-004",
-      "etiqueta_articulo": "Página 4",
-      "cita_literal": "Decreto con Fuerza de Ley N° 2",
-      "n_citas": 1,
-      "explicacion": "Cita «Decreto con Fuerza de Ley N° 2» en Página 4."
+      "articulo": "ocr-resolucion-001",
+      "etiqueta_articulo": "Resolución, página 1",
+      "cita_literal": "Ley 20.370",
+      "n_citas": 2,
+      "explicacion": "Cita «Ley 20.370» en Resolución, página 1 y en otro fragmento."
     },
     {
       "desde": "circular_193_estudiantes_embarazadas",

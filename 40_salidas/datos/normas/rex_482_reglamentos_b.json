@@ -9,7 +9,7 @@
   "numero": "482",
   "nombre": null,
   "fuente_nombre": null,
-  "titulo": null,
+  "titulo": "Circular que imparte instrucciones sobre reglamentos internos de los establecimientos educacionales de enseñanza básica y media con reconocimiento oficial del Estado",
   "anio": 2018,
   "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "uso de dispositivos móviles", "uniforme y presentación personal", "jornada escolar", "estatuto del personal", "reconocimiento oficial", "seguridad escolar"],
   "fuente_anio": "es el año de la resolución que lo aprueba, del mismo acto administrativo",
@@ -55,7 +55,7 @@
   "origen_texto": "ocr_pendiente_revision",
   "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar",
   "notas_ficha": [],
-  "marca_revisar": ["titulo", "texto_ocr"],
+  "marca_revisar": ["texto_ocr"],
   "n_articulos": 0,
   "n_segmentos": 48,
   "articulos": [

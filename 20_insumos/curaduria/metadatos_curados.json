@@ -22,11 +22,37 @@
   "normas": {
     "circular_193_estudiantes_embarazadas": {
       "origen_texto": "ocr_pendiente_revision",
-      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar"
+      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25, y el de la resolución que la aprueba, el 2027-01-02; sin revisar",
+      "paginas_de_resolucion": 2,
+      "titulo": "Aprueba circular normativa sobre alumnas embarazadas, madres y padres estudiantes",
+      "fuente_titulo": "el propio documento, en el encabezado de la resolución",
+      "anio": 2018,
+      "fuente_anio": "el propio documento, que lleva el timbre del 8 de marzo de 2018",
+      "notas_ficha": [
+        "El PDF trae primero la resolución que aprueba la circular, de dos páginas, y después la circular, con su propia numeración. Aquí cada página lleva el número que tiene impreso."
+      ],
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "la Resolución Exenta 852, de 2026, la cita entre sus fuentes. Revisado el 1 de enero de 2027"
+      },
+      "avisos_articulos": {
+        "ocr-pagina-013": {
+          "rotulo": "Tres de los decretos que cita ya no rigen",
+          "texto": "El Decreto 67, de 2018, derogó los Decretos 511, 112 y 83, sobre evaluación y promoción. La misma circular manda aplicar el que los reemplace.",
+          "fuentes": [
+            {
+              "texto": "Decreto 67, de 2018, del Ministerio de Educación, artículo segundo",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1127255"
+            }
+          ]
+        }
+      }
     },
     "circular_586_tea": {
       "origen_texto": "ocr_pendiente_revision",
       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar",
+      "titulo": "Circular que imparte instrucciones sobre promoción, inclusión, atención integral y protección de los derechos de párvulos y estudiantes con trastorno del espectro autista",
+      "fuente_titulo": "el propio documento, en su encabezado",
       "nombre": "Lámina de la Circular 586",
       "fuente_nombre": "el propio documento, una lámina de una página que resume la circular",
       "alcance_texto": {
@@ -88,6 +114,10 @@
       ]
     },
     "circular_812_identidad_genero": {
+      "titulo": "Sustituye Ordinario N° 0768, del 27 de abril de 2017, de la Superintendencia de Educación y establece nueva circular que garantiza el derecho a la identidad de género de niñas, niños y adolescentes en el ámbito educacional",
+      "fuente_titulo": "el propio documento, en su encabezado",
+      "anio": 2021,
+      "fuente_anio": "el propio documento, que lleva el timbre del 21 de diciembre de 2021",
       "origen_texto": "ocr_pendiente_revision",
       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar"
     },
@@ -231,6 +261,8 @@
       }
     },
     "rex_482_reglamentos_b": {
+      "titulo": "Circular que imparte instrucciones sobre reglamentos internos de los establecimientos educacionales de enseñanza básica y media con reconocimiento oficial del Estado",
+      "fuente_titulo": "el propio documento, en su portada",
       "origen_texto": "ocr_pendiente_revision",
       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar"
     },
