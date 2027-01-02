@@ -144,12 +144,13 @@ jobs:
             exit 1
           }
 
-      - name: Probar las reglas de anclas, avisos, modificaciones y encabezados
+      - name: Probar las reglas de anclas, avisos, modificaciones, encabezados y atribución
         run: |
           Rscript tests/probar_anclas.R
           Rscript tests/probar_curaduria.R
           Rscript tests/probar_modificaciones.R
           Rscript tests/probar_encabezados.R
+          Rscript tests/probar_atribucion.R
 
       - name: Comprobar la lista maestra de documentos
         # La lista dice que hay en el sitio y que esta aprobado. Si no coincide con lo

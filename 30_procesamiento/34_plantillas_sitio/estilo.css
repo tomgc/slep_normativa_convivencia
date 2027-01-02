@@ -134,6 +134,8 @@ h2.titulo-articulo:target { background: var(--crema); box-shadow: -16px 0 0 var(
    que el equipo compara con el escaneo. Lo que la distingue de una cita textual es la
    línea que lleva cada página, no el tipo de letra. */
 .titulo-articulo + .linea { margin: -12px 0 16px; }
+/* Donde termina un artículo transcrito y la ley sigue con lo suyo. */
+.articulo > .linea { margin: 32px 0 16px; }
 .transcripcion pre {
   white-space: pre-wrap;
   overflow-wrap: break-word;

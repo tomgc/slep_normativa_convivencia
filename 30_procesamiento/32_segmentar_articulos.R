@@ -21,6 +21,8 @@ source(here::here("10_utils", "10_configuracion.R"))
 source(here::here("10_utils", "10_curaduria.R"))
 source(here::here("10_utils", "10_anclas.R"))
 source(here::here("10_utils", "10_ley_chile.R"))
+source(here::here("10_utils", "10_citas.R"))
+source(here::here("10_utils", "10_atribucion.R"))
 
 ORIGEN <- "32_segmentar"
 
@@ -567,6 +569,9 @@ normas <- congeladas[["normas"]]
 # Que norma modifico cada articulo. Va despues de las anclas porque se declara con ellas.
 MODIFICACIONES <- leer_modificaciones()
 normas <- lapply(normas, con_modificaciones, datos = MODIFICACIONES)
+# Y de que norma es cada articulo que una ley transcribe. Usa las modificaciones, que dicen
+# si el texto cambio despues.
+normas <- atribuir(normas)
 log_msg(sprintf("Anclas publicadas: %d de norma, todas conservadas; %d nuevas y %d páginas nuevas.",
                 sum(lengths(congeladas[["lista"]][["normas"]])), congeladas[["nuevas"]],
                 congeladas[["paginas_nuevas"]]), origen = ORIGEN)

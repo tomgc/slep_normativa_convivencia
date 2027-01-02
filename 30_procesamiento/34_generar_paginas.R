@@ -27,6 +27,7 @@ source(here::here("10_utils", "10_utils.R"))
 instalar_si_falta(c("jsonlite", "fs", "here", "stringi", "yaml"))
 source(here::here("10_utils", "10_configuracion.R"))
 source(here::here("10_utils", "10_ley_chile.R"))
+source(here::here("10_utils", "10_atribucion.R"))
 
 ORIGEN <- "34_generar_paginas"
 
@@ -61,12 +62,18 @@ parrafos_html <- function(texto) {
   paste0("<p>", escapar_html(trimws(bloques)), "</p>", collapse = "\n")
 }
 
-# El nombre de un articulo como encabezado. La palabra «transitorio» se ve y sale en los
-# resultados, pero no pesa en la busqueda: Pagefind busca por comienzo de palabra, y con
-# ella en decenas de encabezados la consulta «un alumno trans pide que lo llamen por su
-# nombre social» dejaba de encontrar la Circular 812. Medido el 2027-01-01 (de 8 a 7 de 10).
-encabezado_articulo <- function(a) sprintf("## %s {#%s .titulo-articulo}",
-  sub("(?i) (transitorio)$", ' [\\1]{data-pagefind-weight="0"}', a$etiqueta, perl = TRUE), a$id)
+# El nombre de un articulo como encabezado. Lo que va despues del numero («transitorio»,
+# «de la Ley General de Educación») se ve y sale en los resultados, pero no pesa en la
+# busqueda. Pagefind busca por comienzo de palabra, y con «transitorio» en decenas de
+# encabezados la consulta «un alumno trans pide que lo llamen por su nombre social» dejaba
+# de encontrar la Circular 812. Medido el 2027-01-01 (de 8 a 7 de 10).
+# El «de la…» se quita solo en los articulos de otra norma: los titulos de un dictamen
+# tambien lo traen, y ahi es lo que se busca.
+encabezado_articulo <- function(a) {
+  cola <- if (is.null(a$ajeno)) "(?i) (transitorio)$" else "(?i) (transitorio\\b.*|del? .*)$"
+  sprintf("## %s {#%s .titulo-articulo}",
+          sub(cola, ' [\\1]{data-pagefind-weight="0"}', a$etiqueta, perl = TRUE), a$id)
+}
 
 # ---- Como se nombra y se presenta una norma ----------------------------------
 # El titulo para leer: en minusculas cuando el documento lo trae en mayusculas
@@ -259,6 +266,36 @@ linea_modificacion <- function(a) {
   if (length(m) == 0L) return(NULL)
   sprintf('<p class="linea" data-pagefind-ignore>Última modificación: %s</p>',
           paste(vapply(m, enlace_modificatoria, character(1)), collapse = " y "))
+}
+
+# Un articulo que esta ley transcribe y que es de otra norma (10_utils/10_atribucion.R):
+# quien lo trae, como se cita y, si despues cambio, donde esta el que rige.
+VERBO_PRESENTE <- c(reemplaza = "Lo reemplaza", agrega = "Lo agrega", modifica = "Lo modifica")
+VERBO_PASADO   <- c(reemplaza = "Lo reemplazó", agrega = "Lo agregó", modifica = "Lo modificó")
+linea_ajeno <- function(a) {
+  j <- a[["ajeno"]]
+  if (is.null(j)) return(NULL)
+  en_minuscula <- function(x) sin_grado(sub("^A", "a", x))
+  cita <- escapar_html(sprintf("%s, %s", j$norma, en_minuscula(j$articulo)))
+  enlace <- if (!is.null(j$id)) sprintf('<a href="%s.html#%s">%s</a>', j$slug, j$id, cita)
+  quien <- paste("el", en_minuscula(j$lo_trae), "de esta ley")
+  sprintf('<p class="linea" data-pagefind-ignore>%s</p>',
+    if (is.null(enlace)) sprintf("%s %s. Se cita como %s, que no está en esta biblioteca.",
+                                 VERBO_PRESENTE[[j$ordena]], quien, cita)
+    else if (isTRUE(j$cambio_despues)) sprintf("%s %s y después cambió. El que rige es %s.",
+                                               VERBO_PASADO[[j$ordena]], quien, enlace)
+    else sprintf("%s %s. Se cita como %s.", VERBO_PRESENTE[[j$ordena]], quien, enlace))
+}
+
+# Los parrafos de un articulo. Si es ajeno y la ley sigue con lo suyo antes del encabezado
+# siguiente, una linea lo dice: sin ella, esas ordenes se leerian como parte del otro.
+LINEA_SIGUE_LA_LEY <- "Hasta aquí el artículo transcrito. Lo que sigue es de esta ley."
+cuerpo_articulo <- function(a) {
+  if (is.null(a[["ajeno"]])) return(parrafos_html(a$texto))
+  partes <- partes_ajeno(a$texto)
+  c(parrafos_html(partes$transcrito),
+    if (!is.null(partes$sigue)) c(sprintf('<p class="linea" data-pagefind-ignore>%s</p>', LINEA_SIGUE_LA_LEY),
+                                  parrafos_html(partes$sigue)))
 }
 
 # ---- Pagina de una norma ----------------------------------------------------
@@ -478,9 +515,10 @@ pagina_norma <- function(n) {
     c(encabezado_articulo(a),
       "",
       "```{=html}",
+      linea_ajeno(a),
       linea_modificacion(a),
       sprintf('<div class="articulo" id="cuerpo-%s">', a$id),
-      parrafos_html(a$texto),
+      cuerpo_articulo(a),
       "</div>",
       "```",
       "")
@@ -1023,7 +1061,9 @@ extracto_tematico <- function(n, claves) {
   segmentos <- c(Filter(function(x) isTRUE(x$es_articulo), n$articulos),
                  Filter(function(x) !isTRUE(x$es_articulo), n$articulos))
   for (seg in segmentos) {
-    for (bloque in strsplit(seg$texto, "\n\n", fixed = TRUE)[[1]]) {
+    # De un articulo transcrito, solo lo suyo: lo que sigue es de la ley que lo trae.
+    suyo <- if (is.null(seg$ajeno)) seg$texto else partes_ajeno(seg$texto)$transcrito
+    for (bloque in strsplit(suyo, "\n\n", fixed = TRUE)[[1]]) {
       if (!nzchar(trimws(bloque))) next
       if (!grepl(patron, plano_de(bloque), perl = TRUE)) next
       texto <- trimws(bloque)

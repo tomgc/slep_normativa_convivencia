@@ -286,9 +286,16 @@
     },
     {
       "id": "art-110-bis",
-      "etiqueta": "Artículo 110 bis",
+      "etiqueta": "Artículo 110 bis del Código Procesal Penal",
       "es_articulo": true,
-      "texto": "\"Artículo 110 bis.- Designación de curador ad litem. En los casos en que las víctimas menores de edad de los delitos establecidos en los Párrafos 5, 6 y 6 bis del Título VII del Libro Segundo, y en los artículos 141, incisos cuarto y quinto; 142; 372 bis; 390; 391; 395; 397, número 1; 411 bis; 411 ter; 411 quáter, y 433, número 1, todos del Código Penal, carezcan de representante legal o cuando, por motivos fundados, se estimare que sus intereses son independientes o contradictorios con los de aquel a quien corresponda representarlos, el juez podrá designarles un curador ad litem de cualquier institución que se dedique a la defensa, promoción o protección de los derechos de la infancia.\".\n\n3) Derógase el artículo 191 bis. 4) Suprímese, en el inciso segundo del artículo 280, la siguiente frase: \"o se tratare de la situación señalada en el artículo 191 bis\". 5) Incorpórase, en el artículo 310, a continuación de la palabra \"intermedio\", la siguiente frase: \", teniendo éste el deber de impedir que se formulen preguntas que puedan causar sufrimiento o afectación grave de la dignidad del niño, niña o adolescente, a efectos de resguardar su interés superior\".\n\nDISPOSICIONES TRANSITORIAS"
+      "texto": "\"Artículo 110 bis.- Designación de curador ad litem. En los casos en que las víctimas menores de edad de los delitos establecidos en los Párrafos 5, 6 y 6 bis del Título VII del Libro Segundo, y en los artículos 141, incisos cuarto y quinto; 142; 372 bis; 390; 391; 395; 397, número 1; 411 bis; 411 ter; 411 quáter, y 433, número 1, todos del Código Penal, carezcan de representante legal o cuando, por motivos fundados, se estimare que sus intereses son independientes o contradictorios con los de aquel a quien corresponda representarlos, el juez podrá designarles un curador ad litem de cualquier institución que se dedique a la defensa, promoción o protección de los derechos de la infancia.\".\n\n3) Derógase el artículo 191 bis. 4) Suprímese, en el inciso segundo del artículo 280, la siguiente frase: \"o se tratare de la situación señalada en el artículo 191 bis\". 5) Incorpórase, en el artículo 310, a continuación de la palabra \"intermedio\", la siguiente frase: \", teniendo éste el deber de impedir que se formulen preguntas que puedan causar sufrimiento o afectación grave de la dignidad del niño, niña o adolescente, a efectos de resguardar su interés superior\".\n\nDISPOSICIONES TRANSITORIAS",
+      "ajeno": {
+        "norma": "Código Procesal Penal",
+        "articulo": "Artículo 110 bis",
+        "ordena": "agrega",
+        "lo_trae": "Artículo 32",
+        "slug": "codigo_procesal_penal"
+      }
     },
     {
       "id": "art-1-transitorio",

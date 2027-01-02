@@ -1575,30 +1575,30 @@
       "hacia": "ley_19979_jornada_escolar_completa",
       "tipo": "remision",
       "articulo": "art-3",
-      "etiqueta_articulo": "Artículo 3º",
+      "etiqueta_articulo": "Artículo 3º de la Ley de Subvenciones",
       "cita_literal": "ley Nº19.979",
       "n_citas": 2,
-      "explicacion": "Cita «ley Nº19.979» en Artículo 3º y en otro fragmento."
+      "explicacion": "Cita «ley Nº19.979» en Artículo 3º de la Ley de Subvenciones y en otro fragmento."
     },
     {
       "desde": "ley_20845_inclusion_escolar",
       "hacia": "codigo_penal",
       "tipo": "remision",
       "articulo": "art-12",
-      "etiqueta_articulo": "Artículo 12",
+      "etiqueta_articulo": "Artículo 12 de la Ley General de Educación",
       "cita_literal": "Código Penal",
       "n_citas": 2,
-      "explicacion": "Cita «Código Penal» en Artículo 12 y en otro fragmento."
+      "explicacion": "Cita «Código Penal» en Artículo 12 de la Ley General de Educación y en otro fragmento."
     },
     {
       "desde": "ley_20845_inclusion_escolar",
       "hacia": "dfl_2_subvenciones",
       "tipo": "remision",
       "articulo": "art-12",
-      "etiqueta_articulo": "Artículo 12",
+      "etiqueta_articulo": "Artículo 12 de la Ley General de Educación",
       "cita_literal": "decreto con fuerza de ley Nº2",
       "n_citas": 25,
-      "explicacion": "Cita «decreto con fuerza de ley Nº2» en Artículo 12 y en otros 24 fragmentos."
+      "explicacion": "Cita «decreto con fuerza de ley Nº2» en Artículo 12 de la Ley General de Educación y en otros 24 fragmentos."
     },
     {
       "desde": "ley_20845_inclusion_escolar",
@@ -1725,20 +1725,20 @@
       "hacia": "ley_21430_garantias_ninez",
       "tipo": "remision",
       "articulo": "art-10-quater",
-      "etiqueta_articulo": "Artículo 10 quater",
+      "etiqueta_articulo": "Artículo 10 quater de la Ley General de Educación",
       "cita_literal": "ley N° 21.430",
       "n_citas": 1,
-      "explicacion": "Cita «ley N° 21.430» en Artículo 10 quater."
+      "explicacion": "Cita «ley N° 21.430» en Artículo 10 quater de la Ley General de Educación."
     },
     {
       "desde": "ley_21801_celulares",
       "hacia": "dfl_2_subvenciones",
       "tipo": "remision",
       "articulo": "art-10-bis",
-      "etiqueta_articulo": "Artículo 10 bis",
+      "etiqueta_articulo": "Artículo 10 bis de la Ley General de Educación",
       "cita_literal": "decreto con fuerza de ley N° 2",
       "n_citas": 1,
-      "explicacion": "Cita «decreto con fuerza de ley N° 2» en Artículo 10 bis."
+      "explicacion": "Cita «decreto con fuerza de ley N° 2» en Artículo 10 bis de la Ley General de Educación."
     },
     {
       "desde": "ley_21801_celulares",
@@ -1765,30 +1765,30 @@
       "hacia": "ley_21430_garantias_ninez",
       "tipo": "remision",
       "articulo": "art-16-a",
-      "etiqueta_articulo": "Artículo 16 A",
+      "etiqueta_articulo": "Artículo 16 A de la Ley General de Educación",
       "cita_literal": "ley N° 21.430",
       "n_citas": 4,
-      "explicacion": "Cita «ley N° 21.430» en Artículo 16 A y en otros 3 fragmentos."
+      "explicacion": "Cita «ley N° 21.430» en Artículo 16 A de la Ley General de Educación y en otros 3 fragmentos."
     },
     {
       "desde": "ley_21809_convivencia_educativa",
       "hacia": "ley_21545_tea",
       "tipo": "remision",
       "articulo": "art-16-a",
-      "etiqueta_articulo": "Artículo 16 A",
+      "etiqueta_articulo": "Artículo 16 A de la Ley General de Educación",
       "cita_literal": "ley N° 21.545",
       "n_citas": 2,
-      "explicacion": "Cita «ley N° 21.545» en Artículo 16 A y en otro fragmento."
+      "explicacion": "Cita «ley N° 21.545» en Artículo 16 A de la Ley General de Educación y en otro fragmento."
     },
     {
       "desde": "ley_21809_convivencia_educativa",
       "hacia": "ley_21643_acoso_trabajo",
       "tipo": "remision",
       "articulo": "art-16-b",
-      "etiqueta_articulo": "Artículo 16 B",
+      "etiqueta_articulo": "Artículo 16 B de la Ley General de Educación",
       "cita_literal": "ley N° 21.643",
       "n_citas": 1,
-      "explicacion": "Cita «ley N° 21.643» en Artículo 16 B."
+      "explicacion": "Cita «ley N° 21.643» en Artículo 16 B de la Ley General de Educación."
     },
     {
       "desde": "ley_21809_convivencia_educativa",
@@ -1805,10 +1805,10 @@
       "hacia": "dfl_1_estatuto_asistentes_educacion",
       "tipo": "remision",
       "articulo": "art-16-e",
-      "etiqueta_articulo": "Artículo 16 E",
+      "etiqueta_articulo": "Artículo 16 E de la Ley General de Educación",
       "cita_literal": "decreto con fuerza de ley N° 1",
       "n_citas": 2,
-      "explicacion": "Cita «decreto con fuerza de ley N° 1» en Artículo 16 E y en otro fragmento."
+      "explicacion": "Cita «decreto con fuerza de ley N° 1» en Artículo 16 E de la Ley General de Educación y en otro fragmento."
     },
     {
       "desde": "ley_21809_convivencia_educativa",
