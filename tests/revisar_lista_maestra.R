@@ -26,6 +26,7 @@ source(here::here("10_utils", "10_utils.R"))
 CON_VISTA <- !"--sin-vista" %in% commandArgs(trailingOnly = TRUE)
 instalar_si_falta(c("dplyr", "tibble", "jsonlite", "fs", "here", if (CON_VISTA) "openxlsx"))
 source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_ley_chile.R"))
 suppressPackageStartupMessages(library(dplyr))
 
 ORIGEN <- "lista_maestra"
@@ -189,7 +190,10 @@ exigir(lista$id[lista$aprobacion_convivencia == "Aprobada" &
 catalogo <- jsonlite::read_json(ruta_datos("catalogo.json"))[["normas"]]
 sitio <- tibble::tibble(
   nombre_en_sitio = vapply(catalogo, \(n) n[["slug"]], character(1)),
-  origen_texto    = vapply(catalogo, \(n) n[["origen_texto"]], character(1))
+  tipo_sitio      = vapply(catalogo, \(n) n[["tipo"]], character(1)),
+  origen_texto    = vapply(catalogo, \(n) n[["origen_texto"]], character(1)),
+  version         = vapply(catalogo, \(n) coalesce(n[["version"]], NA_character_), character(1)),
+  vigencia_sitio  = vapply(catalogo, \(n) n[["vigencia"]][["estado"]], character(1))
 )
 exigir(setdiff(sitio$nombre_en_sitio, lista$nombre_en_sitio),
        "Está publicado en el sitio y no está en la lista")
@@ -201,6 +205,13 @@ cruce <- lista |>
 exigir(cruce$id[(cruce$origen_texto == "ocr_revisado") !=
                   (cruce$aprobacion_convivencia == "Aprobada")],
        "La aprobación de la lista y la que muestra el sitio no coinciden")
+# De una ley, un decreto o un código, la versión la trae el propio PDF: la lista no puede
+# decir otra. Y el sitio dice «Vigente» solo si la lista también lo dice.
+con_version <- cruce |> filter(tipo_sitio %in% TIPOS_LEY_CHILE)
+exigir(con_version$id[coalesce(con_version$version_en_sitio != con_version$version, TRUE)],
+       "La versión de la lista no es la que trae el documento del sitio")
+exigir(con_version$id[(con_version$vigencia_sitio == "vigente") != (con_version$vigencia == "Vigente")],
+       "La vigencia de la lista y la que muestra el sitio no coinciden")
 
 # ---- 5. La lista contra los archivos ----------------------------------------
 # La huella (md5) dice si el archivo es el mismo que se registro. La carpeta de

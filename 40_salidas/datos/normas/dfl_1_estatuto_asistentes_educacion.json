@@ -12,13 +12,15 @@
   "anios_alternativos": [1996],
   "fuente_anios_alternativos": "el DFL N° 1 del Ministerio de Educación, que fija el texto refundido de la ley N° 19.070, se promulgó el 10 de septiembre de 1996 y se publicó en el Diario Oficial el 22 de enero de 1997: Las dos formas de citarlo son legítimas y apuntan al mismo documento. El catálogo lo ubica en 1997, el año de publicación. Verificado en Ley Chile el 26 de agosto de 2026. Las normas de esta biblioteca lo citan de las dos maneras: La Ley 21.545, artículo 19, dice «de 1997», y la Ley 21.809, artículo 5, «de 1996».",
   "vigencia": {
-    "estado": "sin_confirmar",
-    "rotulo": "Vigencia sin confirmar",
+    "estado": "vigente",
+    "fuente": "Ley Chile, consultada el 1 de enero de 2027",
+    "rotulo": "Vigente",
     "sustituye_a": []
   },
   "avisos": [],
   "grupo_acto": null,
   "version": "2026-07-01",
+  "publicada": "1997-01-22",
   "paginas": 66,
   "pdf": "dfl_1_estatuto_asistentes_educacion.pdf",
   "sin_capa_texto": false,

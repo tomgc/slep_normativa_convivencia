@@ -12,13 +12,15 @@
   "anios_alternativos": [2010],
   "fuente_anios_alternativos": "según el encabezado del propio documento, se promulgó el 9 de agosto de 2010 y se publicó el 29 de junio de 2011. Las normas de esta biblioteca lo citan como «de 2010».",
   "vigencia": {
-    "estado": "sin_confirmar",
-    "rotulo": "Vigencia sin confirmar",
+    "estado": "vigente",
+    "fuente": "Ley Chile, consultada el 1 de enero de 2027",
+    "rotulo": "Vigente",
     "sustituye_a": []
   },
   "avisos": [],
   "grupo_acto": null,
   "version": "2026-03-03",
+  "publicada": "2011-06-29",
   "paginas": 20,
   "pdf": "dfl_315_perdida_reconocimiento_oficial.pdf",
   "sin_capa_texto": false,

@@ -29,6 +29,11 @@ comprobar("la ficha antigua", identical(
 comprobar("un documento sin ficha no inventa una fecha",
           is.null(fecha_de_ficha("MATERIA: Revisión de mochilas", "version")))
 
+comprobar("una versión anterior a la publicación no se muestra",
+          !version_creible(list(version = "2016-03-03", publicada = "2016-04-02")) &&
+            version_creible(list(version = "2016-04-02", publicada = "2016-04-02")) &&
+            !version_creible(list(publicada = "2016-04-02")))
+
 cat("El archivo\n")
 DATOS <- leer_modificaciones()
 comprobar(sprintf("se lee: %d normas y %d modificatorias", length(DATOS[["normas"]]),
@@ -63,7 +68,7 @@ ajeno <- declarado; names(ajeno[["normas"]][["ley_x"]][["articulos"]]) <- "art-9
 comprobar("si nombra un artículo que no existe, se detiene",
           inherits(try(con_modificaciones(norma, ajeno), silent = TRUE), "try-error"))
 sin_datos <- setdiff(
-  vapply(Filter(function(n) n[["tipo"]] %in% c("ley", "dfl", "dto", "codigo") &&
+  vapply(Filter(function(n) n[["tipo"]] %in% TIPOS_LEY_CHILE &&
                   !identical(n[["vigencia"]][["estado"]], "sustituido"),
                 jsonlite::fromJSON(ruta_datos("catalogo.json"), simplifyVector = FALSE)[["normas"]]),
          function(n) n[["slug"]], character(1)),

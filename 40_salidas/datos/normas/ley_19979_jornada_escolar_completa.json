@@ -12,13 +12,15 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "sin_confirmar",
-    "rotulo": "Vigencia sin confirmar",
+    "estado": "vigente",
+    "fuente": "Ley Chile, consultada el 1 de enero de 2027",
+    "rotulo": "Vigente",
     "sustituye_a": []
   },
   "avisos": [],
   "grupo_acto": null,
   "version": "2026-07-01",
+  "publicada": "2004-11-06",
   "paginas": 17,
   "pdf": "ley_19979_jornada_escolar_completa.pdf",
   "sin_capa_texto": false,

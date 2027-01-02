@@ -14,6 +14,11 @@
 # Creado: 2027-01-01 (encargo 20270101_leyes_bien_leidas)
 # =============================================================================
 
+# Los tipos que se consultan en Ley Chile: de ellos se declara la vigencia con la fecha de
+# su versión. Una resolución también puede estar ahí, pero la dicta un servicio y su
+# vigencia se comprueba en el sitio de ese servicio.
+TIPOS_LEY_CHILE <- c("ley", "dfl", "dto", "codigo")
+
 RUTA_MODIFICACIONES <- ruta_insumos("curaduria", "modificaciones_ley_chile.json")
 
 # ---- Fechas de la ficha -----------------------------------------------------
@@ -33,6 +38,13 @@ fecha_de_ficha <- function(cabecera, campo = c("version", "publicacion")) {
   mes <- match(m[[1]][3], MESES_LEY_CHILE)
   if (is.na(mes)) return(NULL)
   sprintf("%s-%02d-%s", m[[1]][4], mes, m[[1]][2])
+}
+
+# Ninguna norma rige antes de publicarse. Si la ficha dice que sí, la fecha de la versión
+# está mal en Ley Chile y el sitio no la repite: la explica en la ficha de la norma.
+# Las fechas van como AAAA-MM-DD, y así escritas se ordenan solas.
+version_creible <- function(n) {
+  !is.null(n[["version"]]) && (is.null(n[["publicada"]]) || n[["version"]] >= n[["publicada"]])
 }
 
 # ---- Lectura del archivo de modificaciones ----------------------------------

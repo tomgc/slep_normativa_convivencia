@@ -12,13 +12,15 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "sin_confirmar",
-    "rotulo": "Vigencia sin confirmar",
+    "estado": "vigente",
+    "fuente": "Ley Chile, consultada el 1 de enero de 2027",
+    "rotulo": "Vigente",
     "sustituye_a": []
   },
   "avisos": [],
   "grupo_acto": null,
   "version": "1996-01-19",
+  "publicada": "1990-11-08",
   "paginas": 6,
   "pdf": "dto_565_centros_padres_apoderados.pdf",
   "sin_capa_texto": false,

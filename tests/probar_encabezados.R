@@ -13,6 +13,7 @@
 source(here::here("10_utils", "10_utils.R"))
 instalar_si_falta(c("jsonlite", "stringi", "fs", "here"))
 source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_ley_chile.R"))
 
 fallas <- 0L
 comprobar <- function(caso, bien) {
@@ -59,7 +60,7 @@ comprobar("«séptimo» es 7, «trigésimo octavo» es 38 y «único» no es un 
 # ---- Corpus -----------------------------------------------------------------
 cat("El corpus\n")
 normas <- lapply(fs::dir_ls(ruta_normas(), glob = "*.json"), jsonlite::fromJSON, simplifyVector = FALSE)
-con_articulos <- Filter(function(n) n[["tipo"]] %in% c("ley", "dfl", "dto", "codigo") &&
+con_articulos <- Filter(function(n) n[["tipo"]] %in% TIPOS_LEY_CHILE &&
                           identical(n[["origen_texto"]], "capa_texto_pdf"), normas)
 
 # Empieza como un artículo, pero el patrón no lo reconoció y quedó dentro del anterior.

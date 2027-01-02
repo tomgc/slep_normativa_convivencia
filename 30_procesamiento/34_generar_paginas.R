@@ -84,9 +84,13 @@ titulo_para_leer <- function(titulo) {
 }
 
 # Que se sabe de la vigencia y del texto, en palabras. Cuando la norma trae un aviso
-# de vigencia, el aviso lo dice y aqui no se repite.
+# de vigencia, el aviso lo dice y aqui no se repite. «Vigente» va siempre con la fecha de
+# la version: una ley cambia, y lo que rige es una version de ella. Salvo que Ley Chile
+# traiga una fecha imposible (version_creible, 10_utils/10_ley_chile.R).
 estado_en_palabras <- function(n) c(
-  if (!n$vigencia$estado %in% ESTADOS_CON_AVISO) n$vigencia$rotulo,
+  if (identical(n$vigencia$estado, "vigente") && version_creible(n))
+    sprintf("%s, versión del %s", n$vigencia$rotulo, fecha_en_palabras(n[["version"]]))
+  else if (!n$vigencia$estado %in% ESTADOS_CON_AVISO) n$vigencia$rotulo,
   if (identical(n$origen_texto, "ocr_pendiente_revision")) "Transcripción sin revisar"
 )
 
@@ -359,6 +363,9 @@ pagina_norma <- function(n) {
          n[["fuente_anio"]]),
     if (!is.null(n$vigencia[["fuente"]]))
       fila("Vigencia", escapar_html(n$vigencia$rotulo), n$vigencia[["fuente"]]),
+    if (!is.null(n[["id_ley_chile"]]))
+      fila("Versión", sprintf('%s. <a href="%s">Ver en Ley Chile</a>', fecha_en_palabras(n[["version"]]),
+                              enlace_ley_chile(n[["id_ley_chile"]]))),
     # Solo aparece cuando la curaduria declaro alguno: explica por que una cita "de
     # 1996" a un documento que el catalogo ubica en 1997 lleva hasta aqui.
     if (length(n[["anios_alternativos"]]) > 0L)

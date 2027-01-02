@@ -508,6 +508,7 @@ construir_norma <- function(meta) {
     grupo_acto = grupo_acto_de(slug),
     # De la ficha de Ley Chile, en la primera pagina: desde cuando rige esta version.
     version = fecha_de_ficha(cabecera, "version"),
+    publicada = fecha_de_ficha(cabecera, "publicacion"),
     paginas = meta$paginas,
     pdf = paste0(slug, ".pdf"),
     sin_capa_texto = isTRUE(meta$sin_capa_texto),

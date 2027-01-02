@@ -12,13 +12,15 @@
   "anios_alternativos": [],
   "fuente_anios_alternativos": null,
   "vigencia": {
-    "estado": "sin_confirmar",
-    "rotulo": "Vigencia sin confirmar",
+    "estado": "vigente",
+    "fuente": "Ley Chile, consultada el 1 de enero de 2027",
+    "rotulo": "Vigente",
     "sustituye_a": []
   },
   "avisos": [],
   "grupo_acto": null,
   "version": "2023-03-10",
+  "publicada": "2023-03-10",
   "paginas": 9,
   "pdf": "ley_21545_tea.pdf",
   "sin_capa_texto": false,
