@@ -44,7 +44,17 @@
       "id": "art-unico",
       "etiqueta": "Artículo único",
       "es_articulo": true,
-      "texto": "\"Artículo único.- Introdúcense las siguientes modificaciones en el decreto con fuerza de ley Nº 2, del Ministerio de Educación, del año 2010, que fija el texto refundido, coordinado y sistematizado de la ley Nº 20.370, General de Educación:\n\n1.- Modifícase el artículo 15 del siguiente modo:\n\na) Intercálase en su inciso segundo, a continuación de la locución \"proyecto educativo\", lo siguiente: \", promover la buena convivencia escolar y prevenir toda forma de violencia física o psicológica, agresiones u hostigamientos, conforme a lo establecido en el Párrafo 3º de este Título,\".\n\nb) Agrégase el siguiente inciso tercero:\n\n\"Aquellos establecimientos que no se encuentren legalmente obligados a constituir dicho organismo deberán crear un Comité de Buena Convivencia Escolar u otra entidad de similares características, que cumpla las funciones de promoción y prevención señaladas en el inciso anterior. Todos los establecimientos educacionales deberán contar con un encargado de convivencia escolar, que será responsable de la implementacíón de las medidas que determinen el Consejo Escolar o el Comité de Buena Convivencia Escolar, según corresponda, y que deberán constar en un plan de gestión.\".\n\n2.- Agrégase, en su Título Preliminar, el siguiente Párrafo 3º:\n\n\"Párrafo 3º\n\nConvivencia Escolar"
+      "texto": "\"Artículo único.- Introdúcense las siguientes modificaciones en el decreto con fuerza de ley Nº 2, del Ministerio de Educación, del año 2010, que fija el texto refundido, coordinado y sistematizado de la ley Nº 20.370, General de Educación:\n\n1.- Modifícase el artículo 15 del siguiente modo:\n\na) Intercálase en su inciso segundo, a continuación de la locución \"proyecto educativo\", lo siguiente: \", promover la buena convivencia escolar y prevenir toda forma de violencia física o psicológica, agresiones u hostigamientos, conforme a lo establecido en el Párrafo 3º de este Título,\".\n\nb) Agrégase el siguiente inciso tercero:\n\n\"Aquellos establecimientos que no se encuentren legalmente obligados a constituir dicho organismo deberán crear un Comité de Buena Convivencia Escolar u otra entidad de similares características, que cumpla las funciones de promoción y prevención señaladas en el inciso anterior. Todos los establecimientos educacionales deberán contar con un encargado de convivencia escolar, que será responsable de la implementacíón de las medidas que determinen el Consejo Escolar o el Comité de Buena Convivencia Escolar, según corresponda, y que deberán constar en un plan de gestión.\".\n\n2.- Agrégase, en su Título Preliminar, el siguiente Párrafo 3º:\n\n\"Párrafo 3º\n\nConvivencia Escolar",
+      "aviso": {
+        "rotulo": "Lo que dice del encargado de convivencia ya no rige",
+        "texto": "Desde el 1 de julio de 2026 la figura es el coordinador de convivencia educativa, con un equipo. El texto que rige es el artículo 15 de la Ley General de Educación.",
+        "fuentes": [
+          {
+            "texto": "Ley 21.809, de 2026, artículo 1, número 4",
+            "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"
+          }
+        ]
+      }
     },
     {
       "id": "art-16-a",

@@ -68,6 +68,7 @@
       "fuente_anio": "lo verificó el Área de Monitoreo en la web, el 25 de agosto de 2026; el PDF no trae una fecha que se pueda leer"
     },
     "dictamen_52_77_expulsion": {
+      "vigencia": {"estado": "anterior", "rotulo": "Anterior a la Ley 21.809", "aviso": {"texto": "Explica el procedimiento de expulsión y cancelación de matrícula como era hasta junio de 2026. Desde el 1 de julio de 2026 se exige además un informe previo de una comisión (profesor jefe, coordinador de convivencia educativa y un integrante del equipo técnico pedagógico). Para el procedimiento completo, use el artículo 6, letra d), de la Ley de Subvenciones.", "corto": "No considera el informe previo de la comisión, que se exige desde julio de 2026.", "fuentes": [{"texto": "Ley 21.809, de 2026, artículo 2, números 5 y 6", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"}, {"texto": "Ley de Subvenciones, artículo 6, letra d)", "url": "https://www.bcn.cl/leychile/navegar?idNorma=127911"}]}},
       "anio": 2025,
       "fuente_anio": "texto del propio documento, sección ANTECEDENTES: es un texto refundido y se adopta el año del dictamen más reciente de los dos para el índice por año",
       "notas_ficha": [
@@ -79,6 +80,28 @@
       "fuente_anios_alternativos": "texto refundido: el documento refunde el Dictamen N° 52, de 17 de febrero de 2020, y el N° 77, de 19 de diciembre de 2025, ambos citados en su propia sección ANTECEDENTES. El catálogo lo ubica en 2025; una cita a «Dictamen N° 52, de 2020» apunta a este documento."
     },
     "dfl_1_estatuto_asistentes_educacion": {
+      "avisos_articulos": {
+        "art-18-m": {
+          "rotulo": "Puede estar rigiendo con otro texto",
+          "texto": "La Ley 21.625 lo cambia desde el año siguiente a la entrada en vigencia de su reglamento. Ley Chile dice que se aprobó en septiembre de 2025 (Decreto 142) y todavía muestra el cambio como pendiente. Antes de aplicar este artículo, hay que confirmarlo.",
+          "fuentes": [{"texto": "Ley 21.625, de 2023, artículo segundo transitorio", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1197193"}, {"texto": "Versiones del Estatuto Docente en Ley Chile", "url": "https://www.bcn.cl/leychile/navegar?idNorma=60439"}]
+        },
+        "art-18-n": {
+          "rotulo": "Puede estar rigiendo con otro texto",
+          "texto": "La Ley 21.625 lo cambia desde el año siguiente a la entrada en vigencia de su reglamento. Ley Chile dice que se aprobó en septiembre de 2025 (Decreto 142) y todavía muestra el cambio como pendiente. Antes de aplicar este artículo, hay que confirmarlo.",
+          "fuentes": [{"texto": "Ley 21.625, de 2023, artículo segundo transitorio", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1197193"}, {"texto": "Versiones del Estatuto Docente en Ley Chile", "url": "https://www.bcn.cl/leychile/navegar?idNorma=60439"}]
+        },
+        "art-18-nn": {
+          "rotulo": "Puede estar rigiendo con otro texto",
+          "texto": "La Ley 21.625 lo cambia desde el año siguiente a la entrada en vigencia de su reglamento. Ley Chile dice que se aprobó en septiembre de 2025 (Decreto 142) y todavía muestra el cambio como pendiente. Antes de aplicar este artículo, hay que confirmarlo.",
+          "fuentes": [{"texto": "Ley 21.625, de 2023, artículo segundo transitorio", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1197193"}, {"texto": "Versiones del Estatuto Docente en Ley Chile", "url": "https://www.bcn.cl/leychile/navegar?idNorma=60439"}]
+        },
+        "art-18-s": {
+          "rotulo": "Puede estar rigiendo con otro texto",
+          "texto": "La Ley 21.625 lo cambia desde el año siguiente a la entrada en vigencia de su reglamento. Ley Chile dice que se aprobó en septiembre de 2025 (Decreto 142) y todavía muestra el cambio como pendiente. Antes de aplicar este artículo, hay que confirmarlo.",
+          "fuentes": [{"texto": "Ley 21.625, de 2023, artículo segundo transitorio", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1197193"}, {"texto": "Versiones del Estatuto Docente en Ley Chile", "url": "https://www.bcn.cl/leychile/navegar?idNorma=60439"}]
+        }
+      },
       "nombre": "Estatuto Docente",
       "fuente_nombre": "así lo llama la Superintendencia de Educación, en la Resolución Exenta 482, al citarlo",
       "anios_alternativos": [
@@ -118,6 +141,13 @@
       }
     },
     "ley_20536_violencia_escolar": {
+      "avisos_articulos": {
+        "art-unico": {
+          "rotulo": "Lo que dice del encargado de convivencia ya no rige",
+          "texto": "Desde el 1 de julio de 2026 la figura es el coordinador de convivencia educativa, con un equipo. El texto que rige es el artículo 15 de la Ley General de Educación.",
+          "fuentes": [{"texto": "Ley 21.809, de 2026, artículo 1, número 4", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"}]
+        }
+      },
       "notas_ficha": [
         "Artículos 16 A a 16 E: incorporados a la Ley General de Educación (DFL 2/2009) por esta ley."
       ],
@@ -225,6 +255,13 @@
       }
     },
     "ley_20845_inclusion_escolar": {
+      "avisos_articulos": {
+        "art-2": {
+          "rotulo": "El procedimiento de expulsión cambió después",
+          "texto": "Lo modificaron la Ley 21.128, de 2018, y la Ley 21.809, de 2026. El texto completo que rige está en la Ley de Subvenciones, artículo 6, letra d).",
+          "fuentes": [{"texto": "Ley de Subvenciones, artículo 6, letra d)", "url": "https://www.bcn.cl/leychile/navegar?idNorma=127911"}]
+        }
+      },
       "vigencia": {
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
@@ -549,6 +586,13 @@
       }
     },
     "ley_21128_aula_segura": {
+      "avisos_articulos": {
+        "art-1": {
+          "rotulo": "El procedimiento de expulsión tiene hoy un paso más",
+          "texto": "Desde el 1 de julio de 2026 se exige además un informe previo de una comisión (profesor jefe, coordinador de convivencia educativa y un integrante del equipo técnico pedagógico). El texto completo que rige está en la Ley de Subvenciones, artículo 6, letra d).",
+          "fuentes": [{"texto": "Ley 21.809, de 2026, artículo 2, números 5 y 6", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"}, {"texto": "Ley de Subvenciones, artículo 6, letra d)", "url": "https://www.bcn.cl/leychile/navegar?idNorma=127911"}]
+        }
+      },
       "vigencia": {
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"

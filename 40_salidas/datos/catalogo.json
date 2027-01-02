@@ -1246,11 +1246,29 @@
       "anios_alternativos": [2020],
       "fuente_anios_alternativos": "texto refundido: el documento refunde el Dictamen N° 52, de 17 de febrero de 2020, y el N° 77, de 19 de diciembre de 2025, ambos citados en su propia sección ANTECEDENTES. El catálogo lo ubica en 2025; una cita a «Dictamen N° 52, de 2020» apunta a este documento.",
       "vigencia": {
-        "estado": "sin_confirmar",
-        "rotulo": "Vigencia sin confirmar",
+        "estado": "anterior",
+        "rotulo": "Anterior a la Ley 21.809",
         "sustituye_a": []
       },
-      "avisos": [],
+      "avisos": [
+        {
+          "clase": "vigencia",
+          "rotulo": "Anterior a la Ley 21.809",
+          "texto": "Explica el procedimiento de expulsión y cancelación de matrícula como era hasta junio de 2026. Desde el 1 de julio de 2026 se exige además un informe previo de una comisión (profesor jefe, coordinador de convivencia educativa y un integrante del equipo técnico pedagógico). Para el procedimiento completo, use el artículo 6, letra d), de la Ley de Subvenciones.",
+          "corto": "No considera el informe previo de la comisión, que se exige desde julio de 2026.",
+          "antes_de_fuentes": "Consta en:",
+          "fuentes": [
+            {
+              "texto": "Ley 21.809, de 2026, artículo 2, números 5 y 6",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"
+            },
+            {
+              "texto": "Ley de Subvenciones, artículo 6, letra d)",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=127911"
+            }
+          ]
+        }
+      ],
       "grupo_acto": null,
       "version": null,
       "promulgada": null,
