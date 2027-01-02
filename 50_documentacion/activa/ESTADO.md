@@ -7,7 +7,7 @@ sesion_actual: v07
 ultima_actividad: 2027-01-01
 maneja_sensibles: false
 tipo_pendiente: nuevo
-sesion_abierta: false
+sesion_abierta: true
 maquina: estacion_macos
 commit_cierre: b0fe974
 traspaso_vigente: traspaso_cierre_v07.md
