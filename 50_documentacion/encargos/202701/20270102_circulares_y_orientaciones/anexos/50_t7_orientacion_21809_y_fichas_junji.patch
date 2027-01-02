@@ -1,0 +1,663 @@
+diff --git a/10_utils/10_configuracion.R b/10_utils/10_configuracion.R
+index 6597ed9..3c44c37 100644
+--- a/10_utils/10_configuracion.R
++++ b/10_utils/10_configuracion.R
+@@ -158,8 +158,9 @@ OCR_DPI <- 300L
+ #                          convivencia. Solo el equipo mueve un documento a este
+ #                          estado, editando 20_insumos/curaduria/.
+ #   sin_texto              ni capa de texto ni reconocimiento disponible.
++#   solo_ficha             quien lo escribio no deja reproducirlo: van su ficha y su indice.
+ ORIGENES_TEXTO <- c("capa_texto_pdf", "ocr_pendiente_revision",
+-                    "ocr_revisado", "sin_texto")
++                    "ocr_revisado", "sin_texto", "solo_ficha")
+ 
+ # Aviso que el sitio muestra antes del texto mientras la transcripcion no este
+ # validada. Literal fijado por el equipo el 2026-08-25, sin su «en revisión» desde el
+diff --git a/10_utils/10_curaduria.R b/10_utils/10_curaduria.R
+index 8b21b2f..cccfdf0 100644
+--- a/10_utils/10_curaduria.R
++++ b/10_utils/10_curaduria.R
+@@ -30,7 +30,7 @@ exigir_objeto <- function(x, donde, campo) {
+ # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
+ CLAVES_CURADURIA <- c("origen_texto", "paginas_de_resolucion", "anio", "anios_alternativos", "titulo", "tipo",
+                       "nombre", "emisor", "vigencia", "aviso_documento", "modificada_por", "alcance_texto",
+-                      "seleccion", "servicio_local", "avisos_articulos", "notas_ficha")
++                      "enlace_oficial", "solo_ficha", "seleccion", "servicio_local", "avisos_articulos", "notas_ficha")
+ 
+ # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
+ # «sin efecto» declarado para una norma que no existe no se publica nunca.
+@@ -182,6 +182,29 @@ leer_modificada_por <- function(declarados, donde) lapply(declarados, function(m
+   m[c("norma", "cambio", "fuente")]
+ })
+ 
++# ---- Un documento que solo tiene su ficha --------------------------------------
++# Hay quien no deja reproducir un documento sin su permiso escrito. De ese se publica la
++# ficha: qué es, quién lo publica, dónde se lee y en qué página trata cada cosa. Ni su PDF
++# ni su texto entran al repositorio.
++leer_enlace_oficial <- function(url, donde) {
++  if (is.null(url)) return(NULL)
++  if (!is.character(url) || length(url) != 1L || !grepl("^https://[^ ]+$", url))
++    stop(sprintf("Curaduria, '%s': `enlace_oficial` tiene que ser una direccion que empiece con https://.", donde), call. = FALSE)
++  url
++}
++leer_solo_ficha <- function(f, enlace, donde) {
++  exigir_objeto(f, donde, "`solo_ficha`")
++  exigir_texto(f[["motivo"]], donde, "`solo_ficha` no trae `motivo`")
++  exigir_texto(enlace, donde, "`solo_ficha` sin `enlace_oficial`")
++  if (!is.numeric(f[["paginas"]]) || length(f[["indice"]]) == 0L)
++    stop(sprintf("Curaduria, '%s': `solo_ficha` lleva `paginas` e `indice`.", donde), call. = FALSE)
++  lineas <- vapply(f[["indice"]], function(x) {
++    exigir_texto(x[["titulo"]], donde, "una línea de `indice` no trae `titulo`")
++    sprintf("%s, página %d", x[["titulo"]], as.integer(x[["pagina"]]))
++  }, character(1))
++  list(motivo = f[["motivo"]], paginas = as.integer(f[["paginas"]]), texto = paste(lineas, collapse = "\n\n"))
++}
++
+ # ---- Enlaces de los avisos ----------------------------------------------------
+ # Un aviso que lleva a otra parte del sitio tiene que llegar: la norma que dice enlazar
+ # existe y el texto la nombra, y la direccion de una fuente del propio sitio
+diff --git a/20_insumos/curaduria/metadatos_curados.json b/20_insumos/curaduria/metadatos_curados.json
+index e1aae03..72aea0b 100644
+--- a/20_insumos/curaduria/metadatos_curados.json
++++ b/20_insumos/curaduria/metadatos_curados.json
+@@ -15,6 +15,7 @@
+     "emisor dice quién escribió un documento, con su 'fuente_emisor'. Es obligatorio en lo que orienta y no obliga (orientaciones y protocolos), que lleva además vigencia.estado 'no_es_norma' con su aviso.",
+     "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada.",
+     "nombre declara cómo se llama una norma que nadie cita por su número (Código Penal, Ley General de Educación), con su 'fuente_nombre'. Un código siempre lo lleva, porque su archivo no trae número.",
++    "enlace_oficial dice dónde se lee el documento cuando no es en el PDF de este repositorio. Con 'solo_ficha' el PDF no está aquí, porque quien lo escribió no deja reproducirlo: lleva el 'motivo', sus 'paginas' y su 'indice'.",
+     "seleccion deja solo algunos artículos de una norma muy larga. Lleva 'articulos' (sus identificadores), 'texto' y 'corto', donde {n} y {total} los cuenta la corrida, y 'fuentes'. Un artículo derogado o que no existe detiene la corrida.",
+     "vigencia.texto_refundido dice que la norma que la sustituye es su texto refundido: toda cita a la antigua se dirige a ella.",
+     "servicio_local declara los artículos que rigen con otro texto en los establecimientos de los Servicios Locales, desde el traspaso. En 'articulos', cada uno con las 'fuentes' que lo dicen; el texto no se escribe aquí: sale del PDF de 20_insumos/normativa_servicio_local/. 'incluye' nombra la ley posterior al traspaso cuyo cambio también trae ese texto. Con 'aviso' en vez de 'articulos', la página solo lo advierte, y ese aviso lleva además su 'rotulo'."
+@@ -260,6 +261,148 @@
+         "fuente": "la Resolución Exenta 580, de 2025, da instrucciones para aplicarlo, y la Resolución Exenta 852, de 2026, manda aplicar la 580. Revisado el 1 de enero de 2027"
+       }
+     },
++    "orientacion_ley_21809": {
++      "nombre": "Orientaciones para implementar la Ley 21.809",
++      "fuente_nombre": "su título, abreviado",
++      "titulo": "Orientaciones para la implementación de la Ley de Convivencia Educativa, Buen Trato y Bienestar de las Comunidades Educativas (Ley N° 21.809)",
++      "fuente_titulo": "el propio documento, en su portada",
++      "anio": 2026,
++      "fuente_anio": "la dirección oficial del archivo, publicado en agosto de 2026; el documento no trae fecha",
++      "emisor": "Ministerio de Educación",
++      "fuente_emisor": "el propio documento, en su portada",
++      "vigencia": {
++        "estado": "no_es_norma",
++        "aviso": {
++          "texto": "El Ministerio explica aquí cómo aplicar la Ley 21.809. Lo que obliga es la ley. Para citar una obligación, use la Ley General de Educación.",
++          "corto": "El Ministerio explica aquí cómo aplicar la Ley 21.809. Lo que obliga es la ley.",
++          "enlaza": ["ley_21809_convivencia_educativa", "dfl_2_ley_general_educacion"],
++          "fuentes": [
++            {
++              "texto": "El propio documento, en su presentación"
++            }
++          ]
++        }
++      },
++      "notas_ficha": [
++        "La figura de la página 13 se entiende mejor en el PDF. Aquí va el texto de cada cuadro."
++      ],
++      "avisos_articulos": {
++        "expulsiones": {
++          "rotulo": "Falta un paso que pide la ley",
++          "texto": "En un establecimiento subvencionado, antes de expulsar o de cancelar la matrícula tiene que haber un informe de una comisión. La forman el profesor jefe, el coordinador de convivencia educativa y un integrante del equipo técnico pedagógico. Lo dice la letra d) del artículo 6 de la Ley de Subvenciones.",
++          "enlaza": ["dfl_2_subvenciones"],
++          "fuentes": [
++            {
++              "texto": "Ley de Subvenciones, artículo 6",
++              "url": "dfl_2_subvenciones.html#art-6"
++            },
++            {
++              "texto": "Ley 21.809, de 2026, artículo 2",
++              "url": "ley_21809_convivencia_educativa.html#art-2"
++            }
++          ]
++        },
++        "salud-mental-en-el-plan": {
++          "rotulo": "Cita una circular que ya no rige",
++          "texto": "La Circular 482, sobre reglamentos internos, quedó sin efecto en diciembre de 2026. Rige la Resolución Exenta 852.",
++          "enlaza": ["rex_852_reglamentos_internos"],
++          "fuentes": [
++            {
++              "texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto",
++              "url": "rex_852_reglamentos_internos.html#ocr-pagina-025"
++            }
++          ]
++        }
++      }
++    },
++    "protocolo_junji_vulneracion_derechos": {
++      "nombre": "Protocolo de JUNJI ante la vulneración de derechos",
++      "fuente_nombre": "su título, abreviado",
++      "titulo": "Protocolo de actuación frente a la detección de situaciones de vulneración de derechos en niños y niñas",
++      "fuente_titulo": "el propio documento, en su portada",
++      "anio": 2025,
++      "fuente_anio": "el propio documento: edición digital de julio de 2025",
++      "emisor": "Junta Nacional de Jardines Infantiles",
++      "fuente_emisor": "el propio documento, en su portada",
++      "enlace_oficial": "https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-vulneracion-infantil.pdf",
++      "solo_ficha": {
++        "motivo": "Su texto no está aquí: JUNJI pide permiso escrito para reproducirlo. Los números son los que cada página lleva impresos.",
++        "paginas": 77,
++        "indice": [
++          {"titulo": "Presentación", "pagina": 9},
++          {"titulo": "Introducción y objetivos", "pagina": 12},
++          {"titulo": "Principios orientadores", "pagina": 15},
++          {"titulo": "Definiciones generales", "pagina": 19},
++          {"titulo": "Contextos en que ocurren las situaciones", "pagina": 23},
++          {"titulo": "Procedimientos", "pagina": 24},
++          {"titulo": "Etapa 1: Detección y activación del protocolo", "pagina": 25},
++          {"titulo": "Etapa 2: Actuación inmediata", "pagina": 27},
++          {"titulo": "Etapa 3: Medidas de resguardo y apoyo a la familia", "pagina": 37},
++          {"titulo": "Etapa 4: Seguimiento", "pagina": 51},
++          {"titulo": "Etapa 5: Cierre", "pagina": 52},
++          {"titulo": "Trabajo con redes", "pagina": 55},
++          {"titulo": "Roles de la comunidad", "pagina": 58},
++          {"titulo": "Flujograma", "pagina": 74}
++        ]
++      },
++      "vigencia": {
++        "estado": "no_es_norma",
++        "aviso": {
++          "texto": "JUNJI lo escribió para sus propios jardines. En un jardín de otro sostenedor sirve de referencia. Lo que se aplica ahí es el protocolo de su reglamento interno.",
++          "corto": "JUNJI lo escribió para sus propios jardines.",
++          "fuentes": [
++            {
++              "texto": "El propio documento, página 13",
++              "url": "https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-vulneracion-infantil.pdf"
++            }
++          ]
++        }
++      }
++    },
++    "protocolo_junji_maltrato_infantil": {
++      "nombre": "Protocolo de JUNJI ante el maltrato infantil y las agresiones sexuales",
++      "fuente_nombre": "su título, abreviado",
++      "titulo": "Protocolo de actuación frente a hechos de maltrato infantil, connotación sexual o agresiones sexuales",
++      "fuente_titulo": "el propio documento, en su portada",
++      "anio": 2025,
++      "fuente_anio": "el propio documento: edición digital de julio de 2025",
++      "emisor": "Junta Nacional de Jardines Infantiles",
++      "fuente_emisor": "el propio documento, en su portada",
++      "enlace_oficial": "https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-maltrato-infantil.pdf",
++      "solo_ficha": {
++        "motivo": "Su texto no está aquí: JUNJI pide permiso escrito para reproducirlo. Los números son los que cada página lleva impresos.",
++        "paginas": 81,
++        "indice": [
++          {"titulo": "Presentación", "pagina": 9},
++          {"titulo": "Introducción y objetivos", "pagina": 12},
++          {"titulo": "Principios orientadores", "pagina": 15},
++          {"titulo": "Definiciones generales", "pagina": 19},
++          {"titulo": "Contextos en que ocurren las situaciones", "pagina": 23},
++          {"titulo": "Procedimientos", "pagina": 24},
++          {"titulo": "Etapa 1: Detección y activación del protocolo", "pagina": 25},
++          {"titulo": "Etapa 2: Actuación inmediata", "pagina": 27},
++          {"titulo": "Etapa 3: Medidas de resguardo y apoyo a la familia", "pagina": 40},
++          {"titulo": "Etapa 4: Seguimiento", "pagina": 55},
++          {"titulo": "Etapa 5: Cierre", "pagina": 56},
++          {"titulo": "Trabajo con redes", "pagina": 59},
++          {"titulo": "Roles de la comunidad", "pagina": 62},
++          {"titulo": "Flujograma", "pagina": 78}
++        ]
++      },
++      "vigencia": {
++        "estado": "no_es_norma",
++        "aviso": {
++          "texto": "JUNJI lo escribió para sus propios jardines. En un jardín de otro sostenedor sirve de referencia. Lo que se aplica ahí es el protocolo de su reglamento interno.",
++          "corto": "JUNJI lo escribió para sus propios jardines.",
++          "fuentes": [
++            {
++              "texto": "El propio documento, página 13",
++              "url": "https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-maltrato-infantil.pdf"
++            }
++          ]
++        }
++      }
++    },
+     "rex_482_reglamentos_b": {
+       "titulo": "Circular que imparte instrucciones sobre reglamentos internos de los establecimientos educacionales de enseñanza básica y media con reconocimiento oficial del Estado",
+       "fuente_titulo": "el propio documento, en su portada",
+diff --git a/20_insumos/curaduria/secciones_documentos.json b/20_insumos/curaduria/secciones_documentos.json
+index ee0011c..57ca00e 100644
+--- a/20_insumos/curaduria/secciones_documentos.json
++++ b/20_insumos/curaduria/secciones_documentos.json
+@@ -481,6 +481,223 @@
+           "transcrita": true
+         }
+       ]
++    },
++    "orientacion_ley_21809": {
++      "notas": 9,
++      "llamadas": [
++        {
++          "pagina": 3,
++          "nota": 1,
++          "tras": "directiva”"
++        },
++        {
++          "pagina": 3,
++          "nota": 2,
++          "tras": "Dimensiones de la Política"
++        },
++        {
++          "pagina": 3,
++          "nota": 3,
++          "tras": "Escuela Total Multinivel"
++        },
++        {
++          "pagina": 4,
++          "nota": 4,
++          "tras": "excepciones."
++        },
++        {
++          "pagina": 4,
++          "nota": 5,
++          "tras": "equipo de convivencia"
++        },
++        {
++          "pagina": 13,
++          "nota": 6,
++          "tras": "p. 13"
++        },
++        {
++          "pagina": 14,
++          "nota": 7,
++          "tras": "(ETM)"
++        },
++        {
++          "pagina": 14,
++          "nota": 8,
++          "tras": "requieran"
++        },
++        {
++          "pagina": 14,
++          "nota": 9,
++          "tras": "CEAL-SM/SUSESO"
++        }
++      ],
++      "parrafos_seguidos": true,
++      "pies": [
++        "POLÍTICA NACIONAL DE CONVIVENCIA EDUCATIVA 2024 – 2030"
++      ],
++      "tablas": [
++        {
++          "pagina": 6,
++          "entre": [
++            null,
++            "El equipo de convivencia educativa, además del coordinador"
++          ],
++          "celdas": [
++            "Función Fundamento en la Ley N.° 21.809",
++            "Art. 16 H."
++          ],
++          "une": [
++            "Educativa...\"",
++            "Escolar o Comité de Buena Convivencia Educativa durante el",
++            "Educativa y respecto de las demás materias relacionadas que",
++            "Interno."
++          ]
++        },
++        {
++          "pagina": 6,
++          "entre": [
++            "para dicha actualización.",
++            null
++          ],
++          "celdas": [
++            "Aspecto de",
++            "inciso segundo."
++          ]
++        },
++        {
++          "pagina": 7,
++          "entre": [
++            null,
++            "¿Qué requerimientos se establecen en materia de Reglamentos"
++          ],
++          "celdas": [
++            "Aspecto de",
++            "séptimo."
++          ]
++        },
++        {
++          "pagina": 8,
++          "entre": [
++            null,
++            null
++          ],
++          "celdas": [
++            "Ámbito Requerimiento establecido por la Ley N.° 21.809",
++            "Artículo 16 H."
++          ],
++          "une": [
++            "Interno"
++          ]
++        },
++        {
++          "pagina": 13,
++          "entre": [
++            "Rol de equipos educativos, familias y servicios de salud.",
++            "Fuente: MINEDUC (2025)."
++          ],
++          "celdas": [
++            "ESTABLECIMIENTO",
++            "la familia"
++          ],
++          "une": [
++            "EDUCACIONAL (EE)",
++            "O CUIDADOR/A",
++            "DE SALUD"
++          ]
++        }
++      ],
++      "secciones": [
++        {
++          "id": "presentacion",
++          "pagina": 2,
++          "titulo": "Presentación",
++          "etiqueta": "Presentación"
++        },
++        {
++          "id": "punto-i",
++          "pagina": 3,
++          "titulo": "I. ¿Cómo se relaciona la nueva ley con la Política Nacional de Convivencia Educativa 2024 – 2030?",
++          "etiqueta": "I. Relación con la Política Nacional de Convivencia Educativa 2024 a 2030"
++        },
++        {
++          "id": "que-es-convivencia-educativa",
++          "pagina": 3,
++          "titulo": "¿Qué se entiende por convivencia educativa?",
++          "etiqueta": "Qué se entiende por convivencia educativa"
++        },
++        {
++          "id": "que-es-lo-nuevo",
++          "pagina": 3,
++          "titulo": "¿Qué es lo nuevo de la Ley que se debe empezar a implementar?",
++          "etiqueta": "Qué es lo nuevo de la ley"
++        },
++        {
++          "id": "punto-ii",
++          "pagina": 5,
++          "titulo": "II. ¿Cómo organizar al equipo educativo para cumplir con los nuevos lineamientos?",
++          "etiqueta": "II. Cómo organizar al equipo educativo"
++        },
++        {
++          "id": "rol-del-coordinador",
++          "pagina": 5,
++          "titulo": "Sobre el rol de Coordinador de convivencia, la ley señala:",
++          "etiqueta": "Rol del coordinador de convivencia"
++        },
++        {
++          "id": "equipo-de-convivencia",
++          "pagina": 5,
++          "titulo": "Equipo de Convivencia",
++          "etiqueta": "Equipo de convivencia"
++        },
++        {
++          "id": "procesos-participativos",
++          "pagina": 6,
++          "titulo": "Sobre el desarrollo de procesos participativos con la comunidad para dicha actualización.",
++          "etiqueta": "Procesos participativos para actualizar el plan y el reglamento"
++        },
++        {
++          "id": "reglamentos-y-protocolos",
++          "pagina": 7,
++          "titulo": "¿Qué requerimientos se establecen en materia de Reglamentos Internos y protocolos de actuación?",
++          "etiqueta": "Reglamentos internos y protocolos de actuación"
++        },
++        {
++          "id": "expulsiones",
++          "pagina": 9,
++          "titulo": "¿Qué dice la ley sobre las expulsiones de estudiantes?",
++          "etiqueta": "Expulsiones de estudiantes"
++        },
++        {
++          "id": "punto-iii",
++          "pagina": 10,
++          "titulo": "III. ¿Qué rol se le asigna al Consejo Escolar con la nueva Ley de Convivencia y buen trato?",
++          "etiqueta": "III. Rol del Consejo Escolar"
++        },
++        {
++          "id": "punto-iv",
++          "pagina": 11,
++          "titulo": "IV. ¿Cómo articular el territorio para la Convivencia Educativa?",
++          "etiqueta": "IV. Cómo articular el territorio"
++        },
++        {
++          "id": "punto-v",
++          "pagina": 12,
++          "titulo": "V. ¿Qué dice la ley N° 21.809 sobre salud mental y bienestar de la comunidad educativa?",
++          "etiqueta": "V. Salud mental y bienestar de la comunidad educativa"
++        },
++        {
++          "id": "salud-mental-en-el-plan",
++          "pagina": 12,
++          "titulo": "Incorporación al Plan de Gestión de la Convivencia Educativa",
++          "etiqueta": "Salud mental en el Plan de Gestión de la Convivencia Educativa"
++        },
++        {
++          "id": "acoso-y-violencia-en-el-trabajo",
++          "pagina": 14,
++          "titulo": "Incorporación al Plan de Gestión de la Convivencia Educativa",
++          "etiqueta": "Acoso y violencia en el trabajo"
++        }
++      ]
+     }
+   }
+ }
+diff --git a/30_procesamiento/32_segmentar_articulos.R b/30_procesamiento/32_segmentar_articulos.R
+index 9cbef88..6c4d4f9 100644
+--- a/30_procesamiento/32_segmentar_articulos.R
++++ b/30_procesamiento/32_segmentar_articulos.R
+@@ -447,6 +447,9 @@ construir_norma <- function(meta) {
+ 
+   cabecera <- if (is.null(meta$cabecera)) character(0) else as.character(meta$cabecera)
+   curado <- if (!is.null(CURADURIA[[slug]])) CURADURIA[[slug]] else list()
++  enlace_oficial <- leer_enlace_oficial(curado[["enlace_oficial"]], slug)
++  ficha <- if (!is.null(curado[["solo_ficha"]])) leer_solo_ficha(curado[["solo_ficha"]], enlace_oficial, slug)
++  if (!is.null(ficha)) texto <- ficha[["texto"]]
+   d <- derivar_de_nombre(slug, curado)
+   vigencia <- vigencia_de(slug, vigencia_curada(slug, curado, CURADURIA_GRUPOS))
+   exigir_que_orienta(slug, d$tipo, vigencia, curado[["emisor"]], curado[["fuente_emisor"]])
+@@ -464,6 +467,8 @@ construir_norma <- function(meta) {
+   es_ocr <- origen_texto %in% c("ocr_pendiente_revision", "ocr_revisado")
+ 
+   arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto, curado[["paginas_de_resolucion"]], slug)
++          else if (!is.null(ficha)) list(list(id = "indice", base = "indice", etiqueta = "Qué trae y en qué página",
++                                              es_articulo = FALSE, texto = texto))
+           else if (!is.null(SECCIONES[[slug]])) segmentar_declaradas(texto, SECCIONES[[slug]], slug)
+           else segmentar(texto)
+   texto <- gsub(paste0("(?m)", REGEX_MARCA_SECCION), "", texto, perl = TRUE)
+@@ -564,8 +569,11 @@ construir_norma <- function(meta) {
+     version = fecha_de_ficha(cabecera, "version"),
+     promulgada = fecha_de_ficha(cabecera, "promulgacion"),
+     publicada = fecha_de_ficha(cabecera, "publicacion"),
+-    paginas = meta$paginas,
+-    pdf = paste0(slug, ".pdf"),
++    paginas = if (is.null(ficha)) meta$paginas else ficha[["paginas"]],
++    # El archivo del repositorio y, si no es el que hay que leer, la direccion del oficial.
++    pdf = if (is.null(ficha)) paste0(slug, ".pdf"),
++    enlace_oficial = enlace_oficial,
++    solo_ficha = ficha[["motivo"]],
+     sin_capa_texto = isTRUE(meta$sin_capa_texto),
+     # Estado del texto publicado. Gobierna como lo presenta el sitio: solo
+     # capa_texto_pdf y ocr_revisado se muestran como cita textual.
+@@ -582,6 +590,15 @@ construir_norma <- function(meta) {
+ # ---- Corrida ----------------------------------------------------------------
+ manifiesto <- jsonlite::fromJSON(ruta_salidas("intermedios", "extraccion.json"),
+                                  simplifyDataFrame = FALSE)
++# Los que solo tienen ficha no pasan por 30 ni por 31: no hay PDF que leer.
++solo_ficha <- names(Filter(function(n) !is.null(n[["solo_ficha"]]), CURADURIA))
++con_pdf <- intersect(solo_ficha, vapply(manifiesto, function(m) m$slug, character(1)))
++if (length(con_pdf) > 0L) {
++  stop("Curaduria: de este documento solo va su ficha, y su PDF esta en el repositorio: ",
++       paste(con_pdf, collapse = ", "), call. = FALSE)
++}
++manifiesto <- c(manifiesto, lapply(solo_ficha, function(s)
++  list(slug = s, sin_capa_texto = FALSE, origen_texto = "solo_ficha", cabecera = character(0))))
+ revisar_claves(CURADURIA, vapply(manifiesto, function(m) m$slug, character(1)))
+ validar_grupos_acto(CURADURIA_GRUPOS,
+                     vapply(manifiesto, function(m) m$slug, character(1)))
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index 14b3ca6..813d3c6 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -365,6 +365,10 @@ aviso_articulo <- function(a) {
+     "</div>")
+ }
+ 
++# Donde se lee el documento oficial: el PDF que copia el sitio, o la direccion de quien lo
++# publico cuando ese archivo no es el que hay que leer o no esta aqui.
++pdf_de <- function(n) if (is.null(n[["enlace_oficial"]])) paste0("pdf/", n[["pdf"]]) else n[["enlace_oficial"]]
++
+ # ---- Pagina de una norma ----------------------------------------------------
+ pagina_norma <- function(n) {
+   corto <- nombre_corto(n)
+@@ -388,7 +392,7 @@ pagina_norma <- function(n) {
+     paste0("tipo:", n$tipo_etiqueta),
+     paste0("anio:", if (is.null(n$anio)) "sin año determinado" else as.character(n$anio)),
+     paste0("fuente:", n$tipo_fuente),
+-    paste0("texto:", if (ocr_sin_revisar) "OCR sin revisar" else "verificado"),
++    paste0("texto:", if (ocr_sin_revisar) "OCR sin revisar" else if (!is.null(n[["solo_ficha"]])) "solo la ficha" else "verificado"),
+     paste0("vigencia:", n$vigencia$rotulo),
+     paste0("rige:", if (dejo_de_regir(n)) "no" else "si")
+   )
+@@ -422,7 +426,7 @@ pagina_norma <- function(n) {
+     # El titulo del Código Penal es su nombre: no se escribe dos veces.
+     if (!identical(tolower(titulo), tolower(corto))) sprintf('<p class="norma-titulo">%s</p>',
+       if (is.null(titulo)) "Título pendiente de revisión" else escapar_html(titulo)),
+-    sprintf('<p class="documento"><a href="pdf/%s">Ver el documento oficial (PDF)</a></p>', n$pdf),
++    sprintf('<p class="documento"><a href="%s">Ver el documento oficial (PDF)</a></p>', escapar_html(pdf_de(n))),
+     "```",
+     "")
+ 
+@@ -586,6 +590,7 @@ pagina_norma <- function(n) {
+     c(encabezado_articulo(a),
+       "",
+       "```{=html}",
++      if (!is.null(n[["solo_ficha"]])) sprintf('<p class="linea" data-pagefind-ignore>%s</p>', escapar_html(n[["solo_ficha"]])),
+       # Un PDF digital puede traer paginas escaneadas, como las firmadas.
+       if (isTRUE(a$transcrita)) '<p class="linea" data-pagefind-ignore>Transcripción sin revisar</p>',
+       linea_ajeno(a),
+@@ -1281,6 +1286,15 @@ pagina_indice <- function(titulo, subtitulo, grupos) {
+ pagina_acerca <- function(cat) {
+   n_ocr <- Filter(function(x)
+     identical(x$origen_texto, "ocr_pendiente_revision"), cat$normas)
++  con_ficha <- Filter(function(x) !is.null(x[["solo_ficha"]]), cat$normas)
++  solo_ficha <- if (length(con_ficha) > 0L) c(
++    "## Documentos de los que solo está la ficha",
++    "",
++    "Dicen qué es el documento, quién lo publica, en qué página trata cada cosa y dónde se lee.",
++    "El texto no está aquí, porque quien lo escribió pide permiso para reproducirlo:",
++    "",
++    "```{=html}", "<ul>", vapply(con_ficha, function(n) sprintf("<li>%s</li>", enlace_norma(n$slug)), character(1)), "</ul>", "```",
++    "")
+   n_escaneos <- sum(vapply(n_ocr, function(x) isTRUE(x$sin_capa_texto), logical(1)))
+   c("---",
+     'title: "Acerca de este sitio"',
+@@ -1362,6 +1376,7 @@ pagina_acerca <- function(cat) {
+     "orientaciones, cada nota al pie va al final de la sección que la llama, las tablas se leen",
+     "celda por celda, y el nombre de una sección abrevia un título largo.",
+     "",
++    solo_ficha,
+     "## Documentos escaneados y transcripción automática",
+     "",
+     sprintf("Hay %d documentos cuyo texto no se puede citar. %s",
+@@ -1423,7 +1438,8 @@ fs::dir_create(destino)
+ # Los PDF viajan al sitio: la ficha de cada norma enlaza el documento oficial y
+ # ese enlace tiene que resolver en GitHub Pages, no solo en el repositorio.
+ fs::dir_create(file.path(destino, "pdf"))
+-fs::file_copy(fs::dir_ls(ruta_normativa(), glob = "*.pdf"), file.path(destino, "pdf"))
++fs::file_copy(ruta_normativa(unlist(lapply(Filter(function(n) is.null(n[["enlace_oficial"]]), normas), function(n) n[["pdf"]]))),
++              file.path(destino, "pdf"))
+ 
+ fs::file_copy(here::here("_quarto.yml"), file.path(destino, "_quarto.yml"))
+ fs::file_copy(
+diff --git a/50_documentacion/activa/50_lista_maestra_documentos.csv b/50_documentacion/activa/50_lista_maestra_documentos.csv
+index 05419eb..6e3a56c 100644
+--- a/50_documentacion/activa/50_lista_maestra_documentos.csv
++++ b/50_documentacion/activa/50_lista_maestra_documentos.csv
+@@ -131,7 +131,7 @@ D129;Resolución Exenta 700, 2025: Registros de parvularia;Resolución exenta;70
+ D130;Resolución Exenta 860, 2018: Reglamentos internos de parvularia;Resolución exenta;860;2018;Superintendencia de Educación;Educación parvularia;Obliga;Núcleo;1;Todas;Vigente;La Resolución Exenta 324, de 2026, la dejó vigente al derogar la 202, y la 651, de 2026, la mantiene;;;;https://www.supereduc.cl/wp-content/uploads/2018/11/REX-Nº-0860-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS.._-002.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_860_reglamentos_parvularia.pdf;32;ebd255a04b9a26d9c81a2a30b0756060;Escaneo;Sin revisar;Pendiente;;;En el sitio, al día;2027-01-02;rex_860_reglamentos_parvularia;2027-01-01;2027-01-02;Pedir el original digital a la Superintendencia (solicitud única) y revisar la transcripción;Titular;El PDF oficial es el original de 2018. La cambiaron la 594, de 2019 (anexo 5, punto ii), y la 651, de 2026 (agrega el punto 2.2). La Ley 21.809 cambió además el cargo del punto 8.2 y el plan del punto 8.4.
+ D131;Dictamen 57, 2020: Ley General de Educación en parvularia;Dictamen;57;2020;Superintendencia de Educación;Educación parvularia;Interpreta;Integral;4;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2020/09/Dictamen-N°-0057.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_057_ley_general_parvularia.pdf;5;bbb9314e5624fc6c3e2f6b8e8fa2f878;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D132;Oficio 958, 2023: Salud e higiene en parvularia;Oficio;958;2023;Superintendencia de Educación;Educación parvularia;Orienta;Integral;4;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2023/07/ORD-No-0958-MEDIDAS-PARA-RESGUARDAR-CONDICIONES-DE-SALUD-E-HIGIENE-EN-EEP-_-ENTIDADES-SOSTENEDORES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;oficio_0958_salud_higiene_parvularia.pdf;2;e43a4a06d09c35f5ac840b7f01f2427a;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+-D133;Protocolo ante la vulneración de derechos, JUNJI, 2025;Protocolo;;2025;Junta Nacional de Jardines Infantiles;Educación parvularia;Orienta;Integral;1;Vulneración de derechos;No es una norma;;;;;https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-vulneracion-infantil.pdf;Descargado;2027-01-01;Sesión;Sesión: el sitio rechaza programas (403), pero su almacén de documentos los acepta: descargado;protocolo_junji_vulneracion_derechos_2025.pdf;77;02b1e4624d55b55f9e3cb8a9fb8d2f5f;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;Edición de julio de 2025. Reemplaza a la de 2024, que figuraba antes en esta fila.
++D133;Protocolo ante la vulneración de derechos, JUNJI, 2025;Protocolo;;2025;Junta Nacional de Jardines Infantiles;Educación parvularia;Orienta;Integral;1;Vulneración de derechos;No es una norma;;;;;https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-vulneracion-infantil.pdf;Descargado;2027-01-01;Sesión;Sesión: el sitio rechaza programas (403), pero su almacén de documentos los acepta: descargado;protocolo_junji_vulneracion_derechos_2025.pdf;77;02b1e4624d55b55f9e3cb8a9fb8d2f5f;Texto digital;No requiere;No requiere;;;En el sitio, solo su ficha;2027-01-02;protocolo_junji_vulneracion_derechos;2027-01-01;2027-01-02;Pedir a JUNJI el permiso escrito para reproducir el texto;Titular;Edición de julio de 2025. Reemplaza a la de 2024, que figuraba antes en esta fila. El documento prohíbe reproducirlo sin permiso escrito (página 5 del PDF): ni el PDF ni su texto están en el repositorio.
+ D134;Protocolo de detección de vulneración de derechos, Integra, marzo de 2026;Protocolo;;2026;Fundación Integra;Educación parvularia;Orienta;Integral;1;Vulneración de derechos;No es una norma;;;;;;No está publicado;;;Sesión: el enlace ya no existe (404). Navegador: el sitio muestra solo la postulación 2027;;;;;;No requiere;;;Falta el documento;;;2027-01-01;2027-01-01;Pedirlo a Integra;Titular;No detiene la ruta: mientras tanto sirven el protocolo de JUNJI y la cartilla 4 del Ministerio.
+ D135;Cumplimiento del reglamento interno en parvularia, 2022;Orientación;;2022;Superintendencia de Educación;Educación parvularia;Orienta;Integral;4;;No es una norma;;;;;https://www.supereduc.cl/wp-content/uploads/2022/10/Orientaciones-para-el-cumplimiento-de-la-normativa-Educacion-Parvularia.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_normativa_parvularia_2022.pdf;9;58a6f511525bde945755205abdcd83f7;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;Anterior a la Resolución Exenta 651.
+ D136;Orientaciones para el reglamento interno de parvularia, abril de 2024;Orientación;;2024;Subsecretaría de Educación Parvularia;Educación parvularia;Orienta;Integral;4;;No es una norma;;;;;;No está publicado;;;Sesión: el sitio oficial solo tiene la edición de 2018;;;;;;No requiere;;;Falta el documento;;;2027-01-01;2027-01-01;Pedirlo a la Subsecretaría de Educación Parvularia;Titular;La edición de 2024 circula en copias de terceros, que no se usan.
+@@ -194,7 +194,7 @@ D192;Gestión colaborativa en la Ley 21.809, presentación, 2026;Orientación;;2
+ D193;Glosario de la Superintendencia, octubre de 2024;Orientación;;2024;Superintendencia de Educación;Política y orientaciones;Orienta;Integral;5;;No es una norma;;;;;https://www.supereduc.cl/wp-content/uploads/2024/10/Glosario-supereduc_Octubre.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_glosario_supereduc.pdf;23;84d4d1e41c992056c8d6ac13d6c4e680;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 5;Área de Monitoreo;Sus términos pueden servir al vocabulario del motor.
+ D194;Jornada de reglamentos internos, orientaciones 2026;Orientación;;2026;Ministerio de Educación;Política y orientaciones;Orienta;Integral;5;;No es una norma;;;;;https://culturaeducativa.mineduc.gob.cl/wp-content/uploads/2026/04/ORIENTACIONES-REGLAMENTOS-INTERNOS-2026.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_reglamentos_internos_2026.pdf;19;292b0f69ef00011a441129a7a3f7119c;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 5;Área de Monitoreo;
+ D195;Manual de requerimientos ciudadanos, 2026;Orientación;;2026;Superintendencia de Educación;Política y orientaciones;Orienta;Integral;5;;No es una norma;;;;;https://www.supereduc.cl/wp-content/uploads/2026/06/Manual-de-Requerimientos-Ciudadanos_actualizado.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_manual_requerimientos_ciudadanos_2026.pdf;5;4dfa21463d67b7c7b8adb0f8b6992d39;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 5;Área de Monitoreo;
+-D196;Orientaciones para implementar la Ley 21.809, 2026;Orientación;;2026;Ministerio de Educación;Política y orientaciones;Orienta;Integral;1;Todas;No es una norma;;;;;https://culturaeducativa.mineduc.gob.cl/wp-content/uploads/2026/08/ORIENTACIONES-PARA-LA-IMPLEMENTACION-DE-LA-LEY-21.809.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_ley_21809_implementacion.pdf;15;14f608616fefb4255bd9363f8152fb8f;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
++D196;Orientaciones para implementar la Ley 21.809, 2026;Orientación;;2026;Ministerio de Educación;Política y orientaciones;Orienta;Integral;1;Todas;No es una norma;;;;;https://culturaeducativa.mineduc.gob.cl/wp-content/uploads/2026/08/ORIENTACIONES-PARA-LA-IMPLEMENTACION-DE-LA-LEY-21.809.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_ley_21809.pdf;15;14f608616fefb4255bd9363f8152fb8f;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-02;orientacion_ley_21809;2027-01-01;2027-01-02;Nada;Área de Monitoreo;No menciona el informe previo de la comisión antes de una expulsión y cita la Circular 482, sin efecto: las dos secciones lo avisan.
+ D197;Orientaciones para la Ley 21.675, 2025;Orientación;;2025;Ministerio de Educación;Política y orientaciones;Orienta;Integral;5;;No es una norma;;;;;https://culturaeducativa.mineduc.gob.cl/wp-content/uploads/2025/12/Orientaciones-tecnicas-para-la-implementacion-ley-21.675.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_ley_21675_violencia_genero.pdf;36;3fa0d2c8894b0c535327cd2217a91692;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 5;Área de Monitoreo;
+ D198;Plan de gestión de convivencia, orientaciones 2026;Orientación;;2026;Ministerio de Educación;Política y orientaciones;Orienta;Integral;5;;No es una norma;;;;;https://culturaeducativa.mineduc.gob.cl/wp-content/uploads/2026/07/PLAN-DE-GESTION-DE-CONVIVENCIA-EDUCATIVA-2026.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_plan_gestion_convivencia_2026.pdf;29;58d7bbda705f3d214d4c302176fa1613;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 5;Área de Monitoreo;
+ D199;Política de convivencia, cartilla 10: Prevenir y abordar la violencia, 2024;Orientación;;2024;Ministerio de Educación;Política y orientaciones;Orienta;Integral;5;Violencia y acoso;No es una norma;;;;;https://culturaeducativa.mineduc.gob.cl/wp-content/uploads/2024/07/Cartilla-10-Como-prevenir-y-abordar-violencia.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_convivencia_cartilla_10_violencia.pdf;34;24a5f2d35ac3571267642636324ec7dd;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 5;Área de Monitoreo;
+@@ -225,7 +225,7 @@ D223;Preguntas frecuentes de la Ley 21.545, autismo, 2025;Orientación;;2025;Min
+ D224;Resguardo de estudiantes de diversas identidades y orientaciones, 2022;Orientación;;2022;Ministerio de Educación;Inclusión, género y diversidad;Orienta;Integral;4;;No es una norma;;;;;https://culturaeducativa.mineduc.gob.cl/wp-content/uploads/2026/07/EDUCACION-INCLUSIVA.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_diversidad_sexual_genero_2022.pdf;36;f478b5170396d3cec1d3488bae3441ef;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;El año es el último que nombra el texto.
+ D225;Respuesta educativa y acompañamiento emocional, Ley 21.545, 2025;Orientación;;2025;Ministerio de Educación;Inclusión, género y diversidad;Orienta;Integral;4;Desregulación;No es una norma;;;;;https://especial.mineduc.cl/wp-content/uploads/sites/31/2025/11/RESPUESTA-EDUCATIVA-Y-ACOMPANAMIENTO-EMOCIONAL-Ley-Autismo-21.545.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_respuesta_educativa_autismo_2025.pdf;118;3b98a45950f4a4188cdbbe85bcc69315;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D226;Decreto 373, de 2017, transición entre parvularia y básica;Decreto supremo;373;2017;Ministerio de Educación;Educación parvularia;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2017-04-25;;;https://www.bcn.cl/leychile/navegar?idNorma=1102225;Descargado;2027-01-01;Sesión;Sesión: descargado del sitio del Ministerio de Educación;dto_373_transicion_parvularia.pdf;7;0c153aa288337d44602eaec4b85d7158;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;Es la copia de Ley Chile que publica el Ministerio. La norma tiene una sola versión.
+-D227;Protocolo ante maltrato infantil y agresiones sexuales, JUNJI, 2025;Protocolo;;2025;Junta Nacional de Jardines Infantiles;Educación parvularia;Orienta;Integral;1;Vulneración de derechos;No es una norma;;;;;https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-maltrato-infantil.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;protocolo_junji_maltrato_infantil_2025.pdf;81;2b6a1a19a5d372a3a2e2dd5539ce4751;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;Acompaña al protocolo de vulneración de derechos (D133). El titular lo sumó a la primera carga el 2027-01-01.
++D227;Protocolo ante maltrato infantil y agresiones sexuales, JUNJI, 2025;Protocolo;;2025;Junta Nacional de Jardines Infantiles;Educación parvularia;Orienta;Integral;1;Vulneración de derechos;No es una norma;;;;;https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2025/11/Protocolo-actuacion-maltrato-infantil.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;protocolo_junji_maltrato_infantil_2025.pdf;81;2b6a1a19a5d372a3a2e2dd5539ce4751;Texto digital;No requiere;No requiere;;;En el sitio, solo su ficha;2027-01-02;protocolo_junji_maltrato_infantil;2027-01-01;2027-01-02;Pedir a JUNJI el permiso escrito para reproducir el texto;Titular;Acompaña al protocolo de vulneración de derechos (D133). El titular lo sumó a la primera carga el 2027-01-01. El documento prohíbe reproducirlo sin permiso escrito: ni el PDF ni su texto están en el repositorio.
+ D228;Protocolo de acceso al apoyo en salud mental infantil (PASMI), 2023;Protocolo;;2023;Subsecretaría de Educación Parvularia;Educación parvularia;Orienta;Integral;4;;No es una norma;;;;;https://parvularia.mineduc.cl/wp-content/uploads/2023/06/Protocolo-acceso-desde-Educacion-al-Programa-Apoyo-a-la-Salud-Mental-Infantil-PASMI-ChCC.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;protocolo_acceso_pasmi_2023.pdf;10;0f8782c74932e022e368272f462850e9;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D229;Política de ambientes bientratantes, JUNJI;Política;;2017;Junta Nacional de Jardines Infantiles;Educación parvularia;Orienta;Integral;4;;No es una norma;;;;;https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2024/05/Politica-de-Ambientes-Bientratantes.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;politica_junji_ambientes_bientratantes.pdf;61;4bc42e520e564e61b77d84f70fb87bc0;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;El año sale de la fecha del archivo.
+ D230;Acogida de niños y niñas extranjeros en parvularia, 2023;Orientación;;2023;Subsecretaría de Educación Parvularia;Educación parvularia;Orienta;Integral;4;;No es una norma;;;;;https://stgaccdatostransparencia.blob.core.windows.net/wpprod/2023/11/Orientaciones-acogida-ninos-extranjeros-Educacion-Parvularia.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_acogida_extranjeros_parvularia.pdf;26;ecd2fcbd66990d5d1d4593117b01942f;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+diff --git a/tests/probar_curaduria.R b/tests/probar_curaduria.R
+index d7e595a..8d105ff 100644
+--- a/tests/probar_curaduria.R
++++ b/tests/probar_curaduria.R
+@@ -96,6 +96,15 @@ comprobar("una fuente del propio sitio lleva a una página y un artículo que ex
+             all(vapply(c("ley_10.html", "ley_9.html#art-2", "ley_9"), function(u)
+               grepl("que no está en el sitio", dos(url = u), fixed = TRUE), logical(1))))
+ 
++ficha <- function(enlace = "https://www.junji.cl/x.pdf", indice = list(list(titulo = "Roles", pagina = 58L)))
++  leer_solo_ficha(list(motivo = "Pide permiso.", paginas = 77L, indice = indice), enlace, "prueba")
++comprobar("de un documento que no se puede reproducir va su índice, con las páginas, y el enlace es obligatorio",
++          identical(ficha()[["texto"]], "Roles, página 58") && grepl("sin `enlace_oficial`", reparo(ficha(NULL)), fixed = TRUE) &&
++            grepl("`paginas` e `indice`", reparo(ficha(indice = list())), fixed = TRUE))
++comprobar("un enlace oficial es una dirección completa",
++          identical(leer_enlace_oficial("https://www.junji.cl/x.pdf", "prueba"), "https://www.junji.cl/x.pdf") &&
++            grepl("https://", reparo(leer_enlace_oficial("www.junji.cl", "prueba")), fixed = TRUE))
++
+ cat("Datos publicados\n")
+ normas <- lapply(sort(list.files(ruta_normas(), "[.]json$", full.names = TRUE)),
+                  jsonlite::fromJSON, simplifyVector = FALSE)
+@@ -115,6 +124,23 @@ comprobar("toda norma sustituida, sin efecto o anterior trae su aviso",
+           all(con_aviso[estado %in% ESTADOS_CON_AVISO]))
+ comprobar("y solo esas", !any(con_aviso[!estado %in% ESTADOS_CON_AVISO]))
+ orienta <- vapply(normas, function(n) n[["tipo"]] %in% TIPOS_QUE_ORIENTAN, logical(1))
++con_ficha <- Filter(function(n) !is.null(n[["solo_ficha"]]), normas)
++slugs_ficha <- vapply(con_ficha, function(n) n[["slug"]], character(1))
++comprobar(sprintf("los que solo tienen ficha (%d) no traen su PDF ni su texto, y llevan al oficial", length(con_ficha)),
++          length(con_ficha) > 0L && !any(fs::file_exists(ruta_normativa(paste0(slugs_ficha, ".pdf")))) &&
++            !any(fs::dir_exists(ruta_insumos("ocr", slugs_ficha))) &&
++            all(vapply(con_ficha, function(n) startsWith(n[["enlace_oficial"]], "https://") && length(n[["articulos"]]) == 1L &&
++                         identical(n[["articulos"]][[1]][["id"]], "indice") && is.null(n[["pdf"]]), logical(1))))
++enlazado <- vapply(normas, function(n) {
++  html <- paste(readLines(ruta_sitio(paste0(n[["slug"]], ".html")), encoding = "UTF-8", warn = FALSE), collapse = "\n")
++  destino <- if (is.null(n[["enlace_oficial"]])) paste0("pdf/", n[["pdf"]]) else n[["enlace_oficial"]]
++  grepl(sprintf('href="%s">Ver el documento oficial', destino), html, fixed = TRUE) &&
++    (startsWith(destino, "https") || fs::file_exists(ruta_sitio(destino)))
++}, logical(1))
++comprobar("cada página lleva a su documento oficial, y el que está en el sitio existe", all(enlazado))
++en_el_sitio <- basename(fs::dir_ls(ruta_sitio("pdf"), glob = "*.pdf"))
++comprobar("ningún PDF se publica sin que su página lo enlace", setequal(en_el_sitio,
++          unlist(lapply(Filter(function(n) is.null(n[["enlace_oficial"]]), normas), function(n) n[["pdf"]]))))
+ comprobar("lo que orienta, y nada más, dice «No es una norma»", identical(orienta, unname(estado == "no_es_norma")))
+ 
+ cat(sprintf("\nfallas: %d\n", fallas))
+diff --git a/tests/revisar_lista_maestra.R b/tests/revisar_lista_maestra.R
+index 3359fb3..261e901 100644
+--- a/tests/revisar_lista_maestra.R
++++ b/tests/revisar_lista_maestra.R
+@@ -69,7 +69,7 @@ VALORES <- list(
+   estado_transcripcion = c("No requiere", "Por transcribir", "Sin revisar", "Revisada"),
+   aprobacion_convivencia = c("No requiere", "Pendiente", "Con observaciones", "Aprobada"),
+   estado_biblioteca = c("En el sitio, al día", "En el sitio, con una versión anterior",
+-                        "En el sitio, incompleto", "En el sitio, como histórico",
++                        "En el sitio, incompleto", "En el sitio, solo su ficha", "En el sitio, como histórico",
+                         "Incorporado en otra ficha",
+                         "Por incorporar", "Falta el documento", "No se incorpora")
+ )

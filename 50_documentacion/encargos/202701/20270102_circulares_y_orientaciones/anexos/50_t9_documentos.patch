@@ -1,0 +1,509 @@
+diff --git a/20_insumos/normativa/README.md b/20_insumos/normativa/README.md
+index e2b0aef..9ead98f 100644
+--- a/20_insumos/normativa/README.md
++++ b/20_insumos/normativa/README.md
+@@ -1,7 +1,9 @@
+ # `20_insumos/normativa/` — corpus normativo
+ 
+ 🔒 **Read-only.** Estos PDF son la fuente legal de verdad del proyecto. El
+-pipeline solo los lee; nunca se editan, se regeneran ni se recomprimen.
++pipeline solo los lee; nunca se editan, se regeneran ni se recomprimen. Hay una
++excepción, `orientacion_desregulacion_autismo.pdf`, que tiene páginas en blanco:
++el motivo está en «Documentos incorporados el 2027-01-02».
+ 
+ Todos provienen de fuentes oficiales: Biblioteca del Congreso Nacional (leyes,
+ DFL y decretos supremos), Ministerio de Educación y Superintendencia de
+@@ -118,19 +120,53 @@ códigos el PDF está completo y el sitio publica solo los artículos que declar
+ 
+ ---
+ 
+-## Documentos sin capa de texto (4 de 24)
++## Documentos incorporados el 2027-01-02
+ 
+-Cuatro PDF son escaneos de imagen: `pdftools::pdf_text()` devuelve **cero**
+-caracteres alfabéticos sobre ellos.
++Los textos que faltaban de las cuatro rutas del piloto. Cinco son escaneos, el Dictamen 75
++trae un texto que ya venía de un reconocimiento automático, y tres páginas de la 707 también.
++
++| Documento | Págs. | md5 |
++|---|---:|---|
++| `circular_586_autismo.pdf` | 26 | `810eee87c0b5ecf6530c9aaa0757ea1f` |
++| `circular_707_no_discriminacion.pdf` | 44 | `5776417f2308a515a72b5e25397c99ff` |
++| `dictamen_075_situacion_economica.pdf` | 10 | `96a00652e7dd498a9523facf17cab8d5` |
++| `orientacion_desregulacion_autismo.pdf` | 62 | `c85ddd146236b1de7d5ed3b9b58bd024` |
++| `orientacion_ley_21809.pdf` | 15 | `14f608616fefb4255bd9363f8152fb8f` |
++| `rex_594_salidas_pedagogicas_parvularia.pdf` | 3 | `b7e9b70fa1ba3e5bf4b2c26acb6abbea` |
++| `rex_651_baja_matricula_parvularia.pdf` | 6 | `707bd9fa01b863512a8fb8472cf30aa1` |
++| `rex_808_revision_mochilas.pdf` | 11 | `d3501119e71e794634885480785acece` |
++| `rex_852_reglamentos_internos.pdf` | 25 | `dc6d8920ba9efd6154e0e8e1f355e752` |
++| `rex_860_reglamentos_parvularia.pdf` | 32 | `ebd255a04b9a26d9c81a2a30b0756060` |
++
++**`circular_193_estudiantes_embarazadas.pdf` se cambió por la resolución completa,** de 18
++páginas (`ad47dd1982e6cdf0deb5d03cfdfc308a`). El de 16 traía solo la circular, que es el mismo
++texto: sus páginas conservan su dirección.
++
++**`orientacion_desregulacion_autismo.pdf` no es el archivo oficial tal cual.** Sus créditos
++dicen algo personal de quienes participaron, así que esa página va en blanco. También van en blanco el
++índice, el anexo (un extracto de un libro de otra institución) y la bibliografía: son las
++páginas 2 a 4 y 51 a 62. El oficial, completo, está en la dirección que da la ficha, y su huella
++(`e107d00601868c54bfad2c1517181eae`), en la lista maestra (D120).
++
++**Los dos protocolos de JUNJI no están aquí:** piden permiso escrito para reproducirlos. El
++sitio publica su ficha.
++
++---
++
++## Documentos sin capa de texto
++
++De los 24 primeros, cuatro PDF son escaneos de imagen: `pdftools::pdf_text()` devuelve **cero**
++caracteres alfabéticos sobre ellos. Los cinco que se sumaron el 2027-01-02 son `rex_594`,
++`rex_651`, `rex_808`, `rex_852` y `rex_860`.
+ 
+ | Canónico | Págs. | Qué es |
+ |---|---:|---|
+-| `circular_193_estudiantes_embarazadas.pdf` | 16 | Circular 193, estudiantes embarazadas, madres y padres |
++| `circular_193_estudiantes_embarazadas.pdf` | 18 | Circular 193, estudiantes embarazadas, madres y padres |
+ | `circular_586_tea.pdf` | 1 | Circular 586, ley TEA |
+ | `circular_812_identidad_genero.pdf` | 10 | Circular 812, derechos de niñas, niños y estudiantes trans |
+ | `rex_482_reglamentos_b.pdf` | 48 | Cuerpo de la Circular 482 sobre reglamentos internos |
+ 
+-Desde el **2026-08-25** los cuatro tienen transcripción automática, generada por
++Desde el **2026-08-25** esos cuatro tienen transcripción automática, generada por
+ `00_ocr_documentos.R` y depositada en `20_insumos/ocr/<slug>/pagina_NNN.txt`, una
+ página por archivo. Esa transcripción está en estado `ocr_pendiente_revision`:
+ **no es cita textual** y el sitio lo declara junto al enlace al PDF y sobre el
+@@ -171,7 +207,8 @@ estaba condicionada a md5 idéntico y por lo tanto **no se ejerció**.
+ 1. Dejar el PDF en esta carpeta con nombre canónico
+    `<tipo>_<numero>_<materia>.pdf`, donde `<tipo>` es uno de `ley`, `dfl`,
+    `dto`, `circular`, `rex`, `dictamen` (los que declara `TIPOS_NORMA` en
+-   `10_utils/10_configuracion.R`). Un código no lleva número: `codigo_penal.pdf`.
++   `10_utils/10_configuracion.R`). Un código no lleva número: `codigo_penal.pdf`. Tampoco
++   una `orientacion` ni un `protocolo`.
+    Una ley, un decreto o un código se baja de Ley Chile **sin notas al margen**.
+ 2. Agregar su fila a la tabla de equivalencias de arriba, con el md5.
+ 3. Correr `Rscript -e 'source("00_run_all.R"); run_all()'` desde la raíz.
+diff --git a/50_documentacion/activa/50_biblioteca_documentos.md b/50_documentacion/activa/50_biblioteca_documentos.md
+index 09de8ff..c74aaf7 100644
+--- a/50_documentacion/activa/50_biblioteca_documentos.md
++++ b/50_documentacion/activa/50_biblioteca_documentos.md
+@@ -2,7 +2,7 @@
+ 
+ > **Destino:** `50_documentacion/activa/50_biblioteca_documentos.md`
+ > **Fecha:** 2027-01-01, sesión 7. **Autor:** Área de Monitoreo.
+-> **Estado:** vigente. Las reglas las fijó y aprobó el titular el 2027-01-01.
++> **Estado:** vigente. Las reglas las fijó y aprobó el titular el 2027-01-01. La 12 entró con el encargo del 2027-01-02.
+ > **La lista:** `50_documentacion/activa/50_lista_maestra_documentos.csv`, una fila por documento.
+ 
+ ---
+@@ -22,6 +22,7 @@
+ 9. **Al cambiar una ley, un decreto o un código por su versión nueva se actualizan tres cosas a la vez:** el PDF, su fila en la lista y sus modificaciones en `20_insumos/curaduria/modificaciones_ley_chile.json`, que se leen de las notas al margen de Ley Chile. Si la versión no coincide, la corrida se detiene. (Se suma con el encargo de las leyes al día, que es el que agrega ese archivo.)
+ 10. **La lista se comprueba en cada publicación.** Si se contradice o no coincide con el sitio, no se publica (sección 5).
+ 11. **Antes de cargar una norma se mira qué la cambió y qué tiene plazo.** En una ley: sus artículos transitorios, los de la ley que la modificó y las notas que Ley Chile muestra junto a cada artículo. En una circular: la lista maestra y el Diario Oficial, porque el PDF oficial suele ser el original. En un dictamen o una circular se compara además su contenido con las leyes posteriores: puede no estar derogado y aun así haber quedado superado. Lo que se encuentre va en un aviso antes del texto (decisiones `20270101_decision_leyes_al_dia.md` y `20270101_decision_circulares_orientaciones.md`).
++12. **Antes de cargar un documento se mira si se puede reproducir y si dice algo personal de alguien.** Si quien lo escribió pide permiso, va solo su ficha, con el índice y el enlace, y el permiso lo pide el titular. Si dice algo de una persona (su salud, su condición), esas páginas no entran al repositorio, ni en el texto ni en el PDF. Ver `20270101_decision_circulares_orientaciones.md`, secciones 3 y 4.
+ 
+ ## 2. Cómo se consigue un documento
+ 
+@@ -58,7 +59,7 @@
+ 
+ | Valor | Cuándo |
+ |---|---|
+-| No requiere | El texto viene digital desde la fuente oficial: no hay transcripción que aprobar. También lo que no se va a citar |
++| No requiere | El texto viene digital desde la fuente oficial: no hay transcripción que aprobar. Si unas páginas del PDF son un escaneo, como en la Circular 707, queda «Pendiente» por ellas. También lo que no se va a citar |
+ | Pendiente | Es un escaneo, y nadie de convivencia ha comparado su transcripción con el original |
+ | Con observaciones | Lo revisaron y pidieron correcciones |
+ | Aprobada | Lo compararon completo. Lleva el cargo de quien aprobó y la fecha |
+@@ -69,6 +70,8 @@ En «Aprobada por» va el cargo, no el nombre: el repositorio es público. Para
+ 
+ **Incorporado en otra ficha:** el documento no tiene página propia. El sitio muestra de él unos pocos artículos dentro de otra norma, y la observación dice cuáles. Es el caso de los textos que rigen solo en los Servicios Locales.
+ 
++**En el sitio, solo su ficha:** la página dice qué es, quién lo publica, en qué página trata cada cosa y dónde se lee. El texto no está, porque quien lo escribió no deja reproducirlo.
++
+ **Reglas de la tabla:** no se borra una fila ni se reutiliza un identificador. Una edición nueva del mismo documento conserva su fila. Lo que se descarta queda como «No se incorpora», con el motivo. Las fechas van como año, mes y día (2027-01-31). El separador es el punto y coma.
+ 
+ ## 4. Revisiones
+diff --git a/50_documentacion/activa/50_ruta_desarrollo.md b/50_documentacion/activa/50_ruta_desarrollo.md
+index d170d9a..33cc9b9 100644
+--- a/50_documentacion/activa/50_ruta_desarrollo.md
++++ b/50_documentacion/activa/50_ruta_desarrollo.md
+@@ -72,11 +72,15 @@ Falta probar cómo se ven las páginas y el buscador con esos archivos. Las cifr
+ 
+ **Para lo que queda del encargo 4:** el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022, siguen vigentes (comprobado el 2027-01-01; las fuentes están en la lista maestra, filas D076 y D107). La preparación de los 13 documentos, del protocolo de Integra (que no está publicado) y de dos correcciones que sumó el titular: `50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md`.
+ 
++**Lo que quedaba del encargo 4** se hace en `50_documentacion/encargos/202701/20270102_circulares_y_orientaciones/` (sesión 9): son los números 2, 3, 4, 6, 11, 15, 17 a 21 y 25 de la §5, la Resolución Exenta 594 y la 651. De los dos protocolos de JUNJI va solo la ficha, porque piden permiso escrito para reproducirlos. El de Integra (número 16) no está publicado, y el texto digital de la 812 (número 22) se espera de la Superintendencia.
++
++**Del mismo encargo, sobre el buscador:** lo que dejó de regir pasa al final de la lista, salvo que sea lo primero que se encuentra. Resuelve el tercer punto de los que siguen.
++
+ **Antes del encargo 5:** las reglas de orden aprobadas en septiembre se escribieron con otros documentos en el sitio, y hay que volver a aprobar tres cosas:
+ 
+ - **Dos temas apuntan a la Ley 20.370,** que se refundió en la Ley General de Educación: embarazo y maternidad, y reconocimiento oficial.
+ - **Dos apuntan al Dictamen 78,** que es anterior a la Ley 21.827 y a la Resolución Exenta 808: seguridad escolar y revisión de pertenencias.
+-- **Ninguna regla baja lo que quedó sin efecto.** La regla 3 solo ordena lo sustituido. Hoy «acoso escolar» entrega primero la Resolución Exenta 482, sin efecto desde diciembre de 2026.
++- **Ninguna regla baja lo que quedó sin efecto.** La regla 3 solo ordena lo sustituido. Hasta el 2027-01-02 «acoso escolar» entregaba primero la Resolución Exenta 482, sin efecto desde diciembre de 2026.
+ 
+ Además, las filas que llevan a la Ley 21.809 (convivencia, acoso, medidas disciplinarias, participación y encargado de convivencia) tienen que llevar a la Ley General de Educación, que es la que se cita.
+ 
+diff --git a/50_documentacion/activa/decisiones/20270101_decision_circulares_orientaciones.md b/50_documentacion/activa/decisiones/20270101_decision_circulares_orientaciones.md
+index 834a8ae..71fa077 100644
+--- a/50_documentacion/activa/decisiones/20270101_decision_circulares_orientaciones.md
++++ b/50_documentacion/activa/decisiones/20270101_decision_circulares_orientaciones.md
+@@ -2,8 +2,8 @@
+ 
+ > **Destino:** `50_documentacion/activa/decisiones/20270101_decision_circulares_orientaciones.md`
+ > **Fecha:** 2027-01-01, sesión 8. **Autor:** Área de Monitoreo.
+-> **Origen:** decisiones del titular, tomadas de a una, con alternativas y maqueta sobre la página real.
+-> **Se construye en:** el segundo encargo de la sesión 8 (circulares y protocolos de las cuatro rutas).
++> **Origen:** las secciones 1 y 2, decisiones del titular tomadas de a una, con alternativas y maqueta sobre la página real. Las secciones 3 a 8 se propusieron el 2027-01-02, en la entrega del encargo que las construye, y el titular las aprobó al lanzarlo.
++> **Se construye en:** `50_documentacion/encargos/202701/20270102_circulares_y_orientaciones/`.
+ 
+ ---
+ 
+@@ -44,5 +44,72 @@ ese enlace lleve a alguna parte.
+ 30 no lo ve, y copiar el texto nuevo dentro de la 860, porque la Superintendencia nunca lo
+ publicó así.
+ 
++**También llevan aviso** (2027-01-02) los puntos 8.2 y 8.4, porque la Ley 21.809 cambió en 2026
++el cargo y el plan de que hablan, y las páginas 2, 9 y 27, que se apoyan en la Resolución Exenta
++381, que quedó sin efecto en 2021.
++
+ **Regla desde ahora:** antes de cargar una circular se busca qué otra resolución la cambió, en
+ la lista maestra y en el Diario Oficial.
++
++## 3. Lo que no se puede reproducir va solo con su ficha (2027-01-02)
++
++Los dos protocolos de JUNJI dicen, en la página 5 de su PDF, que nadie puede reproducirlos sin
++su permiso escrito.
++
++**Se decidió** publicar su ficha: qué son, quién los publica, el aviso «No es una norma», en
++qué página tratan cada cosa y el enlace al documento oficial. Ni el PDF ni el texto entran al
++repositorio. Si JUNJI da el permiso, el texto se carga como el de cualquier otro documento.
++
++**Se descartó** dejarlos fuera, porque la ruta de vulneración de derechos los necesita, y
++copiar solo algunas partes, porque el permiso se pide para todas.
++
++## 4. Las páginas que dicen algo personal de alguien no entran (2027-01-02)
++
++Los créditos de los lineamientos sobre desregulación emocional dicen algo personal de quienes
++participaron. Es un dato sensible, y este repositorio es público.
++
++**Se decidió** que esa página no entre, ni en el texto ni en la copia del PDF, y que la ficha
++enlace al documento oficial completo. Van también en blanco el índice, el anexo, que es un
++extracto de un libro de otra institución, y la bibliografía. Las firmas de una resolución y la
++autoría de un libro que el documento cita se conservan: son públicas y no dicen nada más.
++
++**Regla desde ahora:** antes de cargar un documento se revisa si se puede reproducir y si dice
++algo personal de alguien.
++
++## 5. Vigencia de las circulares y los dictámenes que entran (2027-01-02)
++
++Los que se cargan ahora dicen «Vigente», con el documento oficial que lo respalda en su ficha.
++También la Circular 193, que la Resolución Exenta 852 cita entre sus fuentes. La Circular 812 y
++la Resolución Exenta 181 siguen «sin confirmar», como se decidió el 2027-01-01.
++
++## 6. Lo que dejó de regir, al final de los resultados (2027-01-02)
++
++Hasta ahora, «acoso escolar» entregaba primero la Resolución Exenta 482, sin efecto desde
++diciembre de 2026.
++
++**Se decidió** que en los resultados vayan después de los que rigen, salvo que sean lo primero
++que se encuentra: quien escribe «resolución 482» la busca a ella. Y que la ayuda que traduce
++las palabras de la persona a las de la ley busque solo en lo que rige y, si viene de un tema,
++solo en las normas de ese tema.
++
++**Por qué no más:** el orden de los resultados es del encargo 5. Esto es lo mínimo para que los
++documentos nuevos no empeoren el buscador.
++
++## 7. Cómo se lee una circular larga (2027-01-02)
++
++**Se decidió** cortarla por sus secciones, poner cada nota al pie al final de la sección que la
++llama, escribir la llamada en números altos y leer las tablas celda por celda. Cambia el lugar
++de una nota, nunca sus letras.
++
++**Por qué importa:** leída de corrido, «Dictamen N° 57» con la llamada a la nota 50 se publicaba
++«N° 5750», y una nota quedaba en la sección siguiente, donde nadie la buscaría.
++
++## 8. Un artículo que cambió una norma que no está en el sitio (2027-01-02)
++
++La línea aprobada el 2027-01-01 decía de los 48 «Lo que rige hoy se lee en ella». Es cierto si
++la otra norma está en el sitio, porque su vigencia se comprobó. De las demás no se sabe: la Ley
++18.962, por ejemplo, la derogó casi entera la Ley 20.370.
++
++**Se decidió** que en ese caso la línea diga: «Es la Ley 18.962, que no está aquí. Pudo cambiar o
++dejar de regir después.» Y del Código Procesal Penal, que aquí está en parte: «Es el Código
++Procesal Penal, del que aquí hay solo una selección. Lo que rige hoy se lee en Ley Chile.»
+diff --git a/50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md b/50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md
+index 66c64a0..0eead1a 100644
+--- a/50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md
++++ b/50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md
+@@ -104,14 +104,19 @@ cambió lo que dice.
+ En 11 leyes del sitio hay 48 artículos que muestran lo que agregaron o reemplazaron en otra
+ norma el día en que se dictaron (el titular aprobó la línea con un primer recuento de 37, que
+ no contaba la Ley 19.968 ni el artículo 88 de la Ley 21.430). Ese texto pudo cambiar después, y hoy no lo advierten. Y el
+-Decreto 24 dice que el Consejo Escolar es de los establecimientos subvencionados y consultivo.
++Decreto 24 dice que el Consejo Escolar es consultivo, y en un Servicio Local resuelve en dos materias.
+ 
+ **Se decidió,** para el segundo encargo:
+ 
+ - **Una línea en esos artículos:** «Este artículo cambió otra norma. Lo que rige hoy se lee en
+   ella», con su enlace cuando está en el sitio. La pone el programa, no se escribe a mano.
+-- **Un aviso en el Decreto 24,** artículos 2 y 5: el Consejo Escolar se exige en cada
+-  establecimiento desde julio de 2026 (Ley 19.979, artículo 7), y en un Servicio Local
+-  resuelve sobre el calendario y el reglamento interno (artículo 8, en el texto que rige ahí).
++- **Un aviso en el Decreto 24,** artículos 2 y 5: en un Servicio Local el Consejo Escolar
++  resuelve sobre el calendario y el reglamento interno (Ley 19.979, artículo 8, en el texto que
++  rige ahí).
++
++**Corregido el 2027-01-02:** esta sección decía que el Consejo Escolar se exige en cada
++establecimiento desde julio de 2026. Se exige en los que reciben subvenciones o aportes del
++Estado. Los demás forman un Comité de Buena Convivencia Educativa u otra instancia parecida
++(Ley General de Educación, artículo 15; Resolución Exenta 852, punto V.8.1).
+ 
+ La preparación: `50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md`.
+diff --git a/50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md b/50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md
+index 4901173..4c91ebb 100644
+--- a/50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md
++++ b/50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md
+@@ -61,7 +61,7 @@ La decisión: `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia
+ 
+ **Un artículo que cambia otra norma lo dice.** En 11 leyes del sitio, 48 artículos muestran el texto que agregaron a otra norma el día en que se dictaron, sin decir si después cambió. Los que se transcriben como artículo aparte ya llevan esa línea («y después cambió. El que rige es…»), y el resto no. Llevan una línea fija, calculada por el programa y no escrita a mano: «Este artículo cambió otra norma. Lo que rige hoy se lee en ella», con su enlace cuando está en el sitio. Se reconocen por cómo empieza el artículo («Introdúcense», «Modifícase», «Efectúanse» y parecidos), y diez de la Ley 19.968 llevan antes un título («Modificaciones al Código Civil.»): un primer recuento que no lo consideró dio 37. Son las leyes 19.968 (10), 21.809 (8), 19.979 (7), 21.430, 21.643 y 21.827 (5 cada una), 20.845 (4), y 20.370, 21.057, 21.545 y 21.801 (1 cada una). El encargo los vuelve a contar y los lee uno por uno antes de poner la línea.
+ 
+-**Y un aviso en el Decreto 24,** artículos 2 y 5, redactado para su aprobación junto con los demás textos del encargo: el Consejo Escolar se exige en cada establecimiento desde julio de 2026, y en un Servicio Local resuelve sobre el calendario y el reglamento interno (Ley 19.979, artículo 7, y artículo 8 en el texto que rige en los Servicios Locales, que el sitio ya muestra; los cambió la Ley 21.809, artículo 3, y la Ley 21.040, artículo 79).
++**Y un aviso en el Decreto 24,** artículos 2 y 5, redactado para su aprobación junto con los demás textos del encargo: en un Servicio Local el Consejo Escolar resuelve sobre el calendario y el reglamento interno (Ley 19.979, artículo 8 en el texto que rige en los Servicios Locales, que el sitio ya muestra; lo cambió la Ley 21.040, artículo 79). Corregido el 2027-01-02: decía además que se exige en cada establecimiento desde julio de 2026, y se exige en los que reciben subvenciones o aportes del Estado (Ley General de Educación, artículo 15).
+ 
+ Con esto el encargo queda en nueve tareas, el máximo.
+ 
+diff --git a/50_documentacion/andamios/20270101_verificacion_normativa_v1.md b/50_documentacion/andamios/20270101_verificacion_normativa_v1.md
+index 6fc63b7..2b4a400 100644
+--- a/50_documentacion/andamios/20270101_verificacion_normativa_v1.md
++++ b/50_documentacion/andamios/20270101_verificacion_normativa_v1.md
+@@ -32,7 +32,7 @@
+ | Ley 21.128, artículo 1, y Ley 20.845, artículo 2 | Muestran ese mismo procedimiento sin decir que después cambió | Aviso con enlace al texto que rige |
+ | Ley 20.536, artículo único | Habla del encargado de convivencia. Desde el 1 de julio de 2026 es el coordinador de convivencia educativa (Ley General de Educación, artículo 15). Sus otros artículos sí avisan | Aviso con enlace |
+ | Borrador de la ruta de violencia y acoso | Omitía el informe previo | Corregido |
+-| Decreto 24, artículos 2 y 5 (encontrado en el repaso posterior) | Dice que el Consejo Escolar existe en los establecimientos subvencionados y que es consultivo. La Ley 19.979 lo exige desde julio de 2026 en cada establecimiento, y en los Servicios Locales resuelve sobre el calendario y el reglamento interno | Aviso aprobado para el segundo encargo. La Ley 19.979, en el sitio, sí muestra lo que rige |
++| Decreto 24, artículos 2 y 5 (encontrado en el repaso posterior) | Dice que el Consejo Escolar es consultivo. En los Servicios Locales resuelve sobre el calendario y el reglamento interno. (Corregido el 2027-01-02: decía que se exige en cada establecimiento desde julio de 2026, y se exige en los que reciben subvenciones o aportes del Estado) | Aviso aprobado para el segundo encargo. La Ley 19.979, en el sitio, sí muestra lo que rige |
+ 
+ El titular aprobó los avisos el 2027-01-01. Son ocho, contando los cuatro del Estatuto Docente (sección 3). La decisión: `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`, sección 6.
+ 
+diff --git a/CLAUDE.md b/CLAUDE.md
+index cc4fc5e..a6893cd 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -319,7 +319,7 @@ redacta respuestas. Propósito y bordes:
+ `50_documentacion/activa/decisiones/20261231_decision_proposito_alcance.md`.
+ Ruta vigente, con sus encargos: `50_documentacion/activa/50_ruta_desarrollo.md`.
+ 
+-**Lo construido hoy** es la base: 34 PDF → JSON por artículo → sitio Quarto
++**Lo construido hoy** es la base: 44 PDF y dos fichas → JSON por artículo → sitio Quarto
+ estático en GitHub Pages con búsqueda Pagefind a nivel de artículo. El motor de
+ reconocimiento, las rutas y el registro del piloto todavía no existen.
+ 
+@@ -368,12 +368,14 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ | `20_insumos/curaduria/modificaciones_ley_chile.json` | 🔒 qué norma modificó cada artículo, según Ley Chile; NINGÚN script lo escribe. Siete normas se comprueban contra su PDF con notas; las demás se leyeron en el sitio el 2027-01-01 |
+ | `20_insumos/ocr/<slug>/pagina_NNN.txt` | transcripción de los escaneos; la corrige el equipo a mano |
+ | `20_insumos/curaduria/metadatos_curados.json` | 🔒 lo edita una persona; NINGÚN script lo escribe |
++| `20_insumos/curaduria/secciones_documentos.json` | 🔒 dónde empieza cada sección de una circular larga o de una orientación; NINGÚN script lo escribe |
+ | `00_ocr_documentos.R` | OCR de escaneos; herramienta suelta, NO es paso del pipeline |
+ | `30_procesamiento/30_manifiesto_corpus.R` | huella por documento; decide qué se reprocesa |
+ | `30_procesamiento/31_extraer_texto.R` | PDF → texto plano limpio (incremental) |
+ | `30_procesamiento/32_segmentar_articulos.R` | texto → artículos + JSON por norma |
+ | `10_utils/10_anclas.R` | conserva el identificador de cada artículo ya publicado |
+-| `10_utils/10_curaduria.R` | reglas de lo que declara el equipo: vigencia, avisos (de una norma o de un artículo), selecciones y textos de los Servicios Locales |
++| `10_utils/10_curaduria.R` | reglas de lo que declara el equipo: vigencia, avisos (de una norma o de un artículo), lo que orienta y no obliga, fichas sin texto, selecciones y textos de los Servicios Locales |
++| `10_utils/10_secciones.R` | lectura de una circular larga o de una orientación por sus secciones, con sus notas al pie y sus tablas |
+ | `10_utils/10_ley_chile.R` | versión de cada norma y última modificación de cada artículo |
+ | `10_utils/10_citas.R` | cómo se reconoce que un texto cita a una norma, con su año |
+ | `10_utils/10_atribucion.R` | de qué norma es un artículo que una ley transcribe |
+@@ -385,7 +387,7 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ | `40_salidas/datos/catalogo.json` | catálogo maestro (versionado) |
+ | `40_salidas/datos/normas/<slug>.json` | una norma por archivo (versionado) |
+ | `40_salidas/datos/anclas_publicadas.json` | 🔒 lista de citas ya publicadas (versionada); solo crece |
+-| `tests/` | pruebas de anclas, curaduría, modificaciones, encabezados, atribución, Servicios Locales, lista maestra, buscador e interfaz; las corre cada publicación |
++| `tests/` | pruebas de anclas, curaduría, modificaciones, encabezados, atribución, Servicios Locales, secciones, lista maestra, buscador e interfaz; las corre cada publicación |
+ | `10_utils/10_configuracion.R` | TODAS las rutas, regex y taxonomías |
+ 
+ ### 11.5 Convenciones propias
+@@ -404,7 +406,10 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+   archivo cambia, la aprobación vuelve a «Pendiente».
+ - **Fidelidad normativa, invariante duro.** El texto extraído no se corrige, no
+   se resume y no se parafrasea. Limpieza permitida y nada más: guiones de corte
+-  de línea, saltos, encabezados y pies repetidos. Un resumen alterado en un
++  de línea, saltos, encabezados y pies repetidos. En lo que se lee por secciones,
++  además, cada nota al pie va al final de la sección que la llama, su llamada se
++  escribe en números altos y las tablas se leen celda por celda: cambia el lugar,
++  nunca las letras (`tests/probar_secciones.R`). Un resumen alterado en un
+   sitio institucional es un riesgo jurídico, no un detalle de estilo.
+ - **Nada se inventa.** Título, año o tema que no se puedan derivar del texto
+   quedan `null` con marca `MARCA_REVISAR` en el JSON. Nunca un año plausible.
+@@ -434,6 +439,20 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ - **Un artículo que todavía no se exige, o que dejó de regir, lo dice antes de su texto.**
+   Ley Chile a veces muestra uno así. Se declara en `avisos_articulos` de la curaduría, con
+   su fuente. Una nota en la ficha no basta, porque está plegada.
++- **Lo que orienta no obliga, y lo dice antes de su texto.** Una orientación o un protocolo
++  lleva quién lo publica (`emisor`) y el aviso «No es una norma», que enlaza a lo que sí se
++  cita. Si falta, la corrida se detiene.
++- **Lo que no se puede reproducir va solo con su ficha** (`solo_ficha`): ni su PDF ni su texto
++  entran al repositorio. Es el caso de los protocolos de JUNJI, que pide permiso escrito.
++- **Antes de cargar un documento se mira si dice algo personal de alguien** (su salud, su
++  condición). Esas páginas no entran, ni en el texto ni en el PDF, y la ficha enlaza al oficial
++  (`enlace_oficial`).
++- **Una circular larga o una orientación se corta por secciones declaradas**
++  (`secciones_documentos.json`). El `id` de una sección es la dirección de una cita, y su
++  nombre solo lleva números que el documento trae.
++- **Si un artículo cambió una norma que no está en el sitio, la línea no dice que rige:** dice
++  que pudo cambiar o dejar de regir. Si de ella hay solo una selección, manda a Ley Chile.
++- **Un aviso nunca dice que todo lo demás sigue igual.** Dice lo que se comprobó.
+ - **Un texto original que después se refundió queda como histórico**
+   (`vigencia.texto_refundido`), y toda cita a su número se dirige al refundido.
+ - **La interfaz sigue la guía de estilo gráfico del Área.** Antes de tocar cualquier
+@@ -442,14 +461,17 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+   `variables_color.css`, cinco tamaños de letra, nada apretado. La comprueba
+   `tests/medir_interfaz.R`. Los archivos de la tipografía gobCL no entran aquí: este
+   repositorio es público.
+-- **Cuatro PDF no tienen capa de texto** (escaneos): `circular_193`,
+-  `circular_586`, `circular_812` y `rex_482_reglamentos_b`. Desde el 2026-08-25
+-  se publican con transcripción automática en estado `ocr_pendiente_revision`.
++- **Nueve PDF no tienen capa de texto** (escaneos): `circular_193`, `circular_812`, la lámina
++  `circular_586_tea`, `rex_482_reglamentos_b`, `rex_594`, `rex_651`, `rex_808`, `rex_852` y
++  `rex_860`. Se publican con transcripción automática en estado `ocr_pendiente_revision`. Si el
++  PDF trae antes la resolución que aprueba el documento, como la 193 y la 860, se declara en
++  `paginas_de_resolucion`, y las demás páginas se citan por el número que llevan impreso.
+ - **El texto OCR no es cita textual hasta que una persona lo revise.** El campo
+   `origen_texto` gobierna cómo lo presenta el sitio, y solo `capa_texto_pdf` y
+   `ocr_revisado` se muestran como cita. El texto reconocido se segmenta por
+   PÁGINA, nunca con anclas `art-N`: un texto sin revisar no puede parecerse a un
+-  artículo verificado. Ningún script mueve un documento a `ocr_revisado`.
++  artículo verificado. Las páginas escaneadas de un PDF digital, como tres de la
++  Circular 707, van en su sección con el mismo rótulo (`transcrita`). Ningún script mueve un documento a `ocr_revisado`.
+ - **Nada interpretativo se publica sin firma.** Fichas, FAQ y glosario viven en
+   `20_insumos/curaduria/piezas/`; el generador publica una pieza solo si declara
+   `estado: validada` Y trae `validado_por`. Una pieza validada sin firma **aborta**
+@@ -485,3 +507,4 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
+ | 2027-01-01 | Sesión 7, encargo `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`: 806 anclas congeladas con prueba en cada publicación; vigencia sin confirmar por defecto y avisos en seis documentos; el Decreto 315 deja de figurar como decreto con fuerza de ley (relaciones 552 → 557, remisión 46 → 51); resultados con tipo, estado y aviso; filtros por tipo, tema y año; guía de estilo gráfico en todo el sitio; y paquetes de R de fecha fija en la publicación. El buscador sigue en 8 de 10 |
+ | 2027-01-01 | Sesión 7, biblioteca de documentos: lista maestra con 279 filas, sus reglas y su comprobación en cada publicación (`tests/revisar_lista_maestra.R`), orden fijo para conseguir un documento y revisión completa de los sitios de la Superintendencia, el Ministerio, la Subsecretaría de Educación Parvularia y JUNJI |
+ | 2027-01-01 | Sesión 8, encargo `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`: 14 leyes y decretos sin notas al margen (535 notas menos dentro del texto), nueve textos nuevos (34 normas), 759 anclas nuevas y ninguna movida; qué ley modificó cada artículo, de qué norma es cada artículo transcrito, «Vigente» con su versión en las leyes, los decretos y los códigos, y los seis artículos que en los Servicios Locales rigen con otro texto o solo existen ahí. La Ley 20.370 queda como texto histórico. El buscador sigue en 8 de 10, con respuestas que suben y otras que bajan de lugar (el orden es del encargo 5). Después, avisos antes del texto en 19 artículos y en los Dictámenes 52 y 77: lo que todavía tiene plazo, lo que dejó de regir y lo que una ley posterior superó |
++| 2027-01-02 | Sesión 9, encargo `50_documentacion/encargos/202701/20270102_circulares_y_orientaciones/`: lo que faltaba de las cuatro rutas: 12 documentos nuevos y la Circular 193 completa (46 documentos en el sitio, de ellos cuatro que orientan y no obligan, dos solo con su ficha), 208 anclas nuevas y ninguna movida. Tipos «Orientación» y «Protocolo» con su aviso «No es una norma», lectura por secciones, avisos en las páginas transcritas, 48 artículos que dicen que cambiaron otra norma, y los avisos del Decreto 24. El buscador deja al final lo que ya no rige y sigue en 8 de 10, con la respuesta de C01 cambiada: ahora es la Resolución Exenta 808, que rige. Con la respuesta anterior serían 7 |
+diff --git a/README.md b/README.md
+index 9712af0..8900c6d 100644
+--- a/README.md
++++ b/README.md
+@@ -18,9 +18,12 @@ encontrar es "ley X, artículo Y".
+ 
+ ## Qué contiene
+ 
+-34 documentos: leyes, códigos, decretos con fuerza de ley, decretos supremos, circulares,
++42 normas: leyes, códigos, decretos con fuerza de ley, decretos supremos, circulares,
+ resoluciones exentas y dictámenes de la Superintendencia de Educación. De los dos códigos
+-se publica una selección de artículos.
++se publica una selección de artículos. Y cuatro documentos que **orientan y no obligan**: dos
++del Ministerio de Educación y dos protocolos de JUNJI. Cada uno dice quién lo publica y que
++no es una norma. De los de JUNJI va solo la ficha, con su índice y el enlace, porque su texto no
++se puede reproducir sin permiso escrito.
+ 
+ Además de la página de cada norma, el sitio ofrece **páginas temáticas** que
+ cruzan lo que dicen todas las fuentes sobre una misma materia, y un bloque de
+@@ -35,31 +38,40 @@ cambió su materia y los documentos que no son la norma completa llevan un aviso
+ fuente, en su página y en los resultados. Se declara en
+ `20_insumos/curaduria/metadatos_curados.json`.
+ 
+-Bajo el nombre de un artículo puede haber una o dos líneas. Las hay de tres clases:
++Bajo el nombre de un artículo puede haber una o dos líneas. Las hay de cuatro clases:
+ 
+ - **Su última modificación**, según Ley Chile
+   (`20_insumos/curaduria/modificaciones_ley_chile.json`).
+ - **De qué norma es**, si una ley lo transcribe para modificar a otra. El artículo 16 B que
+   trae la Ley 21.809 se titula «Artículo 16 B de la Ley General de Educación», que es como
+   se cita.
++- **Que cambió a otra norma.** 48 artículos muestran lo que agregaron o reemplazaron en otra
++  el día en que se dictaron. La línea dice cuál es y, si está en el sitio, lleva a ella. Si no
++  está, advierte que pudo cambiar o dejar de regir.
+ - **Que hay otro texto para los establecimientos de los Servicios Locales**, que va debajo
+   del general. Ocurre en cinco artículos. Un sexto, el 4 bis de la Ley de Subvenciones,
+   solo existe para ellos.
+ 
+ Todos provienen de **fuentes oficiales** (Biblioteca del Congreso Nacional,
+-Ministerio de Educación, Superintendencia de Educación) y se conservan en el
+-repositorio tal como se descargaron, sin edición de ninguna clase. Los PDF de
++Ministerio de Educación, Superintendencia de Educación, JUNJI). Los PDF se conservan en el
++repositorio tal como se descargaron, sin edición de ninguna clase, con dos excepciones: de los
++protocolos de JUNJI no hay PDF, y el de los lineamientos sobre desregulación emocional va sin
++los créditos, que dicen algo personal de quienes participaron, ni el índice, el anexo y la
++bibliografía. La ficha enlaza al documento completo. Los PDF de
+ `20_insumos/normativa/` son la fuente legal de verdad: el pipeline solo los lee.
+ 
+ El texto que muestra el sitio es **transcripción literal** del PDF. No hay
+ resúmenes, paráfrasis ni interpretaciones: la única limpieza que aplica el
+ pipeline es unir palabras cortadas por guion al final de línea, colapsar espacios
+-y quitar encabezados y pies repetidos de página.
++y quitar encabezados y pies repetidos de página. En las circulares largas y las
++orientaciones, además, cada nota al pie va al final de la sección que la llama y las
++tablas se leen celda por celda. No cambia ni una letra.
+ 
+-Cinco documentos se publican con una **transcripción automática todavía sin revisar**,
+-señalada en todas partes: cuatro son escaneos sin texto y el quinto, el Dictamen 78,
+-trae un texto que ya venía de un reconocimiento automático. Esa transcripción no es
+-cita textual: para citar, vale el PDF.
++Once documentos se publican con una **transcripción automática todavía sin revisar**,
++señalada en todas partes: nueve son escaneos sin texto, y los Dictámenes 75 y 78 traen
++un texto que ya venía de un reconocimiento automático. También tres secciones de la
++Circular 707, que salen de páginas escaneadas. Esa transcripción no es cita textual:
++para citar, vale el PDF.
+ 
+ > **Este sitio no es asesoría jurídica ni una fuente oficial.** Ante cualquier
+ > discrepancia, manda el texto publicado en el Diario Oficial.
+@@ -82,7 +94,8 @@ slep_normativa_convivencia/
+ │   ├── 10_curaduria.R           reglas de la vigencia, los avisos (de una norma o de un artículo) y las selecciones
+ │   ├── 10_ley_chile.R           versión de cada norma y qué ley modificó cada artículo
+ │   ├── 10_citas.R               cómo se reconoce que un texto cita a una norma
+-│   ├── 10_atribucion.R          de qué norma es un artículo transcrito en otra
++│   ├── 10_atribucion.R          de qué norma es un artículo transcrito en otra, y cuál cambió
++│   ├── 10_secciones.R           lectura de circulares largas y orientaciones por secciones
+ │   └── 10_locale.R              guarda de locale UTF-8 (copia del kit)
+ ├── 20_insumos/
+ │   ├── normativa/               los PDF que se publican, read-only
+@@ -133,7 +146,9 @@ Rscript -e 'source("00_run_all.R"); run_all(from = 34)'   # desde la generación
+ 1. Dejar el PDF en `20_insumos/normativa/` con nombre canónico
+    `<tipo>_<numero>_<materia>.pdf`, donde `<tipo>` es uno de `ley`, `dfl`,
+    `dto`, `circular`, `rex`, `dictamen`. Un código no lleva número: `codigo_penal.pdf`.
+-   Lo que se baja de Ley Chile va **sin notas al margen**.
++   Tampoco una `orientacion` ni un `protocolo`, que llevan su `nombre` en la curaduría.
++   Lo que se baja de Ley Chile va **sin notas al margen**. Antes de cargar algo se mira si se
++   puede reproducir y si dice algo personal de alguien (`50_documentacion/activa/50_biblioteca_documentos.md`).
+ 2. Correr el pipeline:
+ 
+    ```bash
+@@ -182,13 +197,14 @@ Rscript tests/probar_modificaciones.R   # lo guardado de Ley Chile, contra los P
+ Rscript tests/probar_encabezados.R  # todo artículo se reconoce y ninguna nota quedó en el texto
+ Rscript tests/probar_atribucion.R   # cada artículo transcrito dice de qué norma es
+ Rscript tests/probar_servicio_local.R   # los textos que rigen solo en los Servicios Locales
++Rscript tests/probar_secciones.R    # las circulares largas se leen completas y por secciones
+ Rscript tests/revisar_lista_maestra.R   # la lista maestra, contra el sitio y los archivos
+ Rscript tests/inventario_anclas.R   # toda cita publicada sigue llevando a su artículo
+ Rscript tests/medir_buscador.R      # diez consultas de evaluación
+ Rscript tests/medir_interfaz.R      # el sitio en un navegador, claro y oscuro (usa Chrome)
+ ```
+ 
+-`probar_atribucion.R` y las tres últimas miran el sitio ya construido. Cómo se ve el sitio lo decide la guía de
++`probar_atribucion.R`, `probar_curaduria.R`, `probar_secciones.R` y las tres últimas miran el sitio ya construido. Cómo se ve el sitio lo decide la guía de
+ estilo gráfico del Área; lo que hay que respetar está al comienzo de
+ `30_procesamiento/34_plantillas_sitio/estilo.css`.
+ 
+@@ -205,9 +221,9 @@ de una carpeta subida a mano.
+ 
+ ## Documentos escaneados: OCR y su revisión
+ 
+-Cuatro de los PDF son escaneos de imagen (medido el 2026-08-25):
+-`circular_193`, `circular_586`, `circular_812` y `rex_482_reglamentos_b`. De
+-ellos se obtuvo una transcripción automática con `00_ocr_documentos.R`, que
++Nueve de los PDF son escaneos de imagen (medido el 2027-01-02): `circular_193`, `circular_812`,
++la lámina de la 586 (`circular_586_tea`), `rex_482_reglamentos_b`, `rex_594`, `rex_651`,
++`rex_808`, `rex_852` y `rex_860`. De ellos se obtuvo una transcripción automática con `00_ocr_documentos.R`, que
+ **no es parte del pipeline** y se corre una sola vez por documento nuevo.
+ 
+ Su salida vive en `20_insumos/ocr/<slug>/pagina_NNN.txt`, una página por archivo,
+@@ -279,4 +295,5 @@ se versiona como insumo en vez de reconstruirse en cada corrida.
+ El **código** de este repositorio es MIT. La licencia **no alcanza** a los
+ documentos normativos de `20_insumos/normativa/`, `20_insumos/normativa_con_notas/` y
+ `20_insumos/normativa_servicio_local/`: son normas jurídicas chilenas
+-de acceso público, cuyo régimen lo fija la ley, no este repositorio.
++de acceso público y documentos oficiales del Ministerio de Educación, cuyo régimen lo fija la
++ley, no este repositorio.

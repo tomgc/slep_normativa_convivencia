@@ -1,0 +1,306 @@
+diff --git a/20_insumos/curaduria/metadatos_curados.json b/20_insumos/curaduria/metadatos_curados.json
+index 72aea0b..0843471 100644
+--- a/20_insumos/curaduria/metadatos_curados.json
++++ b/20_insumos/curaduria/metadatos_curados.json
+@@ -261,6 +261,54 @@
+         "fuente": "la Resolución Exenta 580, de 2025, da instrucciones para aplicarlo, y la Resolución Exenta 852, de 2026, manda aplicar la 580. Revisado el 1 de enero de 2027"
+       }
+     },
++    "orientacion_desregulacion_autismo": {
++      "nombre": "Lineamientos sobre desregulación emocional",
++      "fuente_nombre": "su título, abreviado",
++      "titulo": "Lineamientos: Elaboración de planes de acompañamiento emocional conductual (PAEC) y protocolo de respuesta ante situaciones emocionalmente desafiantes y de desregulación emocional",
++      "fuente_titulo": "el propio documento, en su portada",
++      "anio": 2025,
++      "fuente_anio": "la dirección oficial del archivo, publicado en noviembre de 2025; el documento no trae fecha",
++      "emisor": "Ministerio de Educación",
++      "fuente_emisor": "el propio documento, en su portada, que dice que lo preparó la mesa de organizaciones de la sociedad civil de la Ley de Autismo",
++      "enlace_oficial": "https://especial.mineduc.cl/wp-content/uploads/sites/31/2025/11/LINEAMIENTOS-PAEC-Ley-Autismo-21.545.pdf",
++      "vigencia": {
++        "estado": "no_es_norma",
++        "aviso": {
++          "texto": "Es un documento técnico de referencia. Lo preparó una mesa de organizaciones de la sociedad civil, y lo publicó el Ministerio. Lo que obliga ante una desregulación está en la Ley 21.545 y en la Circular 586, que pide el plan de acompañamiento y el protocolo.",
++          "corto": "Es un documento técnico de referencia. Lo que obliga está en la Circular 586.",
++          "enlaza": ["ley_21545_tea", "circular_586_autismo"],
++          "fuentes": [
++            {
++              "texto": "El propio documento, en su portada y en el punto 3.1"
++            },
++            {
++              "texto": "Circular 586, punto V.2.2",
++              "url": "circular_586_autismo.html#punto-v-2-2"
++            }
++          ]
++        }
++      },
++      "avisos_articulos": {
++        "punto-1-3": {
++          "rotulo": "El encargado de convivencia ahora es otra figura",
++          "texto": "Desde el 1 de julio de 2026 es el coordinador de convivencia educativa. El texto que rige es el artículo 15 de la Ley General de Educación.",
++          "enlaza": ["dfl_2_ley_general_educacion"],
++          "fuentes": [
++            {
++              "texto": "Ley General de Educación, artículo 15",
++              "url": "dfl_2_ley_general_educacion.html#art-15"
++            },
++            {
++              "texto": "Ley 21.809, de 2026, artículo 1",
++              "url": "ley_21809_convivencia_educativa.html#art-1"
++            }
++          ]
++        }
++      },
++      "notas_ficha": [
++        "Aquí está el texto de las páginas 5 a 50. Los créditos y el índice (2 a 4), el anexo, que es un extracto de un libro de otra institución (51 a 58), y la bibliografía (59 a 62) se leen en el documento oficial."
++      ]
++    },
+     "orientacion_ley_21809": {
+       "nombre": "Orientaciones para implementar la Ley 21.809",
+       "fuente_nombre": "su título, abreviado",
+diff --git a/20_insumos/curaduria/secciones_documentos.json b/20_insumos/curaduria/secciones_documentos.json
+index 57ca00e..59d5b72 100644
+--- a/20_insumos/curaduria/secciones_documentos.json
++++ b/20_insumos/curaduria/secciones_documentos.json
+@@ -698,6 +698,215 @@
+           "etiqueta": "Acoso y violencia en el trabajo"
+         }
+       ]
++    },
++    "orientacion_desregulacion_autismo": {
++      "notas": 11,
++      "secciones": [
++        {
++          "id": "introduccion",
++          "pagina": 5,
++          "titulo": "INTRODUCCIÓN",
++          "etiqueta": "Introducción"
++        },
++        {
++          "id": "capitulo-1",
++          "pagina": 8,
++          "titulo": "CAPÍTULO 1. POLÍTICA NACIONAL DE CONVIVENCIA EDUCATIVA: LINEAMIENTOS MINISTERIALES PARA LA PROMOCIÓN DEL CUIDADO COLECTIVO Y LA INCLUSIÓN EN LAS COMUNIDADES EDUCATIVAS.",
++          "etiqueta": "Capítulo 1. Política Nacional de Convivencia Educativa"
++        },
++        {
++          "id": "punto-1-1",
++          "pagina": 8,
++          "titulo": "1.1. Introducción",
++          "etiqueta": "1.1 Introducción"
++        },
++        {
++          "id": "punto-1-2",
++          "pagina": 8,
++          "titulo": "1.2. Responsabilidad ética en el proceso de enseñanza de la convivencia.",
++          "etiqueta": "1.2 Responsabilidad ética en la enseñanza de la convivencia"
++        },
++        {
++          "id": "punto-1-3",
++          "pagina": 10,
++          "titulo": "1.3. Interrelación entre la dimensión ética y las otras dimensiones de la Política.",
++          "etiqueta": "1.3 Relación entre la dimensión ética y las demás"
++        },
++        {
++          "id": "capitulo-2",
++          "pagina": 15,
++          "titulo": "Capítulo 2. Educación, acompañamiento y corregulación emocional de las infancias y adolescencias en las comunidades educativas, desde una perspectiva evolutiva, ecológica e inclusiva.",
++          "etiqueta": "Capítulo 2. Educación, acompañamiento y corregulación emocional"
++        },
++        {
++          "id": "punto-2-1",
++          "pagina": 15,
++          "titulo": "2.1 Introducción",
++          "etiqueta": "2.1 Introducción"
++        },
++        {
++          "id": "punto-2-2",
++          "pagina": 16,
++          "titulo": "2.2. Educación, acompañamiento y corregulación emocional",
++          "etiqueta": "2.2 Educación, acompañamiento y corregulación emocional"
++        },
++        {
++          "id": "punto-2-3",
++          "pagina": 20,
++          "titulo": "2.3. Acompañamiento y corregulación emocional en el marco de la educación inclusiva.",
++          "etiqueta": "2.3 Acompañamiento y corregulación en la educación inclusiva"
++        },
++        {
++          "id": "capitulo-3",
++          "pagina": 22,
++          "titulo": "CAPÍTULO 3: LINEAMIENTOS PARA LA ELABORACIÓN DE PLANES DE ACOMPAÑAMIENTO EMOCIONAL Y CONDUCTUAL DEL ESTUDIANTADO AUTISTA",
++          "etiqueta": "Capítulo 3. Planes de acompañamiento emocional y conductual"
++        },
++        {
++          "id": "punto-3-1",
++          "pagina": 22,
++          "titulo": "3.1 Marco normativo",
++          "etiqueta": "3.1 Marco normativo"
++        },
++        {
++          "id": "punto-3-2",
++          "pagina": 22,
++          "titulo": "3.2 Plan de Acompañamiento Emocional y Conductual (PAEC) desde una perspectiva de corregulación.",
++          "etiqueta": "3.2 Plan de acompañamiento emocional y conductual (PAEC)"
++        },
++        {
++          "id": "punto-3-3",
++          "pagina": 24,
++          "titulo": "3.3 Lineamientos para el desarrollo y estructura PAEC",
++          "etiqueta": "3.3 Desarrollo y estructura del PAEC"
++        },
++        {
++          "id": "punto-3-4",
++          "pagina": 27,
++          "titulo": "3.4 Comprensión neuropsicológica del desarrollo emocional y las necesidades de apoyo del estudiantado autista",
++          "etiqueta": "3.4 Desarrollo emocional y necesidades de apoyo"
++        },
++        {
++          "id": "punto-3-5",
++          "pagina": 29,
++          "titulo": "3.5 Apoyos para la corregulación del estudiantado autista",
++          "etiqueta": "3.5 Apoyos para la corregulación"
++        },
++        {
++          "id": "punto-3-8",
++          "pagina": 37,
++          "titulo": "3.8 Neurodivergencia, familia y escuela",
++          "etiqueta": "3.8 Neurodivergencia, familia y escuela"
++        },
++        {
++          "id": "capitulo-4",
++          "pagina": 38,
++          "titulo": "CAPÍTULO 4: LINEAMIENTOS PARA LA ELABORACIÓN DEL PROTOCOLO DE RESPUESTA ANTE DESREGULACIONES EMOCIONALES (DEM) O EMERGENCIAS EN EL CONTEXTO ESCOLAR",
++          "etiqueta": "Capítulo 4. Protocolo de respuesta ante una desregulación emocional"
++        },
++        {
++          "id": "punto-4-1",
++          "pagina": 38,
++          "titulo": "4.1 Protocolo de respuesta a un episodio de DEm",
++          "etiqueta": "4.1 Protocolo de respuesta a un episodio"
++        },
++        {
++          "id": "punto-4-2",
++          "pagina": 39,
++          "titulo": "4.2 Lineamientos educativos respecto de la interacción y contención física de las y los estudiantes ante situaciones de desregulación emocional (DEm) o emergencias",
++          "etiqueta": "4.2 Interacción y contención física"
++        },
++        {
++          "id": "capitulo-5",
++          "pagina": 42,
++          "titulo": "CAPÍTULO 5: BIENESTAR Y CUIDADO EMOCIONAL DE DOCENTES Y ASISTENTES DE LA EDUCACIÓN PARA EL RESGUARDO DE UNA COMUNIDAD EDUCATIVA INCLUSIVA.",
++          "etiqueta": "Capítulo 5. Bienestar y cuidado de los equipos"
++        },
++        {
++          "id": "punto-5-1",
++          "pagina": 42,
++          "titulo": "5.1 Introducción",
++          "etiqueta": "5.1 Introducción"
++        },
++        {
++          "id": "punto-5-2",
++          "pagina": 42,
++          "titulo": "5.2 La influencia del bienestar emocional en el clima del aula",
++          "etiqueta": "5.2 Bienestar emocional y clima del aula"
++        },
++        {
++          "id": "punto-5-3",
++          "pagina": 42,
++          "titulo": "5.3 Bienestar docente y educación inclusiva",
++          "etiqueta": "5.3 Bienestar docente y educación inclusiva"
++        },
++        {
++          "id": "punto-5-4",
++          "pagina": 43,
++          "titulo": "5.4 Liderazgo pedagógico y gestión del bienestar docente",
++          "etiqueta": "5.4 Liderazgo pedagógico y bienestar docente"
++        },
++        {
++          "id": "punto-5-5",
++          "pagina": 43,
++          "titulo": "5.5 Construcción de una cultura del buen trato, el bienestar y el respeto.",
++          "etiqueta": "5.5 Cultura del buen trato, el bienestar y el respeto"
++        },
++        {
++          "id": "punto-5-6",
++          "pagina": 44,
++          "titulo": "5.6 El impacto del burnout en la convivencia educativa.",
++          "etiqueta": "5.6 Impacto del agotamiento en la convivencia"
++        },
++        {
++          "id": "punto-5-7",
++          "pagina": 44,
++          "titulo": "5.7 Estrategias de cuidado emocional de docentes y asistentes de la educación",
++          "etiqueta": "5.7 Estrategias de cuidado emocional de los equipos"
++        },
++        {
++          "id": "capitulo-6",
++          "pagina": 48,
++          "titulo": "CAPÍTULO 6: FAMILIA Y ESCUELA: COMPROMETIDOS CON UNA RELACIÓN COLABORATIVA Y RESPETUOSA ANTE DESREGULACIONES EMOCIONALES Y/O EMERGENCIAS EN EL CONTEXTO ESCOLAR.",
++          "etiqueta": "Capítulo 6. Familia y escuela"
++        },
++        {
++          "id": "punto-6-1",
++          "pagina": 48,
++          "titulo": "6.1 Introducción",
++          "etiqueta": "6.1 Introducción"
++        },
++        {
++          "id": "punto-6-2",
++          "pagina": 48,
++          "titulo": "6.2 El respeto mutuo como base de la colaboración.",
++          "etiqueta": "6.2 Respeto mutuo como base de la colaboración"
++        },
++        {
++          "id": "punto-6-3",
++          "pagina": 49,
++          "titulo": "6.3 Comunicación abierta y comprensiva ante los desafíos emocionales",
++          "etiqueta": "6.3 Comunicación abierta y comprensiva"
++        },
++        {
++          "id": "punto-6-4",
++          "pagina": 49,
++          "titulo": "6.4 El apoyo emocional a los equipos educativos.",
++          "etiqueta": "6.4 Apoyo emocional a los equipos educativos"
++        },
++        {
++          "id": "punto-6-5",
++          "pagina": 49,
++          "titulo": "6.5 Coordinación y estrategias compartidas",
++          "etiqueta": "6.5 Coordinación y estrategias compartidas"
++        },
++        {
++          "id": "punto-6-6",
++          "pagina": 50,
++          "titulo": "6.6 Impacto en la convivencia educativa y la inclusión",
++          "etiqueta": "6.6 Impacto en la convivencia y la inclusión"
++        }
++      ]
+     }
+   }
+ }
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index 813d3c6..e6d431b 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -1374,7 +1374,8 @@ pagina_acerca <- function(cat) {
+     "línea, y reunir en un párrafo las líneas que el PDF partió por ancho de columna.",
+     "Son artefactos de maquetación, no texto de la norma. En las circulares largas y las",
+     "orientaciones, cada nota al pie va al final de la sección que la llama, las tablas se leen",
+-    "celda por celda, y el nombre de una sección abrevia un título largo.",
++    "celda por celda, y el nombre de una sección abrevia un título largo. Si de una orientación",
++    "faltan páginas, como los créditos o un anexo, su ficha dice cuáles.",
+     "",
+     solo_ficha,
+     "## Documentos escaneados y transcripción automática",
+diff --git a/50_documentacion/activa/50_lista_maestra_documentos.csv b/50_documentacion/activa/50_lista_maestra_documentos.csv
+index 6e3a56c..9f0848b 100644
+--- a/50_documentacion/activa/50_lista_maestra_documentos.csv
++++ b/50_documentacion/activa/50_lista_maestra_documentos.csv
+@@ -118,7 +118,7 @@ D116;Protocolo de detección y derivación en autismo, 2026;Protocolo;;2026;Mini
+ D117;Decreto 170: Informe para la familia, 2025;Orientación;;2025;Ministerio de Educación;Inclusión, género y diversidad;Orienta;Integral;4;;No es una norma;;;;;https://especial.mineduc.cl/wp-content/uploads/sites/31/2025/02/ActualizaciOn_Orientaciones_implementaciOn_DecretoSupremo170-v2.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_decreto_170_actualizacion_2025.pdf;9;70b77a26b92b61c8f0abc85ff94831cf;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D118;Decreto 170: Lineamientos técnicos, 2026;Orientación;;2026;Ministerio de Educación;Inclusión, género y diversidad;Orienta;Integral;4;;No es una norma;;;;;https://escolar.mineduc.cl/wp-content/uploads/sites/107/2026/12/LINEAMIENTOS_TECNICOS_2027_v2.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_decreto_170_lineamientos_2027.pdf;24;5307efda584f9a5a7b3a8bd49757f671;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D119;Decreto 170: Presentación de los lineamientos, 2026;Orientación;;2026;Ministerio de Educación;Inclusión, género y diversidad;Orienta;Integral;4;;No es una norma;;;;;https://especial.mineduc.cl/wp-content/uploads/sites/31/2026/12/Lineamientos_Tecnicos_DS170-ppt.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_decreto_170_lineamientos.pdf;23;a4a21270e512a122c6f6dd9544cf4dd1;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+-D120;Lineamientos sobre planes de acompañamiento y protocolo de desregulación, 2025;Orientación;;2025;Ministerio de Educación;Inclusión, género y diversidad;Orienta;Integral;1;Desregulación;No es una norma;;;;;https://especial.mineduc.cl/wp-content/uploads/sites/31/2025/11/LINEAMIENTOS-PAEC-Ley-Autismo-21.545.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_paec_desregulacion_2025.pdf;62;e107d00601868c54bfad2c1517181eae;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;Reúne los planes de acompañamiento y el protocolo de desregulación (números 19 y 20 de la ruta).
++D120;Lineamientos sobre planes de acompañamiento y protocolo de desregulación, 2025;Orientación;;2025;Ministerio de Educación;Inclusión, género y diversidad;Orienta;Integral;1;Desregulación;No es una norma;;;;;https://especial.mineduc.cl/wp-content/uploads/sites/31/2025/11/LINEAMIENTOS-PAEC-Ley-Autismo-21.545.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_paec_desregulacion_2025.pdf;62;e107d00601868c54bfad2c1517181eae;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-02;orientacion_desregulacion_autismo;2027-01-01;2027-01-02;Nada;Área de Monitoreo;Reúne los planes de acompañamiento y el protocolo de desregulación (números 19 y 20 de la ruta). Los créditos del documento oficial dicen algo personal de quienes participaron: la copia del repositorio (`orientacion_desregulacion_autismo.pdf`) trae en blanco esas páginas, el índice, el anexo y la bibliografía, y la ficha enlaza al documento oficial.
+ D121;Manual de bolsillo de la Resolución Exenta 586, autismo, 2024;Orientación;;2024;Superintendencia de Educación;Inclusión, género y diversidad;Orienta;Integral;4;Desregulación;No es una norma;;;;;https://www.supereduc.cl/wp-content/uploads/2024/06/Manual-TEA_lectura.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;orientacion_manual_circular_586_autismo.pdf;5;644de5db08355bc70c29cbfbbe7b4638;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D122;Ley 20.832, autorización de funcionamiento en parvularia;Ley;20832;2015;Ministerio de Educación;Educación parvularia;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2025-07-18;;;https://www.bcn.cl/leychile/navegar?idNorma=1077040;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_20832_autorizacion_parvularia.pdf;8;6acafb83c84328b7509bd08ff0420b9b;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D123;Decreto 128, de 2017, autorización de funcionamiento en parvularia;Decreto supremo;128;2017;Ministerio de Educación;Educación parvularia;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2018-02-08;;;https://www.bcn.cl/leychile/navegar?idNorma=1113356;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_128_autorizacion_parvularia.pdf;24;dce9032c65699faccede0479a14d2416;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;

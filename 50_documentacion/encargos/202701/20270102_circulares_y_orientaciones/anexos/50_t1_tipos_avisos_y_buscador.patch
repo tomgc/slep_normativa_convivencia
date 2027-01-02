@@ -1,0 +1,802 @@
+diff --git a/10_utils/10_configuracion.R b/10_utils/10_configuracion.R
+index c286373..6597ed9 100644
+--- a/10_utils/10_configuracion.R
++++ b/10_utils/10_configuracion.R
+@@ -47,6 +47,10 @@ SITIO_LANG   <- "es"
+ # la etiqueta que ve el usuario y fija el orden de presentacion en los indices
+ # (jerarquia normativa: ley > DFL > decreto > acto administrativo > dictamen). Un codigo
+ # es una ley, pero se busca y se cita por su nombre y no por su numero.
++#
++# Los dos ultimos NO son normas: una orientacion del Ministerio o un protocolo que un
++# servicio escribio para sus propios establecimientos explican o sirven de modelo, pero no
++# obligan. Van al final de todo listado y cada uno lo dice arriba (TIPOS_QUE_ORIENTAN).
+ TIPOS_NORMA <- c(
+   ley      = "Ley",
+   codigo   = "Código",
+@@ -54,9 +58,12 @@ TIPOS_NORMA <- c(
+   dto      = "Decreto supremo",
+   circular = "Circular",
+   rex      = "Resolución exenta",
+-  dictamen = "Dictamen"
++  dictamen = "Dictamen",
++  orientacion = "Orientación",
++  protocolo   = "Protocolo"
+ )
+ ORDEN_TIPOS <- names(TIPOS_NORMA)
++TIPOS_QUE_ORIENTAN <- c("orientacion", "protocolo")
+ 
+ # El tipo cuando va en el NOMBRE de una norma ("Decreto Supremo 315") y no cuando
+ # la describe ("Decreto supremo, 2011"). El nombre propio de una norma lleva
+@@ -103,16 +110,19 @@ REEMPLAZOS_TITULO <- c(
+ #   sin_efecto     dejó de regir por un acto que puede no estar en el corpus.
+ #   anterior       rige, pero una ley posterior cambió aquello de lo que habla.
+ #                  Exige `rotulo`, que nombra esa ley.
+-# Los tres últimos exigen además un `aviso` con sus `fuentes`, que es lo que lee la
++#   no_es_norma    orienta y no obliga. Lo llevan todos los TIPOS_QUE_ORIENTAN y ninguno
++#                  de los demás: 32 se detiene si no calza.
++# Los cuatro últimos exigen además un `aviso` con sus `fuentes`, que es lo que lee la
+ # persona.
+ ESTADOS_VIGENCIA <- c(
+   sin_confirmar = "Vigencia sin confirmar",
+   vigente       = "Vigente",
+   sustituido    = "Sustituido",
+   sin_efecto    = "Sin efecto",
+-  anterior      = NA_character_
++  anterior      = NA_character_,
++  no_es_norma   = "No es una norma"
+ )
+-ESTADOS_CON_AVISO <- c("sustituido", "sin_efecto", "anterior")
++ESTADOS_CON_AVISO <- c("sustituido", "sin_efecto", "anterior", "no_es_norma")
+ 
+ # ---- Servicios Locales de Educación Pública ---------------------------------
+ # Unos pocos artículos rigen con otro texto en los establecimientos de los Servicios
+@@ -447,6 +457,13 @@ RAICES_COMUNES_ALIAS <- c(
+   "aprueb", "circul", "decret", "derech", "dictam", "dto", "educac", "escola", "establ", "estado", "estudi", "ley", "modifi", "oficia", "person", "recono", "reglam", "sobre", "suprem", "uso"
+ )
+ 
++# Una entrada de ALIAS_CONSULTA es de una norma o de un tema («tema:jornada-escolar»). Esto
++# dice como se llama ese tema en los datos («jornada escolar»).
++temas_de_entradas <- function() {
++  temas <- names(TEMAS_PALABRAS_CLAVE)
++  setNames(temas, paste0("tema:", slugificar(temas)))
++}
++
+ # Procedencia de cada alias. Un alias sin procedencia es indistinguible de uno
+ # inventado, que es exactamente lo que este encargo tiene prohibido.
+ FUENTES_ALIAS <- c(
+diff --git a/10_utils/10_curaduria.R b/10_utils/10_curaduria.R
+index aad697c..8eb1f39 100644
+--- a/10_utils/10_curaduria.R
++++ b/10_utils/10_curaduria.R
+@@ -29,7 +29,7 @@ exigir_objeto <- function(x, donde, campo) {
+ 
+ # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
+ CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo", "nombre",
+-                      "vigencia", "alcance_texto", "seleccion", "servicio_local", "avisos_articulos",
++                      "emisor", "vigencia", "alcance_texto", "seleccion", "servicio_local", "avisos_articulos",
+                       "notas_ficha")
+ 
+ # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
+@@ -56,7 +56,8 @@ revisar_claves <- function(curadas, slugs) {
+ #
+ # Un aviso es lo que lee la persona. Trae siempre cuatro cosas: un rotulo de dos o
+ # tres palabras, el texto completo (arriba de la pagina de la norma), el texto corto
+-# (en los resultados del buscador) y de donde consta. Hay dos clases:
++# (en los resultados del buscador) y de donde consta. Cuando su texto nombra a otra norma
++# del sitio, `enlaza` dice a cual, y ese nombre se vuelve un enlace. Hay dos clases:
+ #   vigencia        la norma dejo de regir, fue sustituida o quedo anterior a una ley.
+ #   alcance_texto   el documento cargado no es la norma completa (un extracto, una
+ #                   lamina). No dice nada sobre si rige.
+@@ -72,16 +73,20 @@ leer_fuentes <- function(fuentes, donde, campo) {
+   })
+ }
+ 
++# Las normas del sitio que el texto de un aviso nombra. Que existan y que el texto las
++# nombre de verdad lo comprueba comprobar_enlaces(), cuando ya estan todas leidas.
++leer_enlaza <- function(a) if (is.null(a[["enlaza"]])) NULL else list(enlaza = I(unlist(a[["enlaza"]])))
++
+ leer_aviso <- function(a, rotulo, donde, campo) {
+   exigir_texto(rotulo, donde, sprintf("`%s` sin `rotulo`", campo))
+   if (!is.null(a)) exigir_objeto(a, donde, sprintf("el aviso de `%s`", campo))
+   for (k in c("texto", "corto")) {
+     exigir_texto(a[[k]], donde, sprintf("el aviso de `%s` no trae `%s`", campo, k))
+   }
+-  list(clase = campo, rotulo = rotulo, texto = a[["texto"]], corto = a[["corto"]],
++  c(list(clase = campo, rotulo = rotulo, texto = a[["texto"]], corto = a[["corto"]],
+        # Lo que va antes de las fuentes. Casi siempre es «Consta en».
+        antes_de_fuentes = if (is.null(a[["antes_de_fuentes"]])) "Consta en:" else a[["antes_de_fuentes"]],
+-       fuentes = leer_fuentes(a[["fuentes"]], donde, campo))
++       fuentes = leer_fuentes(a[["fuentes"]], donde, campo)), leer_enlaza(a))
+ }
+ 
+ vigencia_de <- function(donde, v) {
+@@ -136,12 +141,63 @@ avisar_articulos <- function(arts, declarados, donde) {
+     }
+     a <- exigir_objeto(declarados[[k]], donde, sprintf("el aviso de `%s`", k))
+     for (campo in c("rotulo", "texto")) exigir_texto(a[[campo]], donde, sprintf("el aviso de `%s` no trae `%s`", k, campo))
+-    arts[[i]][["aviso"]] <- list(rotulo = a[["rotulo"]], texto = a[["texto"]],
+-                                 fuentes = leer_fuentes(a[["fuentes"]], donde, k))
++    arts[[i]][["aviso"]] <- c(list(rotulo = a[["rotulo"]], texto = a[["texto"]],
++                                   fuentes = leer_fuentes(a[["fuentes"]], donde, k)), leer_enlaza(a))
+   }
+   arts
+ }
+ 
++# ---- Lo que orienta y no obliga -----------------------------------------------
++# Una orientacion se publica junto a las leyes, asi que la pagina dice siempre quien la
++# escribio y que no es una norma. Ninguna de las dos cosas puede faltar, y una norma no
++# puede llevar ese rotulo.
++exigir_que_orienta <- function(donde, tipo, vigencia, emisor, fuente_emisor) {
++  orienta <- tipo %in% TIPOS_QUE_ORIENTAN
++  if (orienta != identical(vigencia[["estado"]], "no_es_norma")) {
++    stop(sprintf("Curaduria, '%s': es de tipo «%s» y su vigencia.estado es '%s'. Lleva 'no_es_norma' todo lo que orienta, y nada más.",
++                 donde, TIPOS_NORMA[[tipo]], vigencia[["estado"]]), call. = FALSE)
++  }
++  if (orienta || !is.null(emisor)) {
++    exigir_texto(emisor, donde, "falta `emisor`, quién lo publica")
++    exigir_texto(fuente_emisor, donde, "`emisor` sin `fuente_emisor`")
++  }
++  invisible(TRUE)
++}
++
++# ---- Enlaces de los avisos ----------------------------------------------------
++# Un aviso que lleva a otra parte del sitio tiene que llegar: la norma que dice enlazar
++# existe y el texto la nombra, y la direccion de una fuente del propio sitio
++# («norma.html» o «norma.html#articulo») tiene su pagina y su articulo.
++comprobar_enlaces <- function(normas) {
++  ids <- lapply(normas, function(n) vapply(n[["articulos"]], function(a) a[["id"]], character(1)))
++  names(ids) <- vapply(normas, function(n) n[["slug"]], character(1))
++  for (n in normas) {
++    de_articulo <- Filter(Negate(is.null), lapply(n[["articulos"]], function(a) a[["aviso"]]))
++    for (a in c(n[["avisos"]], de_articulo)) {
++      for (destino in a[["enlaza"]]) {
++        if (!destino %in% names(ids) || identical(destino, n[["slug"]])) {
++          stop(sprintf("Curaduria, '%s': el aviso «%s» enlaza a '%s', que no es otra norma del sitio.",
++                       n[["slug"]], a[["rotulo"]], destino), call. = FALSE)
++        }
++        nombre <- nombre_del_acto(nombre_corto(normas[[match(destino, names(ids))]]))
++        if (!grepl(nombre, a[["texto"]], fixed = TRUE)) {
++          stop(sprintf("Curaduria, '%s': el aviso «%s» enlaza a '%s' y su texto no nombra a «%s».",
++                       n[["slug"]], a[["rotulo"]], destino, nombre), call. = FALSE)
++        }
++      }
++      for (url in unlist(lapply(a[["fuentes"]], function(f) f[["url"]]))) {
++        if (grepl("^https?://", url)) next
++        m <- regmatches(url, regexec("^([a-z0-9_]+)[.]html(?:#(.+))?$", url, perl = TRUE))[[1]]
++        if (length(m) == 0L || !m[2] %in% names(ids) || (nzchar(m[3]) && !m[3] %in% ids[[m[2]]])) {
++          stop(sprintf("Curaduria, '%s': una fuente del aviso «%s» lleva a '%s', que no está en el sitio.",
++                       n[["slug"]], a[["rotulo"]], url), call. = FALSE)
++        }
++      }
++    }
++  }
++  invisible(normas)
++}
++
+ # ---- Seleccion de articulos --------------------------------------------------
+ # De una norma muy larga se publican solo los articulos que sirven aqui. La curaduria dice
+ # cuales, por su identificador, y el sitio lo avisa arriba de la pagina con las dos
+diff --git a/30_procesamiento/32_segmentar_articulos.R b/30_procesamiento/32_segmentar_articulos.R
+index 393b7af..6edb2c1 100644
+--- a/30_procesamiento/32_segmentar_articulos.R
++++ b/30_procesamiento/32_segmentar_articulos.R
+@@ -436,6 +436,7 @@ construir_norma <- function(meta) {
+   curado <- if (!is.null(CURADURIA[[slug]])) CURADURIA[[slug]] else list()
+   d <- derivar_de_nombre(slug, curado)
+   vigencia <- vigencia_de(slug, vigencia_curada(slug, curado, CURADURIA_GRUPOS))
++  exigir_que_orienta(slug, d$tipo, vigencia, curado[["emisor"]], curado[["fuente_emisor"]])
+ 
+   titulo <- extraer_titulo(cabecera)
+   anio   <- extraer_anio(cabecera)
+@@ -499,10 +500,11 @@ construir_norma <- function(meta) {
+     fuente_tipo = curado[["fuente_tipo"]],
+     # Capa de fuente segun el invariante 1 de la decision de funcionalidad del
+     # 2026-08-25: todo lo que el sitio muestre declara de que clase de fuente
+-    # viene. Hoy el corpus es 100% normativo; el campo existe para que sumar
+-    # orientaciones ministeriales o evidencia cientifica no obligue a rehacer
+-    # el esquema ni las plantillas.
+-    tipo_fuente = "normativa",
++    # viene.
++    tipo_fuente = if (d$tipo %in% TIPOS_QUE_ORIENTAN) "orientación" else "normativa",
++    # Quien lo escribio. Obligatorio en lo que orienta: de eso depende cuanto pesa.
++    emisor = curado[["emisor"]],
++    fuente_emisor = curado[["fuente_emisor"]],
+     numero = d$numero,
+     nombre = d$nombre,
+     fuente_nombre = curado[["fuente_nombre"]],
+@@ -577,7 +579,7 @@ paginas_sitio <- c(
+ )
+ congeladas <- aplicar_anclas_publicadas(
+   normas, paginas_sitio, leer_anclas_publicadas(ruta_datos("anclas_publicadas.json")))
+-normas <- congeladas[["normas"]]
++normas <- comprobar_enlaces(congeladas[["normas"]])
+ 
+ # Que norma modifico cada articulo. Va despues de las anclas porque se declara con ellas.
+ MODIFICACIONES <- leer_modificaciones()
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index 10143a2..b554b87 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -111,11 +111,12 @@ identidad <- function(n) {
+ 
+ # "Ley, 2011. Vigencia sin confirmar." Es la insignia que pide la decision de
+ # funcionalidad del 2026-08-25: toda norma declara a la vista de que tipo de fuente
+-# viene, en cada lugar donde aparece. Va como texto y no sobre un color.
++# viene, en cada lugar donde aparece. Va como texto y no sobre un color. En lo que
++# orienta, ademas, quien lo publica: "Orientación, 2026. Ministerio de Educación".
+ texto_tipo <- function(n) {
+   anio <- if (is.null(n[["anio"]])) "sin año determinado" else as.character(n[["anio"]])
+   que_es <- if (is.null(identidad(n))) paste0(n$tipo_etiqueta, ", ", anio) else identidad(n)
+-  paste(c(que_es, estado_en_palabras(n)), collapse = ". ")
++  paste(c(que_es, n[["emisor"]], estado_en_palabras(n)), collapse = ". ")
+ }
+ linea_tipo <- function(n)
+   sprintf('<p class="linea">%s</p>',
+@@ -129,17 +130,31 @@ dato_buscador <- function(nombre, valor) sprintf(
+   '<span data-pagefind-meta="%s[data-valor]" data-valor="%s"></span>', nombre,
+   gsub('"', "&quot;", escapar_html(valor), fixed = TRUE))
+ 
++# "34 normas" o, si hay de los dos, "34 normas y 4 documentos que orientan": lo que no es
++# una norma no se cuenta como si lo fuera.
++orienta <- function(n) n$tipo %in% TIPOS_QUE_ORIENTAN
++contar_documentos <- function(ns) {
++  n_orientan <- sum(vapply(ns, orienta, logical(1)))
++  n_normas <- length(ns) - n_orientan
++  paste(c(
++    if (n_normas > 0L) paste(n_normas, if (n_normas == 1L) "norma" else "normas"),
++    if (n_orientan > 0L) paste(n_orientan, if (n_orientan == 1L) "documento que orienta" else "documentos que orientan")
++  ), collapse = " y ")
++}
++
+ # Las normas que dejaron de regir van despues de las demas en cada listado.
+ dejo_de_regir <- function(n) n$vigencia$estado %in% c("sustituido", "sin_efecto")
+ 
+-# El aviso nombra a la norma que sustituye a esta (lo comprueba 32) y aqui ese
+-# nombre se vuelve enlace.
+-con_enlace_a_sustituta <- function(texto, n) {
++# El aviso nombra a la norma que sustituye a esta, o a las que declara en `enlaza` (las
++# dos cosas las comprueba 32), y aqui ese nombre se vuelve enlace. En el texto corto
++# puede no estar, y entonces no hay nada que enlazar.
++con_enlaces <- function(texto, destinos) {
+   h <- escapar_html(texto)
+-  destino <- n$vigencia$sustituido_por
+-  if (is.null(destino)) return(h)
+-  nombre <- escapar_html(nombre_del_acto(nombre_de(destino)))
+-  sub(nombre, sprintf('<a href="%s.html">%s</a>', destino, nombre), h, fixed = TRUE)
++  for (destino in unique(unlist(destinos))) {
++    nombre <- escapar_html(nombre_del_acto(nombre_de(destino)))
++    h <- sub(nombre, sprintf('<a href="%s.html">%s</a>', destino, nombre), h, fixed = TRUE)
++  }
++  h
+ }
+ 
+ enlaces_fuentes <- function(fuentes) vapply(fuentes, function(f) {
+@@ -154,7 +169,7 @@ bloque_avisos <- function(n) {
+     vapply(n$avisos, function(a) {
+       paste0('<div class="aviso" role="note">',
+              sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(a$rotulo),
+-                     con_enlace_a_sustituta(a$texto, n)),
++                     con_enlaces(a$texto, c(n$vigencia$sustituido_por, a$enlaza))),
+              sprintf('<p class="procedencia">%s %s</p>', escapar_html(a$antes_de_fuentes),
+                      paste(enlaces_fuentes(a$fuentes), collapse = "; ")),
+              "</div>")
+@@ -166,7 +181,7 @@ bloque_avisos <- function(n) {
+ # Aviso corto, en los listados.
+ avisos_cortos <- function(n) vapply(n$avisos, function(a)
+   sprintf('<p class="norma-aviso"><strong>%s.</strong> %s</p>', escapar_html(a$rotulo),
+-          con_enlace_a_sustituta(a$corto, n)), character(1))
++          con_enlaces(a$corto, c(n$vigencia$sustituido_por, a$enlaza))), character(1))
+ 
+ # Una norma dentro de un listado: nombre, tipo, titulo y avisos. Es la misma en los
+ # indices, en las paginas de tema y, desde el navegador, en los resultados.
+@@ -329,7 +344,7 @@ aviso_articulo <- function(a) {
+   v <- a[["aviso"]]
+   if (is.null(v)) return(NULL)
+   c('<div class="aviso" role="note" data-pagefind-ignore>',
+-    sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(v$rotulo), escapar_html(v$texto)),
++    sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(v$rotulo), con_enlaces(v$texto, v$enlaza)),
+     sprintf('<p class="procedencia">Consta en: %s</p>', paste(enlaces_fuentes(v$fuentes), collapse = "; ")),
+     "</div>")
+ }
+@@ -358,7 +373,8 @@ pagina_norma <- function(n) {
+     paste0("anio:", if (is.null(n$anio)) "sin año determinado" else as.character(n$anio)),
+     paste0("fuente:", n$tipo_fuente),
+     paste0("texto:", if (ocr_sin_revisar) "OCR sin revisar" else "verificado"),
+-    paste0("vigencia:", n$vigencia$rotulo)
++    paste0("vigencia:", n$vigencia$rotulo),
++    paste0("rige:", if (dejo_de_regir(n)) "no" else "si")
+   )
+   if (length(n$tema) > 0L) filtros <- c(filtros, paste0("tema:", n$tema))
+   spans_filtro <- c(
+@@ -377,7 +393,7 @@ pagina_norma <- function(n) {
+     titulo_pestana(if (identical(tolower(corto), tolower(titulo))) corto
+                    else paste(c(corto, titulo), collapse = ": ")),
+     "toc: true",
+-    paste("toc-title:", escalar_yaml(if (es_ocr) "Páginas" else "Articulado")),
++    paste("toc-title:", escalar_yaml(if (es_ocr) "Páginas" else if (n$n_articulos > 0L) "Articulado" else "Contenido")),
+     "---",
+     ""
+   )
+@@ -443,7 +459,9 @@ pagina_norma <- function(n) {
+     "<summary>Ficha del documento</summary>",
+     "<dl>",
+     if (!is.null(n$titulo) && !identical(titulo, n$titulo)) fila("Título oficial", escapar_html(n$titulo)),
+-    fila("Tipo de fuente", sprintf("Normativa: %s", escapar_html(n$tipo_etiqueta)), n[["fuente_tipo"]]),
++    fila("Tipo de fuente", if (orienta(n)) sprintf("%s, no es una norma", n$tipo_etiqueta)
++         else sprintf("Normativa: %s", escapar_html(n$tipo_etiqueta)), n[["fuente_tipo"]]),
++    if (!is.null(n[["emisor"]])) fila("Quién lo publica", escapar_html(n[["emisor"]]), n[["fuente_emisor"]]),
+     if (!is.null(n[["nombre"]])) fila("Nombre", escapar_html(n[["nombre"]]), n[["fuente_nombre"]]),
+     fila("Año de publicación",
+          if (is.null(n[["anio"]])) "Sin dato. No se pudo leer en el documento." else n[["anio"]],
+@@ -530,6 +548,7 @@ pagina_norma <- function(n) {
+         "",
+         "```{=html}",
+         if (ocr_sin_revisar) '<p class="linea" data-pagefind-ignore>Transcripción sin revisar</p>',
++        aviso_articulo(a),
+         sprintf('<div class="transcripcion" id="cuerpo-%s">', a$id),
+         paste0("<pre>", escapar_html(a$texto), "</pre>"),
+         "</div>",
+@@ -1077,7 +1096,8 @@ CAPAS_TEMA <- list(
+   list(id = "codigos",    titulo = "Códigos",                        tipos = c("codigo")),
+   list(id = "reglamento", titulo = "Decretos y decretos con fuerza de ley", tipos = c("dfl", "dto")),
+   list(id = "actos",      titulo = "Circulares y resoluciones",      tipos = c("circular", "rex")),
+-  list(id = "dictamenes", titulo = "Dictámenes",                     tipos = c("dictamen"))
++  list(id = "dictamenes", titulo = "Dictámenes",                     tipos = c("dictamen")),
++  list(id = "orientan",   titulo = "Lo que orienta y no obliga",     tipos = TIPOS_QUE_ORIENTAN)
+ )
+ 
+ TOPE_EXTRACTO <- 700L
+@@ -1088,6 +1108,11 @@ TOPE_EXTRACTO <- 700L
+ # invariante de contenido prohibe. Un parrafo entero nunca miente por recorte.
+ # Si el parrafo es larguisimo se corta en el ultimo punto antes del tope y se
+ # marca el corte, con el enlace al articulo completo siempre a la vista.
++# Una nota al pie menciona el tema, pero no lo trata: su numero es el de una llamada en alto.
++es_nota_al_pie <- function(bloque, texto) {
++  numero <- regmatches(bloque, regexpr("^[0-9]{1,3}(?= )", bloque, perl = TRUE))
++  length(numero) == 1L && grepl(chartr("0123456789", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079", numero), texto, fixed = TRUE)
++}
+ extracto_tematico <- function(n, claves) {
+   plano_de <- function(x) tolower(stringi::stri_trans_general(x, "Latin-ASCII"))
+   patron <- paste0("\\b(?:", paste(vapply(claves, function(k)
+@@ -1103,7 +1128,7 @@ extracto_tematico <- function(n, claves) {
+     # De un articulo transcrito, solo lo suyo: lo que sigue es de la ley que lo trae.
+     suyo <- if (is.null(seg$ajeno)) seg$texto else partes_ajeno(seg$texto)$transcrito
+     for (bloque in strsplit(suyo, "\n\n", fixed = TRUE)[[1]]) {
+-      if (!nzchar(trimws(bloque))) next
++      if (!nzchar(trimws(bloque)) || es_nota_al_pie(bloque, seg$texto)) next
+       if (!grepl(patron, plano_de(bloque), perl = TRUE)) next
+       texto <- trimws(bloque)
+       cortado <- FALSE
+@@ -1154,15 +1179,15 @@ pagina_tema <- function(tema, normas_tema, claves) {
+   c("---",
+     paste("title:", escalar_yaml(con_mayuscula(tema))),
+     titulo_pestana(con_mayuscula(tema)),
+-    paste("subtitle:", escalar_yaml(if (length(normas_tema) == 1L) "1 norma trata este tema" else
+-      sprintf("%d normas tratan este tema", length(normas_tema)))),
++    paste("subtitle:", escalar_yaml(paste(contar_documentos(normas_tema),
++      if (length(normas_tema) == 1L) "trata este tema" else "tratan este tema"))),
+     "toc: true",
+     'toc-title: "Tipos de fuente"',
+     "---",
+     "",
+     "```{=html}",
+     '<div class="aviso" role="note">',
+-    "<p>Cada extracto es un párrafo de la norma que menciona el tema, sin cambios, ",
++    "<p>Cada extracto es un párrafo del documento que menciona el tema, sin cambios, ",
+     "y enlaza al artículo completo. Las secciones siguen la jerarquía normativa. Qué norma ",
+     "entra en cada tema lo decide una lista de palabras clave, no una lectura interpretativa.</p>",
+     if (any(vapply(normas_tema, function(n) identical(n$origen_texto, "ocr_pendiente_revision"), logical(1))))
+@@ -1175,7 +1200,8 @@ pagina_tema <- function(tema, normas_tema, claves) {
+ 
+ # ---- Home -------------------------------------------------------------------
+ pagina_home <- function(cat) {
+-  n_normas <- length(cat$normas)
++  n_orientan <- sum(vapply(cat$normas, orienta, logical(1)))
++  n_normas <- length(cat$normas) - n_orientan
+   n_arts   <- cat$n_articulos
+   n_ocr    <- sum(vapply(cat$normas, function(x)
+     identical(x$origen_texto, "ocr_pendiente_revision"), logical(1)))
+@@ -1198,7 +1224,7 @@ pagina_home <- function(cat) {
+     "",
+     "## Recorrer la biblioteca",
+     "",
+-    "[Por tipo de norma](indice-tipo.qmd), desde las leyes hasta los dictámenes.",
++    "[Por tipo de documento](indice-tipo.qmd), desde las leyes hasta los dictámenes.",
+     "",
+     "[Por tema](indice-tema.qmd), como violencia escolar, expulsiones o inclusión.",
+     "",
+@@ -1207,6 +1233,9 @@ pagina_home <- function(cat) {
+     "## Qué contiene",
+     "",
+     sprintf("%d normas y %d artículos. El texto de las normas se reproduce sin editar.", n_normas, n_arts),
++    if (n_orientan > 0L) sprintf(
++      "Además, %d documentos que orientan y no obligan, como las orientaciones del Ministerio de Educación. No son normas, y cada uno lo dice.",
++      n_orientan),
+     if (n_ocr > 0L) sprintf(
+       "El texto de %d documentos es una transcripción automática que nadie ha revisado todavía, y cada uno lo dice en su página.", n_ocr),
+     "",
+@@ -1264,13 +1293,16 @@ pagina_acerca <- function(cat) {
+     "**Anterior a una ley:** Sigue citándose, pero una ley posterior cambió aquello de lo que",
+     "habla. El aviso nombra esa ley.",
+     "",
++    "**No es una norma:** Es una orientación o un protocolo. Explica o sirve de modelo, pero no",
++    "obliga. Para citar una obligación se usa la norma, que el aviso enlaza cuando está aquí.",
++    "",
+     "**Solo el extracto** o **Lámina informativa:** Lo que está cargado no es la norma completa.",
+     "",
+     "**Selección de artículos:** De un código se muestran solo los artículos que pueden aparecer en",
+     "una situación de convivencia. El aviso enlaza el código completo.",
+     "",
+-    "**Transcripción sin revisar:** El texto lo leyó un programa a partir de un escaneo. No es una",
+-    "cita textual.",
++    "**Transcripción sin revisar:** El texto lo leyó un programa a partir de un escaneo. Puede",
++    "traer letras cambiadas o faltarle líneas. No es una cita textual.",
+     "",
+     "## Qué dice la línea bajo un artículo",
+     "",
+@@ -1317,6 +1349,9 @@ pagina_acerca <- function(cat) {
+     "<ul>",
+     vapply(n_ocr, function(n) sprintf("<li>%s</li>", enlace_norma(n$slug)), character(1)),
+     "</ul>",
++    vapply(Filter(function(n) any(vapply(n$articulos, function(a) isTRUE(a$transcrita), logical(1))), normas), function(n)
++      sprintf("<p>En la %s, además, hay %d secciones que salen de páginas escaneadas. Tampoco se pueden citar, y cada una lo dice.</p>",
++              enlace_norma(n$slug), sum(vapply(n$articulos, function(a) isTRUE(a$transcrita), logical(1)))), character(1)),
+     "```",
+     "",
+     "Se publica con su aviso para que el documento se pueda encontrar y recorrer. Para citar,",
+@@ -1411,7 +1446,9 @@ datos_buscador <- list(
+   palabras_vacias       = PALABRAS_VACIAS_CONSULTA,
+   raices_comunes        = RAICES_COMUNES_ALIAS,
+   filtros               = filtros_buscador,
+-  hay_piezas            = length(piezas) > 0L,
++  # El nombre con que el filtro conoce el tema de cada entrada de ALIAS_CONSULTA.
++  temas                 = as.list(temas_de_entradas()),
++  hay_otros             = length(piezas) > 0L || any(vapply(normas, orienta, logical(1))),
+   alias = unname(Map(function(e, a) c(e, a),
+                      ALIAS_CONSULTA[["entrada"]], ALIAS_CONSULTA[["alias"]]))
+ )
+@@ -1430,8 +1467,18 @@ log_msg(sprintf("Buscador: %d alias de %d entradas inyectados en la plantilla (%
+                 nrow(ALIAS_CONSULTA), length(unique(ALIAS_CONSULTA[["entrada"]])),
+                 nchar(json_buscador)), origen = ORIGEN)
+ 
++# Un aviso que se declara y no se ve es peor que no tenerlo: quien lo escribio cree que esta.
++# Las paginas transcritas no mostraban los de sus paginas, y nada lo decia.
+ for (n in normas) {
+-  writeLines(pagina_norma(n), file.path(destino, paste0(n$slug, ".qmd")))
++  pagina <- pagina_norma(n)
++  rotulos <- unlist(lapply(c(n$avisos, lapply(n$articulos, function(a) a[["aviso"]])), function(a) a[["rotulo"]]))
++  for (r in unique(rotulos)) {
++    veces <- lengths(regmatches(pagina, gregexpr(sprintf("<strong>%s.</strong>", escapar_html(r)), pagina, fixed = TRUE)))
++    if (veces < sum(rotulos == r))
++      stop(sprintf("'%s': el aviso «%s» está declarado %d veces y la página lo muestra %d.",
++                   n$slug, r, sum(rotulos == r), veces))
++  }
++  writeLines(pagina, file.path(destino, paste0(n$slug, ".qmd")))
+ }
+ writeLines(pagina_home(cat_json), file.path(destino, "index.qmd"))
+ writeLines(pagina_acerca(cat_json), file.path(destino, "acerca.qmd"))
+@@ -1441,8 +1488,9 @@ por_tipo <- split(normas, vapply(normas, function(n) n$tipo, character(1)))
+ por_tipo <- por_tipo[intersect(ORDEN_TIPOS, names(por_tipo))]
+ names(por_tipo) <- unname(TIPOS_NORMA[names(por_tipo)])
+ writeLines(
+-  pagina_indice("Por tipo de norma",
+-                "En el orden de la jerarquía normativa, desde la ley hasta la interpretación administrativa.",
++  pagina_indice("Por tipo de documento",
++                paste0("En el orden de la jerarquía normativa, desde la ley hasta la interpretación administrativa.",
++                       if (any(vapply(normas, orienta, logical(1)))) " Al final, lo que orienta y no obliga."),
+                 por_tipo),
+   file.path(destino, "indice-tipo.qmd")
+ )
+@@ -1497,7 +1545,7 @@ writeLines(
+     "toc: false",
+     "---",
+     "",
+-    "| Tema | Normas | Tipos de fuente |",
++    "| Tema | Documentos | Tipos de fuente |",
+     "|:---|:---:|:---|",
+     filas_tema,
+     "",
+diff --git a/30_procesamiento/34_plantillas_sitio/busqueda.html b/30_procesamiento/34_plantillas_sitio/busqueda.html
+index e85be31..ffe8e78 100644
+--- a/30_procesamiento/34_plantillas_sitio/busqueda.html
++++ b/30_procesamiento/34_plantillas_sitio/busqueda.html
+@@ -45,7 +45,7 @@
+   <!-- Las opciones las pone el script, desde los datos que inyecta 34. -->
+   <div id="buscador-filtros" class="buscador-filtros" role="group" aria-label="Filtros" hidden>
+     <div>
+-      <label class="buscador-etiqueta" for="filtro-tipo">Tipo de norma</label>
++      <label class="buscador-etiqueta" for="filtro-tipo">Tipo de documento</label>
+       <div class="buscador-lista">
+         <select id="filtro-tipo" autocomplete="off" class="buscador-campo" data-filtro="tipo"><option value="">Todos</option></select>
+         <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>
+@@ -109,8 +109,8 @@
+   // desempata por la mejor de ellas; el ultimo desempate es el orden de
+   // documento, para que dos articulos equivalentes salgan en el orden en que
+   // estan en la norma y el resultado sea estable entre corridas.
++  const peso = (s) => (s.weighted_locations || []).reduce((a, l) => a + l.balanced_score, 0);
+   function ordenarSubResultados(subs) {
+-    const peso = (s) => (s.weighted_locations || []).reduce((a, l) => a + l.balanced_score, 0);
+     const mejor = (s) => (s.weighted_locations || []).reduce((a, l) => Math.max(a, l.balanced_score), 0);
+     return subs
+       .map((s, i) => ({ s, i, peso: peso(s), mejor: mejor(s) }))
+@@ -146,7 +146,9 @@
+   const raiz = (w) => w.slice(0, LARGO_RAIZ);
+   const trocear = (s) => plegar(s).split(/[^a-z0-9]+/).filter((t) => t.length >= 3 && !VACIAS.has(t));
+ 
+-  // Indice entrada -> {raices distintivas, alias ordenados}. Se arma una vez.
++  // Indice entrada -> {raices distintivas, alias ordenados}. Se arma una vez. TEMAS dice
++  // como se llama en el filtro el tema de una entrada que no es de una norma.
++  const TEMAS = DATOS && DATOS.temas ? DATOS.temas : {};
+   const ENTRADAS = new Map();
+   if (DATOS && Array.isArray(DATOS.alias)) {
+     for (const [entrada, alias] of DATOS.alias) {
+@@ -174,8 +176,8 @@
+     const salida = [];
+     for (const [entrada] of puntuadas) {
+       for (const a of ENTRADAS.get(entrada).alias) {
+-        if (a.texto === qp || salida.includes(a.texto)) continue;
+-        salida.push(a.texto);
++        if (a.texto === qp || salida.some((v) => v.texto === a.texto)) continue;
++        salida.push({ texto: a.texto, tema: TEMAS[entrada] });
+         if (salida.length >= TOPE_VARIANTES) return salida;
+       }
+     }
+@@ -305,35 +307,58 @@
+     if (alTeclado) nuevos[0].querySelector("a").focus();
+   }
+ 
++  // Una pagina que encontraron dos variantes trae los articulos de las dos. Con una sola,
++  // «Ley 21.801» mostraba el encabezado de la ley y escondia el articulo de los celulares.
++  async function juntar(rs) {
++    const [d, ...otras] = await Promise.all(rs.map((r) => r.data()));
++    const subs = new Map((d.sub_results || []).map((s) => [s.url, s]));
++    for (const s of otras.flatMap((o) => o.sub_results || []))
++      if (!subs.has(s.url) || peso(s) > peso(subs.get(s.url))) subs.set(s.url, s);
++    return { ...d, sub_results: [...subs.values()] };
++  }
++
++  // Lo que dejo de regir va al final, como en los demas listados, salvo que sea lo primero
++  // que se encontro: quien escribe «resolucion 482» la busca a ella.
++  function loVigentePrimero(xs, viejas) {
++    const vieja = (x, i) => i > 0 && viejas.has(x.r.id);
++    return [...xs.filter((x, i) => !vieja(x, i)), ...xs.filter(vieja)];
++  }
++
+   // Une la consulta original con sus variantes. La union es por PAGINA (`r.id` de
+   // Pagefind, disponible sin pedir los datos completos), conservando el mejor
+   // puntaje; el orden es piso R0 primero y puntaje despues.
+   async function buscarConExpansion(p, termino) {
+     const opciones = { filters: filtrosPuestos() };
+     const original = await p.search(termino, opciones);
++    const viejas = new Set((await p.search(termino, { filters: { ...opciones.filters, rige: "no" } })).results.map((r) => r.id));
+     const variantes = variantesDe(termino);
+-    if (!variantes.length) return original.results;
++    if (!variantes.length) return loVigentePrimero(original.results.map((r) => ({ r })), viejas).map((x) => x.r);
+ 
+     const mapa = new Map();
+     for (const r of original.results) mapa.set(r.id, { r, score: r.score, orig: true });
+ 
+-    // Una variante busca solo en las normas: existe para llegar del lenguaje de la
++    // Una variante busca solo en las normas que rigen: existe para llegar del lenguaje de la
+     // persona al de la ley, y una pregunta frecuente ya esta escrita en el primero. Sin
+-    // esto, la primera pieza firmada ocuparia el lugar de una norma.
+-    const enNormas = { filters: { ...opciones.filters, fuente: "normativa" } };
+-    const tandas = await Promise.all(variantes.map((v) => p.search(v, enNormas)));
++    // esto, la primera pieza firmada ocuparia el lugar de una norma. Por lo mismo deja
++    // fuera lo que solo orienta: aparece cuando se busca con sus palabras.
++    const enNormas = { filters: { ...opciones.filters, fuente: "normativa", rige: "si" } };
++    // Y cuando el alias es de un tema, busca en las normas de ese tema: «estudiantes trans»
++    // traia antes una ley larga que nombra a los estudiantes y trae «transitorio» que la
++    // Circular 812. Si la persona ya eligio un tema, manda el suyo.
++    const tandas = await Promise.all(variantes.map((v) => p.search(v.texto,
++      v.tema ? { filters: { tema: v.tema, ...enNormas.filters } } : enNormas)));
+     for (const t of tandas) {
+       // Tope por variante: un alias amplio no puede aportar media lista y empujar
+       // la respuesta correcta fuera de la primera tanda.
+       for (const r of t.results.slice(0, TOPE_PAGINAS_VARIANTE)) {
+         const prev = mapa.get(r.id);
+-        if (!prev) mapa.set(r.id, { r, score: r.score, orig: false });
+-        else if (!prev.orig && r.score > prev.score) mapa.set(r.id, { r, score: r.score, orig: false });
++        if (!prev) mapa.set(r.id, { r, otras: [], score: r.score, orig: false });
++        else if (!prev.orig) { prev.otras.push(r); prev.score = Math.max(prev.score, r.score); }
+       }
+     }
+-    return [...mapa.values()]
+-      .sort((a, b) => (Number(b.orig) - Number(a.orig)) || (b.score - a.score))
+-      .map((x) => x.r);
++    const orden = [...mapa.values()].sort((a, b) => (Number(b.orig) - Number(a.orig)) || (b.score - a.score));
++    return loVigentePrimero(orden, viejas)
++      .map((x) => x.otras?.length ? { data: () => juntar([x.r, ...x.otras]) } : x.r);
+   }
+ 
+   async function buscar(termino) {
+@@ -362,8 +387,8 @@
+         (filtrado ? " con estos filtros." : ". Pruebe con otras palabras."));
+       return;
+     }
+-    // Con fichas o preguntas frecuentes firmadas, no todo lo que aparece es una norma.
+-    const [uno, varios] = DATOS && DATOS.hay_piezas ? ["resultado", "resultados"] : ["norma", "normas"];
++    // Con orientaciones o piezas firmadas, no todo lo que aparece es una norma.
++    const [uno, varios] = DATOS && DATOS.hay_otros ? ["resultado", "resultados"] : ["norma", "normas"];
+     texto(estado, resultados.length + " " + (resultados.length === 1 ? uno : varios));
+     await pintarTanda();
+   }
+diff --git a/tests/medir_buscador.R b/tests/medir_buscador.R
+index ef6e29b..485633e 100644
+--- a/tests/medir_buscador.R
++++ b/tests/medir_buscador.R
+@@ -130,6 +130,9 @@ if (!is.na(ALIAS_ALT)) {
+ .raices_entrada <- lapply(split(.tok_alias, ALIAS_CONSULTA[["entrada"]]), function(l) {
+   r <- unique(raiz_c(unlist(l))); r[!(r %in% RAICES_COMUNES_ALIAS)]
+ })
++# Cada variante lleva como nombre el tema del que viene, si no viene de una norma: se busca
++# solo en las normas de ese tema.
++TEMAS <- temas_de_entradas()
+ variantes_de <- function(consulta) {
+   if (!EXPANDIR) return(character(0))
+   qt <- unique(raiz_c(trocear_c(consulta)))
+@@ -144,7 +147,7 @@ variantes_de <- function(consulta) {
+     a <- plegar_c(a[order(-nt, a)])
+     for (z in a) {
+       if (identical(z, qp) || z %in% salida) next
+-      salida <- c(salida, z)
++      salida <- c(salida, setNames(z, if (e %in% names(TEMAS)) TEMAS[[e]] else ""))
+       if (length(salida) >= TOPE_VARIANTES_CONSULTA) return(salida)
+     }
+   }
+@@ -169,7 +172,8 @@ jsonlite::write_json(
+   c(lapply(seq_len(nrow(EV)), function(i) list(id = EV[["id"]][[i]], consulta = EV[["consulta"]][[i]])),
+     unlist(lapply(names(VARIANTES), function(id) lapply(seq_along(VARIANTES[[id]]),
+       function(j) list(id = sprintf("%s__v%02d", id, j), consulta = VARIANTES[[id]][[j]],
+-                       filtros = list(fuente = "normativa")))),
++                       filtros = c(list(fuente = "normativa", rige = "si"),
++                                   if (nzchar(names(VARIANTES[[id]])[j])) list(tema = names(VARIANTES[[id]])[j]))))),
+       recursive = FALSE, use.names = FALSE)),
+   ENTRADA, auto_unbox = TRUE, pretty = TRUE)
+ 
+@@ -263,22 +267,41 @@ lista_cruda <- function(cq, orden = c("entrega", "relevancia")) {
+ }
+ 
+ # ---- Union por pagina: el piso R0 de busqueda.html, reimplementado ----------
+-# Las paginas de la consulta ORIGINAL van primero, siempre (no solo ante empate):
+-# asi una expansion mala solo agrega ruido debajo y ninguna consulta que hoy
+-# funciona puede retroceder. Cada variante aporta a lo mas
+-# TOPE_PAGINAS_POR_VARIANTE paginas, para que un alias amplio no inunde la lista.
++# Las paginas de la consulta ORIGINAL van antes que las de sus variantes: asi una
++# expansion mala solo agrega ruido debajo. Cada variante aporta a lo mas
++# TOPE_PAGINAS_POR_VARIANTE paginas, para que un alias amplio no inunde la lista. Una
++# pagina que encuentran dos variantes trae los articulos de las dos. Y lo que dejo de
++# regir va al final, salvo que sea lo primero. Cuales son se lee de los datos y no del
++# filtro de la pagina: es la otra via de la misma cifra.
++NO_RIGEN <- unlist(lapply(jsonlite::read_json(ruta_datos("catalogo.json"))[["normas"]], function(n)
++  if (n[["vigencia"]][["estado"]] %in% c("sustituido", "sin_efecto")) paste0(n[["slug"]], ".html")))
++lo_vigente_primero <- function(rs) {
++  viejas <- vapply(rs, function(r) norm(as.character(r[["url"]])) %in% NO_RIGEN, logical(1))
++  if (length(viejas) > 0L) viejas[1] <- FALSE
++  c(rs[!viejas], rs[viejas])
++}
++juntar_subs <- function(a, b) {
++  for (s in b) {
++    i <- match(s[["url"]], vapply(a, function(x) x[["url"]], character(1)))
++    if (is.na(i)) a <- c(a, list(s)) else if (peso_sub(s) > peso_sub(a[[i]])) a[[i]] <- s
++  }
++  a
++}
+ crudo_por_id <- setNames(CRUDO[["consultas"]],
+                          vapply(CRUDO[["consultas"]], function(q) as.character(q[["id"]]), character(1)))
+ unir_expansion <- function(id) {
+   base_q <- crudo_por_id[[id]]
+-  if (!EXPANDIR || !length(VARIANTES[[id]])) return(base_q)
++  if (!EXPANDIR) return(base_q)
+   claves <- character(0); acc <- list(); es_orig <- logical(0); sc <- numeric(0)
+   agrega <- function(r, orig) {
+     k <- norm(as.character(r[["url"]])); s <- as.numeric(r[["score"]])
+     i <- match(k, claves)
+     if (is.na(i)) { claves <<- c(claves, k); acc[[length(acc)+1L]] <<- r
+                     es_orig <<- c(es_orig, orig); sc <<- c(sc, s)
+-    } else if (!es_orig[[i]] && !orig && s > sc[[i]]) { acc[[i]] <<- r; sc[[i]] <<- s }
++    } else if (!es_orig[[i]] && !orig) {
++      acc[[i]][["sub_results"]] <<- juntar_subs(acc[[i]][["sub_results"]], r[["sub_results"]])
++      sc[[i]] <<- max(s, sc[[i]])
++    }
+   }
+   for (r in base_q[["resultados"]]) agrega(r, TRUE)
+   for (j in seq_along(VARIANTES[[id]])) {
+@@ -288,7 +311,7 @@ unir_expansion <- function(id) {
+   }
+   if (!length(acc)) return(base_q)
+   o <- if (PISO_R0) order(-as.integer(es_orig), -sc, seq_along(acc)) else order(-sc, seq_along(acc))
+-  acc <- acc[o]
++  acc <- lo_vigente_primero(acc[o])
+   for (i in seq_along(acc)) acc[[i]][["rango_pagina"]] <- i
+   base_q[["resultados"]] <- acc
+   base_q[["n_resultados"]] <- length(acc)
+diff --git a/tests/medir_interfaz.R b/tests/medir_interfaz.R
+index 9efd2ce..aaf9a0b 100644
+--- a/tests/medir_interfaz.R
++++ b/tests/medir_interfaz.R
+@@ -71,6 +71,13 @@ PAGINAS <- c("portada" = "index", "por tipo" = "indice-tipo", "temas" = "indice-
+                isFALSE(a[["servicio_local"]][["solo"]]), logical(1)))),
+              "una ley que transcribe a otra" = una(function(n) any(vapply(n[["articulos"]], function(a)
+                !is.null(a[["ajeno"]]), logical(1)))),
++             "una que orienta" = una(function(n) identical(n[["tipo"]], "orientacion")),
++             "una de la que solo está la ficha" = una(function(n) !is.null(n[["solo_ficha"]])),
++             "una transcripción con un aviso en una página" = una(function(n)
++               identical(n[["origen_texto"]], "ocr_pendiente_revision") &&
++                 any(vapply(n[["articulos"]], function(a) !is.null(a[["aviso"]]), logical(1)))),
++             "una leída por secciones, con una parte escaneada" = una(function(n)
++               any(vapply(n[["articulos"]], function(a) isTRUE(a[["transcrita"]]), logical(1)))),
+              "una norma sustituida" = una(function(n) identical(n[["vigencia"]][["estado"]], "sustituido")),
+              "una pieza firmada" = sub("[.]html$", "", list.files(SITIO, "^pieza-.*[.]html$")[1]))
+ # El corpus cambia: si un dia no hay una de estas clases, se dice y se mide el resto.
+@@ -271,6 +278,10 @@ comprobar("los avisos son los de los datos", {
+     paste(vapply(normas[[i]][["avisos"]], function(a) paste0(a[["rotulo"]], ". ", a[["corto"]]),
+                  character(1)), collapse = " "), character(1))
+   cuando(any(esperado != r$aviso), paste(r$nombre, r$aviso)[esperado != r$aviso]) })
++vieja <- function(s) s %in% slugs[campo(function(n) n[["vigencia"]][["estado"]]) %in% c("sustituido", "sin_efecto")]
++comprobar("lo que dejó de regir va al final, salvo que sea lo primero que se encontró", {
++  donde <- setdiff(which(vieja(r$slug)), 1L)
++  cuando(length(donde) == 0L || min(donde) <= max(which(!vieja(r$slug))), paste(r$slug[donde], "en el lugar", donde)) })
+ comprobar("un artículo a la vista por norma, y los demás tras su botón", {
+   mal <- r$articulos > 1L | (r$todos > 1L) != grepl("^Ver [0-9]+ (artículo|página|parte)s? más$", r$boton)
+   cuando(any(mal), paste(r$nombre, r$articulos, r$boton)[mal]) })
+@@ -280,6 +291,16 @@ comprobar("el botón muestra los demás", cuando(
+ comprobar("con una búsqueda escrita no se ve el resto de la página",
+           cuando(js("document.querySelector('#title-block-header').checkVisibility()"), "el título de la portada sigue a la vista"))
+ 
++# Quien escribe el numero de una norma que dejo de regir la busca a ella.
++numero <- Filter(function(n) identical(n[["vigencia"]][["estado"]], "sin_efecto"), normas)
++if (length(numero) > 0L) {
++  n <- numero[[1]]; abrir("index.html"); buscar(paste("resolución", n[["numero"]]))
++  q <- jsonlite::fromJSON(js(LEER))$slug
++  comprobar("y buscada por su número, sale primero", cuando(
++    !q[1] %in% c(n[["slug"]], unlist(n[["grupo_acto"]][["otros_miembros"]])), paste("primero sale", q[1])))
++  abrir("index.html"); buscar("reglamento interno"); ver_todo()
++}
++
+ cat("Filtros\n")
+ total <- nrow(r)
+ filtrar("tipo", "Dictamen"); ver_todo()
+diff --git a/tests/probar_curaduria.R b/tests/probar_curaduria.R
+index 3c60717..e12735f 100644
+--- a/tests/probar_curaduria.R
++++ b/tests/probar_curaduria.R
+@@ -67,6 +67,29 @@ comprobar("el aviso de un artículo que no existe, o sin fuentes, se detiene",
+           grepl("`art-9`", reparo(avisar_articulos(arts, list("art-9" = de_articulo), "prueba")), fixed = TRUE) &&
+             grepl("no trae `fuentes`", reparo(avisar_articulos(arts, list("art-1" = de_articulo[c("rotulo", "texto")]), "prueba")), fixed = TRUE))
+ 
++orientar <- function(estado = "no_es_norma", tipo = "orientacion", emisor = "Ministerio", fuente = "La portada")
++  reparo(exigir_que_orienta("prueba", tipo, list(estado = estado), emisor, fuente))
++comprobar("una orientación dice que no es una norma y quién la escribió, o se detiene",
++          !nzchar(orientar()) && grepl("'no_es_norma'", orientar(estado = "vigente"), fixed = TRUE) &&
++            grepl("quién lo publica", orientar(emisor = NULL), fixed = TRUE) &&
++            grepl("`fuente_emisor`", orientar(fuente = NULL), fixed = TRUE))
++comprobar("y una ley no puede decir que no es una norma",
++          grepl("'no_es_norma'", orientar(tipo = "ley"), fixed = TRUE) &&
++            !nzchar(orientar("vigente", "ley", NULL, NULL)))
++
++# Dos normas en memoria: el aviso de la primera enlaza a la segunda.
++dos <- function(texto = "Lo cambió la Ley 9.", enlaza = "ley_9", url = "ley_9.html#art-1") reparo(comprobar_enlaces(list(
++  list(slug = "ley_8", tipo = "ley", numero = "8", avisos = list(list(rotulo = "Cambió", texto = texto,
++    enlaza = enlaza, fuentes = list(list(texto = "Ley 9", url = url)))), articulos = list()),
++  list(slug = "ley_9", tipo = "ley", numero = "9", articulos = list(list(id = "art-1"))))))
++comprobar("un aviso que enlaza a una norma del sitio tiene que nombrarla",
++          !nzchar(dos()) && grepl("no nombra a «Ley 9»", dos(texto = "Cambió."), fixed = TRUE) &&
++            grepl("no es otra norma", dos(enlaza = "ley_10"), fixed = TRUE))
++comprobar("una fuente del propio sitio lleva a una página y un artículo que existen",
++          !nzchar(dos(url = "ley_9.html")) && !nzchar(dos(url = "https://www.bcn.cl/x")) &&
++            all(vapply(c("ley_10.html", "ley_9.html#art-2", "ley_9"), function(u)
++              grepl("que no está en el sitio", dos(url = u), fixed = TRUE), logical(1))))
++
+ cat("Datos publicados\n")
+ normas <- lapply(sort(list.files(ruta_normas(), "[.]json$", full.names = TRUE)),
+                  jsonlite::fromJSON, simplifyVector = FALSE)
+@@ -79,6 +102,8 @@ comprobar("ninguna norma dice «Vigente» sin fuente", !any(sin_fuente))
+ comprobar("toda norma sustituida, sin efecto o anterior trae su aviso",
+           all(con_aviso[estado %in% ESTADOS_CON_AVISO]))
+ comprobar("y solo esas", !any(con_aviso[!estado %in% ESTADOS_CON_AVISO]))
++orienta <- vapply(normas, function(n) n[["tipo"]] %in% TIPOS_QUE_ORIENTAN, logical(1))
++comprobar("lo que orienta, y nada más, dice «No es una norma»", identical(orienta, unname(estado == "no_es_norma")))
+ 
+ cat(sprintf("\nfallas: %d\n", fallas))
+ if (fallas > 0L) quit(status = 1L)

@@ -1,0 +1,12 @@
+# tarea | accion | origen | destino | md5
+T3 | mover | 40_salidas/intermedios/textos_por_cargar/rex_852_reglamentos_internos.pdf | 20_insumos/normativa/rex_852_reglamentos_internos.pdf | dc6d8920ba9efd6154e0e8e1f355e752
+T3 | mover | 40_salidas/intermedios/textos_por_cargar/rex_808_revision_mochilas.pdf | 20_insumos/normativa/rex_808_revision_mochilas.pdf | d3501119e71e794634885480785acece
+T3 | mover | 40_salidas/intermedios/textos_por_cargar/dictamen_075_situacion_economica.pdf | 20_insumos/normativa/dictamen_075_situacion_economica.pdf | 96a00652e7dd498a9523facf17cab8d5
+T4 | mover | 40_salidas/intermedios/textos_por_cargar/circular_586_autismo_completa.pdf | 20_insumos/normativa/circular_586_autismo.pdf | 810eee87c0b5ecf6530c9aaa0757ea1f
+T4 | mover | 40_salidas/intermedios/textos_por_cargar/circular_707_no_discriminacion.pdf | 20_insumos/normativa/circular_707_no_discriminacion.pdf | 5776417f2308a515a72b5e25397c99ff
+T5 | mover | 40_salidas/intermedios/textos_por_cargar/rex_860_reglamentos_parvularia.pdf | 20_insumos/normativa/rex_860_reglamentos_parvularia.pdf | ebd255a04b9a26d9c81a2a30b0756060
+T5 | mover | 40_salidas/intermedios/textos_por_cargar/rex_594_modifica_860_parvularia.pdf | 20_insumos/normativa/rex_594_salidas_pedagogicas_parvularia.pdf | b7e9b70fa1ba3e5bf4b2c26acb6abbea
+T5 | mover | 40_salidas/intermedios/textos_por_cargar/rex_651_modifica_860_parvularia.pdf | 20_insumos/normativa/rex_651_baja_matricula_parvularia.pdf | 707bd9fa01b863512a8fb8472cf30aa1
+T6 | mover | 40_salidas/intermedios/textos_por_cargar/rex_193_embarazo_maternidad.pdf | 20_insumos/normativa/circular_193_estudiantes_embarazadas.pdf | ad47dd1982e6cdf0deb5d03cfdfc308a
+T7 | mover | 40_salidas/intermedios/textos_por_cargar/orientacion_ley_21809_implementacion.pdf | 20_insumos/normativa/orientacion_ley_21809.pdf | 14f608616fefb4255bd9363f8152fb8f
+T8 | mover | 40_salidas/intermedios/preparados_sesion09/orientacion_desregulacion_autismo.pdf | 20_insumos/normativa/orientacion_desregulacion_autismo.pdf | c85ddd146236b1de7d5ed3b9b58bd024

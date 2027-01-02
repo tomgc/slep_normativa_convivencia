@@ -1,0 +1,1373 @@
+diff --git a/20_insumos/curaduria/metadatos_curados.json b/20_insumos/curaduria/metadatos_curados.json
+index 123e7f7..e1aae03 100644
+--- a/20_insumos/curaduria/metadatos_curados.json
++++ b/20_insumos/curaduria/metadatos_curados.json
+@@ -22,11 +22,37 @@
+   "normas": {
+     "circular_193_estudiantes_embarazadas": {
+       "origen_texto": "ocr_pendiente_revision",
+-      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar"
++      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25, y el de la resolución que la aprueba, el 2027-01-02; sin revisar",
++      "paginas_de_resolucion": 2,
++      "titulo": "Aprueba circular normativa sobre alumnas embarazadas, madres y padres estudiantes",
++      "fuente_titulo": "el propio documento, en el encabezado de la resolución",
++      "anio": 2018,
++      "fuente_anio": "el propio documento, que lleva el timbre del 8 de marzo de 2018",
++      "notas_ficha": [
++        "El PDF trae primero la resolución que aprueba la circular, de dos páginas, y después la circular, con su propia numeración. Aquí cada página lleva el número que tiene impreso."
++      ],
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "la Resolución Exenta 852, de 2026, la cita entre sus fuentes. Revisado el 1 de enero de 2027"
++      },
++      "avisos_articulos": {
++        "ocr-pagina-013": {
++          "rotulo": "Tres de los decretos que cita ya no rigen",
++          "texto": "El Decreto 67, de 2018, derogó los Decretos 511, 112 y 83, sobre evaluación y promoción. La misma circular manda aplicar el que los reemplace.",
++          "fuentes": [
++            {
++              "texto": "Decreto 67, de 2018, del Ministerio de Educación, artículo segundo",
++              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1127255"
++            }
++          ]
++        }
++      }
+     },
+     "circular_586_tea": {
+       "origen_texto": "ocr_pendiente_revision",
+       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar",
++      "titulo": "Circular que imparte instrucciones sobre promoción, inclusión, atención integral y protección de los derechos de párvulos y estudiantes con trastorno del espectro autista",
++      "fuente_titulo": "el propio documento, en su encabezado",
+       "nombre": "Lámina de la Circular 586",
+       "fuente_nombre": "el propio documento, una lámina de una página que resume la circular",
+       "alcance_texto": {
+@@ -88,6 +114,10 @@
+       ]
+     },
+     "circular_812_identidad_genero": {
++      "titulo": "Sustituye Ordinario N° 0768, del 27 de abril de 2017, de la Superintendencia de Educación y establece nueva circular que garantiza el derecho a la identidad de género de niñas, niños y adolescentes en el ámbito educacional",
++      "fuente_titulo": "el propio documento, en su encabezado",
++      "anio": 2021,
++      "fuente_anio": "el propio documento, que lleva el timbre del 21 de diciembre de 2021",
+       "origen_texto": "ocr_pendiente_revision",
+       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar"
+     },
+@@ -231,6 +261,8 @@
+       }
+     },
+     "rex_482_reglamentos_b": {
++      "titulo": "Circular que imparte instrucciones sobre reglamentos internos de los establecimientos educacionales de enseñanza básica y media con reconocimiento oficial del Estado",
++      "fuente_titulo": "el propio documento, en su portada",
+       "origen_texto": "ocr_pendiente_revision",
+       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar"
+     },
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_001.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_001.txt
+index 84ddcca..81c2d98 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_001.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_001.txt
+@@ -1,9 +1,55 @@
+-iobiern
+-le Chili
+-CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+-Y PADRES ESTUDIANTES
++Gobierno
++de Chile
+ Superintendencia
+ de Educación
+-CIRCULAR DE ALUMNAS
+-EMBARAZADAS, MADRES Y
+-PADRES ESTUDIANTES
++APRUEBA
++CIRCULAR
++NORMATIVA
++SOBRE
++ALUMNAS
++EMBARAZADAS,
++MADRES Y PADRES ESTUDIANTES
++0193
++RESOLUCIÓN EXENTA N°
++SANTIAGO,
++0 8 MAR 2018
++VISTO:
++Lo dispuesto en el Decreto con Fuerza de Ley N°1-19.653, de 2000, del Ministerio Secretaría
++General de la Presidencia, que fija el texto refundido, coordinado y sistematizado de la Ley N°
++18.575, Orgánica Constitucional que de Bases Generales de la Administración del Estado; en la
++Ley N° 19.880, que establece las Bases de los Procedimientos Administrativos que rigen los Actos
++de los Organos de la Administración del Estado; en la Ley N° 20.529, sobre el Sistema Nacional
++de Aseguramiento de la Calidad de la Educación Parvularia, Básica y Media y su Fiscalización; en
++la Ley N° 20.845, de Inclusión Escolar, que regula la admisión de los y las estudiantes, elimina el
++tinanciamiento compartido y prohíbe el lucro en establecimientos educacionales que reciben
++aportes del estado; en la Ley N° 20.248, que establece la Ley de Subvención Escolar Preferencial;
++en el Decreto con Fuerza de Ley N° 2, del Ministerio de Educación, del año 2009, que fija el texto
++retundido, coordinado y sistematizado de la Ley 20.370 con las normas no derogadas del DFL N°
++1, de 2005; en el Decreto con Fuerza de Ley N° 2, de 1998, del Ministerio de Educación, que fija
++el texto refundido coordinado y sistematizado del Decreto con Fuerza de Ley N° 2, de 1996, sobre
++subvención del estado a establecimientos educacionales; en el Decreto Supremo N° 79, de 2004,
++del Ministerio de Educación, que reglamenta inciso tercero del artículo 2 de la Ley N° 18.962, que
++regula el estatuto de las alumnas en situación de embarazo y maternidad; en el Decreto Supremo
++N° 571, de 2014, del Ministerio de Educación, que nombra al Superintendente de Educación; y la
++Resolución N° 1600, de 2008, de la Contraloría General de la República, que fija normas sobre
++exención del trámite de Toma de Razón.
++CONSIDERANDO:
++1. Que, en virtud de lo dispuesto en el artículo 47 de la Ley N° 20.529, la Superintendencia de
++Educación, en adelante la "Superintendencia", es un servicio público descentralizado y
++territorialmente desconcentrado, dotado de personalidad jurídica y patrimonio propio y que se
++relaciona con el Presidente de la República por intermedio del Ministerio de Educación.
++2. Que, de acuerdo a lo dispuesto en el artículo 48 de la ley N° 20.529, corresponde a esta
++Superintendencia fiscalizar, de conformidad a la ley, que los sostenedores de establecimientos
++educacionales reconocidos oficialmente por el Estado se ajusten a las leyes, reglamentos e
++instrucciones que dicte la Superintendencia. Asimismo, le corresponde fiscalizar la legalidad
++del uso de los recursos por los sostenedores de los establecimientos subvencionados y que
++reciban aporte estatal y, respecto de los sostenedores de los establecimientos pagados,
++fiscalizará la referida legalidad sólo en caso de denuncia.
++3. Que, para cumplir con este objetivo, el artículo 49 de la Ley N° 20.529, en sus letras a) y b),
++establece que son atribuciones de esta Superintendencia fiscalizar que los establecimientos
++educacionales y sus sostenedores reconocidos oficialmente cumplan con la normativa
++educacional, y fiscalizar la rendición de cuenta pública del uso de los recursos, públicos y
++privados, de acuerdo al Párrafo 3° del Titulo III, conforme a los principios de contabilidad
++generalmente aceptados.
++4. Que, el mismo artículo 49, en su letra m), también le otorga la atribución a la Superintendencia
++de aplicar e interpretar administrativamente la normativa educacional cuyo cumplimiento le
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_002.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_002.txt
+index a20cfc3..13b4ea0 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_002.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_002.txt
+@@ -1,36 +1,54 @@
+-Gobierno
+-CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+-Y PADRES ESTUDIANTES
++en deberno
++de Chile
+ Superintendencia
+ de Educación
+-ÍNDICE
+-1. INTRODUCCIÓN
+-2. FUENTES NORMATIVAS
+-3.
+-ALCANCE
+-4.
+-MODELO DE FISCALIZACIÓN CON ENFOQUE EN DERECHOS
+-5.
+-PROTECCIÓN DE LA MATERNIDAD EN EL ÁMBITO EDUCACIONAL.........6
+-5.1. Fuente legal.
+-5.2. Derechos y bienes jurídicos involucrados …
+-6. PROTOCOLO DE RETENCIÓN Y APOYO A ALUMNAS EMBARAZADAS, MADRES
+-Y PADRES ESTUDIANTES EN EL REGLAMENTO INTERNO
+-6.1. Contenido mínimo del protocolo ..
+-3
+-4
+-5
+-..6
+-6
+-8
+-9
+-..10
+-6.1.1. Regulación de medidas académicas у administrativas que debe adoptar el
+-establecimiento en favor de las alumnas embarazadas y madres y padres
+-estudiantes
+-6.1.2 Identificación de redes de apoyo para alumnas embarazadas y para madres
+-y padres estudiantes..
+-7. CONSIDERACIONES FINALES
+-.. 11
+-14
+-...15
++corresponde vigilar, e impartir instrucciones fundadas de general aplicación al sector sujeto a
++su fiscalización.
++5. Que, la Superintendencia, en el ejercicio de sus atribuciones, mediante Resolución Exenta N°
++137, de 2018, del Superintendente de Educación, aprobó las bases del modelo de fiscalización
++con enfoque en derechos, construido sobre la protección de los derechos educacionales y los
++bienes jurídicos que inciden en los distintos procesos que se despliegan en las escuelas y
++liceos del pais, que propende a la mejora continua de los establecimientos educacionales,
++ajustando su objeto a la finalidad legal del Sistema de Aseguramiento de la Calidad de la
++Educación Parvularia, Básica y Media, creado por la referida Ley N° 20.529.
++6. Que, en este contexto, resulta necesario impartir instrucciones de caracter general, respecto
++de aquellas materias que no han sido reguladas detalladamente en la legislación escolar, pero
++han sido recogidas en las circulares N° 1, 2 y 3 de la Superintendencia, elaboradas en razón
++del tipo de administración de los establecimientos educacionales,
++las cuales serán
++sistematizadas en circulares temáticas y especializadas, según los derechos y bienes jurídicos
++involucrados en cada caso, convirtiéndose en las herramientas complementarias y de
++mejoramiento a lo ya prescrito en dicha legislación, formando parte de la normativa
++educacional con carácter obligatorio para los sostenedores de establecimientos educacionales
++reconocidos por el Estado.
++7. Que, a su vez, la protección de la maternidad en el ámbito educacional está protegida en el
++artículo 11, del DFL N° 2, del 2010, del Ministerio de Educación y ha sido materia de
++orientaciones por parte de la Administración a los sostenedores tendientes a retener a estos y
++estas estudiantes, velando por su permanencia en el sistema educativo. Por ello, sumado a lo
++senalado en el considerando anterior, se hace imperiosa la tarea de pormenorizar dicha norma
++y orientaciones y presentarlas ordenadamente a la comunidad educativa.
++RESUELVO:
++1° APRUEBASE,
++la Circular normativa sobre alumnas embarazadas, madres y padres
++estudiantes, que imparte instrucciones generales para los establecimientos educacionales
++reconocidos por el Estado, cuyo texto se anexa a la presente Resolución Exenta y se entiende
++parte integrante de la misma.
++2° REMITASE, copia de la presente Resolución Exenta a todas las Direcciones Regionales, con
++la finalidad que conozcan y apliquen la referida Circular.
++3° PUBLÍQUESE, una vez totalmente tramitada la presente Resolución Exenta, un extracto de la
++misma en el Diario Oficial y en el sitio web institucional.
++ANÓTESE, COMUNÍQUESE Y ARCHIVESE,
++REPONEMICIAL DE CHILE
++ESPERINTENDENCIA DE EDUCACIÓN
++ALEXIS RAMÍREZ ORELLANA
++SUPERINTENDE
++SUPERINTENDENTE DE EDUCACIÓN
++Distribución:
++Gabinete
++División Fiscalía
++División Fiscalización.
++División de Promoción y Resguardo de Derechos Educacionales
++Intendencia de Educación Parvularia
++- Departamento de Auditoría
++Superintendencia de Educación
++ITOTALMENTE TRAMITADO
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_003.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_003.txt
+index cde6d55..84ddcca 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_003.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_003.txt
+@@ -1,29 +1,9 @@
+-Gobierno
+-de Chile
++iobiern
++le Chili
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+ Superintendencia
+ de Educación
+-1. INTRODUCCIÓN
+-En el marco del modelo de fiscalización con enfoque en derechos implementado por la
+-Superintendencia de Educación, cuyas bases fueron aprobadas por la Resolución Exenta
+-N° 137, de 23 de febrero de 2018, del Superintendente de Educación y dando estricto
+-cumplimiento a lo prescrito en los artículos N° 48, 49 letra m) y 100 letra g) de la Ley N°
+-20.529, que establece el Sistema Nacional de Aseguramiento de la Calidad de la Educación
+-Parvularia, Básica y Media y su Fiscalización, esta autoridad reconoce la necesidad y el
+-deber de ajustar las instrucciones dictadas a la fecha bajo este nuevo enfoque.
+-Por ello, las materias que no han sido reguladas detalladamente en la legislación
+-educacional, pero han sido recogidas a través de instrucciones generales en las circulares
+-N° 1, 2 y 3 de esta Superintendencia, elaboradas en razón del tipo de administración de los
+-establecimientos educacionales, serán sistematizadas en circulares temáticas,
+-especializadas según los derechos y bienes jurídicos involucrados en cada caso,
+-convirtiéndose en las herramientas complementarias y de mejoramiento a lo ya prescrito en
+-dicha legislación, formando parte de la normativa educacional con carácter obligatorio para
+-todos los sostenedores de establecimientos educacionales reconocidos por el Estado.
+-Al efecto, la presente circular tiene por objeto impartir instrucciones generales a los
+-sostenedores de establecimientos educacionales que cuenten con Reconocimiento Oficial
+-del Estado, en materias relacionadas a la protección de la maternidad en el ámbito escolar.
+-Lo anterior, a fin de que éstos implementen y establezcan las medidas de retención y redes
+-de apoyo necesarias para las alumnas embarazadas, madres y padres estudiantes,
+-resguardando con ello los derechos y bienes jurídicos presentes en esta área.
+-3
++CIRCULAR DE ALUMNAS
++EMBARAZADAS, MADRES Y
++PADRES ESTUDIANTES
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_004.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_004.txt
+index 6ff71a8..a20cfc3 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_004.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_004.txt
+@@ -1,36 +1,36 @@
+ Gobierno
+-de Chile
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+ Superintendencia
+ de Educación
++ÍNDICE
++1. INTRODUCCIÓN
+ 2. FUENTES NORMATIVAS
+-Por fuentes normativas se entienden aquellas normas legales, reglamentarias e
+-instrucciones de carácter general que fueron utilizadas, consultadas o tenidas a la vista
+-referencialmente para la construcción de la presente circular.
+-• Decreto N° 100, de 2005, del Ministerio Secretaría General de la Presidencia que fija el
+-texto refundido, coordinado y sistematizado de la Constitución Política de la República
+-de Chile (CPR).
+-• Decreto N° 830, de 1990, del Ministerio de Relaciones Exteriores, que promulga la
+-Convención sobre los Derechos del Niño (Convención de los derechos del niño).
+-• Ley N° 20.418, que fija normas sobre información, orientación y prestaciones en materia
+-de regulación de la fertilidad (Ley N° 20.418).
+-• Ley N° 20.529, que crea el Sistema Nacional de Aseguramiento de la Calidad de la
+-Educación Parvularia, Básica y Media y su Fiscalización (LSAC).
+-• Ley N° 20.248, que establece la Ley de Subvención Escolar Preferencial (LSEP).
+-• Decreto con Fuerza de Ley N° 2, de 2009, del Ministerio de Educación, que fija texto
+-refundido, coordinado y sistematizado de la Ley N° 20.370 con las normas no derogadas
+-del Decreto con Fuerza de Ley N° 1, de 2005 (LGE).
+-• Ley N° 20.845, de Inclusión Escolar, que regula la admisión de los y las estudiantes,
+-elimina el financiamiento compartido y prohíbe el lucro en establecimientos
+-educacionales que reciben aportes del Estado (LIE).
+-• Decreto con Fuerza de Ley N° 2, de 1998 del Ministerio de Educación, que fija texto
+-refundido, coordinado y sistematizado del Decreto con Fuerza de Ley N° 2, de 1996,
+-sobre subvención del Estado a establecimientos educacionales (Ley de Subvenciones).
+-• Decreto Supremo N° 315, de 2010, Ministerio de Educación, que reglamenta requisitos
+-de adquisición, mantención y pérdida del reconocimiento oficial del estado a los
+-establecimientos educacionales de educación parvularia, básica y media.
+-• Decreto Supremo N° 79, de 2004, del Ministerio de Educación, que reglamenta inciso
+-tercero del artículo 2 de la Ley N° 18.962, que regula el estatuto de las alumnas en
+-situación de embarazo y maternidad (DS N° 79/2004 del MINEDUC).
++3.
++ALCANCE
++4.
++MODELO DE FISCALIZACIÓN CON ENFOQUE EN DERECHOS
++5.
++PROTECCIÓN DE LA MATERNIDAD EN EL ÁMBITO EDUCACIONAL.........6
++5.1. Fuente legal.
++5.2. Derechos y bienes jurídicos involucrados …
++6. PROTOCOLO DE RETENCIÓN Y APOYO A ALUMNAS EMBARAZADAS, MADRES
++Y PADRES ESTUDIANTES EN EL REGLAMENTO INTERNO
++6.1. Contenido mínimo del protocolo ..
++3
+ 4
++5
++..6
++6
++8
++9
++..10
++6.1.1. Regulación de medidas académicas у administrativas que debe adoptar el
++establecimiento en favor de las alumnas embarazadas y madres y padres
++estudiantes
++6.1.2 Identificación de redes de apoyo para alumnas embarazadas y para madres
++y padres estudiantes..
++7. CONSIDERACIONES FINALES
++.. 11
++14
++...15
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_005.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_005.txt
+index 1062d41..cde6d55 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_005.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_005.txt
+@@ -2,29 +2,28 @@ Gobierno
+ de Chile
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+-Superintendenca
++Superintendencia
+ de Educación
+-• Circular N° 1, de 21 de febrero de 2014, de la Superintendencia de Educación, para
+-Establecimientos Educacionales Municipales y Particulares Subvencionados.
+-• Circular N° 2, de 13 de marzo de 2014, de la Superintendencia de Educación, para
+-Establecimientos Educacionales Particulares Pagados.
+-• Circular N° 3, de 26 de agosto de 2013, de la Superintendencia de Educación, para
+-Establecimientos de Administración Delegada, regulados en el Decreto Ley N° 3.166, de
+-1980, del Ministerio de Educación.
+-• Ordinario N° 476, de 29 de noviembre de 2013, de la Superintendencia de Educación,
+-que actualiza instructivo para los establecimientos educacionales sobre Reglamento
+-Interno, en lo referido a convivencia escolar.
+-• Ordinario Circular N° 1.663, de 16 de diciembre de 2016, de la Superintendencia de
+-Educación, que informa sobre modelo de fiscalización con enfoque en derechos e
+-instrumentos asociados.
+-• Resolución Exenta N° 137, de 23 de febrero de 2018, del Superintendente de Educación,
+-que aprueba bases del modelo de fiscalización con enfoque en derechos.
+-• Ordinario Circular N° 0379, de 7 de marzo de 2018, del Superintendente de Educación,
+-que imparte instrucciones sobre aplicación progresiva del Modelo de Fiscalización con
+-Enfoque en Derechos y deja sin efecto parcialmente el Oficio N° 0182, de 8 de abril de
+-2014, del Superintendente de Educación y su documento anexo, con las prevenciones
+-que se indican.
+-3. ALCANCE
+-Estas instrucciones de carácter general están dirigidas a todos los establecimientos de
+-educación, tanto públicos como privados del país, que posean Reconocimiento Oficial del
+-Estado.
++1. INTRODUCCIÓN
++En el marco del modelo de fiscalización con enfoque en derechos implementado por la
++Superintendencia de Educación, cuyas bases fueron aprobadas por la Resolución Exenta
++N° 137, de 23 de febrero de 2018, del Superintendente de Educación y dando estricto
++cumplimiento a lo prescrito en los artículos N° 48, 49 letra m) y 100 letra g) de la Ley N°
++20.529, que establece el Sistema Nacional de Aseguramiento de la Calidad de la Educación
++Parvularia, Básica y Media y su Fiscalización, esta autoridad reconoce la necesidad y el
++deber de ajustar las instrucciones dictadas a la fecha bajo este nuevo enfoque.
++Por ello, las materias que no han sido reguladas detalladamente en la legislación
++educacional, pero han sido recogidas a través de instrucciones generales en las circulares
++N° 1, 2 y 3 de esta Superintendencia, elaboradas en razón del tipo de administración de los
++establecimientos educacionales, serán sistematizadas en circulares temáticas,
++especializadas según los derechos y bienes jurídicos involucrados en cada caso,
++convirtiéndose en las herramientas complementarias y de mejoramiento a lo ya prescrito en
++dicha legislación, formando parte de la normativa educacional con carácter obligatorio para
++todos los sostenedores de establecimientos educacionales reconocidos por el Estado.
++Al efecto, la presente circular tiene por objeto impartir instrucciones generales a los
++sostenedores de establecimientos educacionales que cuenten con Reconocimiento Oficial
++del Estado, en materias relacionadas a la protección de la maternidad en el ámbito escolar.
++Lo anterior, a fin de que éstos implementen y establezcan las medidas de retención y redes
++de apoyo necesarias para las alumnas embarazadas, madres y padres estudiantes,
++resguardando con ello los derechos y bienes jurídicos presentes en esta área.
++3
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_006.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_006.txt
+index 0408483..6ff71a8 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_006.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_006.txt
+@@ -4,30 +4,33 @@ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+ Superintendencia
+ de Educación
+-4. MODELO DE FISCALIZACIÓN CON ENFOQUE EN DERECHOS
+-El modelo de fiscalización con enfoque en derechos implementado por la Superintendencia
+-de Educación (SIE), es un
+-sistema de resguardo del cumplimiento de la normativa
+-educacional, cuyo propósito principal es la protección de los derechos presenten en el
+-sistema escolar, construido sobre la base y valoración de bienes jurídicos educativos que
+-inciden en los procesos de la escuela, y que propende al mejoramiento continuo e integral
+-de los establecimientos educacionales del país.
+-En otras palabras, este modelo establece una relación jurídica entre derechos e intereses
+-fundamentales para el desarrollo del proceso educativo a fin de: impulsar instancias o
+-dinámicas de gestión al interior de los establecimientos que apunten a su mejora continua;
+-instalar procedimientos que impidan la reiteración de contravenciones normativas, y
+-asegurar que dichos procedimientos aporten a la calidad de la educación, la equidad y al
+-resguardo de derechos.
+-Así, el presente modelo responde no solo al objeto de la SIE, consagrado en el artículo 48
+-de la LSAC, en lo referente a la fiscalización del cumplimiento normativo, sino que
+-igualmente permite satisfacer la finalidad del Sistema de Aseguramiento de la Calidad de
+-la Educación (SAC), esto es, propender a asegurar una educación de calidad en sus
+-distintos niveles, así como de equidad del sistema escolar.
+-5. PROTECCIÓN DE LA MATERNIDAD EN EL ÁMBITO EDUCACIONAL
+-5.1. Fuente legal
+-La protección a la maternidad en materia educacional encuentra su origen específicamente
+-en el artículo 11 de la LGE, al disponer que: "El embarazo y la maternidad en ningún caso
+-constituirán impedimento para ingresar y permanecer en los establecimientos de educación
+-de cualquier nivel, debiendo estos últimos otorgar las facilidades académicas у
+-administrativas que permitan el cumplimiento de ambos objetivos".
+-6
++2. FUENTES NORMATIVAS
++Por fuentes normativas se entienden aquellas normas legales, reglamentarias e
++instrucciones de carácter general que fueron utilizadas, consultadas o tenidas a la vista
++referencialmente para la construcción de la presente circular.
++• Decreto N° 100, de 2005, del Ministerio Secretaría General de la Presidencia que fija el
++texto refundido, coordinado y sistematizado de la Constitución Política de la República
++de Chile (CPR).
++• Decreto N° 830, de 1990, del Ministerio de Relaciones Exteriores, que promulga la
++Convención sobre los Derechos del Niño (Convención de los derechos del niño).
++• Ley N° 20.418, que fija normas sobre información, orientación y prestaciones en materia
++de regulación de la fertilidad (Ley N° 20.418).
++• Ley N° 20.529, que crea el Sistema Nacional de Aseguramiento de la Calidad de la
++Educación Parvularia, Básica y Media y su Fiscalización (LSAC).
++• Ley N° 20.248, que establece la Ley de Subvención Escolar Preferencial (LSEP).
++• Decreto con Fuerza de Ley N° 2, de 2009, del Ministerio de Educación, que fija texto
++refundido, coordinado y sistematizado de la Ley N° 20.370 con las normas no derogadas
++del Decreto con Fuerza de Ley N° 1, de 2005 (LGE).
++• Ley N° 20.845, de Inclusión Escolar, que regula la admisión de los y las estudiantes,
++elimina el financiamiento compartido y prohíbe el lucro en establecimientos
++educacionales que reciben aportes del Estado (LIE).
++• Decreto con Fuerza de Ley N° 2, de 1998 del Ministerio de Educación, que fija texto
++refundido, coordinado y sistematizado del Decreto con Fuerza de Ley N° 2, de 1996,
++sobre subvención del Estado a establecimientos educacionales (Ley de Subvenciones).
++• Decreto Supremo N° 315, de 2010, Ministerio de Educación, que reglamenta requisitos
++de adquisición, mantención y pérdida del reconocimiento oficial del estado a los
++establecimientos educacionales de educación parvularia, básica y media.
++• Decreto Supremo N° 79, de 2004, del Ministerio de Educación, que reglamenta inciso
++tercero del artículo 2 de la Ley N° 18.962, que regula el estatuto de las alumnas en
++situación de embarazo y maternidad (DS N° 79/2004 del MINEDUC).
++4
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_007.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_007.txt
+index d753118..1062d41 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_007.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_007.txt
+@@ -2,30 +2,29 @@ Gobierno
+ de Chile
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+-Superintendencia
++Superintendenca
+ de Educación
+-Por su parte, el artículo 6, letra d), de la LSEP, establece como requisito para impetrar el
+-beneficio de esta subvención especial y como obligación para los sostenedores adscritos a
+-la Subvención Escolar Preferencial, el retener en el establecimiento a los y las estudiantes,
+-de conformidad a lo que dispone el artículo 11 de la LGE.
+-Luego, el artículo 50, inciso segundo, letra i), de la Ley de Subvenciones, consigna
+-expresamente como parte de las infracciones a dicha ley, el no dar cumplimiento a lo
+-establecido en el artículo 11 de la LGE. Lo propio se consagra en el artículo 34, N° 1, de la
+-LSEP.
+-Así, de las citadas normas se desprenden una serie de obligaciones para los sostenedores,
+-con el objeto de asegurar el adecuado ejercicio del derecho a la educación de las alumnas
+-embarazadas y madres y padres que tengan la calidad de estudiantes.
+-En efecto, los sostenedores de establecimientos educacionales reconocidos por el Estado,
+-no podrán someter a las alumnas embarazadas, madres o padres estudiantes, a tratos que
+-impliquen discriminación arbitraria, sea en el ingreso al sistema educativo o en la
+-permanencia en éste. Al respecto, el artículo 3 del DS N° 79/2004 del MINEDUC estableció
+-que: "El embarazo o maternidad de una alumna no podrá ser causal para cambiarla de
+-jornada de clases o a un curso paralelo, salvo que ésta manifestare su voluntad expresa de
+-cambio fundada en un certificado otorgado por un profesional competente".
+-Asimismo, se exige a los sostenedores tomar una serie de medidas tendientes a retener a
+-estos y estas estudiantes, velando por su permanencia en el sistema educativo, para lo que
+-dispone el otorgamiento de facilidades a nivel académico y administrativo que sean
+-necesarias, en atención a su condición. De esta forma, el legislador vela y resguarda la
+-especial atención que dichos estudiantes merecen en el ejercicio del derecho a la educación
+-y de los demás derechos contenidos en la normativa educacional.
+-7
++• Circular N° 1, de 21 de febrero de 2014, de la Superintendencia de Educación, para
++Establecimientos Educacionales Municipales y Particulares Subvencionados.
++• Circular N° 2, de 13 de marzo de 2014, de la Superintendencia de Educación, para
++Establecimientos Educacionales Particulares Pagados.
++• Circular N° 3, de 26 de agosto de 2013, de la Superintendencia de Educación, para
++Establecimientos de Administración Delegada, regulados en el Decreto Ley N° 3.166, de
++1980, del Ministerio de Educación.
++• Ordinario N° 476, de 29 de noviembre de 2013, de la Superintendencia de Educación,
++que actualiza instructivo para los establecimientos educacionales sobre Reglamento
++Interno, en lo referido a convivencia escolar.
++• Ordinario Circular N° 1.663, de 16 de diciembre de 2016, de la Superintendencia de
++Educación, que informa sobre modelo de fiscalización con enfoque en derechos e
++instrumentos asociados.
++• Resolución Exenta N° 137, de 23 de febrero de 2018, del Superintendente de Educación,
++que aprueba bases del modelo de fiscalización con enfoque en derechos.
++• Ordinario Circular N° 0379, de 7 de marzo de 2018, del Superintendente de Educación,
++que imparte instrucciones sobre aplicación progresiva del Modelo de Fiscalización con
++Enfoque en Derechos y deja sin efecto parcialmente el Oficio N° 0182, de 8 de abril de
++2014, del Superintendente de Educación y su documento anexo, con las prevenciones
++que se indican.
++3. ALCANCE
++Estas instrucciones de carácter general están dirigidas a todos los establecimientos de
++educación, tanto públicos como privados del país, que posean Reconocimiento Oficial del
++Estado.
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_008.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_008.txt
+index 6ee0363..0408483 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_008.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_008.txt
+@@ -4,55 +4,30 @@ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+ Superintendencia
+ de Educación
+-5.2. Derechos y bienes jurídicos involucrados
+-El estudio de la norma realizado a partir del modelo de fiscalización con enfoque en
+-derechos, ha permitido identificar en la normativa educacional vigente, los derechos y
+-bienes jurídicos contenidos en ésta asociados a la protección de la maternidad en el ámbito
+-escolar. Un listado de aquellos se dispone a continuación:
+-Derechos
+-No ser discriminado
+-arbitrariamente
+-Estudiar
+-en
+-ambiente
+-aceptación y respeto
+-mutuo
+-Respeto a la integridad
+-Salud
+-física, psicológica y
+-Bien Jurídico
+-Contenido'
+-Acceso
+-Garantiza la posibilidad de ingreso al sistema
+-permanencia
+-educativo, de manera transparente y en
+-en el sistema
+-igualdad de condiciones. Una vez incorporado,
+-educativo
+-se asegura su continuidad sin que se vea
+-interrumpida de manera arbitraria o por motivos
+-no contemplados en la normativa.
+-No
+-El sistema educacional propende a eliminar
+-discriminación toda forma de exclusión o segregación arbitraria
+-que impida el ejercicio de los derechos y
+-participación de los miembros de la comunidad
+-educativa.
+-un
+-Buena
+-de
+-convivencia
+-Escolar
+-Asegura un ambiente adecuado para el
+-desarrollo de las relaciones cotidianas entre los
+-miembros de la comunidad educativa; siempre
+-en un marco de respeto, participación y buen
+-trato, que permita la vinculación entre ellos y
+-con el medio en general.
+-Garantiza a los miembros de la comunidad
+-educativa un conjunto de condiciones mínimas
+-de salubridad e higiene, de manera de asegurar
+-Las definiciones de los bienes jurídicos citados se encuentran en el Ordinario Circular N° 1.663, de 16 de diciembre de 201€
+-de la Superintendencia de Educación, que informa sobre modelo de fiscalización con enfoque en derechos e instrumento:
+-asociados.
+-8
++4. MODELO DE FISCALIZACIÓN CON ENFOQUE EN DERECHOS
++El modelo de fiscalización con enfoque en derechos implementado por la Superintendencia
++de Educación (SIE), es un
++sistema de resguardo del cumplimiento de la normativa
++educacional, cuyo propósito principal es la protección de los derechos presenten en el
++sistema escolar, construido sobre la base y valoración de bienes jurídicos educativos que
++inciden en los procesos de la escuela, y que propende al mejoramiento continuo e integral
++de los establecimientos educacionales del país.
++En otras palabras, este modelo establece una relación jurídica entre derechos e intereses
++fundamentales para el desarrollo del proceso educativo a fin de: impulsar instancias o
++dinámicas de gestión al interior de los establecimientos que apunten a su mejora continua;
++instalar procedimientos que impidan la reiteración de contravenciones normativas, y
++asegurar que dichos procedimientos aporten a la calidad de la educación, la equidad y al
++resguardo de derechos.
++Así, el presente modelo responde no solo al objeto de la SIE, consagrado en el artículo 48
++de la LSAC, en lo referente a la fiscalización del cumplimiento normativo, sino que
++igualmente permite satisfacer la finalidad del Sistema de Aseguramiento de la Calidad de
++la Educación (SAC), esto es, propender a asegurar una educación de calidad en sus
++distintos niveles, así como de equidad del sistema escolar.
++5. PROTECCIÓN DE LA MATERNIDAD EN EL ÁMBITO EDUCACIONAL
++5.1. Fuente legal
++La protección a la maternidad en materia educacional encuentra su origen específicamente
++en el artículo 11 de la LGE, al disponer que: "El embarazo y la maternidad en ningún caso
++constituirán impedimento para ingresar y permanecer en los establecimientos de educación
++de cualquier nivel, debiendo estos últimos otorgar las facilidades académicas у
++administrativas que permitan el cumplimiento de ambos objetivos".
++6
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_009.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_009.txt
+index 47218ae..d753118 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_009.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_009.txt
+@@ -1,65 +1,31 @@
+-2 deber
++Gobierno
++de Chile
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+-moral
+-estudiantes
+-de
+ Superintendencia
+ de Educación
+-los
+-Seguridad
+-los procesos de enseñanza y aprendizaje en
+-ambientes libres de todo factor de riesgo.
+-Garantiza el cumplimiento de las exigencias
+-que permiten a los estudiantes desarrollar sus
+-actividades en un ambiente óptimo, y que no
+-presenten
+-riesgos a la integridad de los
+-miembros de la comunidad educativa.
+-La ley promueve la intervención
+-de los
+-miembros de la comunidad
+-educativa en
+-distintas instancias de planificación, gestión,
+-promoción curricular y extracurricular y
+-convivencia de
+-los
+-establecimientos
+-educacionales.
+-Participar
+-en
+-actividades
+-que
+-promuevan en
+-las
+-se
+-el
+-Participación
+-establecimiento
+-educacional
+-Participar en la vida
+-cultural, deportiva y
+-recreativa
+-del
+-establecimiento
+-educacional
+-Recibir educación que Formación y
+-El proceso educativo debe considerar y
+-les
+-ofrezca desarrollo
+-promover la formación espiritual, ética, moral,
+-oportunidades para su integral
+-del
+-afectiva y física de los estudiantes,
+-formación y desarrollo alumno
+-permitiéndoles conocer otras realidades,
+-integral
+-valores o vivencias que le posibiliten vincularse
+-de forma sana con otros miembros de la
+-sociedad.
+-6. PROTOCOLO DE RETENCIÓN Y APOYO A ALUMNAS EMBARAZADAS,
+-MADRES Y PADRES ESTUDIANTES EN EL REGLAMENTO INTERNO
+-En virtud de los principios que inspiran el sistema educativo y a objeto de asegurar el debido
+-ejercicio del derecho a la educación de las alumnas embarazadas, y de las madres y padres
+-estudiantes, existe la necesidad de dotar de contenido la obligación dispuesta en el artículo
+-9
++Por su parte, el artículo 6, letra d), de la LSEP, establece como requisito para impetrar el
++beneficio de esta subvención especial y como obligación para los sostenedores adscritos a
++la Subvención Escolar Preferencial, el retener en el establecimiento a los y las estudiantes,
++de conformidad a lo que dispone el artículo 11 de la LGE.
++Luego, el artículo 50, inciso segundo, letra i), de la Ley de Subvenciones, consigna
++expresamente como parte de las infracciones a dicha ley, el no dar cumplimiento a lo
++establecido en el artículo 11 de la LGE. Lo propio se consagra en el artículo 34, N° 1, de la
++LSEP.
++Así, de las citadas normas se desprenden una serie de obligaciones para los sostenedores,
++con el objeto de asegurar el adecuado ejercicio del derecho a la educación de las alumnas
++embarazadas y madres y padres que tengan la calidad de estudiantes.
++En efecto, los sostenedores de establecimientos educacionales reconocidos por el Estado,
++no podrán someter a las alumnas embarazadas, madres o padres estudiantes, a tratos que
++impliquen discriminación arbitraria, sea en el ingreso al sistema educativo o en la
++permanencia en éste. Al respecto, el artículo 3 del DS N° 79/2004 del MINEDUC estableció
++que: "El embarazo o maternidad de una alumna no podrá ser causal para cambiarla de
++jornada de clases o a un curso paralelo, salvo que ésta manifestare su voluntad expresa de
++cambio fundada en un certificado otorgado por un profesional competente".
++Asimismo, se exige a los sostenedores tomar una serie de medidas tendientes a retener a
++estos y estas estudiantes, velando por su permanencia en el sistema educativo, para lo que
++dispone el otorgamiento de facilidades a nivel académico y administrativo que sean
++necesarias, en atención a su condición. De esta forma, el legislador vela y resguarda la
++especial atención que dichos estudiantes merecen en el ejercicio del derecho a la educación
++y de los demás derechos contenidos en la normativa educacional.
++7
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_010.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_010.txt
+index f97daa2..6ee0363 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_010.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_010.txt
+@@ -1,30 +1,58 @@
+-Gobierne
++Gobierno
+ de Chile
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+ Superintendencia
+ de Educación
+-11 de la LGE. Para ello, la SIE instruirá con carácter obligatorio y general, la manera en que
+-los establecimientos deberán dar cumplimiento a lo señalado en la citada norma.
+-La forma de dar cumplimiento a dicha obligación es mediante la incorporación de un
+-protocolo de retención y apoyo a alumnas embarazadas y madres y padres estudiantes en
+-el Reglamento Interno del establecimiento o en un documento aparte que para todos los
+-efectos forma parte integrante del mismo.
+-Lo anterior, ya que según dispone el artículo 46, letra f), de la LGE, todos los
+-establecimientos educacionales del país que posean Reconocimiento Oficial del Estado
+-(RO) deben contar con un Reglamento Interno, que regule las relaciones entre el
+-establecimiento y los distintos actores de la comunidad educativa.
+-En cuanto al fondo, el protocolo de retención y apoyo a alumnas embarazadas y de las y
+-los alumnos que se encuentren en situación de maternidad o paternidad, deberá contener
+-como mínimo las medidas académicas y administrativas que en la presente circular se
+-regulan, sin perjuicio de las que adicionalmente adopte el establecimiento educacional. Lo
+-mismo, en cuanto a la identificación y definición de las redes de apoyo con las que contará
+-el establecimiento en favor de estos alumnos, a objeto de evitar una deserción escolar
+-temprana.
+-6.1. Contenido mínimo del protocolo
+-Se hace presente que las medidas y acciones que más adelante se indican, constituyen un
+-mínimo a considerar en el mencionado protocolo, y no obsta a que los establecimientos
+-educacionales puedan incorporar otras que defina en conjunto con la comunidad educativa,
+-siempre y cuando respeten y valoren los derechos de las alumnas embarazadas, o de las
+-madres o padres estudiantes.
+-10
++5.2. Derechos y bienes jurídicos involucrados
++El estudio de la norma realizado a partir del modelo de fiscalización con enfoque en
++derechos, ha permitido identificar en la normativa educacional vigente, los derechos y
++bienes jurídicos contenidos en ésta asociados a la protección de la maternidad en el ámbito
++escolar. Un listado de aquellos se dispone a continuación:
++Derechos
++No ser discriminado
++arbitrariamente
++Estudiar
++en
++ambiente
++aceptación y respeto
++mutuo
++Respeto a la integridad
++Salud
++física, psicológica y
++Bien Jurídico
++Contenido'
++Acceso
++Garantiza la posibilidad de ingreso al sistema
++permanencia
++educativo, de manera transparente y en
++en el sistema
++igualdad de condiciones. Una vez incorporado,
++educativo
++se asegura su continuidad sin que se vea
++interrumpida de manera arbitraria o por motivos
++no contemplados en la normativa.
++No
++El sistema educacional propende a eliminar
++discriminación toda forma de exclusión o segregación arbitraria
++que impida el ejercicio de los derechos y
++participación de los miembros de la comunidad
++educativa.
++un
++Buena
++de
++convivencia
++Escolar
++Asegura un ambiente adecuado para el
++desarrollo de las relaciones cotidianas entre los
++miembros de la comunidad educativa; siempre
++en un marco de respeto, participación y buen
++trato, que permita la vinculación entre ellos y
++con el medio en general.
++Garantiza a los miembros de la comunidad
++educativa un conjunto de condiciones mínimas
++de salubridad e higiene, de manera de asegurar
++Las definiciones de los bienes jurídicos citados se encuentran en el Ordinario Circular N° 1.663, de 16 de diciembre de 201€
++de la Superintendencia de Educación, que informa sobre modelo de fiscalización con enfoque en derechos e instrumento:
++asociados.
++8
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_011.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_011.txt
+index d58ea5b..47218ae 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_011.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_011.txt
+@@ -1,33 +1,65 @@
+-Gobierno
+-de ente
++2 deber
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
++moral
++estudiantes
++de
+ Superintendencia
+ de Educación
+-6.1.1. Regulación de medidas académicas y administrativas que debe adoptar el
+-establecimiento en favor de las alumnas embarazadas y madres y padres estudiantes
+-a) Medidas académicas: Se trata de acciones que apuntan a mantener a los y las
+-estudiantes en el sistema educativo, flexibilizando los procesos de aprendizaje o el
+-currículum, en consideración a su condición, pero sin perder de vista el derecho que les
+-asiste a recibir una adecuada y oportuna atención en el ejercicio de éstos. Entre estas
+-medidas se encuentran:
+-i) Establecer en el Reglamento de Evaluación y Promoción un sistema al que puedan
+-acceder alternativamente los estudiantes que se vean impedidos de asistir regularmente a
+-clases, sea durante el período de embarazo o durante el período de maternidad o
+-paternidad, a objeto de velar por la permanencia en el sistema educativo de estos
+-estudiantes.
+-ii) Fijar criterios para la promoción de los y las estudiantes en situación de embarazo,
+-maternidad o paternidad, que aseguren el cumplimiento efectivo de los aprendizajes y
+-contenidos mínimos establecidos en los programas de estudio, o en su caso, en los módulos
+-de formación diferenciada técnico-profesional. Lo anterior, en pos de asegurar a estos
+-estudiantes, una educación adecuada, oportuna e inclusiva.
+-ili) Contar con un calendario flexible y una propuesta curricular adaptada, que priorice
+-aquellos objetivos de aprendizaje que permitan a estas y estos estudiantes continuar con
+-sus estudios y brindarles el apoyo pedagógico necesario mediante un sistema de tutorías.
+-Para estos efectos, se debe nombrar a un docente responsable de supervisar la realización
+-del programa, en el que también podrán colaborar los compañeros de clases.
+-iv) Instruir que las alumnas madres y embarazadas no podrán estar en contacto con
+-materiales nocivos, especialmente en los liceos técnico profesionales, ni verse expuestas a
+-situaciones de riesgo durante su embarazo o período de lactancia. Para ello, los docentes
+-directivos deberán entregar las facilidades académicas pertinentes a fin de dar
+-11
++los
++Seguridad
++los procesos de enseñanza y aprendizaje en
++ambientes libres de todo factor de riesgo.
++Garantiza el cumplimiento de las exigencias
++que permiten a los estudiantes desarrollar sus
++actividades en un ambiente óptimo, y que no
++presenten
++riesgos a la integridad de los
++miembros de la comunidad educativa.
++La ley promueve la intervención
++de los
++miembros de la comunidad
++educativa en
++distintas instancias de planificación, gestión,
++promoción curricular y extracurricular y
++convivencia de
++los
++establecimientos
++educacionales.
++Participar
++en
++actividades
++que
++promuevan en
++las
++se
++el
++Participación
++establecimiento
++educacional
++Participar en la vida
++cultural, deportiva y
++recreativa
++del
++establecimiento
++educacional
++Recibir educación que Formación y
++El proceso educativo debe considerar y
++les
++ofrezca desarrollo
++promover la formación espiritual, ética, moral,
++oportunidades para su integral
++del
++afectiva y física de los estudiantes,
++formación y desarrollo alumno
++permitiéndoles conocer otras realidades,
++integral
++valores o vivencias que le posibiliten vincularse
++de forma sana con otros miembros de la
++sociedad.
++6. PROTOCOLO DE RETENCIÓN Y APOYO A ALUMNAS EMBARAZADAS,
++MADRES Y PADRES ESTUDIANTES EN EL REGLAMENTO INTERNO
++En virtud de los principios que inspiran el sistema educativo y a objeto de asegurar el debido
++ejercicio del derecho a la educación de las alumnas embarazadas, y de las madres y padres
++estudiantes, existe la necesidad de dotar de contenido la obligación dispuesta en el artículo
++9
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_012.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_012.txt
+index 161c9dd..f97daa2 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_012.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_012.txt
+@@ -1,34 +1,30 @@
+-Gobierno
+-/de Chile
++Gobierne
++de Chile
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+ Superintendencia
+ de Educación
+-cumplimiento al currículum, planificando actividades que respondan al perfil de egreso, de
+-conformidad a lo dispuesto en el Decreto Supremo N° 220, de 1998, del Ministerio de
+-Educación. Lo anterior, a fin de evitar poner en riesgo la salud de la alumna embarazada o
+-madre o del que está por nacer.
+-V) Incorporar medidas a nivel curricular, cuyo objetivo y contenido se relacionen al
+-embarazo y cuidado del niño, que aseguren que los estudiantes con necesidades
+-educativas especiales comprendan su condición de embarazo, maternidad o paternidad
+-Ello, con el propósito de asegurar a estos estudiantes una formación y desarrollo integral.
+-vi) Señalar que las estudiantes embarazadas podrán asistir a las clases de educación física
+-en forma regular, de acuerdo a las orientaciones del médico tratante, sin perjuicio de ser
+-evaluadas
+-en forma diferencial o eximirse, por razones de salud que así lo justifiquen.
+-Asimismo, deberá disponer que las alumnas que hayan sido madres estarán eximidas del
+-subsector de educación física hasta el término del puerperio (seis semanas después del
+-parto) y que, en casos calificados por el médico tratante, podrán eximirse de este subsector
+-por un período superior.
+-b) Medidas administrativas: Se trata de acciones que apunten a compatibilizar la
+-condición de embarazo, maternidad o paternidad con la de estudiante, asegurando el
+-resguardo de la integridad física, psicológica y moral de estos alumnos.
+-i) Establecer que tanto las autoridades directivas, el personal del establecimiento y demás
+-miembros de la comunidad educativa, deberán siempre mostrar en su trato, respeto por la
+-condición de embarazo, maternidad o paternidad del estudiante, a objeto de resguardar el
+-derecho de estudiar en un ambiente de aceptación y respeto mutuo. Además, deberá
+-explicitar que la contravención a esta obligación constituye una falta a la buena convivencia
+-escolar.
+-ii) Consagrar el derecho de las estudiantes embarazadas a participar en organizaciones
+-estudiantiles, así como en cualquier ceremonia o actividad extraprogramática que se realice
+-12
++11 de la LGE. Para ello, la SIE instruirá con carácter obligatorio y general, la manera en que
++los establecimientos deberán dar cumplimiento a lo señalado en la citada norma.
++La forma de dar cumplimiento a dicha obligación es mediante la incorporación de un
++protocolo de retención y apoyo a alumnas embarazadas y madres y padres estudiantes en
++el Reglamento Interno del establecimiento o en un documento aparte que para todos los
++efectos forma parte integrante del mismo.
++Lo anterior, ya que según dispone el artículo 46, letra f), de la LGE, todos los
++establecimientos educacionales del país que posean Reconocimiento Oficial del Estado
++(RO) deben contar con un Reglamento Interno, que regule las relaciones entre el
++establecimiento y los distintos actores de la comunidad educativa.
++En cuanto al fondo, el protocolo de retención y apoyo a alumnas embarazadas y de las y
++los alumnos que se encuentren en situación de maternidad o paternidad, deberá contener
++como mínimo las medidas académicas y administrativas que en la presente circular se
++regulan, sin perjuicio de las que adicionalmente adopte el establecimiento educacional. Lo
++mismo, en cuanto a la identificación y definición de las redes de apoyo con las que contará
++el establecimiento en favor de estos alumnos, a objeto de evitar una deserción escolar
++temprana.
++6.1. Contenido mínimo del protocolo
++Se hace presente que las medidas y acciones que más adelante se indican, constituyen un
++mínimo a considerar en el mencionado protocolo, y no obsta a que los establecimientos
++educacionales puedan incorporar otras que defina en conjunto con la comunidad educativa,
++siempre y cuando respeten y valoren los derechos de las alumnas embarazadas, o de las
++madres o padres estudiantes.
++10
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_013.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_013.txt
+index 47a0d6e..d58ea5b 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_013.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_013.txt
+@@ -1,30 +1,33 @@
+-Gabierno
++Gobierno
++de ente
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+ Superintendencia
+ de Educación
+-al interior o exterior del establecimiento educacional, en la que participen los y las demás
+-estudiantes de manera regular.
+-iii) Instruir en aquellos establecimientos en que el uso del uniforme escolar sea obligatorio,
+-que las alumnas embarazadas tienen derecho a adaptar el uniforme en atención a las
+-condiciones especiales que requiera, según la etapa del embarazo en que se encuentre.
+-Por ejemplo, asistir con pantalón en vez de jumper o falda.
+-iv) Señalar que respecto de las alumnas embarazadas y madres y padres estudiantes, no
+-deberá exigirse el 85% de asistencia durante el año escolar, cuando las inasistencias sean
+-debidamente justificadas. Las inasistencias causadas directamente por situaciones
+-derivadas del embarazo, parto, post parto, control del niño sano o enfermedades del hijo
+-menor a un año, se considerarán justificadas cuando vayan acompañadas de la
+-presentación de un certificado médico, carnet de salud, tarjeta de control u otro documento
+-que indique los motivos o den cuenta de la inasistencia.
+-Lo anterior, especialmente en consideración a que esto es causa frecuente de deserción
+-escolar en la etapa de post parto.
+-En el caso que la asistencia a clases durante el año escolar alcance menos de un 50%, el
+-director del establecimiento educacional resolverá de conformidad con las normas
+-establecidas en los Decretos Exentos N° 511, de 1997; N° 112 y N° 158, ambos de 1999,
+-y N° 83, de 2001, todos del Ministerio de Educación, o los que se dicten en lo futuro en su
+-reemplazo, sin perjuicio del derecho de apelación de la alumna ante el Secretario Regional
+-Ministerial de Educación respectivo.
+-v) Fijar que la asistencia, permisos y horarios de ingreso y salida en los registros que
+-correspondan, deberán señalar la etapa de embarazo, maternidad o paternidad en que se
+-encuentre el o la estudiante.
+-13
++6.1.1. Regulación de medidas académicas y administrativas que debe adoptar el
++establecimiento en favor de las alumnas embarazadas y madres y padres estudiantes
++a) Medidas académicas: Se trata de acciones que apuntan a mantener a los y las
++estudiantes en el sistema educativo, flexibilizando los procesos de aprendizaje o el
++currículum, en consideración a su condición, pero sin perder de vista el derecho que les
++asiste a recibir una adecuada y oportuna atención en el ejercicio de éstos. Entre estas
++medidas se encuentran:
++i) Establecer en el Reglamento de Evaluación y Promoción un sistema al que puedan
++acceder alternativamente los estudiantes que se vean impedidos de asistir regularmente a
++clases, sea durante el período de embarazo o durante el período de maternidad o
++paternidad, a objeto de velar por la permanencia en el sistema educativo de estos
++estudiantes.
++ii) Fijar criterios para la promoción de los y las estudiantes en situación de embarazo,
++maternidad o paternidad, que aseguren el cumplimiento efectivo de los aprendizajes y
++contenidos mínimos establecidos en los programas de estudio, o en su caso, en los módulos
++de formación diferenciada técnico-profesional. Lo anterior, en pos de asegurar a estos
++estudiantes, una educación adecuada, oportuna e inclusiva.
++ili) Contar con un calendario flexible y una propuesta curricular adaptada, que priorice
++aquellos objetivos de aprendizaje que permitan a estas y estos estudiantes continuar con
++sus estudios y brindarles el apoyo pedagógico necesario mediante un sistema de tutorías.
++Para estos efectos, se debe nombrar a un docente responsable de supervisar la realización
++del programa, en el que también podrán colaborar los compañeros de clases.
++iv) Instruir que las alumnas madres y embarazadas no podrán estar en contacto con
++materiales nocivos, especialmente en los liceos técnico profesionales, ni verse expuestas a
++situaciones de riesgo durante su embarazo o período de lactancia. Para ello, los docentes
++directivos deberán entregar las facilidades académicas pertinentes a fin de dar
++11
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_014.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_014.txt
+index c59ed29..161c9dd 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_014.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_014.txt
+@@ -1,36 +1,34 @@
+ Gobierno
+-de Chile
++/de Chile
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+ Superintendencia
+ de Educación
+-vi) Reconocer el derecho de las estudiantes embarazadas a asistir al baño las veces que lo
+-requiera, sin que se le pueda reprimir o reprochar por dicho motivo por parte del personal
+-docente y asistente de la educación, velando de esta manera por la integridad física de la
+-alumna embarazada y su estado de salud
+-vii) Expresar el derecho de la alumna embarazada a utilizar durante los recreos las
+-dependencias de la biblioteca o demás espacios que contribuyan a evitar accidentes o
+-situaciones de estrés, asegurando de esta manera su seguridad e integridad física?.
+-viii) Contemplar el derecho que asiste a la alumna en período de lactancia de elegir el
+-horario de alimentación del hijo o hija. Este horario deberá ser como máximo una hora, sin
+-considerar los tiempos de traslado y debe ser comunicado formalmente al director del
+-establecimiento educacional durante la primera semana de ingreso o reingreso de la
+-alumna?. Lo anterior, con el propósito de evitar que se perjudique la evaluación diaria de
+-estas estudiantes.
+-ix) Establecer que a las alumnas madres o embarazadas les será aplicable, sin distinción,
+-lo dispuesto en el Decreto Supremo N° 313, de 1972, del Ministerio del Trabajo y Previsión
+-Social, que reglamenta el Seguro Escolar.
+-6.1.2 Identificación de redes de apoyo para alumnas embarazadas y para madres y
+-padres estudiantes
+-El referido protocolo de alumnas embarazadas, madres y padres adolescentes debe
+-señalar, además de las medidas mencionadas en el punto anterior, redes de apoyo para
+-los alumnos que se encuentren en situación de embarazo o maternidad o paternidad
+-adolescente.
+-"Acción establecida en el documento de apoyo del Ministerio de Educación, "Protocolo de Retención en el sistema escolar,
+-de
+-estudiantes
+-embarazadas,
+-adolescentes",
+-http://portales.mineduc.c//usuarios/convivencia_escolar/doc/201512311219590. Protocolo_Retencion_Estudiantes_Adolesc
+-3 Ibídem, p.6.
+-14
++cumplimiento al currículum, planificando actividades que respondan al perfil de egreso, de
++conformidad a lo dispuesto en el Decreto Supremo N° 220, de 1998, del Ministerio de
++Educación. Lo anterior, a fin de evitar poner en riesgo la salud de la alumna embarazada o
++madre o del que está por nacer.
++V) Incorporar medidas a nivel curricular, cuyo objetivo y contenido se relacionen al
++embarazo y cuidado del niño, que aseguren que los estudiantes con necesidades
++educativas especiales comprendan su condición de embarazo, maternidad o paternidad
++Ello, con el propósito de asegurar a estos estudiantes una formación y desarrollo integral.
++vi) Señalar que las estudiantes embarazadas podrán asistir a las clases de educación física
++en forma regular, de acuerdo a las orientaciones del médico tratante, sin perjuicio de ser
++evaluadas
++en forma diferencial o eximirse, por razones de salud que así lo justifiquen.
++Asimismo, deberá disponer que las alumnas que hayan sido madres estarán eximidas del
++subsector de educación física hasta el término del puerperio (seis semanas después del
++parto) y que, en casos calificados por el médico tratante, podrán eximirse de este subsector
++por un período superior.
++b) Medidas administrativas: Se trata de acciones que apunten a compatibilizar la
++condición de embarazo, maternidad o paternidad con la de estudiante, asegurando el
++resguardo de la integridad física, psicológica y moral de estos alumnos.
++i) Establecer que tanto las autoridades directivas, el personal del establecimiento y demás
++miembros de la comunidad educativa, deberán siempre mostrar en su trato, respeto por la
++condición de embarazo, maternidad o paternidad del estudiante, a objeto de resguardar el
++derecho de estudiar en un ambiente de aceptación y respeto mutuo. Además, deberá
++explicitar que la contravención a esta obligación constituye una falta a la buena convivencia
++escolar.
++ii) Consagrar el derecho de las estudiantes embarazadas a participar en organizaciones
++estudiantiles, así como en cualquier ceremonia o actividad extraprogramática que se realice
++12
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_015.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_015.txt
+index f1a0339..47a0d6e 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_015.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_015.txt
+@@ -1,33 +1,30 @@
+-Gobiernc
+-de Chile
++Gabierno
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+ Superintendencia
+ de Educación
+-Así, el sostenedor deberá indicar expresamente que existen una serie de organismos
+-estatales dedicados a entregar tales apoyos, por ejemplo, la Junta Nacional de Auxilio
+-Escolar y Becas, que cuenta con el "Programa de apoyo a la retención escolar para
+-embarazadas, madres y padres adolescentes", o la Junta Nacional de Jardines Infantiles,
+-la que, a través de sus redes de Jardines Infantiles, constituye un apoyo significativo para
+-retener a los alumnos hasta la finalización de sus estudios, después del nacimiento de sus
+-hijos.
+-A su vez, el establecimiento podrá incorporar las demás redes de apoyo que estime
+-pertinentes y realizar las gestiones necesarias para la incorporación de las figuras
+-parentales u otras significativas de los alumnos, especialmente en aquellos y aquellas con
+-necesidades educativas especiales.
+-7. CONSIDERACIONES FINALES
+-Sin perjuicio de las obligaciones descritas en la presente circular, los establecimientos
+-educacionales que cuenten con RO, en cumplimiento a su labor formativa y de conformidad
+-a lo que dispone la Ley N° 20.418, en su artículo primero, inciso final, están obligados a
+-incluir dentro del ciclo de Enseñanza Media: "un programa de educación sexual, el cual,
+-según sus principios y valores, incluya contenidos que propendan a una sexualidad
+-responsable e informe de manera completa sobre los diversos métodos anticonceptivos
+-existentes y autorizados, de acuerdo al proyecto educativo, convicciones y creencias que
+-adopte e imparta cada establecimiento educacional, en conjunto con los centros de padres
+-y apoderados".
+-Ahora bien, reconociendo que las posibles consecuencias de una actividad sexual precoz
+-sin protección pueden exponer a las y los estudiantes a situaciones de vulnerabilidad, tales
+-como el embarazo adolescente y las infecciones de transmisión sexual, incluida la del virus
+-de inmunodeficiencia humana (VIH), el apoyo preventivo que los establecimientos puedan
+-entregar en este sentido adquiere un rol preponderante.
+-15
++al interior o exterior del establecimiento educacional, en la que participen los y las demás
++estudiantes de manera regular.
++iii) Instruir en aquellos establecimientos en que el uso del uniforme escolar sea obligatorio,
++que las alumnas embarazadas tienen derecho a adaptar el uniforme en atención a las
++condiciones especiales que requiera, según la etapa del embarazo en que se encuentre.
++Por ejemplo, asistir con pantalón en vez de jumper o falda.
++iv) Señalar que respecto de las alumnas embarazadas y madres y padres estudiantes, no
++deberá exigirse el 85% de asistencia durante el año escolar, cuando las inasistencias sean
++debidamente justificadas. Las inasistencias causadas directamente por situaciones
++derivadas del embarazo, parto, post parto, control del niño sano o enfermedades del hijo
++menor a un año, se considerarán justificadas cuando vayan acompañadas de la
++presentación de un certificado médico, carnet de salud, tarjeta de control u otro documento
++que indique los motivos o den cuenta de la inasistencia.
++Lo anterior, especialmente en consideración a que esto es causa frecuente de deserción
++escolar en la etapa de post parto.
++En el caso que la asistencia a clases durante el año escolar alcance menos de un 50%, el
++director del establecimiento educacional resolverá de conformidad con las normas
++establecidas en los Decretos Exentos N° 511, de 1997; N° 112 y N° 158, ambos de 1999,
++y N° 83, de 2001, todos del Ministerio de Educación, o los que se dicten en lo futuro en su
++reemplazo, sin perjuicio del derecho de apelación de la alumna ante el Secretario Regional
++Ministerial de Educación respectivo.
++v) Fijar que la asistencia, permisos y horarios de ingreso y salida en los registros que
++correspondan, deberán señalar la etapa de embarazo, maternidad o paternidad en que se
++encuentre el o la estudiante.
++13
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_016.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_016.txt
+index 953c027..c59ed29 100644
+--- a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_016.txt
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_016.txt
+@@ -1,34 +1,36 @@
+-cobierni
+-e Chit
++Gobierno
++de Chile
+ CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
+ Y PADRES ESTUDIANTES
+ Superintendencia
+ de Educación
+-Por ello, resulta necesario que los programas de educación sexual que implementen los
+-establecimientos sean revisados periódicamente, adaptándose a las necesidades actuales
+-de los y las estudiantes y a la realidad de la comunidad educativa en la que se desarrollen,
+-y que se realicen capacitaciones a los docentes en materia de educación sexual, pudiendo
+-disponer para ello de las subvenciones especiales u otros aportes estatales, que así lo
+-permitan.
+-La aplicación de programas de educación sexual: contribuye al desarrollo de la
+-adolescencia, entregando información objetiva, completa y veraz; permite una toma de
+-decisiones de manera libre e informada en aspectos relacionados a su sexualidad, salud y
+-afectividad, e incentiva su integración en los planes y proyectos de mejoramiento de los
+-establecimientos educacionales.
+-Por último, cabe insistir en la importancia de que los establecimientos educacionales
+-constituyan un espacio de dialogo para los estudiantes en estas materias, en que la
+-sexualidad sea tratada sin juicios o discriminaciones, velando por el respeto de los derechos
+-de los alumnos y permitiendo evitar las conductas de riesgo asociadas.
+-REPUBLICA DE CHILE
+-LUFERINTENDENCIA DE EDUCACION
+-SUPERINTENDENA
+-MIREZ ORELLANA
+-SUPERINTENDENTE DE EDUCACIÓN
+-FISCAL
+-- División Fiscalía
+-- División Fiscalización.
+-• División de Promoción y Resguardo de Derechos Educacionales
+-- Intendencia de Educación Parvularia
+-- Direcciones Regionales de la Superintendencia
+-- Departamento de Auditoría
+-16
++vi) Reconocer el derecho de las estudiantes embarazadas a asistir al baño las veces que lo
++requiera, sin que se le pueda reprimir o reprochar por dicho motivo por parte del personal
++docente y asistente de la educación, velando de esta manera por la integridad física de la
++alumna embarazada y su estado de salud
++vii) Expresar el derecho de la alumna embarazada a utilizar durante los recreos las
++dependencias de la biblioteca o demás espacios que contribuyan a evitar accidentes o
++situaciones de estrés, asegurando de esta manera su seguridad e integridad física?.
++viii) Contemplar el derecho que asiste a la alumna en período de lactancia de elegir el
++horario de alimentación del hijo o hija. Este horario deberá ser como máximo una hora, sin
++considerar los tiempos de traslado y debe ser comunicado formalmente al director del
++establecimiento educacional durante la primera semana de ingreso o reingreso de la
++alumna?. Lo anterior, con el propósito de evitar que se perjudique la evaluación diaria de
++estas estudiantes.
++ix) Establecer que a las alumnas madres o embarazadas les será aplicable, sin distinción,
++lo dispuesto en el Decreto Supremo N° 313, de 1972, del Ministerio del Trabajo y Previsión
++Social, que reglamenta el Seguro Escolar.
++6.1.2 Identificación de redes de apoyo para alumnas embarazadas y para madres y
++padres estudiantes
++El referido protocolo de alumnas embarazadas, madres y padres adolescentes debe
++señalar, además de las medidas mencionadas en el punto anterior, redes de apoyo para
++los alumnos que se encuentren en situación de embarazo o maternidad o paternidad
++adolescente.
++"Acción establecida en el documento de apoyo del Ministerio de Educación, "Protocolo de Retención en el sistema escolar,
++de
++estudiantes
++embarazadas,
++adolescentes",
++http://portales.mineduc.c//usuarios/convivencia_escolar/doc/201512311219590. Protocolo_Retencion_Estudiantes_Adolesc
++3 Ibídem, p.6.
++14
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_017.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_017.txt
+new file mode 100644
+index 0000000..f1a0339
+--- /dev/null
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_017.txt
+@@ -0,0 +1,33 @@
++Gobiernc
++de Chile
++CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
++Y PADRES ESTUDIANTES
++Superintendencia
++de Educación
++Así, el sostenedor deberá indicar expresamente que existen una serie de organismos
++estatales dedicados a entregar tales apoyos, por ejemplo, la Junta Nacional de Auxilio
++Escolar y Becas, que cuenta con el "Programa de apoyo a la retención escolar para
++embarazadas, madres y padres adolescentes", o la Junta Nacional de Jardines Infantiles,
++la que, a través de sus redes de Jardines Infantiles, constituye un apoyo significativo para
++retener a los alumnos hasta la finalización de sus estudios, después del nacimiento de sus
++hijos.
++A su vez, el establecimiento podrá incorporar las demás redes de apoyo que estime
++pertinentes y realizar las gestiones necesarias para la incorporación de las figuras
++parentales u otras significativas de los alumnos, especialmente en aquellos y aquellas con
++necesidades educativas especiales.
++7. CONSIDERACIONES FINALES
++Sin perjuicio de las obligaciones descritas en la presente circular, los establecimientos
++educacionales que cuenten con RO, en cumplimiento a su labor formativa y de conformidad
++a lo que dispone la Ley N° 20.418, en su artículo primero, inciso final, están obligados a
++incluir dentro del ciclo de Enseñanza Media: "un programa de educación sexual, el cual,
++según sus principios y valores, incluya contenidos que propendan a una sexualidad
++responsable e informe de manera completa sobre los diversos métodos anticonceptivos
++existentes y autorizados, de acuerdo al proyecto educativo, convicciones y creencias que
++adopte e imparta cada establecimiento educacional, en conjunto con los centros de padres
++y apoderados".
++Ahora bien, reconociendo que las posibles consecuencias de una actividad sexual precoz
++sin protección pueden exponer a las y los estudiantes a situaciones de vulnerabilidad, tales
++como el embarazo adolescente y las infecciones de transmisión sexual, incluida la del virus
++de inmunodeficiencia humana (VIH), el apoyo preventivo que los establecimientos puedan
++entregar en este sentido adquiere un rol preponderante.
++15
+diff --git a/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_018.txt b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_018.txt
+new file mode 100644
+index 0000000..953c027
+--- /dev/null
++++ b/20_insumos/ocr/circular_193_estudiantes_embarazadas/pagina_018.txt
+@@ -0,0 +1,34 @@
++cobierni
++e Chit
++CIRCULAR DE ALUMNAS EMBARAZADAS, MADRES
++Y PADRES ESTUDIANTES
++Superintendencia
++de Educación
++Por ello, resulta necesario que los programas de educación sexual que implementen los
++establecimientos sean revisados periódicamente, adaptándose a las necesidades actuales
++de los y las estudiantes y a la realidad de la comunidad educativa en la que se desarrollen,
++y que se realicen capacitaciones a los docentes en materia de educación sexual, pudiendo
++disponer para ello de las subvenciones especiales u otros aportes estatales, que así lo
++permitan.
++La aplicación de programas de educación sexual: contribuye al desarrollo de la
++adolescencia, entregando información objetiva, completa y veraz; permite una toma de
++decisiones de manera libre e informada en aspectos relacionados a su sexualidad, salud y
++afectividad, e incentiva su integración en los planes y proyectos de mejoramiento de los
++establecimientos educacionales.
++Por último, cabe insistir en la importancia de que los establecimientos educacionales
++constituyan un espacio de dialogo para los estudiantes en estas materias, en que la
++sexualidad sea tratada sin juicios o discriminaciones, velando por el respeto de los derechos
++de los alumnos y permitiendo evitar las conductas de riesgo asociadas.
++REPUBLICA DE CHILE
++LUFERINTENDENCIA DE EDUCACION
++SUPERINTENDENA
++MIREZ ORELLANA
++SUPERINTENDENTE DE EDUCACIÓN
++FISCAL
++- División Fiscalía
++- División Fiscalización.
++• División de Promoción y Resguardo de Derechos Educacionales
++- Intendencia de Educación Parvularia
++- Direcciones Regionales de la Superintendencia
++- Departamento de Auditoría
++16
+diff --git a/20_insumos/ocr/manifiesto_ocr.json b/20_insumos/ocr/manifiesto_ocr.json
+index b86210b..3d598a6 100644
+--- a/20_insumos/ocr/manifiesto_ocr.json
++++ b/20_insumos/ocr/manifiesto_ocr.json
+@@ -9,28 +9,30 @@
+   "documentos": [
+     {
+       "slug": "circular_193_estudiantes_embarazadas",
+-      "paginas": 16,
+-      "paginas_pdf": 16,
+-      "caracteres": 27683,
++      "paginas": 18,
++      "paginas_pdf": 18,
++      "caracteres": 34259,
+       "paginas_vacias": 0,
+-      "md5_pdf": "91a0bb6ca82ba46064752c2e9a023ad8",
++      "md5_pdf": "ad47dd1982e6cdf0deb5d03cfdfc308a",
+       "hashes_paginas": {
+-        "pagina_001.txt": "abe5fea9cfcc25c3f7ee534883d6387e",
+-        "pagina_002.txt": "317afd69d1ae7bdc7ff89b5cda259497",
+-        "pagina_003.txt": "a1f590cfad1c0ebbb547719e8ea2196a",
+-        "pagina_004.txt": "6819c8b9b1fe332d85d4d9a9190c7604",
+-        "pagina_005.txt": "09d3d7bebdff4194d3c5ba10099ec2dc",
+-        "pagina_006.txt": "b1410d73c3a0478823a35b3da264ab07",
+-        "pagina_007.txt": "5e78c7b2fb6c453062840fce151d9840",
+-        "pagina_008.txt": "22611d252b8868fc2dfe94103642949a",
+-        "pagina_009.txt": "dccf301a7f86fae2efde4ae6cc4930c9",
+-        "pagina_010.txt": "94416027fdbb6fe20eaf5ee795b1565d",
+-        "pagina_011.txt": "7f20d34c76d1f98fb9c0968db2258860",
+-        "pagina_012.txt": "15915ade91d9a701c8960cacb6140382",
+-        "pagina_013.txt": "68b2d931ff4914eb9f320704371e7222",
+-        "pagina_014.txt": "575791e6dec09df6982bd5f0ccdae3b4",
+-        "pagina_015.txt": "3b04bcebd5d047fdaba4485f63bee26e",
+-        "pagina_016.txt": "116a5b066b141566405a8ea49afcb249"
++        "pagina_001.txt": "c714894572590e570bd5ede18fb29714",
++        "pagina_002.txt": "efa0cfd90b0b16740e4a54075870b98a",
++        "pagina_003.txt": "abe5fea9cfcc25c3f7ee534883d6387e",
++        "pagina_004.txt": "317afd69d1ae7bdc7ff89b5cda259497",
++        "pagina_005.txt": "a1f590cfad1c0ebbb547719e8ea2196a",
++        "pagina_006.txt": "6819c8b9b1fe332d85d4d9a9190c7604",
++        "pagina_007.txt": "09d3d7bebdff4194d3c5ba10099ec2dc",
++        "pagina_008.txt": "b1410d73c3a0478823a35b3da264ab07",
++        "pagina_009.txt": "5e78c7b2fb6c453062840fce151d9840",
++        "pagina_010.txt": "22611d252b8868fc2dfe94103642949a",
++        "pagina_011.txt": "dccf301a7f86fae2efde4ae6cc4930c9",
++        "pagina_012.txt": "94416027fdbb6fe20eaf5ee795b1565d",
++        "pagina_013.txt": "7f20d34c76d1f98fb9c0968db2258860",
++        "pagina_014.txt": "15915ade91d9a701c8960cacb6140382",
++        "pagina_015.txt": "68b2d931ff4914eb9f320704371e7222",
++        "pagina_016.txt": "575791e6dec09df6982bd5f0ccdae3b4",
++        "pagina_017.txt": "3b04bcebd5d047fdaba4485f63bee26e",
++        "pagina_018.txt": "116a5b066b141566405a8ea49afcb249"
+       }
+     },
+     {
+diff --git a/50_documentacion/activa/50_lista_maestra_documentos.csv b/50_documentacion/activa/50_lista_maestra_documentos.csv
+index 93e9393..05419eb 100644
+--- a/50_documentacion/activa/50_lista_maestra_documentos.csv
++++ b/50_documentacion/activa/50_lista_maestra_documentos.csv
+@@ -103,12 +103,12 @@ D101;Ley 21.545, autismo;Ley;21545;2023;Ministerio de Salud;Inclusión, género
+ D102;Ley 21.675, violencia contra las mujeres;Ley;21675;2024;Ministerio de la Mujer y la Equidad de Género;Inclusión, género y diversidad;Obliga;Núcleo;2;;Vigente;Ley Chile, consultada el 2027-01-01;2026-07-22;;;https://www.bcn.cl/leychile/navegar?idNorma=1204220;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;ley_21675_violencia_mujeres.pdf;30;8946ab537f41195db46f8e3be0774a6b;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D103;Decreto 170, de 2009, necesidades educativas especiales;Decreto supremo;170;2009;Ministerio de Educación;Inclusión, género y diversidad;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2010-08-25;;;https://www.bcn.cl/leychile/navegar?idNorma=1012570;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_170_necesidades_especiales.pdf;32;c66131c506b5818692676e057c41b1cd;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D104;Decreto 83, de 2015, adecuación curricular;Decreto supremo;83;2015;Ministerio de Educación;Inclusión, género y diversidad;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2015-02-05;;;https://www.bcn.cl/leychile/navegar?idNorma=1074511;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_83_adecuacion_curricular.pdf;14;21a809090d9375cc3c875ec61dec44f8;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+-D105;Resolución Exenta 193, 2018: Embarazo, maternidad y paternidad (resolución);Resolución exenta;193;2018;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2018/03/REX-Nº-0193-APRUEBA-CIRCULAR-NORMATIVA-SOBRE-ALUMNAS-EMBARAZADAS-MADRES-Y-PADRES-ESTUDIANTES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_193_embarazo_maternidad.pdf;18;ad47dd1982e6cdf0deb5d03cfdfc308a;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
++D105;Resolución Exenta 193, 2018: Embarazo, maternidad y paternidad (resolución);Resolución exenta;193;2018;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2018/03/REX-Nº-0193-APRUEBA-CIRCULAR-NORMATIVA-SOBRE-ALUMNAS-EMBARAZADAS-MADRES-Y-PADRES-ESTUDIANTES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_193_estudiantes_embarazadas.pdf;18;ad47dd1982e6cdf0deb5d03cfdfc308a;Escaneo;Sin revisar;Pendiente;;;En el sitio, al día;2027-01-02;circular_193_estudiantes_embarazadas;2027-01-01;2027-01-02;Pedir el original digital a la Superintendencia (solicitud única) y revisar la transcripción;Titular;La resolución (2 páginas) y la circular que aprueba (16). Hasta el 2027-01-02 el sitio tuvo solo la circular (fila D110).
+ D106;Resolución Exenta 586, 2023: Autismo;Resolución exenta;586;2023;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;Desregulación;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2023/12/Circular-Ley-de-autismo.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_586_autismo.pdf;26;810eee87c0b5ecf6530c9aaa0757ea1f;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-02;circular_586_autismo;2027-01-01;2027-01-02;Revisar cada año si otra resolución la cambió;Área de Monitoreo;
+ D107;Resolución Exenta 707, 2022: No discriminación;Resolución exenta;707;2022;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;Desregulación;Vigente;Ley Chile publica su extracto en versión única, del 28 de diciembre de 2022, y la Resolución Exenta 808, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2022/12/Circular-No-Discriminacion-Version-Final-de-lectura.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_707_no_discriminacion.pdf;44;5776417f2308a515a72b5e25397c99ff;Texto digital;Sin revisar;Pendiente;;;En el sitio, al día;2027-01-02;circular_707_no_discriminacion;2027-01-01;2027-01-02;Revisar la transcripción de las páginas 1, 43 y 44, o pedir el original digital a la Superintendencia (solicitud única);Titular;Las páginas 1, 43 y 44 son escaneos con un reconocimiento anterior: el sitio lo dice en cada sección que sale de ellas.
+ D108;Resolución Exenta 812, 2021: Identidad de género;Resolución exenta;812;2021;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2021/12/REX-No-0812-SUSTITUYE-ORD.-N-0768-DE-2017-DE-LA-SIE-Y-ESTABLECE-NUEVA-CIRCULAR.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_812_identidad_genero.pdf;10;f1ed071011d6cb97488f462cdcfa6da0;Escaneo;Sin revisar;Pendiente;;;En el sitio, al día;2026-08-25;circular_812_identidad_genero;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;Comparado con el del sitio el 2027-01-01: las 10 páginas son la misma imagen. Solo cambian datos internos del archivo.
+ D109;Circular 586, autismo, lámina de resumen;Circular;586;2023;Superintendencia de Educación;Inclusión, género y diversidad;Orienta;Núcleo;Base;;No es una norma;;;;D106;;Descargado;;Sin registro;;circular_586_tea.pdf;1;ece5c0fccfb802be65fc10cd49fc4429;Escaneo;Sin revisar;Pendiente;;;En el sitio, incompleto;2026-08-25;circular_586_tea;2027-01-01;2027-01-02;Nada: queda en el sitio porque su dirección ya se publicó, y su aviso lleva a la circular completa;Área de Monitoreo;Es un resumen de una página. No conviene pedir su revisión: la que se cita es la circular completa (D106).
+-D110;Resolución Exenta 193, 2018: Embarazo, maternidad y paternidad (texto de la circular);Circular;193;2018;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;D105;https://www.supereduc.cl/wp-content/uploads/2018/03/CIRCULAR-NORMATIVA-SOBRE-ALUMNAS-EMBARAZADAS-MADRES-Y-PADRES-ESTUDIANTES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_193_embarazo_maternidad.pdf;16;7040be788ad899f07d7a2b7256f5d704;Escaneo;Sin revisar;Pendiente;;;En el sitio, incompleto;2026-08-25;circular_193_estudiantes_embarazadas;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;Trae solo el texto de la circular (16 páginas). La resolución completa tiene 18.
++D110;Resolución Exenta 193, 2018: Embarazo, maternidad y paternidad (texto de la circular);Circular;193;2018;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;D105;https://www.supereduc.cl/wp-content/uploads/2018/03/CIRCULAR-NORMATIVA-SOBRE-ALUMNAS-EMBARAZADAS-MADRES-Y-PADRES-ESTUDIANTES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_193_embarazo_maternidad.pdf;16;7040be788ad899f07d7a2b7256f5d704;Escaneo;Sin revisar;Pendiente;;;Incorporado en otra ficha;;;2027-01-01;2027-01-02;Nada: el sitio muestra la resolución completa (fila D105);Área de Monitoreo;Trae solo el texto de la circular (16 páginas), que es el mismo que viene dentro de la resolución completa (D105).
+ D111;Dictamen 73, 2025: Admisión y discapacidad;Dictamen;73;2025;Superintendencia de Educación;Inclusión, género y diversidad;Interpreta;Núcleo;2;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2025/03/Dictamen-N°-0073-sobre-admision-estudiantes-con-discapacidad-o-NEEP-en-EPP.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_073_admision_discapacidad.pdf;9;03ab69d6cde349f4b89042b246169aba;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D112;Oficio 1177, 2023: Derechos de estudiantes extranjeros;Oficio;1177;2023;Superintendencia de Educación;Inclusión, género y diversidad;Orienta;Integral;4;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2024/05/ORD-No-1177-INFORMA-RESPECTO-A-NORMATIVA-EDUCACIONAL-_-DIRECTORES-DE-E.E.-DEL-PAIS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;oficio_1177_normativa_directores.pdf;7;a8fbe2de6b6cfd6a2b304b8cbec76f93;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;El listado de la Superintendencia lo publica sin materia: Se leyó en el propio oficio.
+ D113;Oficio 4475, 2026, Ministerio: Envía los lineamientos del Decreto 170;Oficio;4475;2026;Ministerio de Educación;Inclusión, género y diversidad;Orienta;Integral;4;;Sin confirmar;;;;;https://escolar.mineduc.cl/wp-content/uploads/sites/107/2026/12/Ord-4475-Lineamientos-DS-170.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;oficio_4475_lineamientos_decreto_170.pdf;2;7bb797df4134ae89e1400b851782d943;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital al Ministerio de Educación (solicitud única) y, mientras llega, transcribir;Titular;

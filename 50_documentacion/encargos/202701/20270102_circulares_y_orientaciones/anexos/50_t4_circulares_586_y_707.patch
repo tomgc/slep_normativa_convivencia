@@ -1,0 +1,1313 @@
+diff --git a/.github/workflows/publicar.yml b/.github/workflows/publicar.yml
+index 6640a6b..5a47a82 100644
+--- a/.github/workflows/publicar.yml
++++ b/.github/workflows/publicar.yml
+@@ -152,6 +152,7 @@ jobs:
+           Rscript tests/probar_encabezados.R
+           Rscript tests/probar_atribucion.R
+           Rscript tests/probar_servicio_local.R
++          Rscript tests/probar_secciones.R
+ 
+       - name: Comprobar la lista maestra de documentos
+         # La lista dice que hay en el sitio y que esta aprobado. Si no coincide con lo
+diff --git a/10_utils/10_citas.R b/10_utils/10_citas.R
+index 9cc071b..2e46f35 100644
+--- a/10_utils/10_citas.R
++++ b/10_utils/10_citas.R
+@@ -27,8 +27,13 @@ PALABRAS_TIPO <- c(
+   rex      = "resoluci[oó]n(?:\\s+exenta)?|rex\\.?",
+   dictamen = "dict[aá]men(?:es)?"
+ )
++# Una circular de la Superintendencia lleva el numero de la resolucion exenta que la
++# aprueba, y se cita de las dos maneras, este cargada como circular o como resolucion.
++APRUEBA_CIRCULAR <- "(?i)^(?:aprueba\\s+)?(?:la\\s+)?circular\\b"
++palabras_de <- function(tipo, circular = FALSE)
++  paste(PALABRAS_TIPO[if (identical(tipo, "circular") || circular) c("circular", "rex") else tipo], collapse = "|")
+ 
+-patron_cita <- function(tipo, numero) {
++patron_cita <- function(tipo, numero, circular = FALSE) {
+   n <- suppressWarnings(as.integer(numero))
+   if (is.na(n)) return(NULL)
+   # 20370 -> "20\.?370"; 24 -> "24". Se admite el punto de millar opcional.
+@@ -37,7 +42,7 @@ patron_cita <- function(tipo, numero) {
+     paste0(substr(digitos, 1, nchar(digitos) - 3L), "\\.?",
+            substr(digitos, nchar(digitos) - 2L, nchar(digitos)))
+   } else digitos
+-  paste0("(?i)\\b(?:", PALABRAS_TIPO[[tipo]], ")\\s*",
++  paste0("(?i)\\b(?:", palabras_de(tipo, circular), ")\\s*",
+          "(?:n\\s*[°ºo]?\\s*|n[°º]\\s*|num\\.?\\s*)?",
+          "0*", con_punto, "(?!\\d)(?!\\.\\d)")
+ }
+@@ -59,14 +64,18 @@ patron_nombre <- function(nombre) {
+ # mas de una fecha legitima: el dictamen 52/77 refunde uno de 2020 y otro de 2025, y una
+ # cita al "Dictamen N° 52, de 2020" apunta a ese mismo documento aunque el catalogo lo
+ # ubique en 2025.
++# Una lamina o un extracto cuya version completa esta en el sitio no recibe citas: quien cita
++# la Circular 586 habla de la circular.
+ formas_de_cita <- function(normas) {
++  normas <- Filter(function(n) is.null(n[["completo_en"]]), normas)
+   names(normas) <- vapply(normas, function(n) n[["slug"]], character(1))
+   refundida_en <- unlist(lapply(normas, function(n)
+     if (isTRUE(n[["vigencia"]][["texto_refundido"]])) n[["vigencia"]][["sustituido_por"]]))
+   formas <- lapply(normas, function(n) {
+     if (n[["slug"]] %in% names(refundida_en)) return(list(patrones = NULL))
+     refunde <- normas[names(refundida_en)[refundida_en == n[["slug"]]]]
+-    numero <- if (is.null(n[["numero"]])) NULL else patron_cita(n[["tipo"]], n[["numero"]])
++    numero <- if (is.null(n[["numero"]])) NULL else patron_cita(n[["tipo"]], n[["numero"]],
++      circular = identical(n[["tipo"]], "rex") && grepl(APRUEBA_CIRCULAR, paste0(n[["titulo"]], ""), perl = TRUE))
+     otras <- Filter(function(o) !identical(o[["slug"]], n[["slug"]]) &&
+                       identical(o[["tipo"]], n[["tipo"]]) && identical(o[["numero"]], n[["numero"]]), normas)
+     list(numero = numero, homonima = !is.null(numero) && length(otras) > 0L,
+diff --git a/10_utils/10_curaduria.R b/10_utils/10_curaduria.R
+index b8b5cc6..e6865c3 100644
+--- a/10_utils/10_curaduria.R
++++ b/10_utils/10_curaduria.R
+@@ -60,7 +60,8 @@ revisar_claves <- function(curadas, slugs) {
+ # del sitio, `enlaza` dice a cual, y ese nombre se vuelve un enlace. Hay tres clases:
+ #   vigencia        la norma dejo de regir, fue sustituida o quedo anterior a una ley.
+ #   alcance_texto   el documento cargado no es la norma completa (un extracto, una
+-#                   lamina). No dice nada sobre si rige.
++#                   lamina). No dice nada sobre si rige. Si la completa esta en el sitio,
++#                   `completo` la nombra y las citas van a ella.
+ #   aviso_documento la norma rige, y antes de leerla hay que saber algo: que todavia corre
+ #                   un plazo, que cambio despues, que nombra algo que ya no existe.
+ leer_fuentes <- function(fuentes, donde, campo) {
+@@ -178,6 +179,10 @@ comprobar_enlaces <- function(normas) {
+   ids <- lapply(normas, function(n) vapply(n[["articulos"]], function(a) a[["id"]], character(1)))
+   names(ids) <- vapply(normas, function(n) n[["slug"]], character(1))
+   for (n in normas) {
++    if (!is.null(n[["completo_en"]]) && !n[["completo_en"]] %in% setdiff(names(ids), n[["slug"]])) {
++      stop(sprintf("Curaduria, '%s': `alcance_texto.completo` nombra a '%s', que no es otra norma del sitio.",
++                   n[["slug"]], n[["completo_en"]]), call. = FALSE)
++    }
+     de_articulo <- Filter(Negate(is.null), lapply(n[["articulos"]], function(a) a[["aviso"]]))
+     for (a in c(n[["avisos"]], de_articulo)) {
+       for (destino in a[["enlaza"]]) {
+diff --git a/10_utils/10_secciones.R b/10_utils/10_secciones.R
+new file mode 100644
+index 0000000..8e8e44e
+--- /dev/null
++++ b/10_utils/10_secciones.R
+@@ -0,0 +1,317 @@
++# =============================================================================
++# 10_secciones.R - lectura de una circular larga o una orientación por sus secciones
++# -----------------------------------------------------------------------------
++# Una ley se corta por sus artículos y un dictamen por sus títulos numerados. Una circular
++# de 40 páginas o una orientación no traen una forma que un patrón reconozca sin
++# equivocarse, y sin cortes quedan como un solo bloque que nadie puede citar. Sus secciones
++# las declara el equipo en 20_insumos/curaduria/secciones_documentos.json: la página y el
++# título, tal como los trae el PDF. Ningún script escribe ese archivo. Si un título no está
++# en su página, o una tabla no calza, la corrida se detiene.
++#
++# De esos documentos, y solo de esos, cambia además:
++#   - la llamada a una nota va en números pequeños, arriba, como en el PDF. Escrita igual que
++#     el resto, «N° 57» con la nota 50 se leía «N° 5750»;
++#   - las notas al pie van al final de la sección que las llama, cada una en su párrafo;
++#   - una tabla declarada se lee celda por celda. Leída por líneas, mezcla las columnas;
++#   - un párrafo nuevo se reconoce también por su viñeta y, si el documento no deja una línea
++#     en blanco entre ellos (`parrafos_seguidos`), porque el anterior termina antes del margen.
++# No se agrega ni se quita una palabra: lo comprueba tests/probar_secciones.R.
++# Lo usan 30 (la huella), 31 (la lectura) y 32 (el corte).
++# Creado: 2027-01-02 (encargo 20270102_circulares_y_orientaciones)
++# =============================================================================
++
++RUTA_SECCIONES <- ruta_insumos("curaduria", "secciones_documentos.json")
++
++leer_secciones <- function(ruta = RUTA_SECCIONES) {
++  if (!fs::file_exists(ruta)) return(list())
++  jsonlite::fromJSON(ruta, simplifyVector = FALSE)[["documentos"]]
++}
++
++reparar_seccion <- function(slug, ...) stop(sprintf("Secciones, '%s': %s", slug, sprintf(...)), call. = FALSE)
++
++# Lo que declara un documento, completo y sin repetir.
++revisar_secciones <- function(declarado, slug) {
++  sobra <- setdiff(names(declarado), c("pies", "notas", "notas_siguen", "llamadas", "tablas", "parrafos_seguidos",
++                                       "encabezado_transcrito", "secciones"))
++  if (length(sobra) > 0L) reparar_seccion(slug, "no se reconoce el campo '%s'.", sobra[1])
++  s <- declarado[["secciones"]]
++  if (length(s) == 0L) reparar_seccion(slug, "no declara ninguna sección.")
++  for (x in s) {
++    faltan <- setdiff(c("id", "pagina", "titulo", "etiqueta"), names(x))
++    if (length(faltan) > 0L) reparar_seccion(slug, "a una sección le falta `%s`.", faltan[1])
++    if (!grepl("^[a-z0-9]+(-[a-z0-9]+)*$", x[["id"]]))
++      reparar_seccion(slug, "el `id` '%s' lleva solo minúsculas, números y guiones.", x[["id"]])
++  }
++  ids <- vapply(s, function(x) x[["id"]], character(1))
++  repetido <- anyDuplicated(c("preambulo", ids))
++  if (repetido > 0L) reparar_seccion(slug, "el `id` '%s' está repetido.", c("preambulo", ids)[repetido])
++  if (is.unsorted(vapply(s, function(x) as.integer(x[["pagina"]]), integer(1))))
++    reparar_seccion(slug, "las secciones no van en el orden de sus páginas.")
++  invisible(declarado)
++}
++
++# ---- Marca de una sección ----------------------------------------------------
++# Viaja en el texto intermedio, al comienzo de su párrafo, y 32 la quita.
++marca_seccion <- function(id) sprintf("[[seccion:%s]] ", id)
++REGEX_MARCA_SECCION <- "^\\[\\[seccion:([a-z0-9-]+)\\]\\] "
++
++# Un título como lo trae el PDF, aunque ahí venga partido en dos líneas.
++literal_flexible <- function(x) paste(vapply(strsplit(trimws(x), "\\s+")[[1]], function(p)
++  gsub("([][.|()\\\\^{}+$*?])", "\\\\\\1", p, perl = TRUE), character(1)), collapse = "\\s+")
++
++# ---- Una página ---------------------------------------------------------------
++lineas_de <- function(x) strsplit(x, "\n", fixed = TRUE)[[1]]
++unir_lineas <- function(x) paste(x, collapse = "\n")
++sin_espacios <- function(x) gsub("[[:space:]]+", "", x)
++limpiar_texto <- function(x) stringi::stri_trans_nfc(gsub("\u200b", "", x, fixed = TRUE))
++letras_de <- function(x) sort(strsplit(sin_espacios(paste(x, collapse = "")), "")[[1]])
++
++# El número de la página, arriba o abajo, y los pies que declara el equipo. Solo en los
++# extremos: una línea con un número suelto en medio es el número de una nota.
++quitar_folio <- function(pagina, i, pies) {
++  l <- lineas_de(pagina)
++  l <- l[!gsub("\\s+", " ", trimws(l)) %in% unlist(pies)]
++  for (k in 1:2) {
++    escritas <- which(nzchar(trimws(l)))
++    if (length(escritas) == 0L) break
++    extremos <- range(escritas)
++    fuera <- extremos[trimws(l[extremos]) == as.character(i)]
++    if (length(fuera) > 0L) l <- l[-unique(fuera)]
++  }
++  unir_lineas(l)
++}
++
++# Las notas al pie van al final de la página y siguen una sola cuenta en todo el documento:
++# la 7, la 8, la 9. Por eso se reconocen sin mirar el tamaño de la letra. Devuelve cada
++# página sin sus notas, y las notas aparte, cada una con su número. Si son otras que las
++# `notas` declaradas, se detiene. `notas_siguen` dice dónde empieza lo que falta de una nota
++# que no cupo en la página anterior.
++apartar_notas <- function(paginas, cuantas, siguen, slug) {
++  cuerpo <- paginas; notas <- rep(list(character(0)), length(paginas)); sigue <- 1L
++  abre <- function(l, n) grep(sprintf("^\\s*%d(?:\\s*$|\\s+[^\\s.,)°º])", n), l, perl = TRUE)
++  juntar <- function(l) gsub("\\s+", " ", trimws(paste(l[nzchar(trimws(l))], collapse = " ")))
++  for (i in seq_along(paginas)) {
++    l <- lineas_de(paginas[i])
++    inicios <- integer(0)
++    repeat {
++      donde <- abre(l, sigue)
++      if (length(inicios) > 0L) donde <- donde[donde > max(inicios)]
++      if (length(donde) == 0L) break
++      # La primera de la página es la última línea que abre con ese número; las demás, la
++      # primera que sigue.
++      inicios <- c(inicios, if (length(inicios) == 0L) max(donde) else min(donde))
++      sigue <- sigue + 1L
++    }
++    resto <- Filter(function(s) as.integer(s[["pagina"]]) == i, siguen)
++    if (length(resto) == 1L) {
++      r <- grep(paste0("^\\s*", literal_flexible(resto[[1]][["desde"]])), l, perl = TRUE)
++      if (length(r) != 1L || length(notas[[i - 1L]]) == 0L)
++        reparar_seccion(slug, "`notas_siguen`: «%s» no abre una sola línea de la página %d.", resto[[1]][["desde"]], i)
++      fin <- if (length(inicios) == 0L) length(l) else inicios[1] - 1L
++      notas[[i - 1L]][length(notas[[i - 1L]])] <- paste(notas[[i - 1L]][length(notas[[i - 1L]])], juntar(l[r:fin]))
++      cuerpo[i] <- unir_lineas(l[seq_len(r - 1L)])
++    } else if (length(inicios) > 0L) cuerpo[i] <- unir_lineas(l[seq_len(inicios[1] - 1L)])
++    if (length(inicios) == 0L) next
++    fines <- c(inicios[-1] - 1L, length(l))
++    notas[[i]] <- mapply(function(a, b) juntar(l[a:b]), inicios, fines)
++  }
++  if (sigue - 1L != as.integer(cuantas)) reparar_seccion(slug, "tiene %d notas al pie y declara %d en `notas`.", sigue - 1L, as.integer(cuantas))
++  list(cuerpo = cuerpo, notas = notas)
++}
++
++# ---- Las llamadas a las notas --------------------------------------------------
++# En el PDF son un número más pequeño que la palabra a la que van pegadas. Se buscan por su
++# tamaño y se escriben con números altos, los mismos que se ven. Si el PDF las trae del mismo
++# tamaño, el equipo las declara en `llamadas`: la página, la nota y las palabras que van antes.
++ALTOS <- c("0123456789-", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079\u207b")
++en_alto <- function(x) chartr(ALTOS[1], ALTOS[2], x)
++sin_alto <- function(x) chartr(ALTOS[2], ALTOS[1], x)
++CLASE_ALTOS <- "[\u2070\u00b9\u00b2\u00b3\u2074-\u2079\u207b]"
++sin_llamada_final <- function(x) gsub(paste0(CLASE_ALTOS, "+$"), "", x, perl = TRUE)
++
++llamadas_de <- function(ruta_pdf) {
++  una <- function(p, i) {
++    if (nrow(p) < 2L) return(NULL)
++    a <- p[-nrow(p), ]; b <- p[-1, ]
++    es <- grepl("^[0-9]{1,3}(-[0-9]{1,3})?$", b$text) & b$font_size < 0.9 * a$font_size &
++      abs(b$x - a$x - a$width) <= 5 & abs(b$y - a$y) < a$height
++    if (!any(es)) return(NULL)
++    palabra <- limpiar_texto(a$text)
++    antes <- c("", palabra)[seq_along(palabra)]
++    data.frame(pagina = i, nota = b$text[es], tras = trimws(paste(antes[es], palabra[es])), corto = palabra[es])
++  }
++  d <- pdftools::pdf_data(ruta_pdf, font_info = TRUE)
++  do.call(rbind, lapply(seq_along(d), function(i) una(d[[i]], i)))
++}
++
++# Cada llamada, una sola vez: con las dos palabras que la preceden o, si en esa lectura no van
++# juntas, con la última.
++poner_llamadas <- function(texto, llamadas, slug) {
++  for (k in seq_len(NROW(llamadas))) {
++    nota <- llamadas$nota[k]
++    for (tras in unique(c(llamadas$tras[k], llamadas$corto[k]))) {
++      m <- regexpr(paste0(literal_flexible(tras), "\\s?\\K", nota, "(?![0-9])"), texto, perl = TRUE)
++      if (m != -1L) break
++    }
++    if (m == -1L) reparar_seccion(slug, "la llamada a la nota %s no está después de «%s» en la página %d.",
++                                  nota, llamadas$tras[k], as.integer(llamadas$pagina[k]))
++    regmatches(texto, m) <- en_alto(nota)
++  }
++  texto
++}
++
++# Las notas que llama un texto. «⁶⁵⁻⁶⁶» llama a las dos.
++notas_que_llama <- function(x) {
++  m <- unlist(regmatches(x, gregexpr(paste0(CLASE_ALTOS, "+"), x, perl = TRUE)))
++  unlist(lapply(strsplit(sin_alto(m), "-", fixed = TRUE), function(n) seq(as.integer(n[1]), as.integer(n[length(n)]))))
++}
++
++# ---- Una tabla ----------------------------------------------------------------
++# `entre` dice qué hay antes y después de la tabla en la lectura normal (null si abre o
++# cierra la página), y `celdas`, la primera y la última línea en la lectura celda por
++# celda. Las dos tienen que traer las mismas letras. `une` lista las líneas que siguen la
++# celda anterior aunque empiecen con mayúscula.
++CONECTORES <- "(?i)(?:^|\\s)(?:de|del|la|las|el|los|y|e|o|u|a|al|en|con|por|para|que|su|sus|un|una|se)$"
++celdas_en_parrafos <- function(l, une = NULL) {
++  l <- trimws(l); l <- l[nzchar(l)]
++  nueva <- c(TRUE, grepl("^[A-ZÁÉÍÓÚÑ0-9¿“•]", l[-1]) & !grepl(CONECTORES, l[-length(l)], perl = TRUE) &
++               !grepl("[,(-]$", l[-length(l)]) & !l[-1] %in% unlist(une))
++  vapply(split(l, cumsum(nueva)), paste, character(1), collapse = " ", USE.NAMES = FALSE)
++}
++
++# La lectura celda por celda a veces pega las palabras de una línea. Sus espacios salen de
++# la lectura normal, donde esa línea está escrita con las mismas letras.
++con_sus_espacios <- function(l, normal) vapply(l, function(x) {
++  if (!grepl("[^\\s]{30}", x, perl = TRUE) || grepl("https?://", x)) return(x)
++  letras <- gsub("([][.|()\\\\^{}+$*?])", "\\\\\\1", strsplit(sin_espacios(x), "")[[1]], perl = TRUE)
++  m <- regmatches(normal, regexpr(paste(letras, collapse = "[ \\t]*"), normal, perl = TRUE))
++  if (length(m) == 0L) x else gsub("\\s+", " ", trimws(m))
++}, character(1), USE.NAMES = FALSE)
++
++leer_tabla <- function(pagina, por_celdas, tabla, slug) {
++  donde <- sprintf("la tabla de la página %d", as.integer(tabla[["pagina"]]))
++  cortar <- function(x, patron, que) {
++    m <- gregexpr(paste0("(?m)^[ \\t]*", literal_flexible(patron)), x, perl = TRUE)[[1]]
++    if (length(m) != 1L || m == -1L) reparar_seccion(slug, "%s: «%s» no está una sola vez (%s).", donde, patron, que)
++    c(m, m + attr(m, "match.length"))
++  }
++  antes <- tabla[["entre"]][[1]]; despues <- tabla[["entre"]][[2]]
++  ini <- if (is.null(antes)) 1L else cortar(pagina, antes, "lo que va antes")[2]
++  fin <- if (is.null(despues)) nchar(pagina) else cortar(pagina, despues, "lo que va después")[1] - 1L
++  normal <- substr(pagina, ini, fin)
++  l <- gsub("\\s+", " ", trimws(lineas_de(por_celdas)))
++  a <- which(sin_alto(l) == tabla[["celdas"]][[1]]); z <- which(sin_alto(l) == tabla[["celdas"]][[2]])
++  if (length(a) == 0L || length(z) == 0L || a[1] > max(z)) reparar_seccion(slug, "%s: no se encuentra su primera o su última línea.", donde)
++  celdas <- l[a[1]:max(z)]
++  if (!identical(letras_de(normal), letras_de(celdas)))
++    reparar_seccion(slug, "%s: las dos lecturas no traen las mismas letras.", donde)
++  paste0(substr(pagina, 1L, ini - 1L), "\n\n", paste(celdas_en_parrafos(con_sus_espacios(celdas, normal), tabla[["une"]]), collapse = "\n\n"), "\n\n",
++         substr(pagina, fin + 1L, nchar(pagina)))
++}
++
++# ---- Los títulos ---------------------------------------------------------------
++# Cada título abre su párrafo. Si ocupa su línea completa y la siguiente no sigue la frase,
++# lo que viene es otro párrafo.
++marcar_titulos <- function(pagina, secciones, slug) {
++  desde <- 1L
++  for (s in secciones) {
++    resto <- substring(pagina, desde)
++    m <- gregexpr(paste0("(?m)^[ \\t]*", literal_flexible(s[["titulo"]])), resto, perl = TRUE)[[1]]
++    if (m[1] == -1L) reparar_seccion(slug, "el título «%s» no está en la página %d, o no está en ese orden.", s[["titulo"]], as.integer(s[["pagina"]]))
++    ini <- desde + m[1] - 1L; fin <- ini + attr(m, "match.length")[1]
++    sigue <- substring(pagina, fin)
++    solo <- grepl("^[ \\t]*(?:\n(?!\\s*[a-záéíóúñ(])|$)", sigue, perl = TRUE)
++    puesto <- paste0("\n\n", marca_seccion(s[["id"]]), gsub("\\s+", " ", trimws(substr(pagina, ini, fin - 1L))), if (solo) "\n\n")
++    pagina <- paste0(substr(pagina, 1L, ini - 1L), puesto, sigue)
++    desde <- ini + nchar(puesto)
++  }
++  pagina
++}
++
++# ---- Los párrafos ---------------------------------------------------------------
++REGEX_VINETA <- "^\\s*(?:[•●▪◦]|-\\s)"
++REGEX_LITERAL <- "^\\s*(?:\\([ivxl]+\\)|[a-zA-Z]\\)|[A-Z]\\.\\s|[0-9]{1,2}\\.\\s)"
++parrafos_de_pagina <- function(pagina, seguidos) {
++  l <- sub("[ \t]+$", "", lineas_de(pagina))
++  margen <- max(c(0L, nchar(l)))
++  previa <- sin_llamada_final(c("", l[-length(l)]))
++  cierra <- grepl("[.:;][”\"»)]?$", previa)
++  corta  <- nchar(previa) < margen - 12L
++  nuevo <- !nzchar(trimws(previa)) | grepl(REGEX_VINETA, l, perl = TRUE) |
++    (grepl(REGEX_LITERAL, l, perl = TRUE) & (cierra | grepl("(?:,|[[:space:]]y)$", previa, perl = TRUE))) |
++    (isTRUE(seguidos) & cierra & corta & grepl("^\\s*[A-ZÁÉÍÓÚÑ¿“«\"]", l))
++  escritas <- nzchar(trimws(l))
++  bloques <- split(l[escritas], cumsum(nuevo)[escritas])
++  bloques <- vapply(bloques, reflujo_bloque, character(1), USE.NAMES = FALSE)
++  bloques[nzchar(bloques)]
++}
++
++# ---- El documento completo -----------------------------------------------------
++# `paginas` ya viene sin lo que se repite arriba o abajo de cada una.
++leer_por_secciones <- function(ruta_pdf, paginas, declarado, slug) {
++  revisar_secciones(declarado, slug)
++  paginas <- limpiar_texto(paginas)
++  for (i in seq_along(paginas)) paginas[i] <- quitar_folio(paginas[i], i, declarado[["pies"]])
++  aparte <- apartar_notas(paginas, declarado[["notas"]], declarado[["notas_siguen"]], slug)
++  paginas <- aparte$cuerpo
++  llamadas <- rbind(if (!is.null(ruta_pdf)) llamadas_de(ruta_pdf), do.call(rbind, lapply(declarado[["llamadas"]], function(x)
++    data.frame(pagina = as.integer(x[["pagina"]]), nota = as.character(x[["nota"]]), tras = x[["tras"]], corto = x[["tras"]]))))
++  de_pagina <- function(i) llamadas[llamadas$pagina == i, ]
++  for (i in unique(llamadas$pagina)) paginas[i] <- poner_llamadas(paginas[i], de_pagina(i), slug)
++  if (length(declarado[["tablas"]]) > 0L) {
++    por_celdas <- limpiar_texto(pdftools::pdf_text(ruta_pdf, raw = TRUE))
++    for (i in unique(vapply(declarado[["tablas"]], function(t) as.integer(t[["pagina"]]), integer(1))))
++      por_celdas[i] <- poner_llamadas(por_celdas[i], de_pagina(i), slug)
++    for (t in declarado[["tablas"]]) {
++      i <- as.integer(t[["pagina"]])
++      paginas[i] <- leer_tabla(paginas[i], por_celdas[i], t, slug)
++    }
++  }
++  en_pagina <- vapply(declarado[["secciones"]], function(s) as.integer(s[["pagina"]]), integer(1))
++  for (i in unique(en_pagina)) paginas[i] <- marcar_titulos(paginas[i], declarado[["secciones"]][en_pagina == i], slug)
++
++  bloques <- character(0)
++  for (i in seq_along(paginas)) {
++    b <- parrafos_de_pagina(paginas[i], declarado[["parrafos_seguidos"]])
++    if (length(b) == 0L) next
++    # Un párrafo que sigue en la página siguiente se une. Después de «de la» sigue aunque venga
++    # una mayúscula: «Constitución Política de la / República».
++    ultimo <- if (length(bloques) == 0L) "" else sin_llamada_final(bloques[length(bloques)])
++    if (nzchar(ultimo) && ((!grepl("[.:;!?”\"]$", ultimo) && grepl("^(?:[a-záéíóúüñ(]|N°)", b[1], perl = TRUE)) ||
++                             grepl(CONECTORES, ultimo, perl = TRUE) && !grepl(REGEX_MARCA_SECCION, b[1], perl = TRUE))) {
++      bloques[length(bloques)] <- paste(bloques[length(bloques)], b[1]); b <- b[-1]
++    }
++    bloques <- c(bloques, b)
++  }
++  # Cada nota, al final de la sección que la llama. La que nadie llama detiene la corrida: o le
++  # falta declarar su llamada, o no es una nota.
++  seccion <- cumsum(grepl(REGEX_MARCA_SECCION, bloques, perl = TRUE))
++  llama <- lapply(split(bloques, seccion), notas_que_llama)
++  notas <- unlist(aparte$notas)
++  donde <- vapply(seq_along(notas), function(n) c(names(llama)[vapply(llama, function(x) n %in% x, logical(1))], "")[1], character(1))
++  if (any(donde == "")) reparar_seccion(slug, "ninguna sección llama a la nota %d. Si el PDF la trae, va en `llamadas`.", which(donde == "")[1])
++  bloques <- unlist(lapply(names(llama), function(s) c(bloques[seccion == as.integer(s)], notas[donde == s])))
++  # Una dirección web partida en dos líneas es una sola: después de un guion, o si lo que
++  # sigue trae un espacio escrito como «%20», que fuera de una dirección no se ve.
++  gsub("(https?://[^ \n]*(?:[-/_]|[^ \n.,;:)](?= [^ \n]*%[0-9A-F]{2}))) (?=[a-z0-9])", "\\1", paste(bloques, collapse = "\n\n"), perl = TRUE)
++}
++
++# ---- El corte (32) --------------------------------------------------------------
++segmentar_declaradas <- function(texto, declarado, slug) {
++  bloques <- strsplit(texto, "\n\n", fixed = TRUE)[[1]]
++  bloques <- bloques[nzchar(trimws(bloques))]
++  m <- regmatches(bloques, regexec(REGEX_MARCA_SECCION, bloques, perl = TRUE))
++  cortes <- which(lengths(m) > 0L)
++  s <- declarado[["secciones"]]
++  ids <- vapply(s, function(x) x[["id"]], character(1))
++  if (!identical(vapply(m[cortes], `[`, character(1), 2L), ids))
++    reparar_seccion(slug, "el texto leído no trae las secciones declaradas. Hay que leer de nuevo el documento.")
++  bloques <- sub(REGEX_MARCA_SECCION, "", bloques, perl = TRUE)
++  armar <- function(id, etiqueta, desde, hasta, transcrita) c(
++    list(id = id, base = id, etiqueta = etiqueta, es_articulo = FALSE,
++         texto = paste(bloques[desde:hasta], collapse = "\n\n")),
++    if (isTRUE(transcrita)) list(transcrita = TRUE))
++  fines <- c(cortes[-1] - 1L, length(bloques))
++  c(if (cortes[1] > 1L) list(armar("preambulo", "Encabezado", 1L, cortes[1] - 1L, declarado[["encabezado_transcrito"]])),
++    lapply(seq_along(s), function(k) armar(ids[k], s[[k]][["etiqueta"]], cortes[k], fines[k], s[[k]][["transcrita"]])))
++}
+diff --git a/20_insumos/curaduria/metadatos_curados.json b/20_insumos/curaduria/metadatos_curados.json
+index 5184430..c464130 100644
+--- a/20_insumos/curaduria/metadatos_curados.json
++++ b/20_insumos/curaduria/metadatos_curados.json
+@@ -6,9 +6,11 @@
+     "origen_texto solo acepta los valores de ORIGENES_TEXTO en 10_utils/10_configuracion.R. Mover un documento de 'ocr_pendiente_revision' a 'ocr_revisado' es el acto por el que el equipo se hace responsable de esa transcripcion: hacerlo sin haberla leido pagina por pagina contra el PDF vacia la garantia que el estado declara.",
+     "grupos_acto declara que dos o mas archivos del corpus son el MISMO acto administrativo. Se declara UNA SOLA VEZ por grupo, no una vez por miembro: si cada slug declarara su mitad, bastaria con editar uno para que el sitio afirmara dos cosas incompatibles, que es el mismo motivo por el que la sustitucion se declara una sola vez. El derivador no emite vinculos de remision dentro de un grupo y dirige al slug 'resolucion' toda remision de terceros hacia cualquier miembro.",
+     "vigencia declara el estado de una norma: 'vigente' (comprobada, con 'fuente'), 'sustituido' (con 'sustituido_por' y 'fuente'), 'sin_efecto' o 'anterior' (con 'rotulo', que nombra la ley posterior). Una norma sin este campo se publica como «Vigencia sin confirmar». Si el acto vive en dos archivos, se declara una sola vez, en su grupo de 'grupos_acto'.",
+-    "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige.",
++    "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige. Si la completa también está en el sitio, 'completo' la nombra, y las citas van a ella.",
+     "aviso_documento dice lo que hay que saber antes de leer una norma que rige: un plazo que todavía corre, un cambio posterior, una figura que ya no existe. Lleva su 'rotulo'.",
+     "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento. 'antes_de_fuentes' cambia la frase que las presenta («Consta en:»), si no calza.",
++    "En un aviso, 'enlaza' lista las normas del sitio que su texto nombra, para que ese nombre sea un enlace. Y una fuente puede llevar a otra página del sitio, con 'url' igual a «norma.html» o «norma.html#articulo». Si no existe, la corrida se detiene.",
++    "emisor dice quién escribió un documento, con su 'fuente_emisor'. Es obligatorio en lo que orienta y no obliga (orientaciones y protocolos), que lleva además vigencia.estado 'no_es_norma' con su aviso.",
+     "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada.",
+     "nombre declara cómo se llama una norma que nadie cita por su número (Código Penal, Ley General de Educación), con su 'fuente_nombre'. Un código siempre lo lleva, porque su archivo no trae número.",
+     "seleccion deja solo algunos artículos de una norma muy larga. Lleva 'articulos' (sus identificadores), 'texto' y 'corto', donde {n} y {total} los cuenta la corrida, y 'fuentes'. Un artículo derogado o que no existe detiene la corrida.",
+@@ -23,10 +25,14 @@
+     "circular_586_tea": {
+       "origen_texto": "ocr_pendiente_revision",
+       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar",
++      "nombre": "Lámina de la Circular 586",
++      "fuente_nombre": "el propio documento, una lámina de una página que resume la circular",
+       "alcance_texto": {
++        "completo": "circular_586_autismo",
+         "rotulo": "Lámina informativa",
+-        "texto": "Es un resumen de una página, no la circular. La circular completa todavía no está en esta biblioteca.",
+-        "corto": "Es un resumen de una página, no la circular.",
++        "texto": "Es un resumen de una página. Lo que obliga está en la Circular 586, completa.",
++        "corto": "Es un resumen de una página. La completa es la Circular 586.",
++        "enlaza": ["circular_586_autismo"],
+         "fuentes": [
+           {
+             "texto": "El propio documento, de una página"
+@@ -34,6 +40,51 @@
+         ]
+       }
+     },
++    "circular_586_autismo": {
++      "titulo": "Circular que imparte instrucciones referidas a la promoción de la inclusión, la atención integral y la protección de los derechos de párvulos y estudiantes con trastorno del espectro autista",
++      "fuente_titulo": "el propio documento, en su encabezado",
++      "anio": 2023,
++      "fuente_anio": "la Resolución Exenta 852, de 2026, punto II, que la cita como «Resolución Exenta N° 586, de 2023»; el PDF publicado no trae número ni fecha",
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "la Resolución Exenta 852, de 2026, la cita entre sus fuentes, sin modificaciones. Revisado el 1 de enero de 2027"
++      },
++      "aviso_documento": {
++        "rotulo": "Cita una circular que ya no rige",
++        "texto": "La de reglamentos internos de enseñanza básica y media que nombra es la Resolución Exenta 482, que quedó sin efecto en diciembre de 2026. Rige la Resolución Exenta 852.",
++        "corto": "La de reglamentos internos que cita es ahora la Resolución Exenta 852.",
++        "enlaza": ["rex_852_reglamentos_internos"],
++        "fuentes": [{"texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto", "url": "rex_852_reglamentos_internos.html#ocr-pagina-025"}]
++      }
++    },
++    "circular_707_no_discriminacion": {
++      "titulo": "Circular sobre la aplicación de los principios de no discriminación e igualdad de trato en el ámbito educativo",
++      "fuente_titulo": "el propio documento, en su encabezado",
++      "anio": 2022,
++      "fuente_anio": "la Circular 586, punto II, número 21, que la cita como «Resolución Exenta N° 707, de 14 de diciembre de 2022»; en el PDF la fecha es un timbre",
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "Ley Chile publica su extracto en versión única, del 28 de diciembre de 2022, y la Resolución Exenta 808, de 2026, la cita entre sus fuentes. Revisado el 1 de enero de 2027"
++      },
++      "aviso_documento": {
++        "rotulo": "Nombra una circular y un cargo que cambiaron en 2026",
++        "texto": "La circular de reglamentos internos de enseñanza básica y media, que era la Resolución Exenta 482, es ahora la Resolución Exenta 852. Y el encargado de convivencia es ahora el coordinador de convivencia educativa.",
++        "corto": "La circular de reglamentos internos que cita es ahora la Resolución Exenta 852.",
++        "enlaza": ["rex_852_reglamentos_internos"],
++        "fuentes": [{"texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto", "url": "rex_852_reglamentos_internos.html#ocr-pagina-025"}, {"texto": "Ley 21.809, de 2026, artículo 1, número 4", "url": "ley_21809_convivencia_educativa.html#art-1"}]
++      },
++      "avisos_articulos": {
++        "punto-iv-4-2": {
++          "rotulo": "El encargado de convivencia ahora es otra figura",
++          "texto": "Desde el 1 de julio de 2026 es el coordinador de convivencia educativa, con un equipo. El texto que rige es el artículo 15 de la Ley General de Educación.",
++          "enlaza": ["dfl_2_ley_general_educacion"],
++          "fuentes": [{"texto": "Ley 21.809, de 2026, artículo 1, número 4", "url": "ley_21809_convivencia_educativa.html#art-1"}]
++        }
++      },
++      "notas_ficha": [
++        "Las páginas 1, 43 y 44 del PDF son escaneos con un reconocimiento automático anterior. Su texto puede traer errores, y cada sección que sale de ellas lo dice."
++      ]
++    },
+     "circular_812_identidad_genero": {
+       "origen_texto": "ocr_pendiente_revision",
+       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar"
+diff --git a/20_insumos/curaduria/secciones_documentos.json b/20_insumos/curaduria/secciones_documentos.json
+new file mode 100644
+index 0000000..ee0011c
+--- /dev/null
++++ b/20_insumos/curaduria/secciones_documentos.json
+@@ -0,0 +1,486 @@
++{
++  "descripcion": "Dónde empieza cada sección de una circular larga o de una orientación, para poder citarla. Las reglas están en 10_utils/10_secciones.R.",
++  "contrato": [
++    "Este archivo lo edita una persona. NINGUN script lo escribe.",
++    "En 'secciones', cada una con su 'pagina' en el PDF, su 'titulo' tal como lo trae el PDF (basta el comienzo, si es un párrafo), la 'etiqueta' que muestra el sitio (el título, abreviado si es largo, y solo con números que el documento trae) y su 'id'. El 'id' es la dirección de una cita: una vez publicado no cambia. Si un título no está en su página, la corrida se detiene.",
++    "En 'tablas', las que el PDF trae en columnas: 'entre' dice el texto que va antes y el que va después (null si la tabla abre o cierra la página), y 'celdas', la primera y la última línea de la lectura celda por celda, que se ve con pdftools::pdf_text(raw = TRUE). 'une' lista las líneas que siguen la celda anterior aunque empiecen con mayúscula. Si las dos lecturas no traen las mismas letras, la corrida se detiene.",
++    "'notas' es cuántas notas al pie tiene el documento: si se cuentan otras, la corrida se detiene. 'notas_siguen' dice con qué palabras sigue, al final de una página, la última nota de la anterior. La llamada a cada nota se busca por su tamaño; si el PDF la trae del mismo tamaño que el texto, se declara en 'llamadas' con la 'pagina', la 'nota' y las palabras que van antes ('tras'). Cada nota va al final de la sección que la llama.",
++    "'parrafos_seguidos' va en true si el documento no deja una línea en blanco entre sus párrafos.",
++    "'pies' son las líneas de encabezado o de pie que no se repiten lo bastante para reconocerse solas; 'encabezado_transcrito' y 'transcrita' marcan lo que el PDF trae como escaneo con un reconocimiento previo, que puede tener errores."
++  ],
++  "documentos": {
++    "circular_586_autismo": {
++      "notas": 82,
++      "notas_siguen": [
++        {
++          "pagina": 13,
++          "desde": "referidas a los procesos de admisión de los establecimientos particulares pagados"
++        }
++      ],
++      "tablas": [
++        {
++          "pagina": 6,
++          "entre": [
++            "en el ámbito educacional. Los principales son los siguientes:",
++            null
++          ],
++          "celdas": [
++            "Derechos Bien Jurídico Contenido6",
++            "participación de los miembros de la comunidad educativa."
++          ]
++        },
++        {
++          "pagina": 7,
++          "entre": [
++            null,
++            "V. PROMOCIÓN DE LA INCLUSIÓN"
++          ],
++          "celdas": [
++            "A ser",
++            "establecido en su reglamento interno."
++          ]
++        }
++      ],
++      "secciones": [
++        {
++          "id": "resuelvo",
++          "pagina": 3,
++          "titulo": "RESUELVO:",
++          "etiqueta": "Resuelvo"
++        },
++        {
++          "id": "punto-i",
++          "pagina": 3,
++          "titulo": "I. INTRODUCCIÓN",
++          "etiqueta": "I. Introducción"
++        },
++        {
++          "id": "punto-ii",
++          "pagina": 4,
++          "titulo": "II. FUENTES NORMATIVAS",
++          "etiqueta": "II. Fuentes normativas"
++        },
++        {
++          "id": "punto-iii",
++          "pagina": 6,
++          "titulo": "III. ALCANCE",
++          "etiqueta": "III. Alcance"
++        },
++        {
++          "id": "punto-iv",
++          "pagina": 6,
++          "titulo": "IV. DERECHOS Y BIENES JURÍDICOS INVOLUCRADOS EN LA PROMOCIÓN DE LA INCLUSIÓN, LA ATENCIÓN INTEGRAL Y LA PROTECCIÓN DE LOS DERECHOS DE LOS PÁRVULOS Y ESTUDIANTES CON TRASTORNO DEL ESPECTRO AUTISTA EN EL ÁMBITO EDUCACIONAL",
++          "etiqueta": "IV. Derechos y bienes jurídicos involucrados"
++        },
++        {
++          "id": "punto-v",
++          "pagina": 7,
++          "titulo": "V. PROMOCIÓN DE LA INCLUSIÓN, LA ATENCIÓN INTEGRAL Y LA PROTECCIÓN DE LOS DERECHOS DE LOS PÁRVULOS Y ESTUDIANTES CON TRASTORNO DEL ESPECTRO AUTISTA",
++          "etiqueta": "V. Promoción de la inclusión, la atención integral y la protección de los derechos"
++        },
++        {
++          "id": "punto-v-1",
++          "pagina": 7,
++          "titulo": "1. CONSIDERACIONES GENERALES",
++          "etiqueta": "V.1 Consideraciones generales"
++        },
++        {
++          "id": "punto-v-1-1",
++          "pagina": 9,
++          "titulo": "1.1. PERSONA CON TRASTORNO DEL ESPECTRO AUTISTA",
++          "etiqueta": "V.1.1 Persona con trastorno del espectro autista"
++        },
++        {
++          "id": "punto-v-1-2",
++          "pagina": 10,
++          "titulo": "1.2. DIAGNÓSTICO PARA EFECTOS EDUCATIVOS",
++          "etiqueta": "V.1.2 Diagnóstico para efectos educativos"
++        },
++        {
++          "id": "punto-v-1-3",
++          "pagina": 11,
++          "titulo": "1.3. PRINCIPIOS QUE INCORPORA LA LEY N° 21.545",
++          "etiqueta": "V.1.3 Principios que incorpora la Ley 21.545"
++        },
++        {
++          "id": "punto-v-2",
++          "pagina": 11,
++          "titulo": "2. OBLIGACIONES ESPECÍFICAS PARA LOS ESTABLECIMIENTOS EDUCACIONALES RESPECTO DE LOS PÁRVULOS Y ESTUDIANTES CON TRASTORNO DEL ESPECTRO AUTISTA",
++          "etiqueta": "V.2 Obligaciones específicas para los establecimientos educacionales"
++        },
++        {
++          "id": "punto-v-2-1",
++          "pagina": 12,
++          "titulo": "2.1. EN CUANTO A SU ACCESO A LA EDUCACIÓN.",
++          "etiqueta": "V.2.1 Acceso a la educación"
++        },
++        {
++          "id": "punto-v-2-2",
++          "pagina": 13,
++          "titulo": "2.2. SOBRE LA OBLIGACIÓN DE AJUSTAR REGLAMENTOS Y PROCEDIMIENTOS INTERNOS CONSIDERANDO SITUACIONES DE DESREGULACIÓN EMOCIONAL Y CONDUCTUAL .",
++          "etiqueta": "V.2.2 Obligación de ajustar reglamentos y procedimientos internos considerando situaciones de desregulación emocional y conductual"
++        },
++        {
++          "id": "punto-v-2-3",
++          "pagina": 18,
++          "titulo": "2.3. APLICACIÓN DE MEDIDAS DISCIPLINARIAS",
++          "etiqueta": "V.2.3 Aplicación de medidas disciplinarias"
++        },
++        {
++          "id": "punto-v-2-4",
++          "pagina": 19,
++          "titulo": "2.4. CONCURRENCIA DEL PADRE, MADRE, APODERADO O TUTOR LEGAL ANTE EMERGENCIAS RESPECTO A LA INTEGRIDAD DEL PÁRVULO O ESTUDIANTE.",
++          "etiqueta": "V.2.4 Concurrencia del padre, madre, apoderado o tutor legal ante emergencias"
++        },
++        {
++          "id": "punto-v-2-5",
++          "pagina": 21,
++          "titulo": "2.5. PROVEER ESPACIOS EDUCATIVOS INCLUSIVOS, SIN VIOLENCIA Y SIN DISCRIMINACIÓN PARA LAS PERSONAS CON TRASTORNO DEL ESPECTRO AUTISTA",
++          "etiqueta": "V.2.5 Proveer espacios educativos inclusivos, sin violencia y sin discriminación"
++        },
++        {
++          "id": "punto-v-2-6",
++          "pagina": 24,
++          "titulo": "2.6. GARANTIZAR LA EJECUCIÓN DE LAS MEDIDAS PARA LA ADECUADA FORMACIÓN DE SUS FUNCIONARIOS, PROFESIONALES, TÉCNICOS Y AUXILIARES, PARA LA DEBIDA PROTECCIÓN DE LA INTEGRIDAD FÍSICA Y PSÍQUICA DE LOS NIÑOS, NIÑAS, ADOLESCENTES Y PERSONAS ADULTAS AUTISTAS.",
++          "etiqueta": "V.2.6 Formación de los funcionarios, profesionales, técnicos y auxiliares"
++        },
++        {
++          "id": "punto-v-2-7",
++          "pagina": 25,
++          "titulo": "2.7. DERIVACIÓN A ESTABLECIMIENTOS DE SALUD CORRESPONDIENTES CON EL OBJETIVO DE PROMOVER LA DETECCIÓN TEMPRANA DEL TRASTORNO DEL ESPECTRO AUTISTA.",
++          "etiqueta": "V.2.7 Derivación a establecimientos de salud"
++        },
++        {
++          "id": "punto-vi",
++          "pagina": 25,
++          "titulo": "VI. ENTRADA EN VIGENCIA",
++          "etiqueta": "VI. Entrada en vigencia"
++        }
++      ]
++    },
++    "circular_707_no_discriminacion": {
++      "encabezado_transcrito": true,
++      "notas": 109,
++      "pies": [
++        "Superintendencia APRUEBA CIRCULAR SOBRE LA APLICACIÓN DE LOS PRINCIPIOS DE NO",
++        "de Educación DISCRIMINACIÓN E IGUALDAD DE TRATO EN EL ÁMBITO EDUCATIVO",
++        "de Educación"
++      ],
++      "tablas": [
++        {
++          "pagina": 13,
++          "entre": [
++            null,
++            null
++          ],
++          "celdas": [
++            "Derechos Bien Jurídico Contenido23",
++            "derecho del afectado, padre, madre o"
++          ]
++        },
++        {
++          "pagina": 14,
++          "entre": [
++            null,
++            null
++          ],
++          "celdas": [
++            "apoderado a realizar sus descargos y a",
++            "respeto y tolerancia."
++          ]
++        },
++        {
++          "pagina": 15,
++          "entre": [
++            null,
++            null
++          ],
++          "celdas": [
++            "Ser evaluado y",
++            "reglamento interno."
++          ]
++        }
++      ],
++      "secciones": [
++        {
++          "id": "resuelvo",
++          "pagina": 2,
++          "titulo": "RESUELVO:",
++          "etiqueta": "Resuelvo"
++        },
++        {
++          "id": "punto-i",
++          "pagina": 2,
++          "titulo": "I. INTRODUCCIÓN",
++          "etiqueta": "I. Introducción"
++        },
++        {
++          "id": "punto-ii",
++          "pagina": 3,
++          "titulo": "II. FUENTES NORMATIVAS",
++          "etiqueta": "II. Fuentes normativas"
++        },
++        {
++          "id": "punto-iii",
++          "pagina": 6,
++          "titulo": "III. ALCANCE",
++          "etiqueta": "III. Alcance"
++        },
++        {
++          "id": "punto-iv",
++          "pagina": 6,
++          "titulo": "IV. EL PRINCIPIO DE NO DISCRIMINACIÓN EN EL SISTEMA EDUCATIVO",
++          "etiqueta": "IV. El principio de no discriminación en el sistema educativo"
++        },
++        {
++          "id": "punto-iv-1",
++          "pagina": 6,
++          "titulo": "1. CONSIDERACIONES GENERALES",
++          "etiqueta": "IV.1 Consideraciones generales"
++        },
++        {
++          "id": "punto-iv-2",
++          "pagina": 8,
++          "titulo": "2. FUENTE LEGAL DE LA OBLIGACIÓN DE ASEGURAR EL EJERCICIO DEL DERECHO A LA EDUCACIÓN SIN DISCRIMINACIÓN",
++          "etiqueta": "IV.2 Fuente legal de la obligación de asegurar el ejercicio del derecho a la educación sin discriminación"
++        },
++        {
++          "id": "punto-iv-3",
++          "pagina": 12,
++          "titulo": "3. DERECHOS Y BIENES JURÍDICOS INVOLUCRADOS EN LA OBLIGACIÓN DE RESGUARDAR EL PRINCIPIO DE NO DISCRIMINACIÓN EN EL ÁMBITO EDUCATIVO",
++          "etiqueta": "IV.3 Derechos y bienes jurídicos involucrados"
++        },
++        {
++          "id": "punto-iv-4",
++          "pagina": 16,
++          "titulo": "4. OBLIGACIONES ASOCIADAS AL RESGUARDO DE LOS PRINCIPIOS DE NO DISCRIMINACIÓN E IGUALDAD DE TRATO EN EL ÁMBITO EDUCATIVO",
++          "etiqueta": "IV.4 Obligaciones asociadas al resguardo de los principios de no discriminación e igualdad de trato"
++        },
++        {
++          "id": "punto-iv-4-1",
++          "pagina": 16,
++          "titulo": "4.1. SOBRE EL CONTENIDO ESPECÍFICO DEL DERECHO A LA NO DISCRIMINACIÓN ARBITRARIA",
++          "etiqueta": "IV.4.1 Contenido específico del derecho a la no discriminación arbitraria"
++        },
++        {
++          "id": "punto-iv-4-1-i",
++          "pagina": 18,
++          "titulo": "(i) Pueblos originarios",
++          "etiqueta": "IV.4.1 (i) Pueblos originarios"
++        },
++        {
++          "id": "punto-iv-4-1-ii",
++          "pagina": 18,
++          "titulo": "(ii) Sexo",
++          "etiqueta": "IV.4.1 (ii) Sexo"
++        },
++        {
++          "id": "punto-iv-4-1-iii",
++          "pagina": 19,
++          "titulo": "(iii) Orientación sexual, identidad y expresión de género",
++          "etiqueta": "IV.4.1 (iii) Orientación sexual, identidad y expresión de género"
++        },
++        {
++          "id": "punto-iv-4-1-iv",
++          "pagina": 20,
++          "titulo": "(iv) Estado civil y situación familiar",
++          "etiqueta": "IV.4.1 (iv) Estado civil y situación familiar"
++        },
++        {
++          "id": "punto-iv-4-1-v",
++          "pagina": 20,
++          "titulo": "(v) Idioma",
++          "etiqueta": "IV.4.1 (v) Idioma"
++        },
++        {
++          "id": "punto-iv-4-1-vi",
++          "pagina": 20,
++          "titulo": "(vi) Religión",
++          "etiqueta": "IV.4.1 (vi) Religión"
++        },
++        {
++          "id": "punto-iv-4-1-vii",
++          "pagina": 20,
++          "titulo": "(vii) Opinión política o de otra índole",
++          "etiqueta": "IV.4.1 (vii) Opinión política o de otra índole"
++        },
++        {
++          "id": "punto-iv-4-1-viii",
++          "pagina": 21,
++          "titulo": "(viii) Nacimiento o Filiación",
++          "etiqueta": "IV.4.1 (viii) Nacimiento o filiación"
++        },
++        {
++          "id": "punto-iv-4-1-ix",
++          "pagina": 21,
++          "titulo": "(ix) Discapacidad",
++          "etiqueta": "IV.4.1 (ix) Discapacidad"
++        },
++        {
++          "id": "punto-iv-4-1-x",
++          "pagina": 21,
++          "titulo": "(x) Edad",
++          "etiqueta": "IV.4.1 (x) Edad"
++        },
++        {
++          "id": "punto-iv-4-1-xi",
++          "pagina": 21,
++          "titulo": "(xi) Nacionalidad y estatus migratorio",
++          "etiqueta": "IV.4.1 (xi) Nacionalidad y estatus migratorio"
++        },
++        {
++          "id": "punto-iv-4-1-xii",
++          "pagina": 22,
++          "titulo": "(xii) Estado de salud",
++          "etiqueta": "IV.4.1 (xii) Estado de salud"
++        },
++        {
++          "id": "punto-iv-4-1-xiii",
++          "pagina": 22,
++          "titulo": "(xiii) Lugar de residencia",
++          "etiqueta": "IV.4.1 (xiii) Lugar de residencia"
++        },
++        {
++          "id": "punto-iv-4-1-xiv",
++          "pagina": 22,
++          "titulo": "(xiv) Situación económica y social",
++          "etiqueta": "IV.4.1 (xiv) Situación económica y social"
++        },
++        {
++          "id": "punto-iv-4-1-xv",
++          "pagina": 23,
++          "titulo": "(xv) Embarazo, maternidad o paternidad",
++          "etiqueta": "IV.4.1 (xv) Embarazo, maternidad o paternidad"
++        },
++        {
++          "id": "punto-iv-4-1-xvi",
++          "pagina": 24,
++          "titulo": "(xvi) Necesidades educativas especiales",
++          "etiqueta": "IV.4.1 (xvi) Necesidades educativas especiales"
++        },
++        {
++          "id": "punto-iv-4-1-xvii",
++          "pagina": 24,
++          "titulo": "(xvii) Estética",
++          "etiqueta": "IV.4.1 (xvii) Estética o apariencia personal"
++        },
++        {
++          "id": "punto-iv-4-2",
++          "pagina": 25,
++          "titulo": "4.2. OBLIGACIONES MÍNIMAS QUE DEBEN EMPLEAR LOS ESTABLECIMIENTOS EDUCACIONALES RECONOCIDOS OFICIALMENTE POR EL ESTADO, Y LOS ESTABLECIMIENTOS DE EDUCACIÓN PARVULARIA CON AUTORIZACIÓN DE FUNCIONAMIENTO O EN PERÍODO DE ADECUACIÓN, EN RESGUARDO DEL PRINCIPIO DE NO DISCRIMINACIÓN E IGUALDAD DE TRATO EN EL ÁMBITO EDUCATIVO.",
++          "etiqueta": "IV.4.2 Obligaciones mínimas de los establecimientos"
++        },
++        {
++          "id": "punto-iv-4-2-a",
++          "pagina": 26,
++          "titulo": "a) Definir instancias que permitan apoyar y dialogar permanentemente",
++          "etiqueta": "IV.4.2 a) Definir instancias que permitan apoyar y dialogar"
++        },
++        {
++          "id": "punto-iv-4-2-b",
++          "pagina": 27,
++          "titulo": "b) Capacitar a la comunidad educativa",
++          "etiqueta": "IV.4.2 b) Capacitar a la comunidad educativa"
++        },
++        {
++          "id": "punto-iv-4-2-c",
++          "pagina": 27,
++          "titulo": "c) Disponer de mecanismos de admisión objetivos y transparentes",
++          "etiqueta": "IV.4.2 c) Disponer de mecanismos de admisión objetivos y transparentes"
++        },
++        {
++          "id": "punto-iv-4-2-d",
++          "pagina": 30,
++          "titulo": "d) Asegurar que los procedimientos dispuestos en materia de medidas disciplinarias",
++          "etiqueta": "IV.4.2 d) Procedimientos en materia de medidas disciplinarias"
++        },
++        {
++          "id": "punto-iv-4-2-e",
++          "pagina": 31,
++          "titulo": "e) Incorporar medidas de accesibilidad para personas con discapacidad",
++          "etiqueta": "IV.4.2 e) Incorporar medidas de accesibilidad para personas con discapacidad"
++        },
++        {
++          "id": "punto-iv-4-2-f",
++          "pagina": 32,
++          "titulo": "f) Contar con protocolo de retención y apoyo a alumnas embarazadas, madres y padres estudiantes",
++          "etiqueta": "IV.4.2 f) Contar con protocolo de retención y apoyo a alumnas embarazadas, madres y padres estudiantes"
++        },
++        {
++          "id": "punto-iv-4-2-g",
++          "pagina": 33,
++          "titulo": "g) Adoptar las medidas necesarias para que la falta de materiales educativos, textos escolares, útiles escolares, o uniforme escolar",
++          "etiqueta": "IV.4.2 g) Falta de materiales educativos, textos, útiles o uniforme escolar"
++        },
++        {
++          "id": "punto-iv-4-2-h",
++          "pagina": 34,
++          "titulo": "h) Ofrecer clases de religión con carácter optativo",
++          "etiqueta": "IV.4.2 h) Ofrecer clases de religión con carácter optativo"
++        },
++        {
++          "id": "punto-iv-4-2-i",
++          "pagina": 35,
++          "titulo": "i) Respetar y promover el respeto de la orientación sexual, identidad y expresión de género del estudiantado",
++          "etiqueta": "IV.4.2 i) Respetar la orientación sexual, identidad y expresión de género del estudiantado"
++        },
++        {
++          "id": "punto-iv-4-2-j",
++          "pagina": 35,
++          "titulo": "j) Otorgar a los estudiantes de nacionalidad extranjera trato igualitario",
++          "etiqueta": "IV.4.2 j) Otorgar a los estudiantes de nacionalidad extranjera trato igualitario"
++        },
++        {
++          "id": "punto-iv-4-2-k",
++          "pagina": 37,
++          "titulo": "k) Implementar adecuaciones curriculares",
++          "etiqueta": "IV.4.2 k) Implementar adecuaciones curriculares"
++        },
++        {
++          "id": "punto-iv-4-2-l",
++          "pagina": 39,
++          "titulo": "l) En establecimientos que continúan adscritos al régimen de financiamiento compartido",
++          "etiqueta": "IV.4.2 l) Establecimientos con financiamiento compartido"
++        },
++        {
++          "id": "punto-iv-4-2-m",
++          "pagina": 40,
++          "titulo": "m) Asegurar que las regulaciones sobre evaluación y promoción",
++          "etiqueta": "IV.4.2 m) Evaluación y promoción"
++        },
++        {
++          "id": "punto-iv-4-2-n",
++          "pagina": 41,
++          "titulo": "n) Asegurar que las regulaciones sobre salidas pedagógicas o viajes de estudio",
++          "etiqueta": "IV.4.2 n) Salidas pedagógicas o viajes de estudio"
++        },
++        {
++          "id": "punto-iv-4-2-o",
++          "pagina": 41,
++          "titulo": "o) Garantizar que no se restrinja o dificulte el ingreso o permanencia en las instancias de participación",
++          "etiqueta": "IV.4.2 o) Ingreso o permanencia en las instancias de participación"
++        },
++        {
++          "id": "punto-iv-4-2-p",
++          "pagina": 42,
++          "titulo": "p) Adoptar medidas correctivas, pedagógicas o disciplinarias",
++          "etiqueta": "IV.4.2 p) Adoptar medidas correctivas, pedagógicas o disciplinarias"
++        },
++        {
++          "id": "punto-v",
++          "pagina": 42,
++          "titulo": "V. CONSIDERACIONES FINALES",
++          "etiqueta": "V. Consideraciones finales",
++          "transcrita": true
++        },
++        {
++          "id": "punto-vi",
++          "pagina": 43,
++          "titulo": "VI. ENTRADA EN VIGENCIA",
++          "etiqueta": "VI. Entrada en vigencia",
++          "transcrita": true
++        }
++      ]
++    }
++  }
++}
+diff --git a/30_procesamiento/30_manifiesto_corpus.R b/30_procesamiento/30_manifiesto_corpus.R
+index 346e689..fd047dc 100644
+--- a/30_procesamiento/30_manifiesto_corpus.R
++++ b/30_procesamiento/30_manifiesto_corpus.R
+@@ -34,6 +34,7 @@
+ source(here::here("10_utils", "10_utils.R"))
+ instalar_si_falta(c("jsonlite", "fs", "here", "tools"))
+ source(here::here("10_utils", "10_configuracion.R"))
++source(here::here("10_utils", "10_secciones.R"))
+ 
+ ORIGEN <- "30_manifiesto"
+ 
+@@ -45,10 +46,8 @@ ORIGEN <- "30_manifiesto"
+ # todo de nuevo.
+ PARAMETROS_LECTURA <- c("MIN_CHARS_ALFABETICOS", "SEPARADOR_PAGINA_OCR", "MAX_BLOQUES_FICHA",
+                         "REGEX_FICHA_ORIGEN", "REGEX_PIE_ORIGEN", "REGEX_ENCABEZADO_ARTICULO")
+-huella_codigo <- function() {
+-  lineas <- c(
+-    readLines(here::here("30_procesamiento", "31_extraer_texto.R"), warn = FALSE, encoding = "UTF-8"),
+-    vapply(PARAMETROS_LECTURA, function(p) paste(p, get(p), sep = "="), character(1)))
++leer_codigo <- function(...) readLines(here::here(...), warn = FALSE, encoding = "UTF-8")
++huella_lineas <- function(lineas) {
+   tmp <- tempfile()
+   on.exit(unlink(tmp), add = TRUE)
+   con <- file(tmp, open = "wb")
+@@ -56,7 +55,13 @@ huella_codigo <- function() {
+   close(con)
+   unname(tools::md5sum(tmp))
+ }
+-HUELLA_CODIGO <- huella_codigo()
++HUELLA_CODIGO <- huella_lineas(c(
++  leer_codigo("30_procesamiento", "31_extraer_texto.R"),
++  vapply(PARAMETROS_LECTURA, function(p) paste(p, get(p), sep = "="), character(1))))
++
++# Un documento que se lee por sus secciones depende ademas de lo que declara de ellas y del
++# codigo que las aplica. Solo esos: cambiar ese codigo no obliga a leer de nuevo las leyes.
++SECCIONES <- leer_secciones()
+ 
+ # ---- Huella de un documento --------------------------------------------------
+ # El PDF, su transcripcion si existe, lo que declara la curaduria y el codigo que lee.
+@@ -93,8 +98,13 @@ huella_documento <- function(slug) {
+     if (is.null(cur[["origen_texto"]])) "-" else cur[["origen_texto"]]
+   } else "-"
+ 
+-  list(slug = slug, md5_pdf = h_pdf, md5_ocr = h_ocr, origen_declarado = h_origen,
+-       huella = paste(h_pdf, if (is.na(h_ocr)) "-" else h_ocr, h_origen, HUELLA_CODIGO, sep = ":"))
++  h_secciones <- if (!is.null(SECCIONES[[slug]])) huella_lineas(c(
++    leer_codigo("10_utils", "10_secciones.R"), jsonlite::toJSON(SECCIONES[[slug]], auto_unbox = TRUE)))
++
++  c(list(slug = slug, md5_pdf = h_pdf, md5_ocr = h_ocr, origen_declarado = h_origen),
++    if (!is.null(h_secciones)) list(secciones = h_secciones),
++    list(huella = paste(c(h_pdf, if (is.na(h_ocr)) "-" else h_ocr, h_origen, HUELLA_CODIGO, h_secciones),
++                        collapse = ":")))
+ }
+ 
+ # ---- Clasificacion -----------------------------------------------------------
+@@ -122,6 +132,8 @@ previo <- if (fs::file_exists(RUTA_MANIFIESTO_CORPUS)) {
+ } else list()
+ 
+ slugs <- sort(sub("\\.pdf$", "", basename(fs::dir_ls(ruta_normativa(), glob = "*.pdf"))))
++sin_pdf <- setdiff(names(SECCIONES), slugs)
++if (length(sin_pdf) > 0L) stop("secciones_documentos.json nombra un documento sin PDF: ", paste(sin_pdf, collapse = ", "))
+ if (length(slugs) == 0L) stop("No hay PDF en ", ruta_normativa())
+ 
+ clasificacion <- clasificar_corpus(slugs, previo)
+diff --git a/30_procesamiento/31_extraer_texto.R b/30_procesamiento/31_extraer_texto.R
+index 59b6c24..93bfd27 100644
+--- a/30_procesamiento/31_extraer_texto.R
++++ b/30_procesamiento/31_extraer_texto.R
+@@ -18,8 +18,9 @@
+ # =============================================================================
+ 
+ source(here::here("10_utils", "10_utils.R"))
+-instalar_si_falta(c("pdftools", "jsonlite", "fs", "here"))
++instalar_si_falta(c("pdftools", "jsonlite", "fs", "here", "stringi"))
+ source(here::here("10_utils", "10_configuracion.R"))
++source(here::here("10_utils", "10_secciones.R"))
+ 
+ ORIGEN <- "31_extraer_texto"
+ 
+@@ -231,10 +232,24 @@ extraer_documento <- function(ruta_pdf) {
+   }
+ 
+   repetidos <- detectar_repetidos(paginas)
++  secciones <- leer_secciones()[[slug]]
++  # Ahi una linea con un solo numero puede ser el de una nota: el de la pagina lo quita
++  # quitar_folio(), que mira cual es.
++  if (!is.null(secciones)) repetidos <- setdiff(repetidos, "#")
+   limpias   <- vapply(paginas, quitar_repetidos, character(1), repetidos = repetidos,
+                       USE.NAMES = FALSE)
+ 
+   declarado <- origen_curado(slug)
++  if (!is.null(secciones)) {
++    if (!is.na(declarado)) stop(slug, ": declara secciones, que son de un texto digital, y su origen_texto dice '", declarado, "'.")
++    texto <- leer_por_secciones(ruta_pdf, limpias, secciones, slug)
++    log_msg(sprintf("%s: %d paginas, leído por sus %d secciones, %d caracteres.",
++                    slug, info[["pages"]], length(secciones[["secciones"]]), nchar(texto)), origen = ORIGEN)
++    return(list(slug = slug, paginas = info$pages, chars_alfabeticos = alfabeticos,
++                sin_capa_texto = FALSE, origen_texto = "capa_texto_pdf", chars_limpio = nchar(texto),
++                lineas_maquetacion = length(repetidos), cabecera = cabecera, texto = texto))
++  }
++
+   if (!is.na(declarado) && declarado %in% c("ocr_pendiente_revision", "ocr_revisado")) {
+     # Tiene capa de texto, pero la curaduria la declara transcripcion automatica.
+     # Se conserva el salto de linea original y se separa por pagina: mismo trato
+diff --git a/30_procesamiento/32_segmentar_articulos.R b/30_procesamiento/32_segmentar_articulos.R
+index 57f6486..f28c3f1 100644
+--- a/30_procesamiento/32_segmentar_articulos.R
++++ b/30_procesamiento/32_segmentar_articulos.R
+@@ -19,6 +19,7 @@ source(here::here("10_utils", "10_utils.R"))
+ instalar_si_falta(c("jsonlite", "fs", "stringi", "here"))
+ source(here::here("10_utils", "10_configuracion.R"))
+ source(here::here("10_utils", "10_curaduria.R"))
++source(here::here("10_utils", "10_secciones.R"))
+ source(here::here("10_utils", "10_anclas.R"))
+ source(here::here("10_utils", "10_ley_chile.R"))
+ source(here::here("10_utils", "10_citas.R"))
+@@ -49,6 +50,9 @@ CURADURIA <- if (is.null(.CUR[["normas"]])) list() else .CUR[["normas"]]
+ # pueden afirmar cosas incompatibles y el sitio no tendria como saber cual vale.
+ CURADURIA_GRUPOS <- if (is.null(.CUR[["grupos_acto"]])) list() else .CUR[["grupos_acto"]]
+ 
++# Las secciones de los documentos que no se cortan solos (10_utils/10_secciones.R).
++SECCIONES <- leer_secciones()
++
+ # ---- Derivacion desde el nombre canonico ------------------------------------
+ # El nombre es <tipo>_<numero>_<materia>.pdf y T2 lo fijo con verificacion de
+ # md5. De ahi salen tres campos sin ninguna inferencia sobre el contenido.
+@@ -450,7 +454,10 @@ construir_norma <- function(meta) {
+   }
+   es_ocr <- origen_texto %in% c("ocr_pendiente_revision", "ocr_revisado")
+ 
+-  arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto) else segmentar(texto)
++  arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto)
++          else if (!is.null(SECCIONES[[slug]])) segmentar_declaradas(texto, SECCIONES[[slug]], slug)
++          else segmentar(texto)
++  texto <- gsub(paste0("(?m)", REGEX_MARCA_SECCION), "", texto, perl = TRUE)
+   # Los articulos que en los Servicios Locales rigen con otro texto.
+   local <- curado[["servicio_local"]]
+   if (!is.null(local[["articulos"]])) {
+@@ -540,6 +547,8 @@ construir_norma <- function(meta) {
+     # acto. Lo consume 33_relaciones.R para no emitir vinculos dentro del grupo
+     # y para dirigir a la resolucion toda cita de terceros al acto.
+     grupo_acto = grupo_acto_de(slug),
++    # El documento completo, si este es una lamina o un extracto y el completo esta aqui.
++    completo_en = curado[["alcance_texto"]][["completo"]],
+     # De la ficha de Ley Chile, en la primera pagina: desde cuando rige esta version.
+     version = fecha_de_ficha(cabecera, "version"),
+     promulgada = fecha_de_ficha(cabecera, "promulgacion"),
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index c6308a1..14b3ca6 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -586,6 +586,8 @@ pagina_norma <- function(n) {
+     c(encabezado_articulo(a),
+       "",
+       "```{=html}",
++      # Un PDF digital puede traer paginas escaneadas, como las firmadas.
++      if (isTRUE(a$transcrita)) '<p class="linea" data-pagefind-ignore>Transcripción sin revisar</p>',
+       linea_ajeno(a),
+       linea_servicio_local(a),
+       linea_modificacion(a),
+@@ -1356,7 +1358,9 @@ pagina_acerca <- function(cat) {
+     "**Sí se hace**, y solo esto: Quitar los encabezados y pies de página que el PDF",
+     "repite en cada hoja, reunir las palabras que el PDF corta con guion al final de",
+     "línea, y reunir en un párrafo las líneas que el PDF partió por ancho de columna.",
+-    "Son artefactos de maquetación, no texto de la norma.",
++    "Son artefactos de maquetación, no texto de la norma. En las circulares largas y las",
++    "orientaciones, cada nota al pie va al final de la sección que la llama, las tablas se leen",
++    "celda por celda, y el nombre de una sección abrevia un título largo.",
+     "",
+     "## Documentos escaneados y transcripción automática",
+     "",
+diff --git a/50_documentacion/activa/50_datos_versionados_autorizados.md b/50_documentacion/activa/50_datos_versionados_autorizados.md
+index 37e99e9..c782476 100644
+--- a/50_documentacion/activa/50_datos_versionados_autorizados.md
++++ b/50_documentacion/activa/50_datos_versionados_autorizados.md
+@@ -22,6 +22,7 @@
+ 40_salidas/datos/**/*.json     # una norma por archivo, en normas/
+ 20_insumos/curaduria/metadatos_curados.json    # ficha de cada norma, escrita a mano (2026-12-25)
+ 20_insumos/curaduria/modificaciones_ley_chile.json    # qué norma modificó cada artículo, según Ley Chile (2027-01-01)
++20_insumos/curaduria/secciones_documentos.json        # dónde empieza cada sección de una circular larga (2027-01-02)
+ 20_insumos/ocr/manifiesto_ocr.json             # qué páginas se leyeron con OCR y con qué motor (2026-12-25)
+ 50_documentacion/andamios/cruce_referencia_instrumentos.csv    # qué instrumento cita cada norma; 25 filas (2026-12-25)
+ 50_documentacion/activa/50_lista_maestra_documentos.csv        # estado de cada documento de la biblioteca (2027-01-01)
+@@ -41,6 +42,9 @@ package-lock.json                              # configuración (2026-12-25)
+ > **Y las modificaciones que informa Ley Chile:** qué ley o decreto cambió cada artículo,
+ > con su fecha. Son datos de normas publicadas.
+ >
++> **Desde el 2027-01-02,** las secciones de las circulares largas y las orientaciones: su
++> título, su página y su dirección en el sitio.
++>
+ > **Ampliada el 2026-12-25** (U-04 del kit) con seis archivos que ya estaban
+ > versionados y publicados, y que ninguna lista cubría. Se abrió cada uno: hablan de
+ > normas publicadas por el Estado y de herramientas, no de personas, y ninguno trae una
+diff --git a/50_documentacion/activa/50_lista_maestra_documentos.csv b/50_documentacion/activa/50_lista_maestra_documentos.csv
+index a516d3a..600e46e 100644
+--- a/50_documentacion/activa/50_lista_maestra_documentos.csv
++++ b/50_documentacion/activa/50_lista_maestra_documentos.csv
+@@ -104,10 +104,10 @@ D102;Ley 21.675, violencia contra las mujeres;Ley;21675;2024;Ministerio de la Mu
+ D103;Decreto 170, de 2009, necesidades educativas especiales;Decreto supremo;170;2009;Ministerio de Educación;Inclusión, género y diversidad;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2010-08-25;;;https://www.bcn.cl/leychile/navegar?idNorma=1012570;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_170_necesidades_especiales.pdf;32;c66131c506b5818692676e057c41b1cd;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D104;Decreto 83, de 2015, adecuación curricular;Decreto supremo;83;2015;Ministerio de Educación;Inclusión, género y diversidad;Obliga;Integral;4;;Vigente;Ley Chile, consultada el 2027-01-01;2015-02-05;;;https://www.bcn.cl/leychile/navegar?idNorma=1074511;Descargado;2027-01-01;Navegador;Sesión: el sitio rechaza programas (401). Navegador: descargado;dto_83_adecuacion_curricular.pdf;14;21a809090d9375cc3c875ec61dec44f8;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 4;Área de Monitoreo;
+ D105;Resolución Exenta 193, 2018: Embarazo, maternidad y paternidad (resolución);Resolución exenta;193;2018;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2018/03/REX-Nº-0193-APRUEBA-CIRCULAR-NORMATIVA-SOBRE-ALUMNAS-EMBARAZADAS-MADRES-Y-PADRES-ESTUDIANTES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_193_embarazo_maternidad.pdf;18;ad47dd1982e6cdf0deb5d03cfdfc308a;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+-D106;Resolución Exenta 586, 2023: Autismo;Resolución exenta;586;2023;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;Desregulación;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2023/12/Circular-Ley-de-autismo.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_586_autismo_completa.pdf;26;810eee87c0b5ecf6530c9aaa0757ea1f;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
+-D107;Resolución Exenta 707, 2022: No discriminación;Resolución exenta;707;2022;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;Desregulación;Vigente;Ley Chile publica su extracto en versión única, del 28 de diciembre de 2022, y la Resolución Exenta 808, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2022/12/Circular-No-Discriminacion-Version-Final-de-lectura.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_707_no_discriminacion.pdf;44;5776417f2308a515a72b5e25397c99ff;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en el encargo 4;Área de Monitoreo;
++D106;Resolución Exenta 586, 2023: Autismo;Resolución exenta;586;2023;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;Desregulación;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2023/12/Circular-Ley-de-autismo.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_586_autismo.pdf;26;810eee87c0b5ecf6530c9aaa0757ea1f;Texto digital;No requiere;No requiere;;;En el sitio, al día;2027-01-02;circular_586_autismo;2027-01-01;2027-01-02;Revisar cada año si otra resolución la cambió;Área de Monitoreo;
++D107;Resolución Exenta 707, 2022: No discriminación;Resolución exenta;707;2022;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;Desregulación;Vigente;Ley Chile publica su extracto en versión única, del 28 de diciembre de 2022, y la Resolución Exenta 808, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2022/12/Circular-No-Discriminacion-Version-Final-de-lectura.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_707_no_discriminacion.pdf;44;5776417f2308a515a72b5e25397c99ff;Texto digital;Sin revisar;Pendiente;;;En el sitio, al día;2027-01-02;circular_707_no_discriminacion;2027-01-01;2027-01-02;Revisar la transcripción de las páginas 1, 43 y 44, o pedir el original digital a la Superintendencia (solicitud única);Titular;Las páginas 1, 43 y 44 son escaneos con un reconocimiento anterior: el sitio lo dice en cada sección que sale de ellas.
+ D108;Resolución Exenta 812, 2021: Identidad de género;Resolución exenta;812;2021;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2021/12/REX-No-0812-SUSTITUYE-ORD.-N-0768-DE-2017-DE-LA-SIE-Y-ESTABLECE-NUEVA-CIRCULAR.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_812_identidad_genero.pdf;10;f1ed071011d6cb97488f462cdcfa6da0;Escaneo;Sin revisar;Pendiente;;;En el sitio, al día;2026-08-25;circular_812_identidad_genero;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;Comparado con el del sitio el 2027-01-01: las 10 páginas son la misma imagen. Solo cambian datos internos del archivo.
+-D109;Circular 586, autismo, lámina de resumen;Circular;586;2023;Superintendencia de Educación;Inclusión, género y diversidad;Orienta;Núcleo;Base;;No es una norma;;;;D106;;Descargado;;Sin registro;;circular_586_tea.pdf;1;ece5c0fccfb802be65fc10cd49fc4429;Escaneo;Sin revisar;Pendiente;;;En el sitio, incompleto;2026-08-25;circular_586_tea;2027-01-01;2027-01-01;Cargar la circular completa en su lugar (encargo 4);Área de Monitoreo;Es un resumen de una página. No conviene pedir su revisión: se reemplaza.
++D109;Circular 586, autismo, lámina de resumen;Circular;586;2023;Superintendencia de Educación;Inclusión, género y diversidad;Orienta;Núcleo;Base;;No es una norma;;;;D106;;Descargado;;Sin registro;;circular_586_tea.pdf;1;ece5c0fccfb802be65fc10cd49fc4429;Escaneo;Sin revisar;Pendiente;;;En el sitio, incompleto;2026-08-25;circular_586_tea;2027-01-01;2027-01-02;Nada: queda en el sitio porque su dirección ya se publicó, y su aviso lleva a la circular completa;Área de Monitoreo;Es un resumen de una página. No conviene pedir su revisión: la que se cita es la circular completa (D106).
+ D110;Resolución Exenta 193, 2018: Embarazo, maternidad y paternidad (texto de la circular);Circular;193;2018;Superintendencia de Educación;Inclusión, género y diversidad;Obliga;Núcleo;1;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;D105;https://www.supereduc.cl/wp-content/uploads/2018/03/CIRCULAR-NORMATIVA-SOBRE-ALUMNAS-EMBARAZADAS-MADRES-Y-PADRES-ESTUDIANTES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_193_embarazo_maternidad.pdf;16;7040be788ad899f07d7a2b7256f5d704;Escaneo;Sin revisar;Pendiente;;;En el sitio, incompleto;2026-08-25;circular_193_estudiantes_embarazadas;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;Trae solo el texto de la circular (16 páginas). La resolución completa tiene 18.
+ D111;Dictamen 73, 2025: Admisión y discapacidad;Dictamen;73;2025;Superintendencia de Educación;Inclusión, género y diversidad;Interpreta;Núcleo;2;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2025/03/Dictamen-N°-0073-sobre-admision-estudiantes-con-discapacidad-o-NEEP-en-EPP.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_073_admision_discapacidad.pdf;9;03ab69d6cde349f4b89042b246169aba;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 2;Área de Monitoreo;
+ D112;Oficio 1177, 2023: Derechos de estudiantes extranjeros;Oficio;1177;2023;Superintendencia de Educación;Inclusión, género y diversidad;Orienta;Integral;4;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2024/05/ORD-No-1177-INFORMA-RESPECTO-A-NORMATIVA-EDUCACIONAL-_-DIRECTORES-DE-E.E.-DEL-PAIS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;oficio_1177_normativa_directores.pdf;7;a8fbe2de6b6cfd6a2b304b8cbec76f93;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;El listado de la Superintendencia lo publica sin materia: Se leyó en el propio oficio.
+diff --git a/tests/probar_secciones.R b/tests/probar_secciones.R
+new file mode 100644
+index 0000000..23c4b67
+--- /dev/null
++++ b/tests/probar_secciones.R
+@@ -0,0 +1,109 @@
++# =============================================================================
++# probar_secciones.R - la lectura de una circular larga o una orientación por sus
++# secciones (10_utils/10_secciones.R): que corta donde dice la curaduría, que las notas al
++# pie y las tablas quedan en su lugar, y que no se pierde ni se agrega una letra.
++# -----------------------------------------------------------------------------
++# Solo lee. Las páginas se miran en el sitio ya construido.
++# Uso, desde la raíz del repositorio:  Rscript tests/probar_secciones.R
++# =============================================================================
++
++source(here::here("10_utils", "10_utils.R"))
++instalar_si_falta(c("jsonlite", "stringi", "fs", "here", "pdftools"))
++source(here::here("10_utils", "10_configuracion.R"))
++# Dos funciones de 31: reunir las líneas de un párrafo y quitar lo que se repite en cada
++# página. Se toman de ahí para no tener una copia que se desalinee.
++for (e in parse(here::here("30_procesamiento", "31_extraer_texto.R"), encoding = "UTF-8"))
++  if (is.call(e) && identical(e[[1]], as.name("<-")) && is.call(e[[3]]) &&
++      identical(e[[3]][[1]], as.name("function"))) eval(e)
++source(here::here("10_utils", "10_secciones.R"))
++
++fallas <- 0L
++comprobar <- function(caso, bien) {
++  cat(sprintf("  %-5s %s\n", if (isTRUE(bien)) "PASA" else "FALLA", caso))
++  if (!isTRUE(bien)) fallas <<- fallas + 1L
++}
++reparo <- function(expr) tryCatch({ force(expr); "" }, error = function(e) conditionMessage(e))
++
++cat("Reglas\n")
++pag <- c("I. ALCANCE\n\nEsta circular rige para todos los establecimientos de la\n\n1 Nota uno.\n2 Nota dos, que\n\n  sigue.\n      1",
++         "República1 y sus sostenedores (Dictamen N° 572).\n\n   2. DEBERES DE LOS\n      SOSTENEDORES\n\nDeben cumplir.3\n\n3 Nota tres.\n      2")
++pedir <- function(...) utils::modifyList(list(notas = 3L, llamadas = list(
++  list(pagina = 2L, nota = 1L, tras = "República"), list(pagina = 2L, nota = 3L, tras = "cumplir."),
++  list(pagina = 2L, nota = 2L, tras = "N° 57")), secciones = list(
++  list(id = "punto-i", pagina = 1L, titulo = "I. ALCANCE", etiqueta = "I. Alcance"),
++  list(id = "punto-2", pagina = 2L, titulo = "2. DEBERES DE LOS SOSTENEDORES", etiqueta = "2. Deberes"))), list(...))
++leer <- function(...) leer_por_secciones(NULL, pag, pedir(...), "prueba")
++r <- segmentar_declaradas(leer(), pedir(), "prueba")
++comprobar("corta en cada título, aunque venga en dos líneas",
++          identical(vapply(r, function(s) s[["id"]], character(1)), c("punto-i", "punto-2")))
++comprobar("un párrafo que cruza la página se une, y cada nota va al final de la sección que la llama", identical(r[[1]][["texto"]], paste(
++  "I. ALCANCE", "Esta circular rige para todos los establecimientos de la República\u00b9 y sus sostenedores (Dictamen N° 57\u00b2).",
++  "1 Nota uno.", "2 Nota dos, que sigue.", sep = "\n\n")))
++comprobar("la última nota queda con su sección, y el número de página no está",
++          identical(r[[2]][["texto"]], "2. DEBERES DE LOS SOSTENEDORES\n\nDeben cumplir.\u00b3\n\n3 Nota tres."))
++comprobar("una nota que ninguna sección llama detiene la corrida, y una llamada que no está, también", {
++  a <- pedir(); a$llamadas <- a$llamadas[-2]
++  b <- pedir(); b$llamadas[[1]]$tras <- "Estado"
++  grepl("llama a la nota 3", reparo(leer_por_secciones(NULL, pag, a, "prueba")), fixed = TRUE) &&
++    grepl("la nota 1 no está después de «Estado»", reparo(leer_por_secciones(NULL, pag, b, "prueba")), fixed = TRUE) })
++comprobar("«65-66» llama a las dos notas", identical(notas_que_llama(paste0("así", en_alto("65-66"), " y", en_alto("7"))), c(65L, 66L, 7L)))
++comprobar("si el documento tiene otras notas que las declaradas, se detiene",
++          grepl("tiene 3 notas al pie y declara 4", reparo(leer(notas = 4L)), fixed = TRUE))
++comprobar("si un título no está en su página, se detiene y lo nombra", {
++  s <- pedir(); s$secciones[[2]]$titulo <- "2. DERECHOS"
++  grepl("«2. DERECHOS» no está en la página 2", reparo(leer_por_secciones(NULL, pag, s, "prueba")), fixed = TRUE) })
++comprobar("un campo mal escrito, un `id` repetido o una sección sin etiqueta se detienen",
++          grepl("'nota'", reparo(revisar_secciones(c(pedir(), list(nota = 1L)), "prueba")), fixed = TRUE) &&
++            grepl("repetido", reparo(revisar_secciones(list(secciones = pedir()$secciones[c(1, 1)]), "prueba")), fixed = TRUE) &&
++            grepl("`etiqueta`", reparo(revisar_secciones(list(secciones = list(pedir()$secciones[[1]][1:3])), "prueba")), fixed = TRUE))
++
++tabla <- list(pagina = 1L, entre = list("Los derechos son:", "Fin."), celdas = list("Derecho Contenido", "de todos."))
++normal <- "Los derechos son:\n Derecho     Contenido\n Estudiar en   La convivencia es\n paz           de todos.\nFin."
++celdas <- "Los derechos son:\nDerecho Contenido\nEstudiar en\npaz\nLa convivencia es\nde todos.\nFin."
++comprobar("una tabla se lee celda por celda", identical(
++  strsplit(leer_tabla(normal, celdas, tabla, "prueba"), "\n\n", fixed = TRUE)[[1]][2:4],
++  c("Derecho Contenido", "Estudiar en paz", "La convivencia es de todos.")))
++comprobar("una línea que `une` sigue la celda anterior aunque empiece con mayúscula", identical(
++  celdas_en_parrafos(c("El Consejo", "Escolar aprueba.", "Plazo"), list("Escolar aprueba.")), c("El Consejo Escolar aprueba.", "Plazo")))
++comprobar("una línea con las palabras pegadas recupera sus espacios", identical(
++  con_sus_espacios("ElReglamentoInternodebeactualizarsesiempre.", "x  El Reglamento Interno debe actualizarse siempre.   Art. 1"),
++  "El Reglamento Interno debe actualizarse siempre."))
++comprobar("y si las dos lecturas no traen las mismas letras, se detiene", grepl("las mismas letras",
++  reparo(leer_tabla(normal, sub("paz", "par", celdas), tabla, "prueba")), fixed = TRUE))
++
++cat("El corpus\n")
++S <- leer_secciones()
++comprobar(sprintf("hay documentos que se leen por sus secciones (%d)", length(S)), length(S) > 0L)
++mostradas <- 0L; esperadas <- 0L
++for (s in names(S)) {
++  norma <- jsonlite::read_json(ruta_normas(paste0(s, ".json")))
++  ids <- vapply(norma[["articulos"]], function(a) a[["id"]], character(1))
++  declaradas <- vapply(S[[s]][["secciones"]], function(x) x[["id"]], character(1))
++  comprobar(sprintf("%s: sus %d secciones, en orden", s, length(declaradas)), identical(setdiff(ids, "preambulo"), declaradas))
++  # Las letras del PDF contra las publicadas. Fuera solo queda lo que se repite en cada
++  # página, el número de página y el guion de una palabra cortada.
++  paginas <- pdftools::pdf_text(ruta_normativa(paste0(s, ".pdf")))
++  repetidos <- setdiff(detectar_repetidos(paginas), "#")
++  limpias <- vapply(paginas, quitar_repetidos, character(1), repetidos = repetidos, USE.NAMES = FALSE)
++  for (i in seq_along(limpias)) limpias[i] <- quitar_folio(limpias[i], i, S[[s]][["pies"]])
++  letras <- function(x) letras_de(gsub("[-\u00ad\u200b]", "", sin_alto(stringi::stri_trans_nfc(paste(x, collapse = "")))))
++  comprobar(sprintf("%s: las letras del PDF, ni una más ni una menos", s),
++            identical(letras(limpias), letras(vapply(norma[["articulos"]], function(a) a[["texto"]], character(1)))))
++  notas <- lapply(norma[["articulos"]], function(a) {
++    b <- strsplit(a[["texto"]], "\n\n", fixed = TRUE)[[1]]
++    llama <- notas_que_llama(a[["texto"]])
++    suppressWarnings(as.integer(sub("^([0-9]+) .*$", "\\1", b[length(b) - rev(seq_along(llama)) + 1L]))) - llama
++  })
++  comprobar(sprintf("%s: sus %d notas, cada una al final de la sección que la llama", s, as.integer(S[[s]][["notas"]])),
++            length(unlist(notas)) == as.integer(S[[s]][["notas"]]) && all(unlist(notas) %in% 0L))
++  html <- paste(readLines(ruta_sitio(paste0(s, ".html")), encoding = "UTF-8", warn = FALSE), collapse = "\n")
++  esperadas <- esperadas + sum(vapply(norma[["articulos"]], function(a) isTRUE(a[["transcrita"]]), logical(1)))
++  mostradas <- mostradas + lengths(regmatches(html, gregexpr('data-pagefind-ignore(="")?>Transcripción sin revisar</p>', html)))
++}
++comprobar(sprintf("la parte que es un escaneo lo dice (%d)", esperadas), mostradas == esperadas)
++marcas <- unlist(lapply(fs::dir_ls(ruta_normas(), glob = "*.json"), function(f)
++  grep("[[seccion:", readLines(f, encoding = "UTF-8", warn = FALSE), fixed = TRUE)))
++comprobar("ninguna marca de sección llega a los datos", length(marcas) == 0L)
++
++cat(sprintf("\nfallas: %d\n", fallas))
++if (fallas > 0L) quit(status = 1L)

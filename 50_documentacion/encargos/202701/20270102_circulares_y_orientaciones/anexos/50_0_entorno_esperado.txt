@@ -1,0 +1,4 @@
+var.HERRAMIENTAS_DEV_PATH: valida
+var.CLAUDE_CODE_EFFORT_LEVEL: ausente
+rscript_en_path: si
+locale_ctype: ~UTF-8

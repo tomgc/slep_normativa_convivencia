@@ -1,0 +1,2169 @@
+diff --git a/10_utils/10_curaduria.R b/10_utils/10_curaduria.R
+index 8eb1f39..b8b5cc6 100644
+--- a/10_utils/10_curaduria.R
++++ b/10_utils/10_curaduria.R
+@@ -29,7 +29,7 @@ exigir_objeto <- function(x, donde, campo) {
+ 
+ # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
+ CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo", "nombre",
+-                      "emisor", "vigencia", "alcance_texto", "seleccion", "servicio_local", "avisos_articulos",
++                      "emisor", "vigencia", "aviso_documento", "alcance_texto", "seleccion", "servicio_local", "avisos_articulos",
+                       "notas_ficha")
+ 
+ # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
+@@ -57,10 +57,12 @@ revisar_claves <- function(curadas, slugs) {
+ # Un aviso es lo que lee la persona. Trae siempre cuatro cosas: un rotulo de dos o
+ # tres palabras, el texto completo (arriba de la pagina de la norma), el texto corto
+ # (en los resultados del buscador) y de donde consta. Cuando su texto nombra a otra norma
+-# del sitio, `enlaza` dice a cual, y ese nombre se vuelve un enlace. Hay dos clases:
++# del sitio, `enlaza` dice a cual, y ese nombre se vuelve un enlace. Hay tres clases:
+ #   vigencia        la norma dejo de regir, fue sustituida o quedo anterior a una ley.
+ #   alcance_texto   el documento cargado no es la norma completa (un extracto, una
+ #                   lamina). No dice nada sobre si rige.
++#   aviso_documento la norma rige, y antes de leerla hay que saber algo: que todavia corre
++#                   un plazo, que cambio despues, que nombra algo que ya no existe.
+ leer_fuentes <- function(fuentes, donde, campo) {
+   if (length(fuentes) == 0L) {
+     stop(sprintf("Curaduria, '%s': el aviso de `%s` no trae `fuentes`. Es obligatorio.",
+@@ -114,7 +116,7 @@ vigencia_de <- function(donde, v) {
+   v
+ }
+ 
+-avisos_de <- function(donde, vigencia, alcance) {
++avisos_de <- function(donde, vigencia, alcance, documento = NULL) {
+   c(
+     list(),
+     if (vigencia[["estado"]] %in% ESTADOS_CON_AVISO)
+@@ -122,6 +124,10 @@ avisos_de <- function(donde, vigencia, alcance) {
+     if (!is.null(alcance)) {
+       exigir_objeto(alcance, donde, "`alcance_texto`")
+       list(leer_aviso(alcance, alcance[["rotulo"]], donde, "alcance_texto"))
++    },
++    if (!is.null(documento)) {
++      exigir_objeto(documento, donde, "`aviso_documento`")
++      list(leer_aviso(documento, documento[["rotulo"]], donde, "aviso_documento"))
+     }
+   )
+ }
+diff --git a/20_insumos/curaduria/metadatos_curados.json b/20_insumos/curaduria/metadatos_curados.json
+index 523fa5f..5184430 100644
+--- a/20_insumos/curaduria/metadatos_curados.json
++++ b/20_insumos/curaduria/metadatos_curados.json
+@@ -7,6 +7,7 @@
+     "grupos_acto declara que dos o mas archivos del corpus son el MISMO acto administrativo. Se declara UNA SOLA VEZ por grupo, no una vez por miembro: si cada slug declarara su mitad, bastaria con editar uno para que el sitio afirmara dos cosas incompatibles, que es el mismo motivo por el que la sustitucion se declara una sola vez. El derivador no emite vinculos de remision dentro de un grupo y dirige al slug 'resolucion' toda remision de terceros hacia cualquier miembro.",
+     "vigencia declara el estado de una norma: 'vigente' (comprobada, con 'fuente'), 'sustituido' (con 'sustituido_por' y 'fuente'), 'sin_efecto' o 'anterior' (con 'rotulo', que nombra la ley posterior). Una norma sin este campo se publica como «Vigencia sin confirmar». Si el acto vive en dos archivos, se declara una sola vez, en su grupo de 'grupos_acto'.",
+     "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige.",
++    "aviso_documento dice lo que hay que saber antes de leer una norma que rige: un plazo que todavía corre, un cambio posterior, una figura que ya no existe. Lleva su 'rotulo'.",
+     "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento. 'antes_de_fuentes' cambia la frase que las presenta («Consta en:»), si no calza.",
+     "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada.",
+     "nombre declara cómo se llama una norma que nadie cita por su número (Código Penal, Ley General de Educación), con su 'fuente_nombre'. Un código siempre lo lleva, porque su archivo no trae número.",
+@@ -37,6 +38,51 @@
+       "origen_texto": "ocr_pendiente_revision",
+       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar"
+     },
++    "rex_852_reglamentos_internos": {
++      "origen_texto": "ocr_pendiente_revision",
++      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2027-01-02. Las líneas y los signos que no leyó se completaron a la vista del PDF; sin revisar por convivencia",
++      "titulo": "Circular que imparte instrucciones sobre reglamentos internos de los establecimientos educacionales de enseñanza básica y media con reconocimiento oficial del Estado",
++      "fuente_titulo": "el propio documento, en su encabezado",
++      "anio": 2026,
++      "fuente_anio": "el propio documento, que lleva el timbre del 10 de diciembre de 2026",
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "el propio documento, dictado en diciembre de 2026: rige desde su publicación en el sitio de la Superintendencia. Revisado el 1 de enero de 2027"
++      },
++      "aviso_documento": {
++        "rotulo": "Hay plazo hasta el 1 de abril de 2027",
++        "texto": "Es el plazo para adecuar el reglamento interno a esta circular, con un proceso participativo. En los seis meses que siguen, la Superintendencia observa o recomienda en vez de sancionar lo nuevo, salvo un hecho grave.",
++        "corto": "Es el plazo para adecuar el reglamento interno.",
++        "fuentes": [{"texto": "Esta misma circular, puntos VIII y IX", "url": "rex_852_reglamentos_internos.html#ocr-pagina-018"}]
++      }
++    },
++    "rex_808_revision_mochilas": {
++      "origen_texto": "ocr_pendiente_revision",
++      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2027-01-02. Las líneas y los signos que no leyó se completaron a la vista del PDF; sin revisar por convivencia",
++      "titulo": "Circular que imparte instrucciones sobre la implementación de la facultad de revisión de mochilas, bolsos u otros efectos personales reguladas en el artículo 16 J de la Ley General de Educación",
++      "fuente_titulo": "el propio documento, en el encabezado de cada página",
++      "anio": 2026,
++      "fuente_anio": "la Resolución Exenta 852, de 2026, que la cita con ese año; en el documento la fecha es un timbre",
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "la Resolución Exenta 852, de 2026, la cita entre sus fuentes. Revisado el 1 de enero de 2027"
++      }
++    },
++    "dictamen_075_situacion_economica": {
++      "origen_texto": "ocr_pendiente_revision",
++      "fuente_origen_texto": "la capa de texto del PDF la produjo un reconocedor en el origen y arrastra sus errores («Óhile» por «Chile», «matricula» por «matrícula»). No se publica como cita textual hasta que una persona la revise",
++      "titulo": "Respecto de la prohibición de imponer medidas disciplinarias a estudiantes e impedir la renovación de matrícula por el no pago de compromisos pecuniarios de sus padres, madres y apoderados, por razones socioeconómicas, en establecimientos educacionales con financiamiento compartido",
++      "fuente_titulo": "la línea MATERIA del propio documento",
++      "anio": 2025,
++      "fuente_anio": "el propio documento, que lleva el timbre del 21 de julio de 2025",
++      "notas_ficha": [
++        "La Resolución Exenta 580, de 2025, da instrucciones para aplicarlo. Todavía no está en esta biblioteca."
++      ],
++      "vigencia": {
++        "estado": "vigente",
++        "fuente": "la Resolución Exenta 580, de 2025, da instrucciones para aplicarlo, y la Resolución Exenta 852, de 2026, manda aplicar la 580. Revisado el 1 de enero de 2027"
++      }
++    },
+     "rex_482_reglamentos_b": {
+       "origen_texto": "ocr_pendiente_revision",
+       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar"
+@@ -171,6 +217,7 @@
+         "aviso": {
+           "texto": "Afirma que no existe habilitación legal para revisar mochilas. Esa habilitación existe desde el 12 de agosto de 2026 (artículo 16 J de la Ley General de Educación) y la regula la Resolución Exenta 808, que sigue citando este dictamen para el examen de proporcionalidad.",
+           "corto": "No considera la habilitación para revisar mochilas, que existe desde agosto de 2026.",
++          "enlaza": ["rex_808_revision_mochilas", "dfl_2_ley_general_educacion"],
+           "fuentes": [
+             {
+               "texto": "Ley 21.827, artículo 1, número 2",
+@@ -652,6 +699,7 @@
+         "aviso": {
+           "texto": "La dejó sin efecto la Resolución Exenta 852, de diciembre de 2026. Los establecimientos tienen plazo hasta el 1 de abril de 2027 para adecuar su reglamento interno.",
+           "corto": "La dejó sin efecto la Resolución Exenta 852, de diciembre de 2026.",
++          "enlaza": ["rex_852_reglamentos_internos"],
+           "fuentes": [
+             {
+               "texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto",
+diff --git a/20_insumos/ocr/manifiesto_ocr.json b/20_insumos/ocr/manifiesto_ocr.json
+index 174fd0e..a0dc03a 100644
+--- a/20_insumos/ocr/manifiesto_ocr.json
++++ b/20_insumos/ocr/manifiesto_ocr.json
+@@ -2,9 +2,9 @@
+   "generado_por": "00_ocr_documentos.R",
+   "motor": "Apple Vision (VNRecognizeTextRequest, .accurate, es-ES)",
+   "rasterizador": "pdftoppm (poppler)",
+-  "sistema": "Darwin 25.6.0",
++  "sistema": "Darwin 27.3.0",
+   "dpi": 300,
+-  "fecha": "2026-08-25",
++  "fecha": "2027-01-02",
+   "nota_hashes": "hashes_paginas es la huella de la GENERACION, no del estado actual: la compuerta compara contra ella para detectar correccion humana. No se recalcula sobre paginas que la herramienta no regenero.",
+   "documentos": [
+     {
+@@ -121,6 +121,62 @@
+         "pagina_047.txt": "4c87cf300df8466dc438adf994c88945",
+         "pagina_048.txt": "883202960efd63a8047a50625a1fc109"
+       }
++    },
++    {
++      "slug": "rex_808_revision_mochilas",
++      "paginas": 11,
++      "paginas_pdf": 11,
++      "caracteres": 36583,
++      "paginas_vacias": 0,
++      "md5_pdf": "d3501119e71e794634885480785acece",
++      "hashes_paginas": {
++        "pagina_001.txt": "57d70eb10b379c73c68ab4af3e814b92",
++        "pagina_002.txt": "579cd918c48663095037622ab54b988b",
++        "pagina_003.txt": "385d58871758c93ca5675ce1be5e422c",
++        "pagina_004.txt": "97141edbf0961680d3067482a46ae88a",
++        "pagina_005.txt": "89bad2ccd27290a2f1633e2a5a8c4283",
++        "pagina_006.txt": "d900475c4d1247d481abbb07f1066551",
++        "pagina_007.txt": "ba5df6232efc930223090a02728bbaef",
++        "pagina_008.txt": "e904f9d8904b2b70cdd70469c6150a54",
++        "pagina_009.txt": "a06940c30ad43cf407364ef957e3aa96",
++        "pagina_010.txt": "a44ea870933bffc52b91a0c7bd007692",
++        "pagina_011.txt": "29438b904cc58464d74c49e50e95a79a"
++      }
++    },
++    {
++      "slug": "rex_852_reglamentos_internos",
++      "paginas": 25,
++      "paginas_pdf": 25,
++      "caracteres": 76129,
++      "paginas_vacias": 0,
++      "md5_pdf": "dc6d8920ba9efd6154e0e8e1f355e752",
++      "hashes_paginas": {
++        "pagina_001.txt": "312e37709fd8d765a48c46a3e8c3ecff",
++        "pagina_002.txt": "0bdb257927419162920494a1a0d105b6",
++        "pagina_003.txt": "fe49dab8c8482255c86509306eccee54",
++        "pagina_004.txt": "055781b793761c9fc03e6f57b8372abc",
++        "pagina_005.txt": "7764eb586af26746613c8fc77c683a17",
++        "pagina_006.txt": "2b460444043c9abfbf9b54c6160be223",
++        "pagina_007.txt": "011a9bfddae2af78b80734177cbbce46",
++        "pagina_008.txt": "3324b0d6dbdc01ebec66d0ed8a784444",
++        "pagina_009.txt": "ec6fced0b2a7de77bf3250dda86b7473",
++        "pagina_010.txt": "75e305bca4b55d8712f93099227068d1",
++        "pagina_011.txt": "c2911c88ccb78fa764dbf831a3ed3905",
++        "pagina_012.txt": "acce538b257b82e901fa0234207bd18a",
++        "pagina_013.txt": "5907183cd9f52d66085bdaf07391b346",
++        "pagina_014.txt": "5cba618abfc8fec755e3d1e6043b8543",
++        "pagina_015.txt": "2f8b46573c380f93a4a6ed673cdc6613",
++        "pagina_016.txt": "a262ced0c652a982b2857848a3c27ad2",
++        "pagina_017.txt": "61b4b56e2c34324755c538a3549d73e6",
++        "pagina_018.txt": "b6a55435698f5228ff583274189a8594",
++        "pagina_019.txt": "3bc27e75f1a5696226f5d2e2baca2bb7",
++        "pagina_020.txt": "8e2e0cf6209796e096c38a460a81c90c",
++        "pagina_021.txt": "27e5da6b18ebb6d5de131d72ced0656e",
++        "pagina_022.txt": "ee814e8ab793343649ec6e62735d8e5d",
++        "pagina_023.txt": "95f32c43eb6c6a1fbc49648da7f7a920",
++        "pagina_024.txt": "d2c234caafc52eb9c5989cf4f19235fc",
++        "pagina_025.txt": "54612777da2f4da770513d629b4463f0"
++      }
+     }
+   ]
+ }
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_001.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_001.txt
+new file mode 100644
+index 0000000..ba27ddc
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_001.txt
+@@ -0,0 +1,50 @@
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN EL ARTICULO
++16 J DE LA LEY GENERAL DE EDUCACIÓN
++CACICESPVICOFINE SIA MIÇÃO
++APRUEBA CIRCULAR QUE IMPARTE
++INSTRUCCIONES
++SOBRE
++IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U
++OTROS
++EFECTOS
++PERSONALES,
++REGULADA EN EL ARTÍCULO 16 J DE LA
++LEY GENERAL DE EDUCACIÓN.
++Superintendencia de Educación
++TOTALMENTE TRAMITADO
++RESOLUCIÓN EXENTA N° 0 808
++SANTIAGO,
++0 1 DIC 2026
++VISTO:
++Lo dispuesto en el Decreto N° 100, de 2005, del Ministerio Secretaría General de la
++Presidencia que fija el texto refundido, coordinado y sistematizado de la Constitución
++Política de la República de Chile; en el Decreto con Fuerza de Ley N° 1- 19.653, de 2000,
++del Ministerio Secretaría General de la Presidencia, que fija el texto refundido, coordinado
++y sistematizado de la Ley N° 18.575, Orgánica Constitucional de bases generales de la
++Administración de Estado; en la Ley N° 20.529, sobre el Sistema Nacional de
++Aseguramiento de la Calidad de la Educación Parvularia, Básica y Media y su Fiscalización;
++en el Decreto con Fuerza de Ley N° 2, de 2009, del Ministerio de Educación, que fija el texto
++refundido, coordinado y sistematizado de la Ley N° 20.370 con las normas no derogadas
++del Decreto con Fuerza de Ley N° 1, de 2005; en la Ley N° 21.809, sobre convivencia, buen
++trato y bienestar de las comunidades educativas, con el objetivo de prevenir y erradicar el
++acoso escolar, la discriminación y todo tipo de violencia en los establecimientos
++educacionales; en la Ley N° 21.827, que establece medidas de seguridad, orden y respeto
++para la comunidad educativa; en la Ley N° 21.430, sobre garantías y protección integral de
++los derechos de la niñez y adolescencia; en la Resolución Exenta N° 137, de 2018, de la
++Superintendencia de Educación que aprobó las bases del modelo de fiscalización con
++enfoque en derechos; en el Decreto Supremo N° 181, de 2026, del Ministerio de Educación,
++que nombra al Superintendente de Educación; y en la Resolución N° 36, de 2024, de la
++Contraloria General de la República, que fija normas sobre exención del trámite de Toma
++de Razón.
++CONSIDERANDO:
++1. Que, de acuerdo a lo dispuesto en el artículo 47 de la Ley N° 20.529, se crea la
++Superintendencia de Educación, en adelante "la Superintendencia", como un "servicio
++público funcionalmente descentralizado y territorialmente desconcentrado, dotado de
++personalidad jurídica y patrimonio propio y que se relaciona con el Presidente de la
++República por intermedio del Ministerio de Educación".
++2. Que, de conformidad al artículo 48 de la Ley N° 20.529, el objeto de la
++Superintendencia será fiscalizar que los sostenedores de establecimientos
++educacionales reconocidos oficialmente por el Estado se ajusten a las leyes,
++1
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_002.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_002.txt
+new file mode 100644
+index 0000000..13d9408
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_002.txt
+@@ -0,0 +1,51 @@
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN EL ARTÍCULO
++16 J DE LA LEY GENERAL DE EDUCACIÓN
++Gobierno de Chile
++reglamentos e instrucciones que dicte la Superintendencia, en adelante "la normativa
++educacional". Asimismo, fiscalizará la legalidad del uso de los recursos por los
++sostenedores de los establecimientos subvencionados y que reciban aporte estatal y,
++respecto de los sostenedores de los establecimientos particulares pagados,
++fiscalizará la referida legalidad solo en caso de denuncia. Además, proporcionará
++información, en el ámbito de su competencia, a las comunidades educativas y otros
++usuarios e interesados, y atenderá las denuncias y requerimientos de estos, aplicando
++las sanciones que en cada caso corresponda.
++3. Que, el artículo 49 de la Ley N° 20.529, en su letra m), establece como atribución de
++la Superintendencia aplicar e interpretar administrativamente la normativa
++educacional cuyo cumplimiento le corresponde vigilar, e impartir instrucciones
++fundadas de general aplicación al sector sujeto a su fiscalización. Dicha facultad se
++ve reiterada y reforzada en el artículo 100, literal g) de la misma ley.
++4. Que, la Ley N° 21.827, que establece medidas de seguridad, orden y respeto para la
++comunidad educativa, incorporó el artículo 16 J a la Ley General de Educación,
++habilitando a los sostenedores para regular en sus reglamentos internos la revisión
++de mochilas, bolsos u otros efectos personales de los estudiantes, excluidas sus
++vestimentas, y la solicitud de exhibir o vaciar el contenido de sus bolsillos. De acuerdo
++al Mensaje que le dio origen, esta ley tiene por finalidad fortalecer la convivencia y la
++seguridad de los establecimientos educacionales mediante la incorporación de
++herramientas preventivas que permitan resguardar la integridad física y psíquica de
++los miembros de la comunidad educativa, con pleno respeto a los derechos
++tundamentales y en especial consideración del interés superior del niño, niña y
++adolescente.
++5. Que, el ejercicio de estas facultades está sujeto a condiciones y procedimientos
++destinados a proteger los derechos de los estudiantes y de las comunidades
++educativas, incluidos resguardos especíticos para quienes requieran apoyos
++especiales, y no autoriza actuaciones forzosas ni revisiones corporales o de las
++vestimentas que estén utilizando.
++6. Que, atendida la incidencia de estas actuaciones en la esfera personal de los
++estudiantes, resulta necesario precisar las exigencias para su incorporación en los
++reglamentos internos y su aplicación, de manera que las entidades sostenedoras y el
++personal autorizado cuenten con criterios que permitan compatibilizar una efectiva
++protección de la comunidad educativa con el respeto de los derechos de quienes sean
++objeto de estas medidas.
++7. Que, en virtud de lo expuesto, resulta necesario impartir instrucciones de carácter
++general dirigidas a las entidades sostenedoras de establecimientos educacionales
++con reconocimiento oficial del Estado que impartan educación básica y/o media, en
++sus distintas modalidades, respecto de las condiciones, procedimientos y resguardos
++aplicables al ejercicio de estas facultades, así como de su articulación con los
++instrumentos de gestión de la convivencia educativa, mediante la aprobación de la
++circular que forma parte de la presente resolución.
++RESUELVO:
++1° APRUÉBASE la presente Circular que imparte instrucciones sobre la implementación de la
++facultad de revisión de mochilas, bolsos u otros efectos personales regulada en el artículo
++16 J de la Ley General de Educación.
++2
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_003.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_003.txt
+new file mode 100644
+index 0000000..fb40e00
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_003.txt
+@@ -0,0 +1,52 @@
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN EL ARTICULO
++16 J DE LA LEY GENERAL DE EDUCACIÓN
++no de Chile
++INTRODUCCION
++La Ley N° 21.827, que establece medidas de seguridad, orden y respeto para la comunidad
++educativa, introdujo modificaciones a diversos cuerpos legales destinadas a resguardar el
++desarrollo de la actividad educativa y la integridad de sus participantes. Entre ellas,
++reconoce el derecho de la comunidad educativa a desempeñar sus funciones en un entorno
++de respeto y seguridad, contempla medidas para la protección de sus integrantes y fortalece
++las herramientas para abordar situaciones que afecten la convivencia educativa.
++En particular, incorporó a la Ley General de Educación un nuevo artículo 16 J, que faculta
++a los sostenedores para regular en sus reglamentos internos la revisión de mochilas, bolsos
++u otros efectos personales de los estudiantes, excluidas sus vestimentas, así como la
++solicitud de exhibir o vaciar el contenido de sus bolsillos, con sujeción a las condiciones y
++resguardos establecidos en dicha disposición.
++Atendida la incidencia de estas actuaciones en los derechos de los estudiantes, resulta
++necesario complementar su regulación legal mediante instrucciones que precisen las
++condiciones para su incorporación en los reglamentos internos y los procedimientos para
++su ejecución.
++En consecuencia, la presente Circular imparte instrucciones a las entidades sostenedoras
++sobre el ejercicio de estas facultades, a fin de asegurar su aplicación conforme a la
++normativa educacional y el respeto de los derechos de niños, niñas y adolescentes.
++FUENTES NORMATIVAS
++Por fuentes normativas se entienden aquellas normas de rango constitucional o legal,
++reglamentarias e instrucciones de carácter general emitidas por este Servicio, que fueron
++utilizadas, consultadas o tenidas a la vista, para la construcción de la presente Circular:
++Decreto N° 100, de 2005, del Ministerio Secretaría General de la Presidencia, que fija
++el texto refundido, coordinado y sistematizado de la Constitución Política de la
++República de Chile (CPR).
++2)
++Decreto, N° 873, de 1990, del Ministerio de Relaciones Exteriores, que aprueba la
++Convención Americana sobre Derechos Humanos, denominada "Pacto de San José
++de Costa Rica".
++3)
++Decreto N° 244, de 2022, del Ministerio de Relaciones Exteriores, que promulga el
++protocolo adicional a la Convención Americana sobre Derechos Humanos en materia
++de derechos económicos, sociales y culturales, denominada "Protocolo de San
++Salvador".
++4)
++Decreto N° 830, de 1990, del Ministerio de Relaciones Exteriores, que promulga la
++Convención sobre los Derechos del Niño (Convención de Derechos del Niño).
++5) Ley N° 20.609, que establece medidas contra la discriminación.
++6) Ley N° 21.430, sobre garantías y protección integral de los derechos de la niñez y
++adolescencia (Ley de Garantias de la Niñez).
++7) Ley N° 20.529, que crea el sistema nacional de aseguramiento de la calidad de la
++educación parvularia, básica y media y su fiscalización (Ley SAC).
++8)
++Decreto con Fuerza de Ley N° 2, de 2009, del Ministerio de Educación, que fija el
++texto refundido, coordinado y sistematizado de la Ley N° 20.370 con las normas no
++derogadas del Decreto con Fuerza de Ley N° 1, de 2005 (Ley General de Educación).
++3
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_004.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_004.txt
+new file mode 100644
+index 0000000..2204839
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_004.txt
+@@ -0,0 +1,55 @@
++de Educación
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISION DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN EL ARTÍCULO
++16 J DE LA LEY GENERAL DE EDUCACIÓN
++Gobierno de Chile
++Ley N° 21.809, sobre convivencia, buen trato y bienestar de las comunidades
++educativas, con el objetivo de prevenir y erradicar el acoso escolar, la discriminación
++y todo tipo de violencia en los establecimientos educacionales (Ley de Convivencia
++Educativa).
++10)
++Ley N° 21.827, que establece medidas de seguridad, orden y respeto para la
++comunidad educativa.
++11) Ley N° 20.422, que establece normas sobre igualdad de oportunidades e inclusión
++social de personas con discapacidad.
++12)
++Ley N° 21.545, que establece la promoción de la inclusión, la atención integral, y la
++protección de los derechos de las personas con trastorno del espectro autista en el
++ámbito social, de salud y educación.
++13) Decreto Supremo N° 315, de 2010, del Ministerio de Educación, que reglamenta
++requisitos de adquisición, mantención y pérdida del reconocimiento oficial del Estado
++a los establecimientos educacionales de educación parvularia, basica y media
++(Reglamento de los Requisitos del RO).
++14) Resolución Exenta N° 137, de 23 de febrero de 2018, de la Superintendencia de
++Educación, que aprueba bases del modelo de fiscalización con enfoque en derechos.
++15)
++Resolución Exenta N° 707, de 14 de diciembre de 2022, de la Superintendencia de
++Educación, que aprueba Circular sobre la aplicación de los principios de no
++discriminación e igualdad de trato en el ambito educativo.
++16)
++Resolución Exenta N° 586, de 27 de diciembre de 2023, de la Superintendencia de
++Educación, que aprueba Circular que imparte instrucciones referidas a la promoción
++de la inclusión, la atención integral y la protección de los derechos de párvulos y
++estudiantes con trastorno del espectro autista.
++ALCANCE
++Las presentes instrucciones estan dirigidas a las entidades sostenedoras de
++establecimientos educacionales que impartan educación básica y/o media, en sus distintas
++modalidades, tanto públicos como privados, que cuenten con reconocimiento oficial del
++Estado, y que decidan incorporar en sus reglamentos internos la revisión de mochilas,
++bolsos u otros efectos personales de los estudiantes, y/o la facultad de solicitaries que
++exhiban o vacien el contenido de los bolsillos de su vestimenta, para lo cual deberán sujetar
++su regulación y aplicación a las disposiciones de la presente Circular.
++Estas instrucciones no se aplican al nivel de educación parvularia, aun cuando este se
++imparta en un establecimiento que ofrezca además educación básica o media.
++IV.
++REGULACIONES SOBRE LAS MEDIDAS DE REVISIÓN DE MOCHILAS, BOLSOS U OTROS
++EFECTOS PERSONALES.
++De acuerdo con el artículo 16 J de la Ley General de Educación', los sostenedores de
++establecimientos educacionales están facultados para incorporar en sus reglamentos
++internos la medida de revisión de mochilas, bolsos u otros efectos personales de los
++estudiantes, excluidas sus vestimentas, a fin de prevenir el ingreso, uso, porte y posesión
++de elementos que puedan ser utilizados para agredir a otros, atentar contra la
++infraestructura del establecimiento o que sean potencialmente peligrosos para la comunidad
++1 Incorporado por el artículo 1 de la Ley N° 21.827, que establece medidas de seguridad, orden y respeto para
++la comunidad educativa (Ley Escuelas Protegidas).
++4
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_005.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_005.txt
+new file mode 100644
+index 0000000..379e363
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_005.txt
+@@ -0,0 +1,50 @@
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN EL ARTICULO
++16 J DE LA LEY GENERAL DE EDUCACION
++no de Chile
++educativa (en adelante "elementos de riesgo"). Asimismo, podrán regular la facultad de
++solicitar a los estudiantes que exhiban o vacíen el contenido de los bolsillos de su
++vestimenta.
++El deber de resguardar la seguridad y la integridad física y psíquica de la comunidad
++educativa debe armonizarse permanentemente con el respeto irrestricto a los derechos de
++los niños, niñas y adolescentes. En este marco, la adopción de medidas de prevención y
++respuesta ante situaciones de riesgo debe someterse a los principios de proporcionalidad?
++y de gradualidad, asegurando que se prioricen las estrategias pedagógicas, formativas y
++psicosociales antes de recurrir a mecanismos de mayor intensidad que inciden en la esfera
++personal.
++1. CONDICIONES GENERALES PARA LA IMPLEMENTACIÓN DE LAS MEDIDAS DE REVISIÓN
++Los establecimientos educacionales que decidan implementar estas medidas deberán
++señalarlo expresamente en su reglamento interno?. A su vez, deberán incluir las exigencias
++mínimas que establece la normativa educacional para su habilitación y regular el
++procedimiento conforme al cual se ejecutaran las revisiones.
++El ejercicio de estas facultades se deberá realizar en cumplimiento a lo dispuesto por el
++reglamento interno de cada establecimiento, resguardando la igualdad ante la ley, la no
++discriminación arbitraria, la vida privada y la honra de los involucrados, velando en todo
++momento por el interés superior del niño, niña y adolescente y garantizando el derecho a la
++educación.
++Queda estrictamente prohibido requerir al estudiante que se desvista, así como practicar
++revisiones corporales o inspecciones de las vestimentas que esté utilizando4.
++Las medidas de revisión solo podrán ser practicadas por el personal directivo, profesional
++o asistente de la educación que esté expresamente autorizado por el establecimiento
++educacional. Para dejar constancia de aquello, el reglamento interno deberá indicar los
++cargos o nombres de quienes estén facultados para practicar esta medida.
++Junto con ello, los establecimientos deberán acreditar que dicho personal fue capacitado
++para desarrollar los procedimientos de revisión conforme a la regulación dispuesta en su
++reglamento interno y a la normativa educacional aplicable a la materia, asi como para
++gestionar acciones de respuesta e implementar las estrategias en prevención de riesgos
++contempladas en el Plan Integral de Seguridad Educativa (PISE) que se vinculen al porte o
++uso de armas o elementos peligrosos, en atención a las orientaciones que elabore el
++Ministerio de Educación para dichos efectos.
++Esta capacitación deberá comprender detalladamente los alcances de la facultad en
++comento, las hipótesis de aplicación, sus límites, el conducto regular ante los posibles
++2 Para una mayor comprensión de la aplicación de este principio en materia educativa, se sugiere tener presente
++el examen de proporcionalidad que desarrolla el Dictamen N° 78, de 2026, de esta Superintendencia. Disponible
++en el sitio institucional: https://www.supereduc.cl/categoria-normativa/dictamenes/.
++3 En caso de no expresarlo en su normativa interna, el establecimiento educacional no estará habilitado para
++ejercer estas medidas de prevencion.
++4 Como se señaló, solo se podrá requerir que el estudiante exhiba el contenido de los bolsillos de su vestimenta
++5 Véanse las "Orientaciones para la prevención y el manejo de emergencias ante situaciones criticas,
++constitutivas de delito, que impactan gravemente el bienestar de las comunidades educativas", elaboradas por
++el Ministerio de Educación en conjunto con el Ministerio del Interior y Seguridad Publica, Superintendencia de
++Educación y Ministerio de Desarrollo Social y Familia. Disponible en:
++https://culturaeducativa.mineduc.gob.cl/comunidadec-educativas-protegidas/ o el que a futuro lo reemplace.à
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_006.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_006.txt
+new file mode 100644
+index 0000000..ab5c804
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_006.txt
+@@ -0,0 +1,49 @@
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN EL ARTÍCULO
++16 J DE LA LEY GENERAL DE EDUCACIÓN
++gobierno de enite
++resultados del examen o la negativa del estudiante, el manejo ante situaciones de riesgo y,
++en general, toda la regulación dispuesta por el establecimiento en la materia.
++2. MODALIDADES DE REVISIÓN Y REQUISITOS DE APLICACIÓN
++La regulación de estas medidas contempla su aplicación en dos niveles -uno de carácter
++general y otro individual y excepcional-, lo cual dependerá del mérito de los antecedentes y
++del riesgo que se pretende prevenir.
++2.1. Revisión general.
++La revisión general está orientada a inspeccionar los efectos personales del estudiantado y
++a solicitar la exhibición del contenido de los bolsillos de sus vestimentas. Esta herramienta
++debe circunscribirse a un mecanismo aleatorio o universal previamente establecido en el
++reglamento interno, por lo que no responderá a indicios ni a imputaciones contra un
++estudiante en particular, sino a una estrategia preventiva para la detección de riesgos que
++afecten la seguridad y la integridad de la comunidad educativa.
++Debido a ello, la regulación de este mecanismo, así como la adopción de la medida, debe
++someterse a criterios uniformes, predeterminados e imparciales, resguardando la igualdad
++ante la ley y la no discriminación arbitraria, y evitando cualquier tipo de estigmatización®. A
++modo ejemplar, podra delimitar su aplicación a determinados cursos o grupos cursos,
++pudiendo tambien segmentarse sobre la base de criterios aleatorios, tales como
++numeración de lista u orden alfabético, entre otros factores que decida el establecimiento,
++procurando conciliar la aplicación de la medida con el desarrollo regular de las actividades
++educativas.
++La regulación del procedimiento de revisión general deberá contemplar, a lo menos: el
++objetivo de la medida; qué autoridad individual o colegiada determinará la ocasión y alcance
++de su aplicación; la individualización del personal autorizado para su implementación; el
++deber de abstenerse de cualquier forma de contacto físico o exposición innecesaria de los
++involucrados; la designación de un lugar especialmente habilitado para la diligencia; las
++etapas y actuaciones que componen su aplicación, las cuales se deberán ajustar a las
++exigencias que señala la normativa; el medio a través del cual el personal autorizado dejará
++constancia de la negativa del estudiante; la forma y la persona encargada de la
++comunicación con los padres, madres y apoderados, así como con las autoridades
++competentes, según corresponda.
++A fin de contar con información para dar cumplimiento a la obligación de reportar
++semestralmente a la Secretaría Regional Ministerial de Educación competente, que se
++detalla en la sección IV.4, los establecimientos deben dejar registro escrito de cada
++aplicación de la medida, que consigne, a lo menos, su fecha, los cursos o grupos
++comprendidos, el personal interviniente y su resultado.
++2.2. Revisión excepcional e individual.
++Por su parte, la revisión excepcional e individual tiene como finalidad inspeccionar los
++efectos personales o solicitar la exhibición del contenido de los bolsillos de las vestimentas
++de uno o más estudiantes determinados, cuando existan motivos fundados y antecedentes
++objetivos que hagan presumir el ingreso, uso, porte y posesión de elementos de riesgo que
++amenacen la integridad de la comunidad educativa o de la infraestructura escolar.
++6 Véase la Circular sobre la aplicación de los principios de no discriminación e igualdad de trato en el ámbito
++educativo de esta Superintendencia. Disponible en el sitio institucional: https://www.supereduc.cl/categoria-
++normativa/circulares/
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_007.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_007.txt
+new file mode 100644
+index 0000000..a9709e4
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_007.txt
+@@ -0,0 +1,52 @@
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN EL ARTÍCULO
++16 J DE LA LEY GENERAL DE EDUCACIÓN
++Gobierno de Chile
++Tratandose de dos o más estudiantes, la diligencia se practicará respecto de cada uno de
++ellos por separado, con los resguardos y el registro individual que se indican a continuación.
++El procedimiento de revisión excepcional deberá contemplar, además de las disposiciones
++generales antes señaladas, la presencia permanente de, al menos, dos personas adultas
++pertenecientes al establecimiento, una de las cuales deberá integrar el equipo de
++convivencia educativa; y la designación de un lugar privado para practicar la diligencia
++dentro del establecimiento. Para la adopción de esta medida, los establecimientos deberán
++respetar los estándares minimos de resguardo y protección de los derechos del estudiante,
++garantizando en todo momento su dignidad e intimidad, y evitando cualquier exposición
++pública.
++Una vez practicada esta revisión excepcional, deberá levantarse un registro escrito y
++firmado por el personal que intervino en ella, el cual debe contener como minimo: la
++identificación del estudiante y de las personas adultas presentes; los motivos fundados y
++antecedentes que justificaron la adopción de la medida; el resultado de la diligencia y la
++descripción de los elementos encontrados, en caso de haberlos; y la hora de inicio y término
++de la actuación. Se entregará una copia de este documento al estudiante y a su padre,
++madre o apoderado, informando los mecanismos de reclamo disponibles regulados en el
++reglamento interno7.
++2.3. Reglas comunes a ambas revisiones.
++En todos los casos -ya sea en la revisión general o en la excepcional-, tratándose de
++estudiantes con discapacidad, necesidades educativas especiales, trastorno del espectro
++autista, condiciones de neurodivergencia o sensibilidades sensoriales acreditadas, se
++exigirá el acompañamiento previo y permanente de un profesional del Programa de
++Integración Escolar o del equipo de convivencia educativa con formación específica. La
++diligencia solo podrá llevarse a cabo previa contención emocional y mediante la
++implementación de los ajustes razonables que resulten necesarios conforme a las
++necesidades del estudiante. Asimismo, dicho profesional podrá oponerse fundadamente a
++la ejecución de la medida en resguardo del interés superior de los estudiantes, caso en el
++cual se dará término inmediato a la actuación®.
++Del mismo modo, tanto en la revisión general como en la excepcional, si el reglamento
++interno contempla la facultad de solicitar a los estudiantes que muestren o vacien el
++contenido de los bolsillos de su vestimenta, el personal autorizado podrá formular dicha
++solicitud. Al igual que la aplicación de las demás medidas, se ejercerá dirigiéndose al
++estudiante en términos claros y respetuosos, y será él mismo quien, de manera voluntaria,
++exhiba o extraiga los elementos que porte. Queda prohibido el contacto físico con el
++estudiante, asi como inspeccionar sus bolsillos y su vestimenta.
++Esta actuación deberá efectuarse evitando la exposición innecesaria de los involucrados,
++en el lugar habilitado para la diligencia y con sujeción a los demás resguardos y
++procedimientos de esta Circular, en especial los previstos para estudiantes con
++discapacidad, necesidades educativas especiales, trastorno del espectro autista,
++condiciones de neurodivergencia o sensibilidades sensoriales acreditadas. La negativa del
++estudiante no habilitará al personal para revisar sus vestimentas y deberá consignarse por
++escrito.
++7 De conformidad a lo dispuesto en el artículo 16 E, letra e) de la Ley General de Educación.
++8 La inobservancia de estos resguardos, en caso de ser acreditada en el respectivo procedimiento sancionatorio,
++será constitutiva de infracción grave, conforme a lo dispuesto en el inciso undécimo del artículo 16 J de la Ley
++General de Educación, en relación con el artículo 76 de la Ley SAC.
++7
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_008.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_008.txt
+new file mode 100644
+index 0000000..f83374e
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_008.txt
+@@ -0,0 +1,50 @@
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN EL ARTÍCULO
++16 J DE LA LEY GENERAL DE EDUCACIÓN
++obierno de Chili
++Los dos tipos de revisiones pueden ser ejercidos en cualquier momento de la jornada,
++debiendo el establecimiento velar por la compatibilidad de su aplicación con el correcto
++desarrollo de las actividades educativas.
++3. ACTUACIONES ANTE LA RESPUESTA DEL ESTUDIANTE Y LA DETECCIÓN DE ELEMENTOS DE
++RIESGO
++Los establecimientos educacionales no podrán practicar estas medidas de manera forzosa,
++por lo que se debe respetar en todo momento la voluntad del estudiante, quien podrá
++acceder a la revisión solicitada, o bien negarse a ella®.
++3.1. Si el estudiante accede a la revisión:
++a) No se hallan elementos de riesgo: el personal autorizado dará por concluida la
++diligencia de inmediato, restituirá al estudiante sus efectos personales y lo
++reincorporará sin dilación a sus actividades curriculares o extracurriculares.
++Tratandose de la revisión excepcional, se levantará igualmente el registro escrito a
++que se refiere el numeral 2.2, dejando constancia de que no se hallaron elementos de
++riesgo, y se entregará copia al estudiante y a su padre, madre o apoderado.
++b) Se hallan elementos de riesgo: se deberá contactar de inmediato al padre, madre o
++apoderado del estudiante para informar sobre la adopción de la medida y sus
++resultados, así como a Carabineros de Chile o a la Policia de Investigaciones, con el
++propósito de que adopten las medidas o procedimientos que correspondan en su
++ámbito de acción'°.
++Hasta la comparecencia de la policía, el estudiante permanecerá bajo resguardo y
++acompañamiento del personal autorizado, en un espacio distinto de la sala de clases
++y sin exposición pública, sin que se le exija declarar sobre los hechos. Tratándose de
++estudiantes con discapacidad, necesidades educativas especiales, trastorno del
++espectro autista, condiciones de neurodivergencia o sensibilidades sensoriales
++acreditadas, se mantendrá el acompañamiento del profesional a que se refiere el
++numeral 2.3.
++Los elementos hallados no serán alterados ni manipulados más allá de lo
++indispensable para evitar riesgos, se mantendrán en un espacio de custodia seguro y
++restringido y se pondran a disposición de la autoridad que concurra.
++3.2. Si el estudiante se niega a la revisión.
++En este caso el personal del establecimiento encargado de la ejecución de la medida dejará
++constancia por escrito de aquella circunstancia.
++Ante ello, se deberá contactar de inmediato con el padre, madre o apoderado del estudiante
++a fin de requerir su comparecencia para la revisión de las pertenencias o del contenido de
++los bolsillos de su vestimenta en presencia del personal autorizado11. En aquel contacto el
++tutor podrá autorizar expresamente la asistencia al establecimiento de otro adulto
++responsable para esta gestión, precisando su identidad y cuál es el vínculo con el
++9 Artículo 16 J, inciso 7°, de la Ley General de Educación.
++10 En concordancia con el deber de denunciar los hechos que pudieren revestir caracteres de delito, dispuesto
++en el artículo 175 del Código Procesal Penal.
++11 Se debe considerar que la concurrencia del padre, madre o apoderado en virtud de esta situación no podrá
++ser considerada, para ningún efecto, como salida intempestiva o injustificada de labores en los términos de la
++letra a) del número 4 del artículo 160 del Código del Trabajo, debiendo los empleadores otorgar las facilidades
++necesarias para el resguardo del interés superior del niño, niña o adolescente.
++8
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_009.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_009.txt
+new file mode 100644
+index 0000000..d2a9e6b
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_009.txt
+@@ -0,0 +1,54 @@
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN ELARTÍCULO
++16 J DE LA LEY GENERAL DE EDUCACIÓN
++Gobierno de Chile
++estudiante. Con todo, el establecimiento no podrá aplicar medidas disciplinarias al padre,
++madre o apoderado por no haber concurrido ante la situación de emergencia, o por haberlo
++hecho tardíamente 12
++En base a ello, se procederá de la siguiente manera:
++a) El padre, madre o apoderado confirma su asistencia o la de otro adulto responsable:
++el estudiante permanecerá bajo resguardo y acompañamiento del personal
++autorizado, en un espacio adecuado y habilitado para la diligencia, distinto de la sala
++de clases y sin exposición pública, por un lapso que no podrá exceder de dos horas
++lectivas1. Tratándose de estudiantes con discapacidad, necesidades educativas
++especiales, trastorno del espectro autista, condiciones de neurodivergencia o
++sensibilidades sensoriales acreditadas, se mantendrá el acompañamiento del
++profesional en los términos ya expuestos. Una vez que concurra, el adulto
++compareciente revisará las pertenencias del estudiante en presencia de éste y del
++personal autorizado.
++b) El padre, madre o apoderado manifiesta que no asistirá, no se logra contacto o no
++concurre dentro del plazo de espera: el estudiante será reincorporado a las
++actividades lectivas sin los efectos personales en cuestión. En tal caso, el
++establecimiento podrá custodiarlos hasta el término de la jornada escolar, como
++medida de resguardo de caracter no sancionatorio, en un espacio seguro y restringido
++y sin abrirlos ni revisarlos, y los restituirá al finalizar aquella. Previamente, el
++estudiante podrá extraer los elementos básicos e indispensables para sus actividades
++académicas o bien le serán provistos por el establecimiento; asimismo, podrá retirar
++medicamentos, dispositivos de apoyo y demás efectos de uso personal
++imprescindibles para su jornada educativa.
++c) Persiste la negativa en presencia de su padre, madre, apoderado o de la persona
++designada: el adulto responsable debera retirar las pertenencias cuestionadas del
++establecimiento educacional y el estudiante deberá ser reincorporado a clases,
++dandole la oportunidad de extraer los elementos basicos e indispensables senalados
++en el acápite anterior para el resto de su jornada, o bien que sean provistos por el
++establecimiento. En este caso, el sostenedor deberá dejar constancia escrita de lo
++ocurrido y deberá informar sobre dichos antecedentes a la Oficina Local de la Niñez
++(OLN) que sea competente14.
++La regulación de estas medidas podra articularse con la activación de los protocolos de
++actuación y procedimientos relativos a la protección e investigación de situaciones de
++acoso, violencia y discriminación, así como con los procedimientos disciplinarios regulados
++en el reglamento interno. De igual modo, el equipo de convivencia educativa deberá evaluar
++la situación y adoptar las medidas de acompanamiento y seguimiento necesarios, asi como
++evaluar la pertinencia de derivación a otras instituciones u organismos que resulten
++competentes.
++Con todo, en caso de sorprenderse a un estudiante usando, portando o en posesión, sin
++que medie revisión alguna, de armas u otros elementos cuyo uso, porte o posesión pueda
++12 Naturalmente, en aplicación del principio de responsabilidad en la disciplina escolar, tampoco resulta
++procedente sancionar al estudiante por hechos u omisiones de su apoderado.
++13 Según el artículo 6 del Estatuto Docente, la hora docente de aula es de 45 minutos como máximo
++14 Según el artículo 65 de la Ley de Garantías de la Niñez, la OLN es la institución encargada a nivel local y
++comunal de la protección integral, promoción, prevención y garantía de los derechos de la niñez y adolescencia
++No obstante, atendida su instalación gradual prevista en el articulo primero transitorio de la misma ley, en
++aquellas comunas donde aún no se haya implementado, corresponderá recurrir a la Oficina de Protección de
++Derechos (OPD) competente.
++9
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_010.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_010.txt
+new file mode 100644
+index 0000000..3fb9b9d
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_010.txt
+@@ -0,0 +1,50 @@
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN EL ARTÍCULO
++16 J DE LA LEY GENERAL DE EDUCACIÓN
++Gobierno de Chi
++ser constitutivo de delito15, no será necesaria la aplicación de los procedimientos descritos
++en esta Circular, debiendo el personal del establecimiento cumplir con el deber de denunciar
++ante las autoridades competentes conforme a las normas generales16. Mientras llega la
++policía, el estudiante permanecerá acompañado por el personal autorizado en un lugar
++distinto de la sala de clases, resguardado de la vista de los demás, y no se le pedirá que
++relate lo ocurrido. Si se trata de estudiantes con discapacidad, necesidades educativas
++especiales, trastorno del espectro autista, neurodivergencia o sensibilidades sensoriales
++acreditadas, lo acompañará el profesional señalado en el numeral 2.3.
++4. ACTUACIONES POSTERIORES A LA APLICACIÓN DE LAS MEDIDAS
++Respecto de la aplicación de cualquiera de estas medidas, los padres, madres y
++apoderados dispondrán de los canales internos para la recepción de reclamos, denuncias
++u otros requerimientos, regulados en el reglamento interno según lo dispuesto en el artículo
++16 E, letra e) de la Ley General de Educación.
++Asimismo, en conformidad a la ley, los establecimientos educacionales deberán regular en
++su reglamento interno los supuestos objetivos que, sobre la base del resultado de las
++medidas de revisión, darán lugar a la intervención del coordinador o coordinadora de
++convivencia educativa, a fin de que implemente las estrategias para la gestión de
++situaciones de riesgo que forman parte de su plan de gestión de convivencia educativa17.
++Por último, las entidades sostenedoras tendrán el deber de informar al Ministerio de
++Educación la incorporación de estas medidas en los reglamentos internos de los
++establecimientos que administran. De igual manera, deberán reportar semestralmente a la
++Secretaría Regional Ministerial de Educación respectiva el número de registros efectuados
++-sean generales o excepcionales- y la cantidad de armas o elementos prohibidos o de riesgo
++que fueron detectados, categorizados conforme a las instrucciones que imparta el Ministerio
++para dichos efectos18.
++5. CONSIDERACIONES FINALES
++La incorporación y aplicación de las medidas reguladas en esta Circular deberán articularse
++con las acciones preventivas y formativas del establecimiento y con su plan de gestión de
++convivencia educativa, regulado en el artículo 16 D de la Ley General de Educación. Esta
++articulación deberá orientar el abordaje de los factores de riesgo identificados y la adopción
++de acciones pedagógicas y psicosociales destinadas a promover el buen trato y prevenir la
++violencia en la comunidad educativa.
++V.
++ENTRADA EN VIGENCIA
++La presente Circular entrará en vigencia a partir de su publicación en el sitio web
++institucional www. supereduc.cl. Sin embargo, las medidas de revisión de mochilas o efectos
++personales solo podrán aplicarse una vez que toda su regulación sea incorporada al
++reglamento interno del establecimiento educacional, conforme a las normas para su
++aprobación, y con su consecuente difusión a los miembros de la comunidad educativa.
++15 En alguna de las hipótesis de flagrancia previstas en el artículo 130 del Código Procesal Penal.
++16 Ver artículo 175 y siguientes del Código Procesal Penal.
++17 Al respecto, véase el documento "Plan de gestión de la convivencia educativa: Orientaciones para su revisión
++y actualización en el marco de la Ley N° 21.809" del Ministerio de Educación. Disponible en el sitio:
++https://culturaeducativa.mineduc.gob.cl/recursos-convivencia/.
++18 Artículo 16 J, inciso final, de la Ley General de Educación.
++10
+diff --git a/20_insumos/ocr/rex_808_revision_mochilas/pagina_011.txt b/20_insumos/ocr/rex_808_revision_mochilas/pagina_011.txt
+new file mode 100644
+index 0000000..7732950
+--- /dev/null
++++ b/20_insumos/ocr/rex_808_revision_mochilas/pagina_011.txt
+@@ -0,0 +1,28 @@
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE LA IMPLEMENTACIÓN DE LA FACULTAD DE
++REVISIÓN DE MOCHILAS, BOLSOS U OTROS EFECTOS PERSONALES REGULADAS EN EL ARTÍCULO
++16 J DE LA LEY GENERAL DE EDUCACIÓN
++Gobierno de Chile
++2° PUBLIQUESE, una vez totalmente tramitada la presente resolución exenta en el sitio web
++institucional y un extracto de la misma en el Diario Oficial.
++3° DÉJASE CONSTANCIA, que la Circular aprobada en el resuelvo 1° entrará en vigencia a
++contar de su publicación en el sitio web institucional www.supereduc.cl.
++4° REMÍTASE, copia de la presente resolución exenta a todas las Direcciones Regionales de
++la Superintendencia de Educación, con la finalidad de que conozcan y apliquen los
++preceptos aquí contenidos.
++ANÓTESE, PUBLÍQUESE Y COMUNÍQUESE
++REPURENOCHON DE CHI
++SUPERINTENOENCIA DE EDUCACIO
++oft
++•MAURICIO ARARRAZABAL CERPA
++SUPERINTE SUPERINTENDENTE DE EDUCACIÓN
++Distribución:
++- Sostenedores
++- Gabinete Superintendente
++- Subsecretaría de Educación.
++- División de Educación General
++- Dirección de Educación Pública
++- División Fiscalía
++- División Fiscalización
++- División de Comunicaciones y Denuncias
++- Intendencia de Educación Parvularia
++- Direcciones Regionales de la Superintendencia
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_001.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_001.txt
+new file mode 100644
+index 0000000..aac9d6a
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_001.txt
+@@ -0,0 +1,54 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++CAC/JLC
++Gobierno de Chil
++•CIA DE EDU
++FISCAL
++APRUEBA CIRCULAR
++QUE
++IMPARTE
++INSTRUCCIONES SOBRE REGLAMENTOS
++INTERNOS DE LOS ESTABLECIMIENTOS
++EDUCACIONALES DE ENSEÑANZA BÁSICA Y
++MEDIA CON RECONOCIMIENTO OFICIAL DEL
++ESTADO.
++RESOLUCIÓN EXENTA N° U 852
++Superintendencia de Educación
++I TOTALMENTE TRAMITADO
++SANTIAGO,
++1 0 DIC 2026
++VISTO:
++Lo dispuesto en el Decreto N° 100, de 2005, del Ministerio Secretaría General de la Presidencia, que fija el
++texto refundido, coordinado y sistematizado de la Constitución Política de la República; en el Decreto con
++Fuerza de Ley N° 1-19.653, de 2000, del mismo Ministerio, que fija el texto refundido, coordinado y
++sistematizado de la Ley N° 18.575; en la Ley N° 20.529; en el Decreto con Fuerza de Ley N° 2, de 2009
++del Ministerio de Educación (Ley General de Educación); en el Decreto con Fuerza de Ley N° 2, de 1998
++del Ministerio de Educación (Ley de Subvenciones); en las Leyes N° 21.430, N° 21.809 y N° 21.827; en el
++Decreto Supremo N° 315, de 2010, del Ministerio de Educación; en el Decreto Supremo N° 181, de 2026
++del Ministerio de Educación que nombra al Superintendente de Educación; y en la Resolución N° 36, de
++2024, de la Contraloría General de la República.
++CONSIDERANDO:
++1. Que, de acuerdo a lo dispuesto en el artículo 47 de la Ley N° 20.529, se crea la Superintendencia
++de Educación, en adelante "la Superintendencia", como un "servicio público funcionalmente
++descentralizado y territorialmente desconcentrado, dotado de personalidad jurídica y patrimonio
++propio y que se relaciona con el Presidente de la República por intermedio del Ministerio de
++Educación".
++2. Que, de conformidad al artículo 48 de la Ley N° 20.529, el objeto de la Superintendencia será
++fiscalizar que los sostenedores de establecimientos educacionales reconocidos oficialmente por el
++Estado se ajusten a las leyes, reglamentos e instrucciones que dicte la Superintendencia, en
++adelante la normativa educacional. Asimismo, fiscalizará la legalidad del uso de los recursos por
++los sostenedores de los establecimientos subvencionados y que reciban aporte estatal y, respecto
++de los sostenedores de los establecimientos particulares pagados, fiscalizará la referida legalidad
++solo en caso de denuncia. Además, proporcionará información, en el ámbito de su competencia, a
++las comunidades educativas y otros usuarios e interesados, y atenderá las denuncias y
++requerimientos de estos, aplicando las sanciones que en cada caso corresponda.
++3. Que, el artículo 49 de la Ley N° 20.529, en su letra m), establece como atribución de la
++Superintendencia aplicar e interpretar administrativamente la normativa educacional cuyo
++cumplimiento le corresponde vigilar, e impartir instrucciones fundadas de general aplicación al sector
++sujeto a su fiscalización. Dicha facultad se ve reiterada y reforzada en el artículo 100, literal g) de la
++misma ley.
++4.
++Que, la Constitución Política de la República, así como diversas normas y tratados internacionales
++ratificados por Chile, entre ellos la Declaración Universal de Derechos Humanos, el Pacto
++Internacional de Derechos Económicos, Sociales y Culturales, la Convención Americana de
++Derechos Humanos, garantizan el derecho a la educación, la que debe ser orientada al desarrollo
++integral de la persona y al respeto de los derechos humanos
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_002.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_002.txt
+new file mode 100644
+index 0000000..5d8aae3
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_002.txt
+@@ -0,0 +1,56 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++Que, en la legislación nacional, el Decreto con Fuerza de Ley N° 2, de 2009, del Ministerio de
++Educación (Ley General de Educación), en su artículo 46, letra f), señala que una de las condiciones
++que deben acreditar las entidades sostenedoras para obtener y mantener el reconocimiento oficial
++de sus establecimientos educacionales, es contar con un reglamento interno que regule las
++relaciones entre el establecimiento y los distintos actores de la comunidad educativa. Dicho
++instrumento debe regular las mas diversas materias de tuncionamiento de los establecimientos
++educacionales, constituyendose en un eje central de su gestión; específicamente en cuanto a
++convivencia educativa, la descripción de su contenido está esencialmente regulada en el artículo 16
++E del mismo cuerpo normativo. Esta obligación es complementada en el artículo 6, literal d), del
++Decreto con Fuerza de Ley N° 2, de 1998, del Ministerio de Educación (Ley de Subvenciones), como
++un requisito para impetrar la subvención escolar.
++6. Que, en virtud del mandato legal antes señalado, resultó necesario impartir instrucciones de carácter
++general dirigidas a las entidades sostenedoras, respecto de los contenidos mínimos que debían
++incorporar en los reglamentos internos de los establecimientos educacionales, lo que se materializó
++con la dictación de la Resolución Exenta N° 482, de 2018, de esta Superintendencia de Educación,
++que aprueba Circular que imparte instrucciones sobre reglamentos internos de los establecimientos
++educacionales de enseñanza básica y media con reconocimiento oficial del Estado.
++7. Que, habiendo transcurrido más de ocho años de vigencia de la antedicha Circular, a propósito del
++surgimiento de nuevos cuerpos legales que inciden en la materia, como la Ley N° 21.430, sobre
++garantías y protección integral de los derechos de la niñez y adolescencia y, en especial, las recientes
++Leyes N° 21.809, sobre convivencia, buen trato y bienestar de las comunidades educativas y N°
++21.827, que establece medidas de seguridad, orden y respeto para la comunidad educativa, se ha
++hecho necesario revisar las regulaciones emitidas por este Servicio y, consecuencialmente,
++actualizar el marco normativo que rige a los reglamentos internos de los establecimientos educativos.
++8. Que, en este proceso de actualización de las instrucciones vigentes esta Superintendencia de
++Educación optó por abordar la regulación de los conceptos y procedimientos aplicables a la disciplina
++escolar de manera diferenciada respecto de otras materias comprendidas en los reglamentos
++internos, razón por la cual son tratadas en la Circular que imparte instrucciones sobre la aplicación
++de medidas formativas y disciplinarias en los establecimientos educacionales de enseñanza básica
++y media.
++9. Que, en vista de lo anterior, la presente Circular tiene por finalidad actualizar las instrucciones
++dirigidas a las entidades sostenedoras de establecimientos educacionales con reconocimiento oficial
++del Estado que impartan educación básica y media, en relación con la elaboración, contenido,
++difusión, implementación y el cumplimiento de sus reglamentos internos.
++RESUELVO:
++1° APRUÉBASE la siguiente Circular que imparte instrucciones sobre reglamentos internos de los
++establecimientos educacionales de enseñanza básica y media con reconocimiento oficial del Estado, cuyos
++Anexos N° 1 a N° 6 forman parte integrante de ella.
++L.
++IV.
++CIRCULAR QUE IMPARTE INSTRUCCIONES SOBRE REGLAMENTOS INTERNOS DE LOS ESTABLECIMIENTOS
++EDUCACIONALES DE ENSEÑANZA BÁSICA Y MEDIA CON RECONOCIMIENTO OFICIAL DEL ESTADO
++INTRODUCCIÓN..
++FUENTES NORMATIVAS...
++ALCANCE..
++DE LOS REGLAMENTOS INTERNOS ...
++1. DEFINICIÓN
++2. FUENTE LEGAL DE LA OBLIGACIÓN
++3. PRINCIPIOS...
++a) Dignidad del ser humano.
++. 6
++6
++6
++2
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_003.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_003.txt
+new file mode 100644
+index 0000000..f47bcee
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_003.txt
+@@ -0,0 +1,80 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++b) Interés superior del niño, niña y adolescente
++c) No discriminación arbitraria e inclusión ...
++d) Legalidad ...
++e) Transparencia...
++f) Participación..
++g) Autonomía y diversidad ..
++h) Responsabilidad..
++1) Derecho y deber preferente de los padres de educar a sus hijos ..
++j) Autonomía progresiva ....
++k) Buen trato y seguridad..
++V. DE LA COMUNIDAD EDUCATIVA Y LOS CONTENIDOS MÍNIMOS DEL REGLAMENTO INTERNO..
++V. 1 DERECHOS Y DEBERES DE LA COMUNIDAD EDUCATIVA.
++V.1.1 Estudiantes..
++V.1.2 Padres, madres y apoderados ...
++V.1.3 Profesionales y asistentes de la educación ..
++V.1.4 Equipos docentes directivos ..
++V.1.5 Sostenedores.
++V.2 REGULACIONES TÉCNICO-ADMINISTRATIVAS
++V.3 ADMISIÓN ..
++V.4 PAGOS Y BECAS EN FINANCIAMIENTO COMPARTIDO
++V.5 UNIFORME ESCOLAR Y PRESENTACIÓN PERSONAL
++V.6 GESTIÓN PEDAGÓGICA ..
++V.6.1 Regulaciones técnico-pedagógicas
++V.6.2 Conductas esperadas y reconocimientos
++V.6.3 Cancelación de matrícula por repitencia .
++V.6.4 Estudiantes embarazadas, madres y padres
++V.6.5 Salidas pedagógicas y viajes de estudio..
++V.7 SEGURIDAD Y RESGUARDO DE DERECHOS.
++V.7.1 Plan Integral de Seguridad Escolar..
++V.7.2 Protocolo de accidentes escolares
++V.7.3 Resguardo de la salud..
++V.7.4 Estudiantes con trastorno del espectro autista y desregulación emocional y conductual..
++V.7.5 Medidas inmediatas ante hechos de violencia ....
++V.7.6 Revisión de mochilas, bolsos y efectos personales
++V.7.7 Recursos tecnológicos de detección de armas ..
++V.8 INSTANCIAS DE PARTICIPACIÓN .....
++V.8.1 Consejo Escolar y Comité de Buena Convivencia.
++V.8.2 Procesos participativos de actualización.
++V.9 CONVIVENCIA EDUCATIVA Y BUEN TRATO ..
++V.9.1 Equipo y coordinador de convivencia
++V.9.2 Plan de Gestión de Convivencia Educativa
++V.9.3 Deber de reporte ...
++V.9.4 Respuestas ante situaciones que afectan la buena convivencia
++V.9.5 Reglas comunes de los protocolos de actuación..
++V.9.6 Protocolos obligatorios de convivencia educativa.
++V.9.7 Medidas de protección ...
++V.9.8 Procedimientos de investigación
++V.9.9 Violencia de género ..
++V.9.10 Gestión colaborativa de conflictos.
++VI.
++DISPOSICIONES PROHIBIDAS POR LA NORMATIVA EDUCACIONAL.
++VII.
++APROBACIÓN, ACTUALIZACIÓN Y DIFUSIÓN DEL REGLAMENTO INTERNO .
++6
++. 7
++. 7
++7
++7
++7
++- 8
++8
++8
++13
++13
++14
++14
++14
++14
++14
++14
++14
++15
++16
++16
++16
++16
++16
++17
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_004.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_004.txt
+new file mode 100644
+index 0000000..cdcc642
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_004.txt
+@@ -0,0 +1,48 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++1. APROBACIÓN Y ACTUALIZACIÓN ...
++2. DIFUSIÓN ....
++VIII. FISCALIZACIÓN ....
++IX.
++ENTRADA EN VIGENCIA...
++.. 17
++.... 17
++.... 18
++•.. 18
++INTRODUCCIÓN
++Esta Circular imparte instrucciones generales a los sostenedores de establecimientos educacionales con
++reconocimiento oficial del Estado sobre la elaboración, contenido, aprobación, difusión y cumplimiento de
++sus reglamentos internos.
++Su objeto es sistematizar en un solo instrumento las disposiciones legales y reglamentarias vigentes, para
++facilitar su comprensión y cumplimiento. Lo que esta Circular no exige queda entregado a la autonomía de
++cada establecimiento, conforme a su proyecto educativo, en el marco de la normativa educacional vigente.
++Las materias relativas a faltas, medidas formativas y disciplinarias, sus procedimientos y la gestión
++colaborativa de conflictos se rigen por la Circular de esta Superintendencia que regulará esas materias.
++FUENTES NORMATIVAS
++Esta Circular se funda en las siguientes normas e instrucciones:
++1. Decreto N° 100, de 2005, del Ministerio Secretaría General de la Presidencia, que fija el texto
++retundido, coordinado y sistematizado de la Constitución Política de la República (CPR).
++2. Decreto N° 830, de 1990, del Ministerio de Relaciones Exteriores, que promulga la Convención
++sobre los Derechos del Niño.
++3. Decreto N° 326, de 1989, del Ministerio de Relaciones Exteriores, que promulga el Pacto
++Internacional de Derechos Económicos, Sociales y Culturales.
++4. Decreto N° 873, de 1990, del Ministerio de Relaciones Exteriores, que aprueba la Convención
++Americana sobre Derechos Humanos, denominada "Pacto de San José de Costa Rica".
++5. Decreto con Fuerza de Ley N° 2, de 2009, del Ministerio de Educación, que fija el texto refundido,
++coordinado y sistematizado de la Ley N° 20.370 con las normas no derogadas del Decreto con
++Fuerza de Ley N° 1, de 2005 (Ley General de Educación o LGE).
++6. Decreto con Fuerza de Ley N° 2, de 1998, del Ministerio de Educación, que fija el texto refundido,
++coordinado y sistematizado del Decreto con Fuerza de Ley N° 2, de 1996, sobre subvención del
++Estado a establecimientos educacionales (Ley de Subvenciones).
++7. Decreto con Fuerza de Ley N° 1, de 1996, del Ministerio de Educación, que fija el texto refundido,
++coordinado y sistematizado de la Ley N° 19.070, que aprobó el Estatuto de los Profesionales de la
++Educación, y de las leyes que la complementan y modifican (Estatuto Docente).
++8. Ley N° 19.979, que modifica el régimen de jornada escolar completa diurna y otros cuerpos legales.
++9. Ley N° 20.529, que crea el sistema nacional de aseguramiento de la calidad de la educación
++parvularia, básica y media y su fiscalización.
++10. Ley N° 20.609, que establece medidas contra la discriminación.
++11. Ley N° 20.845, de inclusión escolar, que regula la admisión de los y las estudiantes, elimina el
++financiamiento compartido y prohíbe el lucro en establecimientos educacionales que reciben
++aportes del Estado.
++12. Ley N° 21.040, que crea el sistema de educación pública.
++13. Ley N° 21.109, que establece un estatuto de los asistentes de la educación pública.
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_005.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_005.txt
+new file mode 100644
+index 0000000..b9fc0ce
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_005.txt
+@@ -0,0 +1,50 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Caile
++14. Ley N° 21.430, sobre garantías y protección integral de los derechos de la niñez y adolescencia
++(Ley de Garantías de la Niñez).
++15. Ley N° 21.545, que establece la promoción de la inclusión, la atención integral y la protección de
++los derechos de las personas con trastorno del espectro autista en el ambito social, de salud y
++educación.
++16. Ley N° 21.643, que modifica el Código del Trabajo y otros cuerpos legales, en materia de
++prevención, investigación y sanción del acoso laboral, sexual o de violencia en el trabajo.
++17. Ley N° 21.675, que estatuye medidas para prevenir, sancionar y erradicar la violencia en contra de
++las mujeres, en razon de su genero.
++18. Ley N° 21.801, que regula el uso de dispositivos móviles en los establecimientos educacionales y
++promueve la educacion digital.
++19. Ley N° 21.809, sobre convivencia, buen trato y bienestar de las comunidades educativas, con el
++objetivo de prevenir y erradicar el acoso escolar, la discriminación y todo tipo de violencia en los
++establecimientos educacionales.
++20. Ley N° 21.827, que establece medidas de seguridad, orden y respeto para la comunidad educativa
++21. Decreto Supremo N° 315, de 2010, del Ministerio de Educación, que reglamenta requisitos de
++adquisición, mantención y pérdida del reconocimiento oficial del Estado a los establecimientos
++educacionales de educación parvularia, básica y media (Reglamento de los Requisitos del RO).
++22. Decreto Supremo N° 24, de 2005, del Ministerio de Educación, que reglamenta consejos escolares
++(Reglamento de Consejos Escolares).
++23. Decreto Supremo N° 215, de 2009, del Ministerio de Educación, que reglamenta uso de uniforme
++escolar.
++24. Decreto Supremo N° 524, de 1990, del Ministerio de Educación, que aprueba reglamento general
++de organización y funcionamiento de los centros de alumnos de los establecimientos educacionales
++de segundo ciclo de enseñanza básica y enseñanza media, reconocidos oficialmente por el
++Ministerio de Educación.
++25. Decreto Supremo N° 565, de 1990, del Ministerio de Educación, que aprueba reglamento general
++de centros de padres y apoderados para los establecimientos educacionales reconocidos
++oficialmente por el Ministerio de Educación.
++26. Decreto Supremo N° 327, de 2019, del Ministerio de Educación, que aprueba reglamento que
++establece los derechos y deberes de los apoderados.
++27. Decreto Supremo N° 313, de 1972, del Ministerio del Trabajo y Previsión Social, que incluye a
++escolares en seguro de accidentes de acuerdo con la Ley N° 16.744.
++28. Resolución Exenta N° 30, de 2021, de la Superintendencia de Educación, que aprueba Circular
++sobre registros de información que deben mantener los establecimientos educacionales con
++reconocimiento oficial, modificada por la Resolución Exenta N° 432, de 2023
++29. Resolución Exenta N° 193, de 2018, de la Superintendencia de Educación, que aprueba Circular
++normativa sobre alumnas embarazadas, madres y padres estudiantes.
++30. Resolución Exenta N° 812, de 2021, de la Superintendencia de Educación, que establece Circular
++que garantiza el derecho a la identidad de género de niñas, niños y adolescentes en el ámbito
++educacional.
++31. Resolución Exenta N° 586, de 2023, de la Superintendencia de Educación, que aprueba Circular
++que imparte instrucciones referidas a la promoción de la inclusión, la atención integral y la
++protección de los derechos de parvulos y estudiantes con trastorno del espectro autista.
++32. Resolución Exenta N° 580, de 2025, de la Superintendencia de Educación, que aprueba Circular
++sobre la acreditación del cambio de condición socioeconómica en establecimientos que se
++mantienen en el régimen de financiamiento compartido.
++5
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_006.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_006.txt
+new file mode 100644
+index 0000000..cd23678
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_006.txt
+@@ -0,0 +1,43 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++obierno de Chile
++33. Resolución Exenta N° 181, de 2026, de la Superintendencia de Educación, que aprueba Circular
++que imparte instrucciones sobre el uso de dispositivos móviles electrónicos de comunicación
++personal en los establecimientos educacionales.
++34. Resolución Exenta N° 808, de 2026, de la Superintendencia de Educación, que aprueba Circular
++sobre la revisión de mochilas, bolsos u otros efectos personales de los estudiantes.
++ALCANCE
++Estas instrucciones se dirigen a todos los establecimientos que imparten educación básica o media, en
++cualquiera de sus modalidades, públicos o privados, que cuenten con reconocimiento oficial del Estado.
++Los que además impartan educación parvularia se rigen, en ese nivel, por la circular respectiva.
++IV.
++DE LOS REGLAMENTOS INTERNOS
++1. DEFINICIÓN
++El reglamento interno es el instrumento elaborado por la comunidad educativa, conforme a los valores del
++proyecto educativo institucional, que regula las relaciones entre el establecimiento y todas las personas
++que integran la comunidad educativa, para permitir el ejercicio de sus derechos y el cumplimiento de sus
++deberes (artículos 9 y 46, letra f), LGE).
++El reglamento interno es obligatorio para todos los integrantes de la comunidad educativa: estudiantes,
++padres, madres y apoderados, profesionales y asistentes de la educación, equipos docentes directivos y
++sostenedores. Es un instrumento único, aunque se componga de capítulos, protocolos o anexos. El llamado
++"Manual de Convivencia" es parte del reglamento interno y no un documento independiente. No debe
++contundirse con el Reglamento Interno de Orden, Higiene y Seguridad que exige la legislación laboral.
++2. FUENTE LEGAL DE LA OBLIGACIÓN
++Contar con un reglamento interno es requisito para obtener y mantener el reconocimiento oficial (artículo
++46, letra f), LGE, y artículo 8 del Reglamento de los Requisitos del RO). Para los establecimientos
++subvencionados o que reciben aportes del Estado, es además requisito para impetrar la subvención
++(artículo 6, letra d), Ley de Subvenciones).
++Los establecimientos deben mantener su reglamento interno actualizado conforme a la normativa vigente
++y aplicarlo en los casos que este regula, incluidas las exigencias que el propio establecimiento haya fijado
++por sobre el minimo legal.
++3. PRINCIPIOS
++El contenido y la aplicación del reglamento interno deben respetar los principios del sistema educativo
++(artículo 3 LGE) y los que sustentan la protección integral de niños, niñas y adolescentes (Ley de Garantías
++de la Niñez). Son especialmente relevantes los siguientes:
++A) DIGNIDAD DEL SER HUMANO
++El reglamento interno debe resguardar la dignidad y la integridad física y moral de todos los integrantes de
++la comunidad educativa. Ninguno puede ser objeto de tratos vejatorios o degradantes ni de maltrato
++psicológico (artículo 3, letra n), LGE; artículo 28 de la Convención sobre los Derechos del Niño).
++B) INTERES SUPERIOR DEL NINO, NINA Y ADOLESCENTE
++Toda decisión que afecte a estudiantes debe considerar primordialmente su interés superior, evaluado
++segun sus circunstancias concretas: edad, madurez, necesidades y contexto (artículo 7 de la Ley de
++Garantías de la Niñez). Cuando hay varios estudiantes involucrados, se pondera el interés de cada uno.
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_007.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_007.txt
+new file mode 100644
+index 0000000..91115c6
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_007.txt
+@@ -0,0 +1,46 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSENANZA BASICA Y MEDIA.
++Gobierno de Chile
++C) NO DISCRIMINACIÓN ARBITRARIA E INCLUSIÓN
++Los establecimientos no pueden incurrir en distinciones, exclusiones o restricciones sin justificación
++razonable respecto de ningún integrante de la comunidad educativa (artículo 2 de la Ley N° 20.609; artículo
++11, inciso final, LGE; artículo 8 de la Ley de Garantías de la Niñez). Los establecimientos subvencionados
++deben incorporar expresamente este principio en su reglamento interno (artículo 6, letra d), Ley de
++Subvenciones). El reglamento debe prevenir la violencia y la discriminación por razones de género,
++conforme al artículo 12 de la Ley N° 21.675.
++D) LEGALIDAD
++Las disposiciones del reglamento interno que contravengan la normativa educacional se tienen por no
++escritas y no pueden fundar la aplicación de medidas (artículo 8 del Reglamento de los Requisitos del RO).
++Solo pueden aplicarse las medidas disciplinarias previstas en el reglamento interno o directamente en la
++ley; su regulación detallada se encuentra en la Circular sobre medidas formativas y disciplinarias.
++E) TRANSPARENCIA
++Estudiantes, padres, madres y apoderados tienen derecho a ser informados sobre el proceso educativo, el
++rendimiento académico, la convivencia y el funcionamiento del establecimiento (artículos 3, letra j), y 10,
++letras a) y b), LGE). En la entrega de información se debe resguardar la honra y la vida privada,
++especialmente de niños, niñas y adolescentes (artículos 33 y 34 de la Ley de Garantías de la Niñez).
++F) PARTICIPACIÓN
++Todos los integrantes de la comunidad educativa tienen derecho a ser informados y a participar en el
++proceso educativo (artículo 3, letra h), LGE). La participación se ejerce a través de las instancias y
++conductos formales que establecen la normativa y el reglamento interno.
++G) AUTONOMÍA Y DIVERSIDAD
++La elección de un establecimiento supone la adhesión de la familia a su proyecto educativo y a sus normas
++de funcionamiento y convivencia materializadas en el reglamento interno (artículos 3, letras e) y f), y 9
++LGE). Ambos instrumentos son expresiones de la autonomía del establecimiento para definir sus reglas,
++dentro de los limites de la normativa educacional.
++H) RESPONSABILIDAD
++Todos los integrantes de la comunidad educativa, junto con ser titulares de derechos, deben cumplir sus
++deberes: brindar un trato digno y respetuoso, colaborar en la buena convivencia y respetar el proyecto
++educativo y el reglamento interno (artículos 3, letra g), y 10 LGE). El sostenedor es responsable del correcto
++funcionamiento del establecimiento (artículo 46, letra a), LGE).
++I) DERECHO Y DEBER PREFERENTE DE LOS PADRES DE EDUCAR A SUS HIJOS
++Los padres y madres tienen el derecho preferente y el deber de educar a sus hijos (artículo 19 N° 10 de la
++Constitución; artículo 10 de la Ley de Garantías de la Niñez). Los establecimientos promueven ese derecho,
++y los padres, madres y apoderados deben respetar y contribuir al cumplimiento de la normativa interna
++(artículo 16 K LGE).
++J) AUTONOMIA PROGRESIVA
++Los estudiantes ejercen sus derechos de acuerdo con la evolución de sus facultades. Entre ellos, tienen
++derecho a expresar su opinión y a ser oídos en los asuntos que les afectan, según su edad y madurez
++(artículos 11 y 28 de la Ley de Garantías de la Niñez).
++K) BUEN TRATO Y SEGURIDAD
++Se entiende por buen trato, aquel que se proporciona con atención a los principios, derechos y garantías
++consagradas en la Constitución Política de la República y en el Título Il de la ley de Garantías de la Niñez,
++7
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_008.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_008.txt
+new file mode 100644
+index 0000000..f431311
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_008.txt
+@@ -0,0 +1,53 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++que fomenta, a su vez, el desarrollo de cuidados, afectos y protección; y que hace visibles las necesidades
++y particularidades de los niños, niñas y adolescentes, con garantía de la dignidad de todas las personas
++que integran la comunidad educativa (artículo 16 A LGE). Los miembros de la comunidad educativa tienen
++derecho a desarrollar sus tunciones en ambientes seguros, libres de violencia, acoso y discriminación. Los
++protesionales y asistentes de la educación tienen derecho a trabajar en ambientes donde se respete su
++autoridad pedagógica o como asistente de la misma labor, cuando corresponda. Todos los miembros de la
++comunidad educativa tienen derecho a que se resguarde su integridad física, psicológica y moral (artículo
++10 LGE).
++V.
++DE LA COMUNIDAD EDUCATIVA Y LOS CONTENIDOS MÍNIMOS DEL REGLAMENTO INTERNO
++El presente capitulo regula los integrantes de la comunidad educativa y los contenidos mínimos del
++reglamento interno. Al respecto, los establecimientos educacionales pueden incorporar otras regulaciones
++siempre que respeten los principios del capítulo IV y la normativa educacional. Las faltas, medidas
++disciplinarias y sus procedimientos se regularán conforme a la Circular sobre medidas formativas y
++disciplinarias.
++V.1 DERECHOS Y DEBERES DE LA COMUNIDAD EDUCATIVA
++El reglamento interno debe consagrar los derechos y deberes de cada integrante de la comunidad
++educativa, especialmente los del artículo 10 LGE, y regular sus instancias de participación (artículo 16 E
++letra c), LGE). Puede contemplar otros derechos y deberes atingentes a su proyecto educativo, siempre
++que no contravengan la normativa vigente. Con todo, los derechos reconocidos por el marco jurídico
++aplicable podrán ser exigidos por sus titulares, a pesar de no constar expresamente en el reglamento
++interno del establecimiento.
++V.1.1 ESTUDIANTES
++El reglamento debe facilitar el ejercicio y cumplimiento de los derechos y deberes del artículo 10, letra a),
++LGE. Entre los deberes están: brindar un trato digno y respetuoso; asistir a clases; estudiar; colaborar en
++la buena convivencia; cuidar la infraestructura; respetar el proyecto educativo y el reglamento interno; y
++mantener buen trato con todo el personal, canalizando sus inquietudes por los conductos formales (artículo
++16 A, Inciso cuarto, LGE).
++V.1.2 PADRES, MADRES Y APODERADOS
++Apoderado. Es la persona mayor de edad que representa al estudiante ante el establecimiento
++Todo estudiante menor de 18 años debe tener un apoderado, definido al momento de la matrícula
++con los datos que exige la Circular N° 30 de 2021, sobre registros de información. El estudiante
++mayor de edad puede solicitar ser su propio representante, a través del mecanismo indicado en el
++correspondiente reglamento. El establecimiento puede registrar uno o más apoderados suplentes,
++debiendo cumplir con las mismas formalidades.
++Derechos y deberes. El reglamento debe facilitar el ejercicio y cumplimiento de los derechos y
++deberes del articulo 10, letra b), LGE y los del Decreto Supremo N° 327, de 2019. Entre los deberes
++estan: informarse, respetar y contribuir al cumplimiento del proyecto educativo y la normativa
++interna; brindar un trato respetuoso; apoyar el proceso educativo; informar las condiciones de salud
++del estudiante que puedan afectarlo durante la jornada (artículo 17 del DS N° 327); y supervisar el
++uso de dispositivos móviles fuera del horario escolar (artículo 10, letra b), LGE).
++c) Comparecencia obligatoria. El padre, madre, apoderado o tutor legal debe comparecer a toda
++citación formal que el establecimiento efectúe por la aplicación de medidas disciplinarias, la
++activación de protocolos de convivencia o procesos derivados de hechos de violencia escolar que
++involucren a su pupilo. Puede comparecer en forma presencial o por medios telemáticos idóneos,
++y solo puede excusarse por causa justificada y acreditada. El reglamento debe regular la citación,
++la comparecencia y su registro (artículo 8 bis, inciso noveno, Estatuto Docente).
++d) Cambio de apoderado. El reglamento debe regular el cambio de apoderado, sea voluntario, por
++resolución judicial o administrativa, o como consecuencia de una medida aplicada conforme al
++reglamento interno.
++8
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_009.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_009.txt
+new file mode 100644
+index 0000000..1b6cca0
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_009.txt
+@@ -0,0 +1,49 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++so de Ch
++e)
++Padres y madres que no son apoderados o que pierden dicha calidad. Conservan su derecho
++a ser informados sobre el rendimiento, la convivencia y el proceso educativo de sus hijos, así como
++asistir o participar en actividades en que se haya citado expresamente a los padres y madres de
++los estudiantes en tal calidad; salvo que una resolución judicial o administrativa lo restrinja
++f) Suspensión del derecho de ingreso. El reglamento puede establecer un procedimiento para
++suspender el derecho de ingreso al establecimiento del padre, madre o apoderado que haya
++agredido física o verbalmente, o por medios digitales, a un funcionario o a un estudiante. La medida
++puede aplicarse de inmediato, por un periodo determinado, garantizando el derecho a la educación
++del pupilo (artículo 7 de la Ley N° 21.827).
++g)
++Sanciones a apoderados. Las faltas de los apoderados y las medidas que se les apliquen no
++pueden implicar sanciones al estudiante ni afectar su derecho a la educación.
++V.1.3 PROFESIONALES Y ASISTENTES DE LA EDUCACIÓN
++El reglamento deberá facilitar el ejercicio y cumplimiento de los derechos y deberes de docentes y
++asistentes de la educación, establecidos en el artículo 10, letras c) y d), LGE, a lo menos. Entre ellos están
++el derecho a trabajar en ambientes seguros, libres de violencia, acoso y discriminación, donde se respete
++su autoridad y se resguarde su integridad física y moral. Debe recoger, además, las atribuciones que la ley
++otorga a los profesionales de la educación (artículo 8 bis del Estatuto Docente):
++a) adoptar medidas pedagogicas preventivas, correctivas, administrativas y disciplinarias, con
++enfoque formativo, para imponer el orden en la sala de clases; estas medidas pueden ser
++inmediatas y son obligatorias para los estudiantes, y deben seguir una secuencia graduada que
++deberá estar normada en el reglamento interno;
++b) disponer el retiro de alumnos de la sala y citar al apoderado;
++c) solicitar modificaciones al reglamento interno;
++d) su relato escrito y documentado, como afectado o interviniente, es antecedente suficiente para
++adoptar medidas inmediatas de resguardo e iniciar el procedimiento que corresponda, sin perjuicio
++de ponderar los demás antecedentes y respetar el debido proceso
++Los derechos y deberes contemplados en el reglamento interno son independientes de aquellos que les
++reconoce la legislación laboral.
++V.1.4 EQUIPOS DOCENTES DIRECTIVOS
++Tienen el derecho de conducir la realización del proyecto educativo y el deber de liderar el establecimiento
++y cumplir y hacer cumplir las normas que lo rigen (artículo 10, letra e), LGE). Dentro del establecimiento, la
++actuación estatal en materia de convivencia es liderada y coordinada por su director (artículo 16 I LGE).
++V.1.5 SOSTENEDORES
++Son responsables del funcionamiento del establecimiento y del cumplimiento de la normativa educacional.
++Les corresponde elaborar participativamente, actualizar, difundir y aplicar el reglamento interno, con todos
++sus protocolos (articulos 10, letra f), y 46, letra a), LGE).
++V.2 REGULACIONES TÉCNICO-ADMINISTRATIVAS
++El reglamento debe regular, al menos:
++1. Los niveles y modalidades de enseñanza que imparte el establecimiento.
++2. El régimen de jornada escolar.
++3. Los horarios de inicio y término de la jornada, clases, recreos, almuerzo y actividades
++extraprogramáticas.
++4. El organigrama del establecimiento y los roles de su personal.
++5. Las medidas en caso de suspensión de actividades y su comunicación a los apoderados.
++9
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_010.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_010.txt
+new file mode 100644
+index 0000000..fd77098
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_010.txt
+@@ -0,0 +1,50 @@
++de Educación
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++6. Los retiros anticipados de estudiantes y, si se permite el retiro autónomo, la forma de acreditar la
++autorización del apoderado.
++7. Los mecanismos oficiales de comunicación con padres, madres y apoderados, coherentes con la
++realidad de las familias.
++8. La forma de solicitar entrevistas con directivos, profesor jefe, docentes o asistentes de la educación.
++9. La periodicidad y forma de convocatoria de las reuniones de apoderados (artículo 16 K LGE).
++10. El medio de citación de padres, madres y apoderados a las comparecencias obligatorias y su
++registro (artículo 8 bis, inciso noveno, Estatuto Docente).
++11. Los canales para recibir denuncias, reclamos, sugerencias de modificación al reglamento y otros
++requerimientos, incluido un canal seguro y confidencial para denuncias con reserva de identidad.
++La reserva consiste en que el establecimiento custodia la identidad del denunciante frente a
++terceros; no supone admitir denuncias anónimas (artículo 16 E, letra e), LGE).
++12. El uso de dispositivos móviles: la prohibición, sus excepciones, los espacios u horarios autorizados
++en enseñanza media, si los hay, y las consecuencias de su incumplimiento, conforme al artículo 10
++bis LGE y a la Circular de esta Superintendencia sobre la materia (Circular N° 181, de 2026).
++13. Las condiciones de uso de los servicios higiénicos, considerando que no pueden impedir la
++atención de necesidades o urgencias.
++El establecimiento puede regular, además, el uso de su infraestructura, equipamiento y mobiliario.
++V.3 ADMISIÓN
++Los establecimientos que realizan su admisión mediante el Sistema de Admisión Escolar no regulan esta
++materia en su reglamento interno, pues se rigen por los artículos 7 bis a 7 octies de la Ley de Subvenciones
++y su reglamento.
++Los demás establecimientos deben indicar en el reglamento cómo y cuándo informarán la convocatoria y
++las condiciones de su proceso de admisión, conforme a los artículos 12 y 13 LGE. Los procesos no pueden
++incurrir en discriminación arbitraria ni exigir antecedentes socioeconómicos, de estado civil de los padres,
++de credo, de salud o de situación migratoria. Los establecimientos particulares pagados deben cumplir,
++además, la reserva de cupos para estudiantes con discapacidad o necesidades educativas especiales
++permanentes y la prioridad de sus hermanos, conforme al artículo 13 LGE y el Dictamen N° 73, de 2025,
++de la Superintendencia.
++V.4 PAGOS Y BECAS EN FINANCIAMIENTO COMPARTIDO
++Los establecimientos que se mantienen en el régimen de financiamiento compartido deben incorporar en
++su reglamento las bases generales del sistema de exención de pagos o becas, con criterios y
++procedimientos objetivos de selección (artículo 24 de la Ley de Subvenciones). Las bases deben
++comunicarse a más tardar el 30 de agosto del año anterior, y al menos dos tercios de las exenciones deben
++asignarse por condición socioeconómica.
++Si el sostenedor evalúa no renovar la matrícula por deudas, el reglamento debe contener el procedimiento
++de acreditación de cambio de condición socioeconómica que regula la Circular N° 580, de 2025, de esta
++Superintendencia sobre la materia.
++V.5 UNIFORME ESCOLAR Y PRESENTACIÓN PERSONAL
++Si el establecimiento determina el uso obligatorio del uniforme, conforme al Decreto Supremo N° 215, de
++2009, debe señalarlo en el reglamento junto con las normas sobre su uso. El reglamento puede regular,
++además, los accesorios permitidos y la presentación personal de los estudiantes.
++a) Los uniformes pueden adquirirse donde se ajuste al presupuesto familiar, sin exigir tiendas,
++proveedores ni marcas.
++b) Los acuerdos sobre el uniforme se comunican a más tardar en marzo del año en que comienzan a
++regir.
++10
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_011.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_011.txt
+new file mode 100644
+index 0000000..7bcf161
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_011.txt
+@@ -0,0 +1,48 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++c) El director puede eximir del uso total o parcial del uniforme, por un tiempo determinado, por razones
++excepcionales justificadas por el apoderado. Los reglamentos internos deben regular la manera en
++que deba presentarse dicha solicitud, así como los plazos para que el director o directora adopte
++la decisión.
++d) Las estudiantes embarazadas pueden adaptar el uniforme según su etapa de embarazo, conforme
++a lo dispuesto en la Circular N° 193, de 2018, de la Superintendencia
++e) El incumplimiento de las normas sobre uniforme puede dar lugar a medidas formativas o
++disciplinarias, pero nunca a la prohibición de ingresar al establecimiento (artículo 3 del DS N° 215).
++f) Los establecimientos subvencionados deben prohibir en su reglamento las vestimentas o
++accesorios que impidan la identificación facial, salvo que respondan a necesidades de salud
++religiosas u otras debidamente justificadas (artículo 6, letra d), Ley de Subvenciones).
++g) Además, se deberá tener presente lo dispuesto en la Circular N° 812, de 2021, de la
++Superintendencia.
++V.6 GESTIÓN PEDAGÓGICA
++V.6.1 REGULACIONES TÉCNICO-PEDAGÓGICAS
++El reglamento debe regular la orientación educacional y vocacional, la supervisión pedagógica, la
++planificación curricular, la evaluación del aprendizaje, la coordinación del perfeccionamiento docente y
++materias análogas. Respecto del Consejo de Profesores, debe señalar quiénes lo integran, su periodicidad,
++las materias en que será consultado y, si el establecimiento lo decide, aquellas técnico-pedagógicas en que
++sus acuerdos serán resolutivos (artículo 15 del Estatuto Docente y Decreto N° 453, de 1991).
++El reglamento debe contemplar, además, la forma de dar seguimiento a los estudiantes con inasistencia
++reiterada injustificada, incluido el contacto con sus familias y el procedimiento previo a su baja del registro
++de matrícula, conforme a la Circular N° 30, de 2021, modificada por la Resolución Exenta N° 432, de 2023,
++sobre registros de información.
++Los apoyos y ajustes que requieran los estudiantes con discapacidad o necesidades educativas especiales
++se rigen por la normativa de inclusión vigente
++V.6.2 CONDUCTAS ESPERADAS Y RECONOCIMIENTOS
++El reglamento debe describir con precisión las conductas esperadas de cada integrante de la comunidad
++educativa (articulo 16 E, letra d), LGE), en coherencia con el proyecto educativo. Debe señalar también los
++reconocimientos que correspondan ante su destacado cumplimiento, otorgados según criterios
++previamente conocidos y no discriminatorios. Las acciones u omisiones que constituyen faltas y su
++graduación se regularán conforme a la Circular sobre medidas formativas y disciplinarias.
++V.6.3 CANCELACIÓN DE MATRÍCULA POR REPITENCIA
++Los estudiantes tienen derecho a repetir curso en el mismo establecimiento una vez en educación básica
++y una vez en enseñanza media (artículo 11 LGE). Si el establecimiento decide hacer uso de su facultad de
++cancelar o no renovar la matrícula ante una segunda repitencia en el mismo nivel, el reglamento debe
++regular: la forma de notificar la decisión; el plazo para que el estudiante o su apoderado solicite
++reconsideración de la cancelación de matrícula; el plazo para resolverla; y la forma de notificar la resolución.
++No procede la cancelación si en la comuna o localidad no existe otro establecimiento del mismo nivel o
++modalidad.
++V.6.4 ESTUDIANTES EMBARAZADAS, MADRES Y PADRES
++El reglamento debe contener un protocolo de retención y apoyo con las medidas académicas y
++administrativas y las redes de apoyo que exige la Circular N° 193, de 2018, de la Superintendencia sobre
++la materia. El embarazo, la maternidad y la paternidad no pueden impedir el ingreso, la permanencia ni el
++progreso en el establecimiento.
++11
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_012.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_012.txt
+new file mode 100644
+index 0000000..85f0ebc
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_012.txt
+@@ -0,0 +1,47 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++V.6.5 SALIDAS PEDAGÓGICAS Y VIAJES DE ESTUDIO
++El reglamento debe regular la organización y ejecución de las actividades fuera del local escolar. El
++contenido mínimo de esta regulación se establece en el Anexo N° 1 de esta Circular.
++Queda excluida de esta regulación, por su naturaleza, la realización de actividades en empresas, por parte
++de establecimientos técnicos profesionales que tengan cursos de formación profesional dual.
++Las faltas cometidas durante estas actividades pueden dar lugar a medidas formativas o disciplinarias. Ante
++un accidente se aplica el protocolo de accidentes escolares.
++V.7 SEGURIDAD Y RESGUARDO DE DERECHOS
++El deber de cuidado del sostenedor respecto de los estudiantes se extiende a todo el tiempo en que
++permanecen en el local escolar y a las actividades que el establecimiento organiza fuera de él (artículo 10,
++letra a), LGE).
++V.7.1 PLAN INTEGRAL DE SEGURIDAD ESCOLAR
++El reglamento debe incluir el Plan Integral de Seguridad Escolar (PISE) (artículo 8 del Reglamento de los
++Requisitos del RO), elaborado conforme a las orientaciones del Ministerio de Educación y ajustado a la
++realidad del establecimiento. Debe considerar la conformación de un Comité de Seguridad Escolar, que
++puede tuncionar a través del Consejo Escolar o del Comité de Buena Convivencia. Estas instancias
++deberán revisar el PISE al menos una vez al año. La actualización de los roles y funciones del personal en
++el PISE no requiere seguir el procedimiento general de modificación del reglamento.
++Se sugiere tener presente el documento "Orientaciones para la prevención y el manejo de emergencias
++ante situaciones criticas, constitutivas de delito, que impactan gravemente el bienestar de las comunidades
++educativas", elaboradas por el Ministerio de Educación en conjunto con el entonces Ministerio del Interior
++y Seguridad Publica, Superintendencia de Educación y Ministerio de Desarrollo Social y Familia.
++V.7.2 PROTOCOLO DE ACCIDENTES ESCOLARES
++El reglamento debe contener un protocolo que se active ante todo accidente escolar, entendido como la
++lesión que un estudiante sufra a causa o con ocasión de sus estudios o de su práctica profesional (Decreto
++Supremo N° 313, de 1972), o cualquier contingencia de salud. El contenido mínimo del protocolo se
++establece en el Anexo N° 2 de esta Circular.
++V.7.3 RESGUARDO DE LA SALUD
++El reglamento debe establecer:
++a) Que la incorporación, asistencia y permanencia de los estudiantes no puede condicionarse al
++consumo de medicamentos para tratar trastornos de conducta (artículo 11 LGE).
++b) El deber de los padres, madres y apoderados de informar las condiciones de salud del estudiante
++que puedan atectarlo durante la jornada
++c) La forma en que se recomendará a los apoderados la derivación a la red de salud cuando se
++detecten situaciones que afecten la salud mental del estudiante, en especial posibles conductas
++autolesivas o suicidas. Las acciones de promoción del bienestar y la salud mental forman parte del
++Plan de Gestión de Convivencia Educativa (artículo 16 D, letra c), LGE).
++d) La forma en que suministrará medicamentos a los estudiantes, previa solicitud expresa de su
++padre, madre o apoderado y conforme a la prescripción de un especialista y a los protocolos del
++Ministerio de Salud. Para ello, deberán exigir la respectiva receta médica, que identifique al
++estudiante e indique el medicamento, dosis, frecuencia y duración del tratamiento.
++e) El establecimiento puede contemplar medidas que permitan la continuidad del trabajo pedagógico
++de estudiantes que no puedan asistir por enfermedad, con autorización del apoderado y sin
++indicación médica en contrario
++12
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_013.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_013.txt
+new file mode 100644
+index 0000000..26ea0e0
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_013.txt
+@@ -0,0 +1,50 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++V.7.4 ESTUDIANTES CON TRASTORNO DEL ESPECTRO AUTISTA Y DESREGULACIÓN EMOCIONAL Y CONDUCTUAL
++Los establecimientos deben contar con un protocolo de respuesta ante desregulación emocional y
++conductual que exige la Circular N° 586, de 2023, de la Superintendencia, sobre inclusión de estudiantes
++con trastorno del espectro autista (Ley N° 21.545). En el abordaje de estos episodios no pueden aplicarse
++medidas disciplinarias fundadas en la discapacidad o en necesidades educativas especiales (artículo 16 E,
++letra i), LGE).
++Los establecimientos educacionales podrán extender la aplicación de este protocolo para los demás
++estudiantes, siempre que las acciones que alli se contengan sean pertinentes y necesarias al caso
++concreto.
++V.7.5 MEDIDAS INMEDIATAS ANTE HECHOS DE VIOLENCIA
++Ante hechos de violencia contra docentes, asistentes de la educación o estudiantes, la autoridad del
++establecimiento puede adoptar medidas inmediatas, proporcionales y fundadas para contenerlos (artículo
++10, inciso final, LGE). El reglamento debe señalar qué autoridades pueden adoptarlas, una descripción no
++taxativa de que medidas pueden aplicarse y como se registran.
++V.7.6 REVISIÓN DE MOCHILAS, BOLSOS Y EFECTOS PERSONALES
++El establecimiento puede incorporar en su reglamento la revisión de mochilas, bolsos u otros efectos
++personales de los estudiantes, excluida su vestimenta, y la facultad de solicitarles mostrar o vaciar sus
++bolsillos (artículo 16 J LGE). Si la incorpora, debe regular los contenidos que exige esa disposición, de
++acuerdo a lo dispuesto en la Circular N°808, de 2026, de la Superintendencia.
++V.7.7 RECURSOS TECNOLÓGICOS DE DETECCIÓN DE ARMAS
++El sostenedor, con acuerdo del Consejo Escolar o de la comunidad educativa, puede implementar recursos
++tecnológicos para detectar armas, artefactos incendiarios u otros elementos que pongan en riesgo la vida
++o integridad de las personas, cuando existan antecedentes fundados (artículo 10 de la Ley N° 21.809).
++Para ello debe contar con un protocolo aprobado por la Subsecretaría de Educación, el que deberá
++sujetarse a las disposiciones que dicten los Ministerios de Educación y de Seguridad Pública
++V.8 INSTANCIAS DE PARTICIPACIÓN
++El reglamento debe regular la existencia y funcionamiento de las instancias de participación y los
++mecanismos de coordinación entre ellas y el equipo directivo, sin establecer obstáculos para su constitución
++o funcionamiento (artículos 15 y 16 E, letra c), LGE). Los sostenedores, a través de los directores, deben
++facilitar los medios físicos o tecnológicos disponibles para la conformación del Centro de Alumnos, el Centro
++de Padres y Apoderados, el Consejo de Profesores y el Consejo Escolar. Las fechas de elección de sus
++directivas se incorporarán al calendario escolar, de modo que no impidan el normal funcionamiento del
++establecimiento (artículo 15, incisos primero y segundo, LGE).
++En los establecimientos subvencionados o que reciben aportes del Estado que cuenten con jornada escolar
++completa, el reglamento debe reconocer expresamente el derecho de asociación de estudiantes, padres
++madres y apoderados, docentes y asistentes de la educación (artículo 6, letra f) ter, Ley de Subvenciones)
++En los establecimientos dependientes de Servicios Locales de Educación Pública, el reglamento puede
++encomendar materias a los Consejos de Asistentes de la Educación (artículo 32 bis de la Ley N° 21.109).
++Cuando las autoridades del establecimiento no acojan la opinión de los estudiantes en asuntos que les
++afectan, deben explicarles las razones de forma comprensible y dejar constancia fundada (artículo 28 de
++la Ley de Garantías de la Niñez).
++V.8.1 CONSEJO ESCOLAR Y COMITÉ DE BUENA CONVIVENCIA
++Los establecimientos subvencionados o que reciben aportes regulares del Estado deben contar con un
++Consejo Escolar. Los establecimientos particulares pagados deben crear un Comité de Buena Convivencia
++Educativa u otra entidad de características similares (artículo 15, incisos tercero y cuarto, LGE). El
++reglamento debe regular la elección de los integrantes que corresponda, las materias en que el Consejo
++será informado y consultado y, si el sostenedor lo decide, aquellas en que tendrá carácter resolutivo. En
++13
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_014.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_014.txt
+new file mode 100644
+index 0000000..849c656
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_014.txt
+@@ -0,0 +1,48 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++los establecimientos de los Servicios Locales de Educación Pública, el Consejo Escolar tiene carácter
++resolutivo en las materias que señala la Ley N° 21.040, esto es, el calendario detallado de la programación
++anual y las actividades extracurriculares o extraprogramáticas, incluyendo sus características específicas;
++así como la aprobación del reglamento interno
++V.8.2 PROCESOS PARTICIPATIVOS DE ACTUALIZACIÓN
++El reglamento debe regular el proceso participativo de actualización del reglamento y del Plan de Gestión
++de Convivencia Educativa, que se realiza al menos cada cuatro años (artículo 16 H LGE). El
++establecimiento debe fijar la cantidad de etapas y actividades dentro de un mismo año escolar y las
++instancias en que se realizan, como consejos de curso o reuniones de apoderados. El proceso lo lidera el
++director, con la asistencia del equipo de convivencia y la colaboración del Consejo Escolar o Comité. El
++director presenta un informe con los resultados y puede acoger o rechazar fundadamente las observaciones
++del Consejo. Estos procesos no impiden las actualizaciones breves en tiempos intermedios, que requieren
++al menos la participación del Consejo Escolar, cuando corresponda.
++V.9 CONVIVENCIA EDUCATIVA Y BUEN TRATO
++El reglamento debe contener las normas de convivencia y buen trato definidas por la comunidad educativa
++contorme a su proyecto y a los articulos 16 A y 16 B LGE. Debe incluir, al menos, la prohibición y prevención
++de toda forma de acoso, violencia y discriminación hacia cualquier integrante de la comunidad, y la
++promoción del derecho a una vida libre de violencia (artículo 16 E, letras a) y b), LGE).
++V.9.1 EQUIPO Y COORDINADOR DE CONVIVENCIA
++Todo establecimiento debe contar con un equipo de convivencia liderado por un coordinador de jornada
++completa y dedicación exclusiva. Los establecimientos rurales, en contexto de encierro, aulas hospitalarias
++y los de matrícula inferior a 150 párvulos o estudiantes pueden, en cambio, designar un coordinador entre
++sus protesionales, con jornada acorde a sus funciones (artículo 15, incisos sexto a noveno, LGE). E
++reglamento debe señalar la forma en que los integrantes de la comunidad pueden contactar al equipo o
++coordinador.
++V.9.2 PLAN DE GESTIÓN DE CONVIVENCIA EDUCATIVA
++El Plan es un instrumento distinto del reglamento interno, elaborado e implementado por el equipo o
++coordinador de convivencia y aprobado por el director, con los contenidos mínimos del artículo 16 D LGE
++y otras normas especiales. Sus acciones deben ser coherentes con las normas del reglamento interno, en
++el que se debe regular el proceso de actualización participativo del Plan, conforme al numeral V.8.2
++V.9.3 DEBER DE REPORTE
++El reglamento debe establecer el deber del personal y de los demás adultos de la comunidad educativa de
++reportar al equipo directivo, o a quien el reglamento determine, todo hecho que pueda constituir acoso,
++violencia o discriminación contra cualquier integrante de la comunidad (artículo 16 E, letra f), LGE).
++V.9.4 RESPUESTAS ANTE SITUACIONES QUE AFECTAN LA BUENA CONVIVENCIA
++Ante la ocurrencia de hechos que afecten la convivencia educativa, los establecimientos podrán aplicar
++protocolos de actuación, medidas de protección, procedimientos de investigación, gestión colaborativa de
++conflictos, medidas formativas o disciplinarias. Para determinar cuál de estos mecanismos son los más
++pertinentes de implementar, el establecimiento realiza una evaluación preliminar, en base a la naturaleza
++de los hechos y al mérito de los antecedentes existentes. De acuerdo a ella, podría decidir la aplicación de
++alguno de los mecanismos, o de más de uno de forma conjunta o paralela, pero siempre coordinada, con
++el propósito de brindar una respuesta armónica e integral.
++V.9.5 REGLAS COMUNES DE LOS PROTOCOLOS DE ACTUACIÓN
++a) Cada protocolo debe señalar sus acciones en orden secuencial, sus plazos, sus responsables y
++los reemplazos de estos.
++14
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_015.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_015.txt
+new file mode 100644
+index 0000000..2f01a56
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_015.txt
+@@ -0,0 +1,55 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++b) Salvo que la ley ordene su activación, el responsable evalúa fundadamente si corresponde activar
++el protocolo y con qué intensidad aplicar sus etapas, según la gravedad del hecho, la afectación de
++las personas, su reiteración y su contexto. A requerimiento de los padres, madres o apoderados de
++los involucrados, o bien de la Superintendencia de Educación en uso de sus atribuciones, el
++establecimiento deberá informar por escrito los fundamentos por los cuales el responsable decidió
++prescindir de la aplicación del protocolo o de alguna de sus etapas.
++c) Varios protocolos pueden aplicarse a la vez, de forma coordinada y sin duplicar actuaciones.
++d) La entrega de información por los estudiantes es voluntaria. Se prohíben los careos entre afectado
++y presunto agresor, las interrogaciones inoportunas y la repetición innecesaria de relatos.
++e) Se debe resguardar la identidad de las personas involucradas frente al resto de la comunidad
++educativa. Los padres, madres y apoderados tienen derecho a ser informados de la activación del
++protocolo y su termino, asi como de las medidas adoptadas respecto de sus hijos. Asimismo, tienen
++derecho a conocer la identidad de quienes estarian involucrados como presuntos agresores, para
++ejercer las acciones que estimen pertinentes, de acuerdo a la normativa vigente. No obstante, no
++podrán acceder a registros de entrevistas o testimonios de otros estudiantes o funcionarios del
++establecimiento.
++Cuando existan antecedentes que hagan presumir un delito que afecte a un estudiante o que haya
++ocurrido en el establecimiento, el director, inspectores y profesores deben denunciarlo dentro de
++24 horas al Ministerio Público, Carabineros, la Policía de Investigaciones o un tribunal con
++competencia penal (artículos 175, letra e), y 176 del Código Procesal Penal). El protocolo debe
++indicar quien realiza la denuncia, sin perjuicio del deber general de los demás obligados
++V.9.6 PROTOCOLOS OBLIGATORIOS DE CONVIVENCIA EDUCATIVA
++El reglamento interno, en materias de convivencia educativa, debe contener protocolos de actuación que
++regulen las acciones y etapas, los plazos, los responsables, las medidas inmediatas de resguardo, la
++comunicación con los padres, madres o apoderados, la denuncia y las derivaciones que correspondan, y
++las medidas de apoyo pedagógico o psicosocial. El reglamento interno deberá contener, a lo menos, los
++siguientes protocolos, cuyo contenido mínimo se establece en los Anexos N° 3 a N° 6 de esta Circular:
++1. Acoso escolar, maltrato y violencia entre integrantes de la comunidad educativa. Este
++protocolo debe distinguir las acciones según los estamentos involucrados. Ante hechos
++constitutivos de acoso escolar, el establecimiento debe activarlo obligatoria y oportunamente
++(artículo 16 B, inciso cuarto, LGE). El protocolo debe prever la posibilidad de que el estudiante o
++su apoderado solicite otro responsable de su aplicación, si el designado está involucrado en los
++hechos (Anexo N° 3).
++La violencia ejercida por estudiantes o apoderados contra trabajadores del establecimiento
++constituye violencia en el trabajo por terceros, lo que dará lugar a las medidas disciplinarias que
++correspondan. En este sentido, las medidas dispuestas al estudiante o apoderado se aplican en
++conjunto con los procedimientos del Reglamento Interno de Orden, Higiene y Seguridad, de forma
++coordinada, cuando sean compatibles (artículo 16 B, incisos octavo a décimo, LGE).
++2. Abuso sexual, agresiones sexuales y hechos de connotación sexual que afecten a
++estudiantes. Este protocolo debe activarse siempre que se tome conocimiento o exista sospecha
++de un hecho de esta naturaleza, haya ocurrido o no en el establecimiento. Su finalidad es proteger
++al estudiante, no determinar responsabilidades penales (Anexo N° 4).
++3. Vulneración de derechos de estudiantes. Este protocolo debe activarse frente a la sospecha o
++detección de situaciones que vulneren o amenacen los derechos de los estudiantes, ocurridas
++dentro o fuera del establecimiento (Anexo N° 5).
++4. Situaciones relacionadas con drogas, alcohol y tabaco. Este protocolo debe tener una finalidad
++protectora y formativa, sin perjuicio de las medidas disciplinarias que correspondan conforme al
++reglamento (Anexo N° 6).
++Cuando existan adultos de la comunidad involucrados en los hechos, los protocolos deben contemplar
++medidas de resguardo, como separar al presunto responsable de su función directa con los estudiantes,
++de forma consistente con el Reglamento Interno de Orden, Higiene y Seguridad y lo dispuesto en la
++normativa laboral.
++15
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_016.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_016.txt
+new file mode 100644
+index 0000000..5e486da
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_016.txt
+@@ -0,0 +1,51 @@
++de Educación
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++V.9.7 MEDIDAS DE PROTECCIÓN
++El reglamento debe regular las medidas de protección de la persona afectada por hechos de acoso,
++violencia o discriminación, especialmente ante violencia fisica o sexual (articulo 16 E, letra j), LGE). Se
++adoptan desde que el establecimiento toma conocimiento de los hechos, en forma proporcional y
++excepcional, y pueden extenderse hasta la conclusión del procedimiento. Pueden consistir, entre otras, en
++la separación de aula o, tratándose de un estudiante, en su suspensión, la que procede solo cuando no
++sea posible proteger a la persona afectada por otra medida y no puede exceder de quince días hábiles.
++Puede volver a aplicarse si el denunciado reitera una conducta que pueda afectar a la persona protegida
++durante el procedimiento, caso en el cual la investigación debe concluir antes del término del nuevo plazo.
++Durante la suspensión, el establecimiento debe realizar un monitoreo pedagógico del estudiante y adoptar
++medidas para resguardar la continuidad de su trayectoria educativa.
++V.9.8 PROCEDIMIENTOS DE INVESTIGACIÓN
++El reglamento debe regular los procedimientos de investigación de conductas de acoso, violencia o
++discriminación, con sus etapas y plazos, conforme a los principios de imparcialidad, proporcionalidad,
++confidencialidad y celeridad (artículo 16 E, letra g), LGE). Debe asegurar el derecho de los involucrados a
++ser oídos y a presentar antecedentes, y evitar su revictimización. Cuando involucren a estudiantes, su plazo
++máximo es de dos meses.
++V.9.9 VIOLENCIA DE GÉNERO
++El reglamento debe incluir un apartado aplicable en el marco de los protocolos y procedimientos de
++investigación, cuando los hechos constituyan alguna expresión de violencia de género. Su contenido es el
++descrito en el artículo 20 de la Ley N° 21.675: un procedimiento de denuncia e investigación que asegure
++la protección de las víctimas, la información a las víctimas sobre las instituciones de atención y protección,
++y mecanismos coordinados de derivación.
++V.9.10 GESTIÓN COLABORATIVA DE CONFLICTOS
++El reglamento debe contemplar mecanismos de gestión colaborativa de los conflictos entre integrantes de
++la comunidad educativa, regidos por los principios de voluntariedad, confidencialidad, igualdad,
++imparcialidad y neutralidad. No pueden aplicarse cuando el conflicto trate de hechos constitutivos de delito
++o de vulneración de derechos fundamentales (artículo 16 E, letra k), LGE).
++VI.
++DISPOSICIONES PROHIBIDAS POR LA NORMATIVA EDUCACIONAL
++Las disposiciones del reglamento interno que contravengan la normativa educacional se tienen por no
++escritas y no pueden fundar la aplicación de medidas (artículo 8 del Reglamento de los Requisitos del RO).
++Entre otras, las que:
++1. Impidan o restrinjan el ingreso o la permanencia de estudiantes embarazadas, madres o padres.
++2.
++Impidan o restrinjan la libertad de culto.
++3. Restrinjan el derecho a constituir o participar en centros de alumnos, centros de padres y
++apoderados, consejos escolares o comités de buena convivencia, o a ser elegido en sus directivas.
++4. Importen discriminación arbitraria en el acceso o la permanencia, por cualquiera de los motivos del
++artículo 2 de la Ley N° 20.609 o del artículo 8 de la Ley de Garantías de la Niñez.
++5. Condicionen la incorporación, asistencia o permanencia al consumo de medicamentos para
++trastornos de conducta.
++6. Permitan retener documentación académica necesaria para postular a otro establecimiento o a la
++educación superior.
++7. Permitan cancelar la matrícula, suspender o expulsar durante el año escolar por el no pago de
++obligaciones contraídas por los padres, o por el rendimiento académico, fuera de lo previsto en la
++ley.
++16
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_017.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_017.txt
+new file mode 100644
+index 0000000..5fd2bc4
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_017.txt
+@@ -0,0 +1,50 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++8. Prohíban el ingreso al establecimiento por incumplimiento del uniforme escolar.
++9. Autoricen revisiones corporales o de vestimenta, o registros de pertenencias que no se ajusten al
++artículo 16 J LGE
++10. Prohíban o limiten el ejercicio de los derechos reconocidos a los estudiantes con discapacidad o
++necesidades especificas de apoyo educativo, incluyendo la realización de ajustes razonables, la
++utilización de apoyos o la adopción de medidas de accesibilidad exigidas por la legislación vigente.
++Las medidas disciplinarias prohibidas por la ley se tratan en la Circular sobre medidas formativas y
++disciplinarias.
++VII. APROBACIÓN, ACTUALIZACIÓN Y DIFUSIÓN DEL REGLAMENTO INTERNO
++1. APROBACIÓN Y ACTUALIZACIÓN
++El reglamento interno y sus modificaciones se aprueban conforme al mecanismo que determine el
++sostenedor. Debe contener un procedimiento para su modificación y las instancias para que los integrantes
++de la comunidad presenten sugerencias (artículo 16 E, letra e), LGE).
++a)
++Actualización anual. El reglamento se actualiza al menos una vez al año para ajustarlo a la
++normativa vigente y verificar que los responsables de los protocolos sigan vinculados al
++establecimiento. Esta actualización requiere al menos la participación del Consejo Escolar, cuando
++corresponda (artículo 16 H, inciso sexto, LGE).
++b) Actualización participativa. Al menos cada cuatro años se realiza el proceso del numeral V.8.2
++c)
++Establecimientos subvencionados. La elaboración y modificación del reglamento se consulta al
++Consejo Escolar, quien organizará una jornada anual de discusión para recabar las observaciones
++e inquietudes de la comunidad educativa respecto a las eventuales modificaciones. El sostenedor
++o director del establecimiento deberá responder por escrito al pronunciamiento del Consejo acerca
++de la elaboración y modificaciones al reglamento interno del establecimiento, en un plazo de 30
++días (artículo 8 de la Ley N° 19.979 y artículo 5 del Reglamento de Consejos Escolares).
++Establecimientos de Servicios Locales de Educación Pública. El reglamento y sus
++modificaciones serán aprobados por el Consejo Escolar, quien actuará con carácter resolutivo. Se
++deberá realizar, una vez al año, una jornada de evaluación del reglamento interno, convocada por
++su director o directora, en la que participará la comunidad educativa y un representante del Servicio
++Local respectivo (Ley N° 21.040).
++Las modificaciones rigen desde el año escolar siguiente a su publicación y difusión, salvo las que
++respondan a una obligación legal, caso en el cual rigen de inmediato.
++2. DIFUSIÓN
++a) Al inicio de cada año escolar, el establecimiento informa a la comunidad educativa sobre el
++contenido del reglamento interno y del Plan de Gestión de Convivencia, con énfasis en los
++protocolos ante acoso, violencia y discriminación, las garantías de protección de las personas
++atectadas y los canales de denuncia (artículo 16 G LGE).
++El reglamento se deberá entregar a los padres, madres y apoderados al momento de la matricula
++o de su renovación, en formato impreso o digital, dejando constancia de su recepción. Las
++modificaciones que se realicen durante el año escolar siempre se deberán informar a la comunidad
++c) El reglamento vigente debe estar disponible en ejemplares impresos, en un lugar visible de
++establecimiento, y en su sitio web si lo tiene. Su difusión debe ser continua y en lenguaje
++comprensible para todas las edades.
++d) Ningún integrante de la comunidad educativa puede alegar desconocimiento del reglamento, salvo
++que se hayan incumplido conjuntamente los deberes de informar, entregar y mantener disponibles
++los ejemplares.
++17
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_018.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_018.txt
+new file mode 100644
+index 0000000..4779ed2
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_018.txt
+@@ -0,0 +1,24 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++e) Si hay diferencias entre versiones, se considerará como documento válido el que conste que haya
++sido informado y notificado a los apoderados.
++f) El reglamento debe identificar el año escolar en curso y el establecimiento al que pertenece, y
++deben contar con numeración de página.
++VIII. FISCALIZACIÓN
++Si se detecta que un establecimiento infringe la normativa educacional, la Superintendencia podrá, entre
++otras medidas, instruir un procedimiento sancionatorio conforme al Párrafo 5° de la Ley N° 20.529. Los
++establecimientos deberán conservar los documentos que acrediten el cumplimiento de sus obligaciones y
++mantener una copia del reglamento interno vigente en el local escolar o en la oficina del sostenedor (artículo
++28 del Reglamento de los Requisitos del RO).
++Durante los seis meses siguientes al vencimiento del plazo de adecuación del capitulo IX, cuando los
++programas de fiscalización detecten hechos que puedan constituir infracciones a las disposiciones
++incorporadas por esta Circular, la Superintendencia no instruirá procedimientos sancionatorios, sino que
++dispondrá medidas alternativas, como observaciones o recomendaciones, salvo hechos que por su
++gravedad lo ameriten (artículo sexto transitorio de la Ley N° 21.809).
++IX.
++ENTRADA EN VIGENCIA
++La presente Circular entrará en vigencia desde su publicación en el sitio web de la Superintendencia de
++Educación.
++Los establecimientos educacionales tendrán plazo hasta el 1 de abril de 2027 para adecuar su reglamento
++interno a las disposiciones de la presente circular, mediante el proceso participativo del artículo 16 H LGE
++(artículos quinto y duodécimo transitorios de la Ley N° 21.809).
++18
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_019.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_019.txt
+new file mode 100644
+index 0000000..58434e6
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_019.txt
+@@ -0,0 +1,16 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++ANEXO N° 1
++CONTENIDO MÍNIMO DE LA REGULACIÓN DE SALIDAS PEDAGÓGICAS Y VIAJES DE ESTUDIO
++La regulación de las actividades que el establecimiento organice fuera del local escolar (numeral V.6.5)
++debe considerar, al menos:
++1. La forma y plazo de la autorización escrita del apoderado. El estudiante sin autorización no podrá
++participar de la actividad, y el establecimiento debe asegurarle la continuidad del servicio educativo.
++2. El número de adultos responsables, suficiente para resguardar la seguridad de los estudiantes,
++según su edad y la naturaleza de la actividad.
++3. Las medidas de seguridad: distribución de responsabilidades entre los adultos, hoja de ruta
++entregada al sostenedor, tarjetas de identificación de los estudiantes con el nombre y teléfono del
++adulto responsable y los datos del establecimiento, y credenciales visibles para los adultos
++acompañantes.
++4. Las actividades pedagógicas posteriores al regreso.
++19
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_020.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_020.txt
+new file mode 100644
+index 0000000..82b708f
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_020.txt
+@@ -0,0 +1,19 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++ANEXO N° 2
++CONTENIDO MÍNIMO DEL PROTOCOLO DE ACCIDENTES ESCOLARES
++El protocolo de accidentes escolares (numeral V.7.2) debe contener, al menos:
++1. Las acciones y etapas del procedimiento.
++2. Los responsables de implementarlas, incluido quien determina la gravedad del accidente, dispone
++los primeros auxilios y, si corresponde, el traslado a un centro asistencial, y sus reemplazos.
++3. La forma de comunicar el accidente a los padres, madres o apoderados, para lo cual el
++establecimiento mantiene un registro actualizado de sus datos de contacto.
++4. La obligación del director de completar y entregar la declaración individual de accidente escolar en
++todos los casos, sin calificar si el accidente está cubierto por el seguro (artículo 11 del DS N° 313).
++Este seguro escolar no obsta a que se puedan activar los seguros privados que tengan los
++estudiantes. Para estos efectos, y con el objeto de responder oportuna y adecuadamente, los
++establecimientos educacionales deben contar con un registro que contenga información de los
++estudiantes que cuentan con dichos seguros y, especialmente, de los centros asistenciales de salud
++en que deban ser atendidos conforme a estos. Dicho registro debe encontrarse a disposición del o
++los responsables de aplicar el protocolo de accidentes.
++20
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_021.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_021.txt
+new file mode 100644
+index 0000000..f4fd46f
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_021.txt
+@@ -0,0 +1,37 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++ANEXO N° 3
++CONTENIDO MÍNIMO DEL PROTOCOLO DE ACOSO ESCOLAR, MALTRATO Y VIOLENCIA ENTRE INTEGRANTES DE LA
++COMUNIDAD EDUCATIVA
++El protocolo (numeral V.9.6, N° 1) debe contener, al menos:
++1. Las acciones y etapas del procedimiento, en orden secuencial, distinguiendo según los estamentos
++involucrados. Ante hechos constitutivos de acoso escolar, el protocolo debe activarse obligatoria y
++oportunamente (artículo 16 B, inciso cuarto, LGE).
++2. Los plazos de cada etapa, incluido el plazo para evaluar fundadamente la activación del protocolo,
++salvo en los casos de acoso escolar.
++3. Los responsables de activar el protocolo y de ejecutar cada acción, y sus reemplazos. El estudiante
++o su apoderado puede solicitar otro responsable si el designado está involucrado en los hechos.
++4. Las medidas inmediatas de resguardo y las medidas de protección de la persona afectada,
++conforme al numeral V.9.7.
++5. La forma, el plazo y el responsable de comunicar a los padres, madres o apoderados la activación
++del protocolo, su termino y las medidas adoptadas respecto de sus hijos.
++6. El resguardo de la intimidad e identidad de los estudiantes involucrados frente al resto de la
++comunidad educativa
++7. Cuando existan adultos de la comunidad involucrados, las medidas de resguardo de los
++estudiantes, como separar al presunto responsable de su función directa con ellos, de forma
++consistente con el Reglamento Interno de Orden, Higiene y Seguridad.
++8. La aplicación, cuando corresponda, del procedimiento de investigación del numeral V.9.8 y del
++apartado sobre violencia de género del numeral V.9.9.
++9. El responsable y la forma de efectuar la denuncia al Ministerio Público, Carabineros, la Policía de
++Investigaciones o un tribunal con competencia penal, dentro de las 24 horas siguientes a que se
++tome conocimiento de antecedentes que hagan presumir un delito que afecte a un estudiante o
++que haya ocurrido en el establecimiento, sin perjuicio del deber general de los demás obligados
++(artículos 175, letra e), y 176 del Código Procesal Penal).
++10. Las derivaciones a la Oficina Local de la Niñez o, donde aún no exista, a la Oficina de Protección
++de Derechos, y a los demás organismos competentes, con indicación del responsable de
++efectuarlas y de su seguimiento. Estas derivaciones se realizarán previo análisis de su
++procedencia.
++11. Las medidas de apoyo pedagógico o psicosocial para los estudiantes involucrados, considerando
++su edad, madurez y necesidades.
++12. El registro de la evaluación de activación, de las acciones realizadas y de las medidas adoptadas.
++21
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_022.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_022.txt
+new file mode 100644
+index 0000000..d88be7e
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_022.txt
+@@ -0,0 +1,36 @@
++uperintendencia
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++ANEXO N° 4
++CONTENIDO MÍNIMO DEL PROTOCOLO DE ABUSO SEXUAL, AGRESIONES SEXUALES Y HECHOS DE CONNOTACIÓN
++SEXUAL QUE AFECTEN A ESTUDIANTES
++El protocolo (numeral V.9.6, N° 2) se activa siempre que se tome conocimiento o exista sospecha de un
++hecho de esta naturaleza, haya ocurrido o no en el establecimiento. Su finalidad es proteger al estudiante,
++no determinar responsabilidades penales. Debe contener, al menos:
++1. Las acciones y etapas del procedimiento, en orden secuencial.
++2. Los plazos de cada etapa.
++3. Los responsables de activar el protocolo y de ejecutar cada acción, y sus reemplazos.
++4. Las medidas inmediatas de resguardo y las medidas de protección del estudiante afectado,
++conforme al numeral V.9.7.
++5. La forma, el plazo y el responsable de comunicar a los padres, madres o apoderados la activación
++del protocolo, su termino y las medidas adoptadas respecto de sus hijos.
++6. El resguardo de la intimidad e identidad de los estudiantes involucrados frente al resto de la
++comunidad educativa
++7. Cuando existan adultos de la comunidad involucrados, las medidas de resguardo de los
++estudiantes, como separar al presunto responsable de su función directa con ellos, deben aplicarse
++de forma consistente con el Reglamento Interno de Orden, Higiene y Seguridad.
++8. El responsable y la forma de efectuar la denuncia al Ministerio Público, Carabineros, la Policía de
++Investigaciones o un tribunal con competencia penal, dentro de las 24 horas siguientes a que se
++tome conocimiento de antecedentes que hagan presumir un delito que afecte a un estudiante o
++que haya ocurrido en el establecimiento, sin perjuicio del deber general de los demás obligados
++(artículos 175, letra e), y 176 del Código Procesal Penal).
++9.
++Las derivaciones a la Oficina Local de la Niñez o, donde aún no exista, a la Oficina de Protección
++de Derechos, y a los demas organismos competentes, con indicación del responsable de
++efectuarlas y de su seguimiento. Estas derivaciones se realizarán previo análisis de su
++procedencia.
++10. La aplicación, cuando corresponda, del apartado sobre violencia de género del numeral V.9.9.
++11. Las medidas de apoyo pedagógico o psicosocial para los estudiantes involucrados, considerando
++su edad, madurez y necesidades.
++12. El registro de la evaluación de activación, de las acciones realizadas y de las medidas adoptadas.
++22
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_023.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_023.txt
+new file mode 100644
+index 0000000..6531870
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_023.txt
+@@ -0,0 +1,32 @@
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++ANEXO N° 5
++CONTENIDO MÍNIMO DEL PROTOCOLO DE VULNERACIÓN DE DERECHOS DE ESTUDIANTES
++El protocolo (numeral V.9.6, N° 3) se aplica ante la sospecha o detección de situaciones que vulneren o
++amenacen los derechos de los estudiantes, ocurridas dentro o fuera del establecimiento. Debe contener, al
++menos:
++1. Las acciones y etapas del procedimiento, en orden secuencial.
++2. Los plazos de cada etapa, incluido el plazo para evaluar fundadamente la activación del protocolo.
++3. Los responsables de activar el protocolo y de ejecutar cada acción, y sus reemplazos.
++4. Las medidas inmediatas de resguardo del estudiante afectado.
++5. La forma, el plazo y el responsable de comunicar a los padres, madres o apoderados la activación
++del protocolo, su término y las medidas adoptadas respecto de sus hijos.
++6. El resguardo de la intimidad e identidad de los estudiantes involucrados frente al resto de la
++comunidad educativa.
++7. Cuando existan adultos de la comunidad involucrados, las medidas de resguardo de los
++estudiantes, como separar al presunto responsable de su función directa con ellos, deben aplicarse
++de forma consistente con el Reglamento Interno de Orden, Higiene y Seguridad.
++8.
++Las derivaciones a la Oficina Local de la Niñez o, donde aún no exista, a la Oficina de Protección
++de Derechos, y a los demás organismos competentes, con indicación del responsable de
++efectuarlas y de su seguimiento. Estas derivaciones se realizarán previo análisis de su
++procedencia.
++9. El responsable y la forma de efectuar la denuncia al Ministerio Público, Carabineros, la Policia de
++Investigaciones o un tribunal con competencia penal, dentro de las 24 horas siguientes a que se
++tome conocimiento de antecedentes que hagan presumir un delito que afecte a un estudiante o
++que haya ocurrido en el establecimiento, sin perjuicio del deber general de los demás obligados
++(artículos 175, letra e), y 176 del Código Procesal Penal).
++10. Las medidas de apoyo pedagógico o psicosocial para los estudiantes involucrados, considerando
++su edad, madurez y necesidades.
++11. El registro de la evaluación de activación, de las acciones realizadas y de las medidas adoptadas.
++23
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_024.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_024.txt
+new file mode 100644
+index 0000000..4c102c5
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_024.txt
+@@ -0,0 +1,26 @@
++de Educación
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++Gobierno de Chile
++ANExO N° 6
++CONTENIDO MÍNIMO DEL PROTOCOLO DE SITUACIONES RELACIONADAS CON DROGAS, ALCOHOL Y TABACO
++El protocolo (numeral V.9.6, N° 4) tiene una finalidad protectora y formativa, sin perjuicio de las medidas
++disciplinarias que correspondan conforme al reglamento. Debe contener, al menos:
++1. Las acciones y etapas del procedimiento ante el consumo o porte de drogas, alcohol o tabaco que
++afecten a estudiantes.
++2. Los plazos de cada etapa, incluido el plazo para evaluar fundadamente la activación del protocolo.
++3. Los responsables de activar el protocolo y de ejecutar cada acción, y sus reemplazos.
++4. La forma, el plazo y el responsable de comunicar a los padres, madres o apoderados la activación
++del protocolo, su término y las medidas adoptadas respecto de sus hijos.
++5. El resguardo de la intimidad e identidad de los estudiantes involucrados frente al resto de la
++comunidad educativa.
++6. Las medidas de apoyo y las derivaciones a las instituciones y organismos especializados en la
++materia, con indicación del responsable de efectuarlas y de su seguimiento.
++7. El responsable y la forma de efectuar la denuncia al Ministerio Público, Carabineros, la Policía de
++Investigaciones o un tribunal con competencia penal, dentro de las 24 horas siguientes a que se
++tome conocimiento de antecedentes que hagan presumir un delito que afecte a un estudiante o
++que haya ocurrido en el establecimiento, sin perjuicio del deber general de los demás obligados
++(artículos 175, letra e), y 176 del Código Procesal Penal).
++8. Las medidas de apoyo pedagógico o psicosocial para los estudiantes involucrados, considerando
++su edad, madurez y necesidades.
++9. El registro de la evaluación de activación, de las acciones realizadas y de las medidas adoptadas.
++24
+diff --git a/20_insumos/ocr/rex_852_reglamentos_internos/pagina_025.txt b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_025.txt
+new file mode 100644
+index 0000000..afd3a53
+--- /dev/null
++++ b/20_insumos/ocr/rex_852_reglamentos_internos/pagina_025.txt
+@@ -0,0 +1,25 @@
++de Educación
++REGLAMENTOS INTERNOS EN ESTABLECIMIENTOS DE ENSEÑANZA BÁSICA Y MEDIA.
++no de hill
++2° PUBLÍQUESE en el sitio web institucional y un extracto en el Diario Oficial.
++3° DÉJESE CONSTANCIA, que la Circular aprobada en el resuelvo 1° entrará en vigencia a contar de su
++publicación, sin perjuicio de que los establecimientos educacionales tendrán plazo hasta 01 de abril de
++2027 para adecuar el contenido de sus reglamentos internos
++4° DEJASE SIN EFECTO, desde la entrada en vigencia de esta Circular, la Resolución Exenta N° 482, de
++2018, de esta Superintendencia.
++5° REMITASE, copia de la presente resolución exenta a todas las Direcciones Regionales de la
++Superintendencia de Educación, con la finalidad de que conozcan y apliquen los preceptos aquí contenidos
++ANOTESE, PUBLIQUESE Y COMUNIQUESE
++SUPERINTENDENTEMAURICIO TRARRAZABAL CERPA
++SUPERINTENDENTE DE EDUCACIÓN
++Distribución:
++- Sostenedores
++- Subsecretaría de Educación.
++- División de Educación General
++- Dirección de Educación Pública
++- División Fiscalía
++- División Fiscalización
++- División de Comunicaciones y Denuncias
++- Intendencia de Educación Parvularia
++- Direcciones Regionales de la Superintendencia
++25
+diff --git a/30_procesamiento/32_segmentar_articulos.R b/30_procesamiento/32_segmentar_articulos.R
+index 6edb2c1..57f6486 100644
+--- a/30_procesamiento/32_segmentar_articulos.R
++++ b/30_procesamiento/32_segmentar_articulos.R
+@@ -532,7 +532,7 @@ construir_norma <- function(meta) {
+     # deriva el pipeline mas abajo, para que las dos direcciones no diverjan.
+     vigencia = vigencia[setdiff(names(vigencia), "aviso")],
+     # Lo que la persona tiene que leer antes que el texto. Lista vacia si no hay nada.
+-    avisos = c(avisos_de(slug, vigencia, curado[["alcance_texto"]]),
++    avisos = c(avisos_de(slug, vigencia, curado[["alcance_texto"]], curado[["aviso_documento"]]),
+                if (!is.null(seleccion[["aviso"]])) list(seleccion[["aviso"]]),
+                if (!is.null(local[["aviso"]]))
+                  list(leer_aviso(local[["aviso"]], local[["aviso"]][["rotulo"]], slug, "servicio_local"))),
+diff --git a/30_procesamiento/34_generar_paginas.R b/30_procesamiento/34_generar_paginas.R
+index 8158820..c6308a1 100644
+--- a/30_procesamiento/34_generar_paginas.R
++++ b/30_procesamiento/34_generar_paginas.R
+@@ -1297,6 +1297,8 @@ pagina_acerca <- function(cat) {
+     "",
+     "**Vigente, versión del:** Se comprobó en Ley Chile que la norma rige. La fecha es la que da",
+     "Ley Chile para el texto que se muestra. La ficha de cada norma dice qué día se comprobó.",
++    "En una circular, una resolución o un dictamen dice solo «Vigente», y la ficha dice con qué",
++    "documento oficial se comprobó.",
+     "",
+     "**Vigencia sin confirmar:** Nadie ha comprobado todavía si la norma sigue vigente, o si el",
+     "texto cargado es su última versión. Antes de usarla, revísela en",
+diff --git a/50_documentacion/activa/50_lista_maestra_documentos.csv b/50_documentacion/activa/50_lista_maestra_documentos.csv
+index 6a62b57..a516d3a 100644
+--- a/50_documentacion/activa/50_lista_maestra_documentos.csv
++++ b/50_documentacion/activa/50_lista_maestra_documentos.csv
+@@ -57,8 +57,8 @@ D055;Resolución Exenta 524, 2026: Denuncias de tramitación urgente;Resolución
+ D056;Resolución Exenta 536, 2019: Registro de expulsiones y cancelaciones;Resolución exenta;536;2019;Superintendencia de Educación;Convivencia y disciplina;Obliga;Integral;Por asignar;Expulsión;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2019/09/REX-Nº-0536-APRUEBA-REGISTRO-DE-EXPULSIONES-Y-CANCELACIONES-DE-MATRÍCULA-APLICADAS-EN-E.E.-REGIDOS-POR-LEY-DE-SUBVENCIONES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_536_registro_expulsiones.pdf;6;cc55bc3a4026e6427377541ae2db04ca;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D057;Resolución Exenta 580, 2025: No pago en financiamiento compartido;Resolución exenta;580;2025;Superintendencia de Educación;Convivencia y disciplina;Obliga;Núcleo;2;;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2025/09/REX-No-0580-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-A-LOS-E.E.-SUBVENCIONADOS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;circular_580_financiamiento_compartido.pdf;16;d142443ae3f8f7406d24c50b31400679;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D058;Resolución Exenta 661, 2021: Modifica la 348;Resolución exenta;661;2021;Superintendencia de Educación;Convivencia y disciplina;Obliga;Integral;Por asignar;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2021/10/REX-No-0661-MODIFICA-REX-No-348-04.05.21-QUE-APRUEBA-CATEGORIZACION-DE-TEMATICAS-DE-DENUNCIAS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_661_modifica_348_denuncias.pdf;4;23bfa4091f5fb0a72c86f2dfedd25a1a;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+-D059;Resolución Exenta 808, 2026: Revisión de mochilas;Resolución exenta;808;2026;Superintendencia de Educación;Convivencia y disciplina;Obliga;Núcleo;1;Violencia y acoso;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0808-APRUEBA-CIRCULAR-QUE-IMPARTE-INST.-SOBRE-IMPLEMENTACION-DE-LA-FACULTAD-DE-REVISION-DE-MOCHILAS-Y-OTROS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_808_revision_mochilas.pdf;11;d3501119e71e794634885480785acece;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+-D060;Resolución Exenta 852, 2026: Reglamentos internos de básica y media;Resolución exenta;852;2026;Superintendencia de Educación;Convivencia y disciplina;Obliga;Núcleo;1;Todas;Vigente;Dictada en diciembre de 2026;;;;https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_852_reglamentos_internos.pdf;25;dc6d8920ba9efd6154e0e8e1f355e752;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
++D059;Resolución Exenta 808, 2026: Revisión de mochilas;Resolución exenta;808;2026;Superintendencia de Educación;Convivencia y disciplina;Obliga;Núcleo;1;Violencia y acoso;Vigente;La Resolución Exenta 852, de 2026, la cita entre sus fuentes;;;;https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0808-APRUEBA-CIRCULAR-QUE-IMPARTE-INST.-SOBRE-IMPLEMENTACION-DE-LA-FACULTAD-DE-REVISION-DE-MOCHILAS-Y-OTROS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_808_revision_mochilas.pdf;11;d3501119e71e794634885480785acece;Escaneo;Sin revisar;Pendiente;;;En el sitio, al día;2027-01-02;rex_808_revision_mochilas;2027-01-01;2027-01-02;Pedir el original digital a la Superintendencia (solicitud única) y revisar la transcripción;Titular;
++D060;Resolución Exenta 852, 2026: Reglamentos internos de básica y media;Resolución exenta;852;2026;Superintendencia de Educación;Convivencia y disciplina;Obliga;Núcleo;1;Todas;Vigente;Dictada en diciembre de 2026;;;;https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_852_reglamentos_internos.pdf;25;dc6d8920ba9efd6154e0e8e1f355e752;Escaneo;Sin revisar;Pendiente;;;En el sitio, al día;2027-01-02;rex_852_reglamentos_internos;2027-01-01;2027-01-02;Pedir el original digital a la Superintendencia (solicitud única) y revisar la transcripción;Titular;
+ D061;Resolución Exenta 872, 2026: Plan de fiscalización 2027;Resolución exenta;872;2026;Superintendencia de Educación;Convivencia y disciplina;Orienta;Integral;Por asignar;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0872-APRUEBA-PLAN-ANUAL-DE-FISCALIZACION-ANO-2027-E-INFORMA-PROCESOS-DECLARATIVOS-DE-RENDICION-DE-CUENTAS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_872_plan_fiscalizacion_2027.pdf;11;930eb8cca440ddca9ee6cfe5bf6cc3a0;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;Muestra qué se va a fiscalizar en 2027.
+ D062;Resolución Exenta 90, 2026: Requerimientos ciudadanos;Resolución exenta;90;2026;Superintendencia de Educación;Convivencia y disciplina;Obliga;Integral;Por asignar;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2026/03/REX-No-0090-APRUEBA-PROCEDIMIENTO-DE-GESTION-DE-REQUERIMIENTOS-CIUDADANOS.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_090_requerimientos_ciudadanos.pdf;78;d9e6af67f2d498d22f60fd06a2b179d6;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+ D063;Resolución Exenta 91, 2026: Gestión de denuncias;Resolución exenta;91;2026;Superintendencia de Educación;Convivencia y disciplina;Obliga;Integral;Por asignar;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2026/03/REX-No-0091-APRUEBA-PROCEDIMIENTO-DE-GESTION-DE-DENUNCIAS-DE-LA-SUPEREDUC.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;rex_091_gestion_denuncias.pdf;52;e96537011048ef9df274afa1e0a41a0c;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+@@ -74,7 +74,7 @@ D072;Dictamen 65, revisión de mochilas;Dictamen;65;2022;Superintendencia de Edu
+ D073;Dictamen 70, 2023: Propaganda político partidista;Dictamen;70;2023;Superintendencia de Educación;Convivencia y disciplina;Interpreta;Integral;5;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2023/12/Dictamen-70-prohibicion-de-propagar-tendencias-politico-partidistas-en-EES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_070_propaganda_politica.pdf;6;5731e708ce64183bdabd98a73186dcec;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 5;Área de Monitoreo;
+ D074;Dictamen 71, efecto de la expulsión en la admisión;Dictamen;71;2024;Superintendencia de Educación;Convivencia y disciplina;Interpreta;Núcleo;Base;;Sin confirmar;;;;;;Descargado;;Sin registro;;dictamen_71_expulsion_cancelacion_matricula.pdf;8;8cd1aada39ab7bc49c9e21da73335245;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dictamen_71_expulsion_cancelacion_matricula;2027-01-01;2027-01-01;Confirmar su vigencia;Área de Monitoreo;
+ D075;Dictamen 72, 2024: Sanciones que parten de una denuncia;Dictamen;72;2024;Superintendencia de Educación;Convivencia y disciplina;Interpreta;Integral;5;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2024/12/Dictamen-N°-72-comp-Dict-N°-17-sobre-ejercicio-facultativo-potestad-sancionadora-en-denuncias.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_072_potestad_sancionadora_denuncias.pdf;4;ee7619950798c6ec2d8e6d4430ee97da;Texto digital;No requiere;No requiere;;;Por incorporar;;;2027-01-01;2027-01-01;Cargar en la tanda 5;Área de Monitoreo;Complementa el Dictamen 17.
+-D076;Dictamen 75, 2025: Sanciones por situación económica;Dictamen;75;2025;Superintendencia de Educación;Convivencia y disciplina;Interpreta;Núcleo;1;Expulsión;Vigente;La Resolución Exenta 580, de 2025, da instrucciones para aplicarlo, y la Resolución Exenta 852, de 2026, manda aplicar la 580;;;;https://www.supereduc.cl/wp-content/uploads/2025/07/Dictamen-N°-0075.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_075_situacion_economica.pdf;10;96a00652e7dd498a9523facf17cab8d5;Escaneo con reconocimiento automático;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;En 2025 se pidió a la Contraloría que revisara su legalidad. Su buscador público no tenía ningún dictamen sobre eso el 2027-01-01.
++D076;Dictamen 75, 2025: Sanciones por situación económica;Dictamen;75;2025;Superintendencia de Educación;Convivencia y disciplina;Interpreta;Núcleo;1;Expulsión;Vigente;La Resolución Exenta 580, de 2025, da instrucciones para aplicarlo, y la Resolución Exenta 852, de 2026, manda aplicar la 580;;;;https://www.supereduc.cl/wp-content/uploads/2025/07/Dictamen-N°-0075.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;dictamen_075_situacion_economica.pdf;10;96a00652e7dd498a9523facf17cab8d5;Escaneo con reconocimiento automático;Sin revisar;Pendiente;;;En el sitio, al día;2027-01-02;dictamen_075_situacion_economica;2027-01-01;2027-01-02;Pedir el original digital a la Superintendencia (solicitud única) y revisar la transcripción;Titular;En 2025 se pidió a la Contraloría que revisara su legalidad. Su buscador público no tenía ningún dictamen sobre eso el 2027-01-01.
+ D077;Dictamen 78, detectores y revisión de mochilas;Dictamen;78;2026;Superintendencia de Educación;Convivencia y disciplina;Interpreta;Núcleo;Base;;Sin confirmar;;;;;;Descargado;;Sin registro;;dictamen_078_detectores_revision_mochilas.pdf;9;f00c2080fa73f85243be1896e92c3289;Escaneo con reconocimiento automático;Sin revisar;Pendiente;;;En el sitio, al día;2026-08-25;dictamen_078_detectores_revision_mochilas;2027-01-01;2027-01-01;Confirmar si sigue vigente después de la Ley 21.827 y revisar su transcripción;Área de Monitoreo;Es anterior a la Ley 21.827.
+ D078;Dictámenes 52 y 77, Aula Segura, texto refundido;Dictamen;52 y 77;2025;Superintendencia de Educación;Convivencia y disciplina;Interpreta;Núcleo;Base;;Sin confirmar;;;;;;Descargado;;Sin registro;;dictamen_52_77_expulsion.pdf;8;69d5c91d949fd664f85e1b78dbf4bf37;Texto digital;No requiere;No requiere;;;En el sitio, al día;2026-08-25;dictamen_52_77_expulsion;2027-01-01;2027-01-01;Confirmar su vigencia;Área de Monitoreo;Es anterior a la Ley 21.809: no trae el informe previo de la comisión, que se exige para expulsar o cancelar la matrícula desde el 1 de julio de 2026.
+ D079;Oficio 1355, 2023: Registros en formato digital;Oficio;1355;2023;Superintendencia de Educación;Convivencia y disciplina;Orienta;Integral;5;;Sin confirmar;;;;;https://www.supereduc.cl/wp-content/uploads/2023/11/ORD-No-1355-CONTENIDO-Y-ESPECIFICACIONES-DE-REGISTROS-FORMALES-DE-INFORMACION-DIGITAL-O-ELECTRONICO-A-LOS_SOSTENEDORES.pdf;Descargado;2027-01-01;Sesión;Sesión: descargado;oficio_1355_registros_digitales.pdf;4;bc74ab9f30acf06416f975648f6b19dd;Escaneo;Por transcribir;Pendiente;;;Por incorporar;;;2027-01-01;2027-01-01;Pedir el original digital a la Superintendencia (solicitud única) y, mientras llega, transcribir;Titular;
+diff --git a/tests/consultas_evaluacion.R b/tests/consultas_evaluacion.R
+index 55aa0c5..16af507 100644
+--- a/tests/consultas_evaluacion.R
++++ b/tests/consultas_evaluacion.R
+@@ -27,6 +27,12 @@
+ # articulo; en C01, C04 y C10 la vigente se suma a lo que se acepta. Ninguna consulta
+ # cambio de texto.
+ #
++# Cambio del 2027-01-02: entraron las circulares que rigen. C01 esperaba el Dictamen 65, que
++# esta sustituido y dice que no se puede revisar una mochila; ahora espera la Resolución
++# Exenta 808, que dice cuando y como. En C05 entra la Circular 193 y sale la Ley 20.370,
++# que es un texto historico. C07 acepta ademas el articulo 7 de la Ley 19.979, que tambien
++# nombra a los integrantes.
++#
+ # LA CLASE sin_respuesta
+ # ----------------------
+ # Consultas que el equipo puede escribir razonablemente y que el corpus NO
+@@ -54,8 +60,8 @@ CONSULTAS_EVALUACION <- tibble::tribble(
+ 
+   # ---- Las diez historicas (v9) ---------------------------------------------
+   "C01", "pueden revisar la mochila de un alumno",
+-    "dictamen_065_revision_mochilas.html#fuentes",
+-    "dictamen_065_revision_mochilas.html#fuentes;dictamen_065_revision_mochilas.html#materia;dfl_2_ley_general_educacion.html#art-16-j",
++    "rex_808_revision_mochilas.html#ocr-pagina-005",
++    "rex_808_revision_mochilas.html#ocr-pagina-005;rex_808_revision_mochilas.html#ocr-pagina-006;dfl_2_ley_general_educacion.html#art-16-j",
+     "historica", "v9_reconstruida",
+   "C02", "se puede usar el celular en la sala de clases",
+     "ley_21801_celulares.html#art-10-bis",
+@@ -71,7 +77,7 @@ CONSULTAS_EVALUACION <- tibble::tribble(
+     "historica", "v9_reconstruida",
+   "C05", "una alumna embarazada puede seguir yendo al colegio",
+     "dfl_2_ley_general_educacion.html#art-11",
+-    "dfl_2_ley_general_educacion.html#art-11;ley_20370_general_educacion.html#art-11",
++    "dfl_2_ley_general_educacion.html#art-11;circular_193_estudiantes_embarazadas.html#ocr-pagina-006",
+     "historica", "v9_reconstruida",
+   "C06", "cuántos días tiene el apoderado para apelar una expulsión",
+     "ley_20845_inclusion_escolar.html#art-3",
+@@ -79,7 +85,7 @@ CONSULTAS_EVALUACION <- tibble::tribble(
+     "historica", "v9_reconstruida",
+   "C07", "quiénes tienen que estar en el consejo escolar",
+     "dto_24_consejos_escolares.html#art-3",
+-    "dto_24_consejos_escolares.html#art-3",
++    "dto_24_consejos_escolares.html#art-3;ley_19979_jornada_escolar_completa.html#art-7",
+     "historica", "v9_reconstruida",
+   "C08", "el colegio puede obligar a los alumnos a usar uniforme",
+     "dto_215_uniforme_escolar.html#art-1",
+diff --git a/tests/probar_curaduria.R b/tests/probar_curaduria.R
+index e12735f..77b9ec5 100644
+--- a/tests/probar_curaduria.R
++++ b/tests/probar_curaduria.R
+@@ -98,6 +98,12 @@ sin_fuente <- vapply(normas, function(n)
+   identical(n[["vigencia"]][["estado"]], "vigente") && is.null(n[["vigencia"]][["fuente"]]), logical(1))
+ con_aviso <- vapply(normas, function(n) any(vapply(n[["avisos"]], function(a)
+   identical(a[["clase"]], "vigencia"), logical(1))), logical(1))
++comprobar("el aviso de un documento que rige no cambia su vigencia y pide lo mismo que los demás", {
++  rige <- vigencia_de("prueba", list(estado = "vigente", fuente = "x"))
++  a <- avisos_de("prueba", rige, NULL, c(list(rotulo = "Hay plazo"), aviso))
++  identical(a[[1]][["rotulo"]], "Hay plazo") && identical(a[[1]][["clase"]], "aviso_documento") &&
++    grepl("sin `rotulo`", reparo(avisos_de("prueba", rige, NULL, aviso)), fixed = TRUE)
++})
+ comprobar("ninguna norma dice «Vigente» sin fuente", !any(sin_fuente))
+ comprobar("toda norma sustituida, sin efecto o anterior trae su aviso",
+           all(con_aviso[estado %in% ESTADOS_CON_AVISO]))

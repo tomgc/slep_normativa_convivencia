@@ -1,0 +1,12 @@
+circular_586_autismo | corrido | 4b296acd9870ac17125ff5ca4cd5fa02
+circular_586_autismo | celdas | 08e389d924116b7da3fc4ce13fc1cf83
+circular_586_autismo | palabras | 3dc958c1cbefbc88177ddbb47f943e25
+circular_707_no_discriminacion | corrido | 483f34cb6eb58ac35328574ab2c1311c
+circular_707_no_discriminacion | celdas | 8d1054aa9bf3d690c1ba36d7dbed67ca
+circular_707_no_discriminacion | palabras | 80e84b45265e720f8f7455192b054df2
+orientacion_ley_21809 | corrido | ff4ca2b9c9e2c21b637eb6d8938fd83a
+orientacion_ley_21809 | celdas | 322fe544e5431856a3eebcb4ef883065
+orientacion_ley_21809 | palabras | 38c5f675982eb248f93a41139adf7cd8
+orientacion_desregulacion_autismo | corrido | 8edd5bf639c3f24b8b4bf017121d3f07
+orientacion_desregulacion_autismo | celdas | bc27d521bde763849d5566d43a039bdf
+orientacion_desregulacion_autismo | palabras | d8ed18ee49301d21b97576db5b6fff39
