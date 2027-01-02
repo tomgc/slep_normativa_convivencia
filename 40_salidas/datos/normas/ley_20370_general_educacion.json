@@ -488,7 +488,11 @@
       "id": "art-72",
       "etiqueta": "Artículo 72",
       "es_articulo": true,
-      "texto": "Artículo 72.- Derógase el artículo 3º del decreto con fuerza de ley Nº 2, de 1998, del Ministerio de Educación, sobre subvención del Estado a establecimientos educacionales.\n\nDisposiciones Transitorias"
+      "texto": "Artículo 72.- Derógase el artículo 3º del decreto con fuerza de ley Nº 2, de 1998, del Ministerio de Educación, sobre subvención del Estado a establecimientos educacionales.\n\nDisposiciones Transitorias",
+      "cambio_a": {
+        "norma": "Ley de Subvenciones",
+        "slug": "dfl_2_subvenciones"
+      }
     },
     {
       "id": "art-1-12",

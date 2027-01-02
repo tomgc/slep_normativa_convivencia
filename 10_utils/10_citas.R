@@ -120,7 +120,8 @@ REGEX_CABEZA_NOTA <- paste0("(?i)\\b(?:", paste(PALABRAS_TIPO, collapse = "|"),
                             "[0-9][0-9.\\-]*\\s*,")
 # Sin distinguir mayusculas: un encabezado dice «DECRETO CON FUERZA DE LEY Nº 1, DE 2005», y
 # sin leer ese año la cita se le atribuia al Estatuto Docente, que es el DFL 1 de 1996.
-REGEX_ANIO_PROSA  <- "(?i)\\bde\\s+((?:19|20)[0-9]{2})\\b"
+# Y la Ley 21.827 escribe «decreto con fuerza de ley N° 2, 1998», sin el «de».
+REGEX_ANIO_PROSA  <- "(?i)(?:\\bde\\s+|^,\\s*)((?:19|20)[0-9]{2})\\b"
 REGEX_ANIO_DO     <- "(?i)D\\.?\\s?O\\.?\\s*[0-9]{1,2}[.\\-/][0-9]{1,2}[.\\-/]((?:19|20)[0-9]{2})"
 
 # Se extrae el anio del texto que caso, NO la primera corrida de digitos: en

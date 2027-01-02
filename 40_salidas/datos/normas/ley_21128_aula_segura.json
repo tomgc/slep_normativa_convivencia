@@ -60,6 +60,10 @@
             "url": "https://www.bcn.cl/leychile/navegar?idNorma=127911"
           }
         ]
+      },
+      "cambio_a": {
+        "norma": "Ley de Subvenciones",
+        "slug": "dfl_2_subvenciones"
       }
     },
     {

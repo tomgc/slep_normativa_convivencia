@@ -190,7 +190,10 @@
       "id": "art-25",
       "etiqueta": "Artículo 25",
       "es_articulo": true,
-      "texto": "Artículo 25.- Agrégase en el Código del Trabajo el siguiente artículo 66 quinquies:"
+      "texto": "Artículo 25.- Agrégase en el Código del Trabajo el siguiente artículo 66 quinquies:",
+      "cambio_a": {
+        "norma": "Código del Trabajo"
+      }
     },
     {
       "id": "art-66-quinquies",

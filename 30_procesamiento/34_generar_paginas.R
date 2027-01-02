@@ -303,6 +303,22 @@ linea_ajeno <- function(a) {
     else sprintf("%s %s. Se cita como %s.", VERBO_PRESENTE[[j$ordena]], quien, enlace))
 }
 
+# Un articulo que cambio otra norma: el texto es el del dia en que se dicto. Si la otra no
+# esta en el sitio, no se sabe si rige: la Ley 18.962, por ejemplo, ya no. Si la curaduria
+# ya avisa algo de ese articulo, el aviso lo dice con mas detalle y la linea sobra.
+# De un codigo solo hay una seleccion, y lo que cambio puede no estar en ella.
+es_seleccion <- function(slug)
+  any(vapply(normas, function(n) identical(n$slug, slug) && identical(n$tipo, "codigo"), logical(1)))
+linea_cambio <- function(a) {
+  k <- a[["cambio_a"]]
+  if (is.null(k) || !is.null(a[["aviso"]])) return(NULL)
+  sprintf('<p class="linea" data-pagefind-ignore>Este artículo cambió otra norma. %s</p>',
+          if (is.null(k$slug)) sprintf("Es %s %s, que no está aquí. Pudo cambiar o dejar de regir después.",
+                                       if (startsWith(k$norma, "Ley")) "la" else "el", escapar_html(k$norma))
+          else if (es_seleccion(k$slug)) sprintf("Es el %s, del que aquí hay solo una selección. Lo que rige hoy se lee en Ley Chile.", enlace_norma(k$slug))
+          else sprintf("Lo que rige hoy se lee en ella: %s.", enlace_norma(k$slug)))
+}
+
 # Los parrafos de un articulo. Si es ajeno y la ley sigue con lo suyo antes del encabezado
 # siguiente, una linea lo dice: sin ella, esas ordenes se leerian como parte del otro.
 LINEA_SIGUE_LA_LEY <- "Hasta aquí el artículo transcrito. Lo que sigue es de esta ley."
@@ -573,6 +589,7 @@ pagina_norma <- function(n) {
       linea_ajeno(a),
       linea_servicio_local(a),
       linea_modificacion(a),
+      linea_cambio(a),
       sprintf('<div class="articulo" id="cuerpo-%s">', a$id),
       aviso_articulo(a),
       if (!isTRUE(a$servicio_local$solo)) cuerpo_articulo(a),
@@ -1311,6 +1328,10 @@ pagina_acerca <- function(cat) {
     "**Se cita como:** Una ley que modifica a otra transcribe los artículos nuevos. Ese artículo es",
     "de la otra norma, y ahí se cita. Si después cambió, la línea lleva al que rige. Donde termina",
     "lo transcrito, otra línea avisa que sigue la ley.",
+    "",
+    "**Este artículo cambió otra norma:** Muestra lo que esa ley agregó o reemplazó el día en que",
+    "se dictó. Pudo cambiar después. Si la otra norma está completa aquí, la línea lleva a ella.",
+    "Si no, antes de usarla hay que revisarla en Ley Chile.",
     "",
     "**En los establecimientos de los Servicios Locales rige otro:** Unos pocos artículos tienen dos",
     "textos. El general vale para los demás establecimientos. El otro, que está debajo, rige desde",

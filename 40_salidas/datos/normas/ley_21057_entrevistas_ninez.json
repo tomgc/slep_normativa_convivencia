@@ -284,7 +284,11 @@
           "id_ley_chile": 1187183,
           "donde": "Art. 2 N° 2 a) y b)"
         }
-      ]
+      ],
+      "cambio_a": {
+        "norma": "Código Procesal Penal",
+        "slug": "codigo_procesal_penal"
+      }
     },
     {
       "id": "art-110-bis",

@@ -312,6 +312,18 @@
       }
     },
     "dto_24_consejos_escolares": {
+      "avisos_articulos": {
+        "art-2": {
+          "rotulo": "En un Servicio Local, el Consejo resuelve en dos materias",
+          "texto": "Son el calendario de la programación anual, con sus actividades extracurriculares, y el reglamento interno. En los demás establecimientos subvencionados rige lo que dice este artículo. Los particulares pagados forman en su lugar un Comité de Buena Convivencia Educativa u otra instancia parecida.",
+          "fuentes": [{"texto": "Ley 19.979, artículo 8, en el texto que rige en los Servicios Locales (Ley 21.040, artículo 79)", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"}, {"texto": "Ley General de Educación, artículo 15", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1014974"}, {"texto": "Resolución Exenta 852, de 2026, de la Superintendencia de Educación, punto V.8.1", "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf"}]
+        },
+        "art-5": {
+          "rotulo": "En un Servicio Local, las letras d) y e) las resuelve el Consejo",
+          "texto": "Ahí el calendario de la programación anual y el reglamento interno no se consultan. Los aprueba el Consejo Escolar. En los demás establecimientos subvencionados rige lo que dice este artículo.",
+          "fuentes": [{"texto": "Ley 19.979, artículo 8, en el texto que rige en los Servicios Locales (Ley 21.040, artículo 79)", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"}, {"texto": "Resolución Exenta 852, de 2026, de la Superintendencia de Educación, punto V.8.1", "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf"}]
+        }
+      },
       "vigencia": {
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"

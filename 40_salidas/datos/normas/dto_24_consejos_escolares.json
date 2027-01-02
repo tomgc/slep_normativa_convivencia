@@ -52,7 +52,25 @@
       "id": "art-2",
       "etiqueta": "Artículo 2º",
       "es_articulo": true,
-      "texto": "Artículo 2º: En cada establecimiento educacional subvencionado deberá existir un Consejo Escolar, en adelante \"el Consejo\", el que tendrá carácter informativo, consultivo y propositivo, salvo que el sostenedor decida darle carácter resolutivo."
+      "texto": "Artículo 2º: En cada establecimiento educacional subvencionado deberá existir un Consejo Escolar, en adelante \"el Consejo\", el que tendrá carácter informativo, consultivo y propositivo, salvo que el sostenedor decida darle carácter resolutivo.",
+      "aviso": {
+        "rotulo": "En un Servicio Local, el Consejo resuelve en dos materias",
+        "texto": "Son el calendario de la programación anual, con sus actividades extracurriculares, y el reglamento interno. En los demás establecimientos subvencionados rige lo que dice este artículo. Los particulares pagados forman en su lugar un Comité de Buena Convivencia Educativa u otra instancia parecida.",
+        "fuentes": [
+          {
+            "texto": "Ley 19.979, artículo 8, en el texto que rige en los Servicios Locales (Ley 21.040, artículo 79)",
+            "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+          },
+          {
+            "texto": "Ley General de Educación, artículo 15",
+            "url": "https://www.bcn.cl/leychile/navegar?idNorma=1014974"
+          },
+          {
+            "texto": "Resolución Exenta 852, de 2026, de la Superintendencia de Educación, punto V.8.1",
+            "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf"
+          }
+        ]
+      }
     },
     {
       "id": "art-3",
@@ -87,6 +105,20 @@
       "etiqueta": "Artículo 5°",
       "es_articulo": true,
       "texto": "Artículo 5°: El Consejo Escolar será consultado, a lo menos, en los siguientes aspectos:\n\na) Del Proyecto Educativo Institucional y sus modificaciones. b) De las metas del establecimiento educacional propuestas en su Plan de Mejoramiento Educativo (PME), y la manera en que el Consejo Escolar puede contribuir al logro de los objetivos institucionales. c) Del informe escrito de la gestión educativa del establecimiento educacional que realiza el director anualmente, antes de ser presentado a la comunidad educativa. La evaluación del equipo directivo y las propuestas que haga el director al sostenedor deberán ser dialogadas en esta instancia. d) Del calendario detallado de la programación anual y las actividades extracurriculares, incluyendo las características específicas de éstas.\n\ne) De la elaboración, modificación y revisión del reglamento interno del establecimiento educacional, sin perjuicio de la aprobación del mismo, si se le hubiese otorgado esa atribución. Con este objeto, el Consejo Escolar organizará una jornada anual de discusión para recabar las observaciones e inquietudes de la comunidad escolar respecto de dicha normativa. f) Cuando los contratos celebrados para realizar mejoras necesarias o útiles que se proponga llevar a cabo en el establecimiento educacional, sean de infraestructura, equipamiento u otros elementos que sirvan al propósito del Proyecto Educativo superen las 1.000 unidades tributarias mensuales, deberán ser consultadas por escrito al Consejo Escolar. Respecto de las materias consultadas en las letras d) y e) del inciso precedente, el pronunciamiento del Consejo Escolar deberá ser respondido por escrito por el sostenedor o el director, en un plazo de treinta días. El Consejo Escolar no podrá intervenir en funciones que sean competencia de otros órganos del establecimiento educacional. Será obligación del director remitir a los miembros del Consejo Escolar todos los informes y antecedentes necesarios para el debido conocimiento de las materias referidas en este artículo.",
+      "aviso": {
+        "rotulo": "En un Servicio Local, las letras d) y e) las resuelve el Consejo",
+        "texto": "Ahí el calendario de la programación anual y el reglamento interno no se consultan. Los aprueba el Consejo Escolar. En los demás establecimientos subvencionados rige lo que dice este artículo.",
+        "fuentes": [
+          {
+            "texto": "Ley 19.979, artículo 8, en el texto que rige en los Servicios Locales (Ley 21.040, artículo 79)",
+            "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+          },
+          {
+            "texto": "Resolución Exenta 852, de 2026, de la Superintendencia de Educación, punto V.8.1",
+            "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf"
+          }
+        ]
+      },
       "modificaciones": [
         {
           "norma": "Decreto 19, de 2016",

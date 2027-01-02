@@ -1,7 +1,7 @@
 {
   "generado_por": "30_procesamiento/33_relaciones.R",
   "min_temas_compartidos": 2,
-  "remisiones_descartadas_por_anio": 134,
+  "remisiones_descartadas_por_anio": 133,
   "descartadas": [
     {
       "desde": "ley_19968_tribunales_familia",
@@ -698,18 +698,9 @@
     },
     {
       "desde": "ley_21827_seguridad_orden_respeto",
-      "hacia": "dfl_2_subvenciones",
-      "cita": "decreto con fuerza de ley N° 2",
-      "anio_cita": 1996,
-      "forma_anio": "de_aaaa",
-      "anios_norma": [1998],
-      "articulo": "art-4"
-    },
-    {
-      "desde": "ley_21827_seguridad_orden_respeto",
       "hacia": "dfl_2_ley_general_educacion",
       "cita": "decreto con fuerza de ley N° 2",
-      "anio_cita": 1996,
+      "anio_cita": 1998,
       "forma_anio": "de_aaaa",
       "anios_norma": [2010, 2009, 2009],
       "articulo": "art-4"
@@ -1229,12 +1220,12 @@
       "explicacion": "Comparten 2 temas: Medidas disciplinarias, reconocimiento oficial."
     }
   ],
-  "n_relaciones": 1039,
+  "n_relaciones": 1040,
   "por_tipo": {
     "sustitucion": 4,
     "grupo_acto": 2,
     "modificacion": 30,
-    "remision": 105,
+    "remision": 106,
     "tema": 898
   },
   "relaciones": [
@@ -1849,6 +1840,16 @@
       "cita_literal": "decreto con fuerza de ley N° 1",
       "n_citas": 1,
       "explicacion": "Cita «decreto con fuerza de ley N° 1» en Artículo 3."
+    },
+    {
+      "desde": "ley_21827_seguridad_orden_respeto",
+      "hacia": "dfl_2_subvenciones",
+      "tipo": "remision",
+      "articulo": "art-4",
+      "etiqueta_articulo": "Artículo 4",
+      "cita_literal": "decreto con fuerza de ley N° 2",
+      "n_citas": 1,
+      "explicacion": "Cita «decreto con fuerza de ley N° 2» en Artículo 4."
     },
     {
       "desde": "ley_21827_seguridad_orden_respeto",

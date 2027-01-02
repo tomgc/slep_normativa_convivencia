@@ -103,6 +103,39 @@ que_ordena <- function(antes) {
   if (grepl("\\binciso", orden, ignore.case = TRUE)) "modifica" else names(which.max(donde))
 }
 
+# ---- Lo que un artículo propio le cambió a otra norma -------------------------
+# «Artículo 1.- Introdúcense las siguientes modificaciones en la ley N° 20.370»: su texto es
+# el que se dictó ese día, y pudo cambiar después. Se reconoce por cómo empieza, a veces tras
+# un título («Modificaciones al Código Civil.»), y devuelve la norma que cambió.
+# Una ley que deroga otra completa no cuenta: no dejó nada que leer en ella. Y «la ley N°
+# 19.070 [...], cuyo texto refundido fue fijado por el decreto con fuerza de ley N° 1, de
+# 1996» es el Estatuto Docente, que está en el sitio con el número del refundido.
+REGEX_CAMBIA_A_OTRA <- paste0(
+  "(?i)\\b(?:introd[u\u00fa]ce|modif[i\u00ed]ca|efect[u\u00fa]a|reempl[a\u00e1]za|sustit[u\u00fa]ye|agr[e\u00e9]ga",
+  "|incorp[o\u00f3]ra|der[o\u00f3]ga|interc[a\u00e1]la|supr[i\u00ed]me|elim[i\u00ed]na)n?se\\b")
+REGEX_DEROGA_COMPLETA <- "(?i)^der[o\u00f3]gan?se (?:la|el|las|los) (?:ley|decreto)"
+REGEX_REFUNDIDO <- "(?i)cuyo texto refundido[^.:;]{0,80}N[\u00b0\u00ba] ?[0-9.]+,? de [0-9]{4}"
+
+cambia_a_otra <- function(texto, formas, nombres) {
+  # El nombre del artículo («Artículo único.-») no cuenta para el lugar donde empieza.
+  plano <- gsub("\\s+", " ", texto)
+  pos <- regexpr(REGEX_CAMBIA_A_OTRA, plano, perl = TRUE)
+  if (pos == -1L || pos > 120L) return(NULL)
+  orden <- substr(plano, pos, pos + 260L)
+  if (grepl(REGEX_DEROGA_COMPLETA, orden, perl = TRUE)) return(NULL)
+  otra <- norma_modificada(orden, formas, nombres)
+  if (is.null(otra) || !is.null(otra$slug)) return(otra)
+  # Hay un «Decreto con Fuerza de Ley 1» por ministerio y por año: sin eso no dice cuál es.
+  if (startsWith(otra$nombre, "Decreto con Fuerza")) {
+    m <- regmatches(orden, regexec("N[\u00b0\u00ba] ?[0-9.]+(, de [0-9]{4}(?:, del Ministerio de [^,.;:]+)?)", orden, perl = TRUE))[[1]]
+    if (length(m) == 2L) otra$nombre <- paste0(otra$nombre, m[2])
+  }
+  refundido <- regmatches(plano, regexpr(REGEX_REFUNDIDO, plano, perl = TRUE))
+  vigente <- if (length(refundido) == 1L && regexpr(REGEX_REFUNDIDO, plano, perl = TRUE) < pos + 400L)
+    norma_modificada(refundido, formas, nombres)
+  if (is.null(vigente$slug)) otra else vigente
+}
+
 # ---- Todo junto --------------------------------------------------------------
 sin_grado <- function(x) gsub("[\u00b0\u00ba]", "", x)
 # «Artículo 16 B» + «Ley General de Educación»: «... de la Ley...», «... del Código...».
@@ -118,6 +151,10 @@ atribuir <- function(normas) {
     if (!identical(n[["tipo"]], "ley")) return(n)
     arts <- n[["articulos"]]
     trae <- articulos_ajenos(arts)
+    for (i in which(is.na(trae) & vapply(arts, function(a) isTRUE(a[["es_articulo"]]), logical(1)))) {
+      otra <- cambia_a_otra(arts[[i]][["texto"]], formas[setdiff(names(formas), n[["slug"]])], nombres)
+      if (!is.null(otra)) arts[[i]][["cambio_a"]] <- Filter(Negate(is.null), list(norma = otra$nombre, slug = otra$slug))
+    }
     ordena <- NULL
     for (i in which(!is.na(trae))) {
       propio <- arts[[trae[i]]]

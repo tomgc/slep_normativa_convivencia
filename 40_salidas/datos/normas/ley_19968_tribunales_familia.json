@@ -1700,7 +1700,10 @@
       "id": "art-120",
       "etiqueta": "Artículo 120",
       "es_articulo": true,
-      "texto": "Artículo 120.- Modificaciones al Código Orgánico de Tribunales. Introdúcense las siguientes modificaciones en el Código Orgánico de Tribunales:\n\n1) Reemplázanse, en el artículo 37, acápites octavo y décimo, relativos a los juzgados de letras de Osorno y Puerto Montt, respectivamente, la palabra \"Dos\" por \"Tres\" y \"Cuatro\" por \"Dos\", sucesivamente.\n\n2) Sustitúyese, en el artículo 45, letra h), la expresión \"menores\" por \"familia\", las dos veces en que figura.\n\n3) Introdúcense los siguientes artículos 47, 47 A y 47 B, nuevos:"
+      "texto": "Artículo 120.- Modificaciones al Código Orgánico de Tribunales. Introdúcense las siguientes modificaciones en el Código Orgánico de Tribunales:\n\n1) Reemplázanse, en el artículo 37, acápites octavo y décimo, relativos a los juzgados de letras de Osorno y Puerto Montt, respectivamente, la palabra \"Dos\" por \"Tres\" y \"Cuatro\" por \"Dos\", sucesivamente.\n\n2) Sustitúyese, en el artículo 45, letra h), la expresión \"menores\" por \"familia\", las dos veces en que figura.\n\n3) Introdúcense los siguientes artículos 47, 47 A y 47 B, nuevos:",
+      "cambio_a": {
+        "norma": "Código Orgánico de Tribunales"
+      }
     },
     {
       "id": "art-47-2",
@@ -1754,7 +1757,10 @@
       "id": "art-121",
       "etiqueta": "Artículo 121",
       "es_articulo": true,
-      "texto": "Artículo 121.- Modificaciones a la ley N° 16.618. Introdúcense las siguientes modificaciones en la ley N° 16.618:\n\n1) Deróganse los artículos 18 a 27.\n\n2) Sustitúyese el artículo 28 por el siguiente:"
+      "texto": "Artículo 121.- Modificaciones a la ley N° 16.618. Introdúcense las siguientes modificaciones en la ley N° 16.618:\n\n1) Deróganse los artículos 18 a 27.\n\n2) Sustitúyese el artículo 28 por el siguiente:",
+      "cambio_a": {
+        "norma": "Ley 16.618"
+      }
     },
     {
       "id": "art-28-2",
@@ -1772,19 +1778,28 @@
       "id": "art-122",
       "etiqueta": "Artículo 122",
       "es_articulo": true,
-      "texto": "Artículo 122.- Modificaciones a la ley N° 19.325. Introdúcense las siguientes modificaciones en la ley N° 19.325:\n\n1) Deróganse los artículos 2° y 3°. 2) Reemplázase, en el artículo 6º, la frase \"en lo civil\" por \"con competencia en materia de familia\"."
+      "texto": "Artículo 122.- Modificaciones a la ley N° 19.325. Introdúcense las siguientes modificaciones en la ley N° 19.325:\n\n1) Deróganse los artículos 2° y 3°. 2) Reemplázase, en el artículo 6º, la frase \"en lo civil\" por \"con competencia en materia de familia\".",
+      "cambio_a": {
+        "norma": "Ley 19.325"
+      }
     },
     {
       "id": "art-123",
       "etiqueta": "Artículo 123",
       "es_articulo": true,
-      "texto": "Artículo 123.- Modificaciones al Código de Procedimiento Civil. Introdúcense las siguientes modificaciones en el Código de Procedimiento Civil:\n\n1) Derógase el N° 5 del artículo 680. 2) Elimínase, en el artículo 836, la frase \"por escrito\". 3) Suprímese el inciso cuarto del artículo 839."
+      "texto": "Artículo 123.- Modificaciones al Código de Procedimiento Civil. Introdúcense las siguientes modificaciones en el Código de Procedimiento Civil:\n\n1) Derógase el N° 5 del artículo 680. 2) Elimínase, en el artículo 836, la frase \"por escrito\". 3) Suprímese el inciso cuarto del artículo 839.",
+      "cambio_a": {
+        "norma": "Código de Procedimiento Civil"
+      }
     },
     {
       "id": "art-124",
       "etiqueta": "Artículo 124",
       "es_articulo": true,
-      "texto": "Artículo 124.- Modificaciones a la ley N° 14.908. Introdúcense las siguientes modificaciones en la ley N° 14.908:\n\n1) Sustitúyese el inciso primero del artículo 1° por el siguiente:"
+      "texto": "Artículo 124.- Modificaciones a la ley N° 14.908. Introdúcense las siguientes modificaciones en la ley N° 14.908:\n\n1) Sustitúyese el inciso primero del artículo 1° por el siguiente:",
+      "cambio_a": {
+        "norma": "Ley 14.908"
+      }
     },
     {
       "id": "art-1-2",
@@ -1814,7 +1829,10 @@
       "id": "art-125",
       "etiqueta": "Artículo 125",
       "es_articulo": true,
-      "texto": "Artículo 125.- Modificaciones a la ley N° 19.620. Introdúcense las siguientes modificaciones en la ley N° 19.620, sobre adopción de menores:\n\n1) Sustitúyese, en el artículo 2º, la frase \"de la ley Nº 16.618\" por \"del Título III de la Ley que crea los Juzgados de Familia\".\n\n2) Sustitúyese el artículo 9º por el siguiente:"
+      "texto": "Artículo 125.- Modificaciones a la ley N° 19.620. Introdúcense las siguientes modificaciones en la ley N° 19.620, sobre adopción de menores:\n\n1) Sustitúyese, en el artículo 2º, la frase \"de la ley Nº 16.618\" por \"del Título III de la Ley que crea los Juzgados de Familia\".\n\n2) Sustitúyese el artículo 9º por el siguiente:",
+      "cambio_a": {
+        "norma": "Ley 19.620"
+      }
     },
     {
       "id": "art-9-2",
@@ -1880,19 +1898,28 @@
       "id": "art-126",
       "etiqueta": "Artículo 126",
       "es_articulo": true,
-      "texto": "Artículo 126.- Modificaciones al Código Civil. Introdúcense las siguientes modificaciones en el Código Civil:\n\n1) Elimínase en el inciso primero del artículo 138 bis la frase \"previa citación del marido\" y las comas (,) entre las cuales se ubica, y agrégase luego del punto aparte (.), que pasa a ser coma (,), la frase: \"previa audiencia a la que será citado el marido\".\n\n2) Introdúcense las siguientes modificaciones en el artículo 141:\n\na) Reemplázase el inciso segundo, por el siguiente:\n\n\"El juez citará a los interesados a la audiencia preparatoria. Si no se dedujese oposición, el juez resolverá en la misma audiencia. En caso contrario, o si el juez considerase que faltan antecedentes para resolver, citará a la audiencia de juicio.\".\n\nb) Sustitúyese, en el inciso tercero, la palabra \"presentación\" por \"interposición\".\n\n3) Sustitúyese, en el artículo 144, después del punto seguido (.), el texto \"El juez procederá con conocimiento de causa, y con citación del cónyuge, en caso de negativa de éste\" por la oración \"El juez resolverá previa audiencia a la que será citado el cónyuge, en caso de negativa de éste\".\n\n4) Sustitúyese, en el inciso primero del artículo 227, el texto \"el juez conocerá y resolverá breve y sumariamente, oyendo\" por el siguiente: \"el juez oirá\".\n\n5) Reemplázase, en el inciso final del artículo 1749, el texto \"con conocimiento de causa y citación de la mujer\" por el siguiente: \"previa audiencia a la que será citada la mujer\"."
+      "texto": "Artículo 126.- Modificaciones al Código Civil. Introdúcense las siguientes modificaciones en el Código Civil:\n\n1) Elimínase en el inciso primero del artículo 138 bis la frase \"previa citación del marido\" y las comas (,) entre las cuales se ubica, y agrégase luego del punto aparte (.), que pasa a ser coma (,), la frase: \"previa audiencia a la que será citado el marido\".\n\n2) Introdúcense las siguientes modificaciones en el artículo 141:\n\na) Reemplázase el inciso segundo, por el siguiente:\n\n\"El juez citará a los interesados a la audiencia preparatoria. Si no se dedujese oposición, el juez resolverá en la misma audiencia. En caso contrario, o si el juez considerase que faltan antecedentes para resolver, citará a la audiencia de juicio.\".\n\nb) Sustitúyese, en el inciso tercero, la palabra \"presentación\" por \"interposición\".\n\n3) Sustitúyese, en el artículo 144, después del punto seguido (.), el texto \"El juez procederá con conocimiento de causa, y con citación del cónyuge, en caso de negativa de éste\" por la oración \"El juez resolverá previa audiencia a la que será citado el cónyuge, en caso de negativa de éste\".\n\n4) Sustitúyese, en el inciso primero del artículo 227, el texto \"el juez conocerá y resolverá breve y sumariamente, oyendo\" por el siguiente: \"el juez oirá\".\n\n5) Reemplázase, en el inciso final del artículo 1749, el texto \"con conocimiento de causa y citación de la mujer\" por el siguiente: \"previa audiencia a la que será citada la mujer\".",
+      "cambio_a": {
+        "norma": "Código Civil"
+      }
     },
     {
       "id": "art-127",
       "etiqueta": "Artículo 127",
       "es_articulo": true,
-      "texto": "Artículo 127.- Modificaciones al decreto ley N° 3.346, de 1980, Ley Orgánica del Ministerio de Justicia. Introdúcense en el decreto ley N° 3.346, de 1980, Ley Orgánica del Ministerio de Justicia, las siguientes modificaciones:\n\na) Reemplázase la letra t) de su artículo 2º por la siguiente:\n\n\"t) Llevar el Registro de Mediadores a que se refieren la Ley de Matrimonio Civil y la Ley que crea los Juzgados de Familia, y fijar el arancel respectivo.\".\n\nb) En su artículo 11º, agrégase una nueva letra d), pasando la actual a ser letra e) y modificándose la numeración correlativa de las siguientes, de este tenor:\n\n\"d) Asistir a las Secretarías Regionales Ministeriales en relación con el Registro de Mediadores y brindar el apoyo requerido para la coordinación y licitación de servicios de mediación.\"."
+      "texto": "Artículo 127.- Modificaciones al decreto ley N° 3.346, de 1980, Ley Orgánica del Ministerio de Justicia. Introdúcense en el decreto ley N° 3.346, de 1980, Ley Orgánica del Ministerio de Justicia, las siguientes modificaciones:\n\na) Reemplázase la letra t) de su artículo 2º por la siguiente:\n\n\"t) Llevar el Registro de Mediadores a que se refieren la Ley de Matrimonio Civil y la Ley que crea los Juzgados de Familia, y fijar el arancel respectivo.\".\n\nb) En su artículo 11º, agrégase una nueva letra d), pasando la actual a ser letra e) y modificándose la numeración correlativa de las siguientes, de este tenor:\n\n\"d) Asistir a las Secretarías Regionales Ministeriales en relación con el Registro de Mediadores y brindar el apoyo requerido para la coordinación y licitación de servicios de mediación.\".",
+      "cambio_a": {
+        "norma": "Decreto Ley 3.346"
+      }
     },
     {
       "id": "art-128",
       "etiqueta": "Artículo 128",
       "es_articulo": true,
-      "texto": "Artículo 128.- Modificaciones del decreto con fuerza de ley Nº 1, de 1990, del Ministerio de Justicia. Modifícase el artículo único del decreto con fuerza de ley Nº 1, de 1990, del Ministerio de Justicia, que adecuó las plantas y escalafones del personal de la Subsecretaría de Justicia a lo dispuesto en el artículo 5° de la ley N° 18.834, en la forma que a continuación se indica: Créanse, en la planta de la Subsecretaría de Justicia, dos cargos de profesionales, grado 4º de la Escala Única de Sueldos, y dos cargos de profesionales, grado 7º de la Escala Única de Sueldos, todos en la Planta de Profesionales."
+      "texto": "Artículo 128.- Modificaciones del decreto con fuerza de ley Nº 1, de 1990, del Ministerio de Justicia. Modifícase el artículo único del decreto con fuerza de ley Nº 1, de 1990, del Ministerio de Justicia, que adecuó las plantas y escalafones del personal de la Subsecretaría de Justicia a lo dispuesto en el artículo 5° de la ley N° 18.834, en la forma que a continuación se indica: Créanse, en la planta de la Subsecretaría de Justicia, dos cargos de profesionales, grado 4º de la Escala Única de Sueldos, y dos cargos de profesionales, grado 7º de la Escala Única de Sueldos, todos en la Planta de Profesionales.",
+      "cambio_a": {
+        "norma": "Decreto con Fuerza de Ley 1, de 1990, del Ministerio de Justicia"
+      }
     },
     {
       "id": "art-129",
@@ -1922,7 +1949,10 @@
       "id": "art-133",
       "etiqueta": "Artículo 133",
       "es_articulo": true,
-      "texto": "Artículo 133.- Modificaciones al decreto ley Nº 3.058. Introdúcense las siguientes modificaciones en el decreto ley Nº 3.058, que modifica el sistema de remuneraciones del Poder Judicial:\n\n1) Sustitúyese, en el inciso tercero del artículo 3º, la expresión \"Asistentes Sociales\" por \"Miembros de los Consejos Técnicos\".\n\n2) Sustitúyese, en el artículo 4º, la expresión \"ASISTENTES SOCIALES\" por \"MIEMBROS DE LOS CONSEJOS TÉCNICOS\".\n\n3) Sustitúyese, en el artículo 5º, el Escalafón de Asistentes Sociales del Poder Judicial, por el siguiente:\n\n\"Escalafón de Miembros de los Consejos Técnicos del Poder Judicial.\n\nMiembros de los Consejos Técnicos Juzgados de Letras de Familia de Asiento Corte de Apelaciones: grado IX.\n\nMiembros de los Consejos Técnicos Juzgados de Letras de Familia de capital de provincia y Miembros de los Consejos Técnicos Juzgados de Letras de Familia de comuna o agrupación de comunas: grado X.\"."
+      "texto": "Artículo 133.- Modificaciones al decreto ley Nº 3.058. Introdúcense las siguientes modificaciones en el decreto ley Nº 3.058, que modifica el sistema de remuneraciones del Poder Judicial:\n\n1) Sustitúyese, en el inciso tercero del artículo 3º, la expresión \"Asistentes Sociales\" por \"Miembros de los Consejos Técnicos\".\n\n2) Sustitúyese, en el artículo 4º, la expresión \"ASISTENTES SOCIALES\" por \"MIEMBROS DE LOS CONSEJOS TÉCNICOS\".\n\n3) Sustitúyese, en el artículo 5º, el Escalafón de Asistentes Sociales del Poder Judicial, por el siguiente:\n\n\"Escalafón de Miembros de los Consejos Técnicos del Poder Judicial.\n\nMiembros de los Consejos Técnicos Juzgados de Letras de Familia de Asiento Corte de Apelaciones: grado IX.\n\nMiembros de los Consejos Técnicos Juzgados de Letras de Familia de capital de provincia y Miembros de los Consejos Técnicos Juzgados de Letras de Familia de comuna o agrupación de comunas: grado X.\".",
+      "cambio_a": {
+        "norma": "Decreto Ley 3.058"
+      }
     },
     {
       "id": "art-134",

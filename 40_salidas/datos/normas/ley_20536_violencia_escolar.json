@@ -56,6 +56,10 @@
             "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"
           }
         ]
+      },
+      "cambio_a": {
+        "norma": "Ley General de Educación",
+        "slug": "dfl_2_ley_general_educacion"
       }
     },
     {
