@@ -4,6 +4,8 @@
   "tipo_etiqueta": "Código",
   "fuente_tipo": null,
   "tipo_fuente": "normativa",
+  "emisor": null,
+  "fuente_emisor": null,
   "numero": null,
   "nombre": "Código Procesal Penal",
   "fuente_nombre": "título del propio documento",

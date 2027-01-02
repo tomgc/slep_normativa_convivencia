@@ -29,7 +29,7 @@ exigir_objeto <- function(x, donde, campo) {
 
 # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
 CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo", "nombre",
-                      "vigencia", "alcance_texto", "seleccion", "servicio_local", "avisos_articulos",
+                      "emisor", "vigencia", "alcance_texto", "seleccion", "servicio_local", "avisos_articulos",
                       "notas_ficha")
 
 # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
@@ -56,7 +56,8 @@ revisar_claves <- function(curadas, slugs) {
 #
 # Un aviso es lo que lee la persona. Trae siempre cuatro cosas: un rotulo de dos o
 # tres palabras, el texto completo (arriba de la pagina de la norma), el texto corto
-# (en los resultados del buscador) y de donde consta. Hay dos clases:
+# (en los resultados del buscador) y de donde consta. Cuando su texto nombra a otra norma
+# del sitio, `enlaza` dice a cual, y ese nombre se vuelve un enlace. Hay dos clases:
 #   vigencia        la norma dejo de regir, fue sustituida o quedo anterior a una ley.
 #   alcance_texto   el documento cargado no es la norma completa (un extracto, una
 #                   lamina). No dice nada sobre si rige.
@@ -72,16 +73,20 @@ leer_fuentes <- function(fuentes, donde, campo) {
   })
 }
 
+# Las normas del sitio que el texto de un aviso nombra. Que existan y que el texto las
+# nombre de verdad lo comprueba comprobar_enlaces(), cuando ya estan todas leidas.
+leer_enlaza <- function(a) if (is.null(a[["enlaza"]])) NULL else list(enlaza = I(unlist(a[["enlaza"]])))
+
 leer_aviso <- function(a, rotulo, donde, campo) {
   exigir_texto(rotulo, donde, sprintf("`%s` sin `rotulo`", campo))
   if (!is.null(a)) exigir_objeto(a, donde, sprintf("el aviso de `%s`", campo))
   for (k in c("texto", "corto")) {
     exigir_texto(a[[k]], donde, sprintf("el aviso de `%s` no trae `%s`", campo, k))
   }
-  list(clase = campo, rotulo = rotulo, texto = a[["texto"]], corto = a[["corto"]],
+  c(list(clase = campo, rotulo = rotulo, texto = a[["texto"]], corto = a[["corto"]],
        # Lo que va antes de las fuentes. Casi siempre es «Consta en».
        antes_de_fuentes = if (is.null(a[["antes_de_fuentes"]])) "Consta en:" else a[["antes_de_fuentes"]],
-       fuentes = leer_fuentes(a[["fuentes"]], donde, campo))
+       fuentes = leer_fuentes(a[["fuentes"]], donde, campo)), leer_enlaza(a))
 }
 
 vigencia_de <- function(donde, v) {
@@ -136,10 +141,61 @@ avisar_articulos <- function(arts, declarados, donde) {
     }
     a <- exigir_objeto(declarados[[k]], donde, sprintf("el aviso de `%s`", k))
     for (campo in c("rotulo", "texto")) exigir_texto(a[[campo]], donde, sprintf("el aviso de `%s` no trae `%s`", k, campo))
-    arts[[i]][["aviso"]] <- list(rotulo = a[["rotulo"]], texto = a[["texto"]],
-                                 fuentes = leer_fuentes(a[["fuentes"]], donde, k))
+    arts[[i]][["aviso"]] <- c(list(rotulo = a[["rotulo"]], texto = a[["texto"]],
+                                   fuentes = leer_fuentes(a[["fuentes"]], donde, k)), leer_enlaza(a))
   }
   arts
+}
+
+# ---- Lo que orienta y no obliga -----------------------------------------------
+# Una orientacion se publica junto a las leyes, asi que la pagina dice siempre quien la
+# escribio y que no es una norma. Ninguna de las dos cosas puede faltar, y una norma no
+# puede llevar ese rotulo.
+exigir_que_orienta <- function(donde, tipo, vigencia, emisor, fuente_emisor) {
+  orienta <- tipo %in% TIPOS_QUE_ORIENTAN
+  if (orienta != identical(vigencia[["estado"]], "no_es_norma")) {
+    stop(sprintf("Curaduria, '%s': es de tipo «%s» y su vigencia.estado es '%s'. Lleva 'no_es_norma' todo lo que orienta, y nada más.",
+                 donde, TIPOS_NORMA[[tipo]], vigencia[["estado"]]), call. = FALSE)
+  }
+  if (orienta || !is.null(emisor)) {
+    exigir_texto(emisor, donde, "falta `emisor`, quién lo publica")
+    exigir_texto(fuente_emisor, donde, "`emisor` sin `fuente_emisor`")
+  }
+  invisible(TRUE)
+}
+
+# ---- Enlaces de los avisos ----------------------------------------------------
+# Un aviso que lleva a otra parte del sitio tiene que llegar: la norma que dice enlazar
+# existe y el texto la nombra, y la direccion de una fuente del propio sitio
+# («norma.html» o «norma.html#articulo») tiene su pagina y su articulo.
+comprobar_enlaces <- function(normas) {
+  ids <- lapply(normas, function(n) vapply(n[["articulos"]], function(a) a[["id"]], character(1)))
+  names(ids) <- vapply(normas, function(n) n[["slug"]], character(1))
+  for (n in normas) {
+    de_articulo <- Filter(Negate(is.null), lapply(n[["articulos"]], function(a) a[["aviso"]]))
+    for (a in c(n[["avisos"]], de_articulo)) {
+      for (destino in a[["enlaza"]]) {
+        if (!destino %in% names(ids) || identical(destino, n[["slug"]])) {
+          stop(sprintf("Curaduria, '%s': el aviso «%s» enlaza a '%s', que no es otra norma del sitio.",
+                       n[["slug"]], a[["rotulo"]], destino), call. = FALSE)
+        }
+        nombre <- nombre_del_acto(nombre_corto(normas[[match(destino, names(ids))]]))
+        if (!grepl(nombre, a[["texto"]], fixed = TRUE)) {
+          stop(sprintf("Curaduria, '%s': el aviso «%s» enlaza a '%s' y su texto no nombra a «%s».",
+                       n[["slug"]], a[["rotulo"]], destino, nombre), call. = FALSE)
+        }
+      }
+      for (url in unlist(lapply(a[["fuentes"]], function(f) f[["url"]]))) {
+        if (grepl("^https?://", url)) next
+        m <- regmatches(url, regexec("^([a-z0-9_]+)[.]html(?:#(.+))?$", url, perl = TRUE))[[1]]
+        if (length(m) == 0L || !m[2] %in% names(ids) || (nzchar(m[3]) && !m[3] %in% ids[[m[2]]])) {
+          stop(sprintf("Curaduria, '%s': una fuente del aviso «%s» lleva a '%s', que no está en el sitio.",
+                       n[["slug"]], a[["rotulo"]], url), call. = FALSE)
+        }
+      }
+    }
+  }
+  invisible(normas)
 }
 
 # ---- Seleccion de articulos --------------------------------------------------

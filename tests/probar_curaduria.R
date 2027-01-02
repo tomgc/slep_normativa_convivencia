@@ -67,6 +67,29 @@ comprobar("el aviso de un artículo que no existe, o sin fuentes, se detiene",
           grepl("`art-9`", reparo(avisar_articulos(arts, list("art-9" = de_articulo), "prueba")), fixed = TRUE) &&
             grepl("no trae `fuentes`", reparo(avisar_articulos(arts, list("art-1" = de_articulo[c("rotulo", "texto")]), "prueba")), fixed = TRUE))
 
+orientar <- function(estado = "no_es_norma", tipo = "orientacion", emisor = "Ministerio", fuente = "La portada")
+  reparo(exigir_que_orienta("prueba", tipo, list(estado = estado), emisor, fuente))
+comprobar("una orientación dice que no es una norma y quién la escribió, o se detiene",
+          !nzchar(orientar()) && grepl("'no_es_norma'", orientar(estado = "vigente"), fixed = TRUE) &&
+            grepl("quién lo publica", orientar(emisor = NULL), fixed = TRUE) &&
+            grepl("`fuente_emisor`", orientar(fuente = NULL), fixed = TRUE))
+comprobar("y una ley no puede decir que no es una norma",
+          grepl("'no_es_norma'", orientar(tipo = "ley"), fixed = TRUE) &&
+            !nzchar(orientar("vigente", "ley", NULL, NULL)))
+
+# Dos normas en memoria: el aviso de la primera enlaza a la segunda.
+dos <- function(texto = "Lo cambió la Ley 9.", enlaza = "ley_9", url = "ley_9.html#art-1") reparo(comprobar_enlaces(list(
+  list(slug = "ley_8", tipo = "ley", numero = "8", avisos = list(list(rotulo = "Cambió", texto = texto,
+    enlaza = enlaza, fuentes = list(list(texto = "Ley 9", url = url)))), articulos = list()),
+  list(slug = "ley_9", tipo = "ley", numero = "9", articulos = list(list(id = "art-1"))))))
+comprobar("un aviso que enlaza a una norma del sitio tiene que nombrarla",
+          !nzchar(dos()) && grepl("no nombra a «Ley 9»", dos(texto = "Cambió."), fixed = TRUE) &&
+            grepl("no es otra norma", dos(enlaza = "ley_10"), fixed = TRUE))
+comprobar("una fuente del propio sitio lleva a una página y un artículo que existen",
+          !nzchar(dos(url = "ley_9.html")) && !nzchar(dos(url = "https://www.bcn.cl/x")) &&
+            all(vapply(c("ley_10.html", "ley_9.html#art-2", "ley_9"), function(u)
+              grepl("que no está en el sitio", dos(url = u), fixed = TRUE), logical(1))))
+
 cat("Datos publicados\n")
 normas <- lapply(sort(list.files(ruta_normas(), "[.]json$", full.names = TRUE)),
                  jsonlite::fromJSON, simplifyVector = FALSE)
@@ -79,6 +102,8 @@ comprobar("ninguna norma dice «Vigente» sin fuente", !any(sin_fuente))
 comprobar("toda norma sustituida, sin efecto o anterior trae su aviso",
           all(con_aviso[estado %in% ESTADOS_CON_AVISO]))
 comprobar("y solo esas", !any(con_aviso[!estado %in% ESTADOS_CON_AVISO]))
+orienta <- vapply(normas, function(n) n[["tipo"]] %in% TIPOS_QUE_ORIENTAN, logical(1))
+comprobar("lo que orienta, y nada más, dice «No es una norma»", identical(orienta, unname(estado == "no_es_norma")))
 
 cat(sprintf("\nfallas: %d\n", fallas))
 if (fallas > 0L) quit(status = 1L)

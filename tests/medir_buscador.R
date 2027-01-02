@@ -130,6 +130,9 @@ if (!is.na(ALIAS_ALT)) {
 .raices_entrada <- lapply(split(.tok_alias, ALIAS_CONSULTA[["entrada"]]), function(l) {
   r <- unique(raiz_c(unlist(l))); r[!(r %in% RAICES_COMUNES_ALIAS)]
 })
+# Cada variante lleva como nombre el tema del que viene, si no viene de una norma: se busca
+# solo en las normas de ese tema.
+TEMAS <- temas_de_entradas()
 variantes_de <- function(consulta) {
   if (!EXPANDIR) return(character(0))
   qt <- unique(raiz_c(trocear_c(consulta)))
@@ -144,7 +147,7 @@ variantes_de <- function(consulta) {
     a <- plegar_c(a[order(-nt, a)])
     for (z in a) {
       if (identical(z, qp) || z %in% salida) next
-      salida <- c(salida, z)
+      salida <- c(salida, setNames(z, if (e %in% names(TEMAS)) TEMAS[[e]] else ""))
       if (length(salida) >= TOPE_VARIANTES_CONSULTA) return(salida)
     }
   }
@@ -169,7 +172,8 @@ jsonlite::write_json(
   c(lapply(seq_len(nrow(EV)), function(i) list(id = EV[["id"]][[i]], consulta = EV[["consulta"]][[i]])),
     unlist(lapply(names(VARIANTES), function(id) lapply(seq_along(VARIANTES[[id]]),
       function(j) list(id = sprintf("%s__v%02d", id, j), consulta = VARIANTES[[id]][[j]],
-                       filtros = list(fuente = "normativa")))),
+                       filtros = c(list(fuente = "normativa", rige = "si"),
+                                   if (nzchar(names(VARIANTES[[id]])[j])) list(tema = names(VARIANTES[[id]])[j]))))),
       recursive = FALSE, use.names = FALSE)),
   ENTRADA, auto_unbox = TRUE, pretty = TRUE)
 
@@ -263,22 +267,41 @@ lista_cruda <- function(cq, orden = c("entrega", "relevancia")) {
 }
 
 # ---- Union por pagina: el piso R0 de busqueda.html, reimplementado ----------
-# Las paginas de la consulta ORIGINAL van primero, siempre (no solo ante empate):
-# asi una expansion mala solo agrega ruido debajo y ninguna consulta que hoy
-# funciona puede retroceder. Cada variante aporta a lo mas
-# TOPE_PAGINAS_POR_VARIANTE paginas, para que un alias amplio no inunde la lista.
+# Las paginas de la consulta ORIGINAL van antes que las de sus variantes: asi una
+# expansion mala solo agrega ruido debajo. Cada variante aporta a lo mas
+# TOPE_PAGINAS_POR_VARIANTE paginas, para que un alias amplio no inunde la lista. Una
+# pagina que encuentran dos variantes trae los articulos de las dos. Y lo que dejo de
+# regir va al final, salvo que sea lo primero. Cuales son se lee de los datos y no del
+# filtro de la pagina: es la otra via de la misma cifra.
+NO_RIGEN <- unlist(lapply(jsonlite::read_json(ruta_datos("catalogo.json"))[["normas"]], function(n)
+  if (n[["vigencia"]][["estado"]] %in% c("sustituido", "sin_efecto")) paste0(n[["slug"]], ".html")))
+lo_vigente_primero <- function(rs) {
+  viejas <- vapply(rs, function(r) norm(as.character(r[["url"]])) %in% NO_RIGEN, logical(1))
+  if (length(viejas) > 0L) viejas[1] <- FALSE
+  c(rs[!viejas], rs[viejas])
+}
+juntar_subs <- function(a, b) {
+  for (s in b) {
+    i <- match(s[["url"]], vapply(a, function(x) x[["url"]], character(1)))
+    if (is.na(i)) a <- c(a, list(s)) else if (peso_sub(s) > peso_sub(a[[i]])) a[[i]] <- s
+  }
+  a
+}
 crudo_por_id <- setNames(CRUDO[["consultas"]],
                          vapply(CRUDO[["consultas"]], function(q) as.character(q[["id"]]), character(1)))
 unir_expansion <- function(id) {
   base_q <- crudo_por_id[[id]]
-  if (!EXPANDIR || !length(VARIANTES[[id]])) return(base_q)
+  if (!EXPANDIR) return(base_q)
   claves <- character(0); acc <- list(); es_orig <- logical(0); sc <- numeric(0)
   agrega <- function(r, orig) {
     k <- norm(as.character(r[["url"]])); s <- as.numeric(r[["score"]])
     i <- match(k, claves)
     if (is.na(i)) { claves <<- c(claves, k); acc[[length(acc)+1L]] <<- r
                     es_orig <<- c(es_orig, orig); sc <<- c(sc, s)
-    } else if (!es_orig[[i]] && !orig && s > sc[[i]]) { acc[[i]] <<- r; sc[[i]] <<- s }
+    } else if (!es_orig[[i]] && !orig) {
+      acc[[i]][["sub_results"]] <<- juntar_subs(acc[[i]][["sub_results"]], r[["sub_results"]])
+      sc[[i]] <<- max(s, sc[[i]])
+    }
   }
   for (r in base_q[["resultados"]]) agrega(r, TRUE)
   for (j in seq_along(VARIANTES[[id]])) {
@@ -288,7 +311,7 @@ unir_expansion <- function(id) {
   }
   if (!length(acc)) return(base_q)
   o <- if (PISO_R0) order(-as.integer(es_orig), -sc, seq_along(acc)) else order(-sc, seq_along(acc))
-  acc <- acc[o]
+  acc <- lo_vigente_primero(acc[o])
   for (i in seq_along(acc)) acc[[i]][["rango_pagina"]] <- i
   base_q[["resultados"]] <- acc
   base_q[["n_resultados"]] <- length(acc)

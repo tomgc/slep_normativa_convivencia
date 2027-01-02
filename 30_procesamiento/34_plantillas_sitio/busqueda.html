@@ -45,7 +45,7 @@
   <!-- Las opciones las pone el script, desde los datos que inyecta 34. -->
   <div id="buscador-filtros" class="buscador-filtros" role="group" aria-label="Filtros" hidden>
     <div>
-      <label class="buscador-etiqueta" for="filtro-tipo">Tipo de norma</label>
+      <label class="buscador-etiqueta" for="filtro-tipo">Tipo de documento</label>
       <div class="buscador-lista">
         <select id="filtro-tipo" autocomplete="off" class="buscador-campo" data-filtro="tipo"><option value="">Todos</option></select>
         <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>
@@ -109,8 +109,8 @@
   // desempata por la mejor de ellas; el ultimo desempate es el orden de
   // documento, para que dos articulos equivalentes salgan en el orden en que
   // estan en la norma y el resultado sea estable entre corridas.
+  const peso = (s) => (s.weighted_locations || []).reduce((a, l) => a + l.balanced_score, 0);
   function ordenarSubResultados(subs) {
-    const peso = (s) => (s.weighted_locations || []).reduce((a, l) => a + l.balanced_score, 0);
     const mejor = (s) => (s.weighted_locations || []).reduce((a, l) => Math.max(a, l.balanced_score), 0);
     return subs
       .map((s, i) => ({ s, i, peso: peso(s), mejor: mejor(s) }))
@@ -146,7 +146,9 @@
   const raiz = (w) => w.slice(0, LARGO_RAIZ);
   const trocear = (s) => plegar(s).split(/[^a-z0-9]+/).filter((t) => t.length >= 3 && !VACIAS.has(t));
 
-  // Indice entrada -> {raices distintivas, alias ordenados}. Se arma una vez.
+  // Indice entrada -> {raices distintivas, alias ordenados}. Se arma una vez. TEMAS dice
+  // como se llama en el filtro el tema de una entrada que no es de una norma.
+  const TEMAS = DATOS && DATOS.temas ? DATOS.temas : {};
   const ENTRADAS = new Map();
   if (DATOS && Array.isArray(DATOS.alias)) {
     for (const [entrada, alias] of DATOS.alias) {
@@ -174,8 +176,8 @@
     const salida = [];
     for (const [entrada] of puntuadas) {
       for (const a of ENTRADAS.get(entrada).alias) {
-        if (a.texto === qp || salida.includes(a.texto)) continue;
-        salida.push(a.texto);
+        if (a.texto === qp || salida.some((v) => v.texto === a.texto)) continue;
+        salida.push({ texto: a.texto, tema: TEMAS[entrada] });
         if (salida.length >= TOPE_VARIANTES) return salida;
       }
     }
@@ -305,35 +307,58 @@
     if (alTeclado) nuevos[0].querySelector("a").focus();
   }
 
+  // Una pagina que encontraron dos variantes trae los articulos de las dos. Con una sola,
+  // «Ley 21.801» mostraba el encabezado de la ley y escondia el articulo de los celulares.
+  async function juntar(rs) {
+    const [d, ...otras] = await Promise.all(rs.map((r) => r.data()));
+    const subs = new Map((d.sub_results || []).map((s) => [s.url, s]));
+    for (const s of otras.flatMap((o) => o.sub_results || []))
+      if (!subs.has(s.url) || peso(s) > peso(subs.get(s.url))) subs.set(s.url, s);
+    return { ...d, sub_results: [...subs.values()] };
+  }
+
+  // Lo que dejo de regir va al final, como en los demas listados, salvo que sea lo primero
+  // que se encontro: quien escribe «resolucion 482» la busca a ella.
+  function loVigentePrimero(xs, viejas) {
+    const vieja = (x, i) => i > 0 && viejas.has(x.r.id);
+    return [...xs.filter((x, i) => !vieja(x, i)), ...xs.filter(vieja)];
+  }
+
   // Une la consulta original con sus variantes. La union es por PAGINA (`r.id` de
   // Pagefind, disponible sin pedir los datos completos), conservando el mejor
   // puntaje; el orden es piso R0 primero y puntaje despues.
   async function buscarConExpansion(p, termino) {
     const opciones = { filters: filtrosPuestos() };
     const original = await p.search(termino, opciones);
+    const viejas = new Set((await p.search(termino, { filters: { ...opciones.filters, rige: "no" } })).results.map((r) => r.id));
     const variantes = variantesDe(termino);
-    if (!variantes.length) return original.results;
+    if (!variantes.length) return loVigentePrimero(original.results.map((r) => ({ r })), viejas).map((x) => x.r);
 
     const mapa = new Map();
     for (const r of original.results) mapa.set(r.id, { r, score: r.score, orig: true });
 
-    // Una variante busca solo en las normas: existe para llegar del lenguaje de la
+    // Una variante busca solo en las normas que rigen: existe para llegar del lenguaje de la
     // persona al de la ley, y una pregunta frecuente ya esta escrita en el primero. Sin
-    // esto, la primera pieza firmada ocuparia el lugar de una norma.
-    const enNormas = { filters: { ...opciones.filters, fuente: "normativa" } };
-    const tandas = await Promise.all(variantes.map((v) => p.search(v, enNormas)));
+    // esto, la primera pieza firmada ocuparia el lugar de una norma. Por lo mismo deja
+    // fuera lo que solo orienta: aparece cuando se busca con sus palabras.
+    const enNormas = { filters: { ...opciones.filters, fuente: "normativa", rige: "si" } };
+    // Y cuando el alias es de un tema, busca en las normas de ese tema: «estudiantes trans»
+    // traia antes una ley larga que nombra a los estudiantes y trae «transitorio» que la
+    // Circular 812. Si la persona ya eligio un tema, manda el suyo.
+    const tandas = await Promise.all(variantes.map((v) => p.search(v.texto,
+      v.tema ? { filters: { tema: v.tema, ...enNormas.filters } } : enNormas)));
     for (const t of tandas) {
       // Tope por variante: un alias amplio no puede aportar media lista y empujar
       // la respuesta correcta fuera de la primera tanda.
       for (const r of t.results.slice(0, TOPE_PAGINAS_VARIANTE)) {
         const prev = mapa.get(r.id);
-        if (!prev) mapa.set(r.id, { r, score: r.score, orig: false });
-        else if (!prev.orig && r.score > prev.score) mapa.set(r.id, { r, score: r.score, orig: false });
+        if (!prev) mapa.set(r.id, { r, otras: [], score: r.score, orig: false });
+        else if (!prev.orig) { prev.otras.push(r); prev.score = Math.max(prev.score, r.score); }
       }
     }
-    return [...mapa.values()]
-      .sort((a, b) => (Number(b.orig) - Number(a.orig)) || (b.score - a.score))
-      .map((x) => x.r);
+    const orden = [...mapa.values()].sort((a, b) => (Number(b.orig) - Number(a.orig)) || (b.score - a.score));
+    return loVigentePrimero(orden, viejas)
+      .map((x) => x.otras?.length ? { data: () => juntar([x.r, ...x.otras]) } : x.r);
   }
 
   async function buscar(termino) {
@@ -362,8 +387,8 @@
         (filtrado ? " con estos filtros." : ". Pruebe con otras palabras."));
       return;
     }
-    // Con fichas o preguntas frecuentes firmadas, no todo lo que aparece es una norma.
-    const [uno, varios] = DATOS && DATOS.hay_piezas ? ["resultado", "resultados"] : ["norma", "normas"];
+    // Con orientaciones o piezas firmadas, no todo lo que aparece es una norma.
+    const [uno, varios] = DATOS && DATOS.hay_otros ? ["resultado", "resultados"] : ["norma", "normas"];
     texto(estado, resultados.length + " " + (resultados.length === 1 ? uno : varios));
     await pintarTanda();
   }

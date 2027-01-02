@@ -436,6 +436,7 @@ construir_norma <- function(meta) {
   curado <- if (!is.null(CURADURIA[[slug]])) CURADURIA[[slug]] else list()
   d <- derivar_de_nombre(slug, curado)
   vigencia <- vigencia_de(slug, vigencia_curada(slug, curado, CURADURIA_GRUPOS))
+  exigir_que_orienta(slug, d$tipo, vigencia, curado[["emisor"]], curado[["fuente_emisor"]])
 
   titulo <- extraer_titulo(cabecera)
   anio   <- extraer_anio(cabecera)
@@ -499,10 +500,11 @@ construir_norma <- function(meta) {
     fuente_tipo = curado[["fuente_tipo"]],
     # Capa de fuente segun el invariante 1 de la decision de funcionalidad del
     # 2026-08-25: todo lo que el sitio muestre declara de que clase de fuente
-    # viene. Hoy el corpus es 100% normativo; el campo existe para que sumar
-    # orientaciones ministeriales o evidencia cientifica no obligue a rehacer
-    # el esquema ni las plantillas.
-    tipo_fuente = "normativa",
+    # viene.
+    tipo_fuente = if (d$tipo %in% TIPOS_QUE_ORIENTAN) "orientación" else "normativa",
+    # Quien lo escribio. Obligatorio en lo que orienta: de eso depende cuanto pesa.
+    emisor = curado[["emisor"]],
+    fuente_emisor = curado[["fuente_emisor"]],
     numero = d$numero,
     nombre = d$nombre,
     fuente_nombre = curado[["fuente_nombre"]],
@@ -577,7 +579,7 @@ paginas_sitio <- c(
 )
 congeladas <- aplicar_anclas_publicadas(
   normas, paginas_sitio, leer_anclas_publicadas(ruta_datos("anclas_publicadas.json")))
-normas <- congeladas[["normas"]]
+normas <- comprobar_enlaces(congeladas[["normas"]])
 
 # Que norma modifico cada articulo. Va despues de las anclas porque se declara con ellas.
 MODIFICACIONES <- leer_modificaciones()

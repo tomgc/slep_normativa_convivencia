@@ -4,6 +4,8 @@
   "tipo_etiqueta": "Decreto supremo",
   "fuente_tipo": "el encabezado del propio documento dice «Decreto 315» y la Resolución Exenta 808, de 2026, lo cita como «Decreto Supremo N° 315, de 2010». El nombre del archivo, y con él la dirección de la página, se conserva para no romper las citas ya hechas.",
   "tipo_fuente": "normativa",
+  "emisor": null,
+  "fuente_emisor": null,
   "numero": "315",
   "nombre": null,
   "fuente_nombre": null,

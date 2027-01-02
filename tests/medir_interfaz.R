@@ -71,6 +71,13 @@ PAGINAS <- c("portada" = "index", "por tipo" = "indice-tipo", "temas" = "indice-
                isFALSE(a[["servicio_local"]][["solo"]]), logical(1)))),
              "una ley que transcribe a otra" = una(function(n) any(vapply(n[["articulos"]], function(a)
                !is.null(a[["ajeno"]]), logical(1)))),
+             "una que orienta" = una(function(n) identical(n[["tipo"]], "orientacion")),
+             "una de la que solo está la ficha" = una(function(n) !is.null(n[["solo_ficha"]])),
+             "una transcripción con un aviso en una página" = una(function(n)
+               identical(n[["origen_texto"]], "ocr_pendiente_revision") &&
+                 any(vapply(n[["articulos"]], function(a) !is.null(a[["aviso"]]), logical(1)))),
+             "una leída por secciones, con una parte escaneada" = una(function(n)
+               any(vapply(n[["articulos"]], function(a) isTRUE(a[["transcrita"]]), logical(1)))),
              "una norma sustituida" = una(function(n) identical(n[["vigencia"]][["estado"]], "sustituido")),
              "una pieza firmada" = sub("[.]html$", "", list.files(SITIO, "^pieza-.*[.]html$")[1]))
 # El corpus cambia: si un dia no hay una de estas clases, se dice y se mide el resto.
@@ -271,6 +278,10 @@ comprobar("los avisos son los de los datos", {
     paste(vapply(normas[[i]][["avisos"]], function(a) paste0(a[["rotulo"]], ". ", a[["corto"]]),
                  character(1)), collapse = " "), character(1))
   cuando(any(esperado != r$aviso), paste(r$nombre, r$aviso)[esperado != r$aviso]) })
+vieja <- function(s) s %in% slugs[campo(function(n) n[["vigencia"]][["estado"]]) %in% c("sustituido", "sin_efecto")]
+comprobar("lo que dejó de regir va al final, salvo que sea lo primero que se encontró", {
+  donde <- setdiff(which(vieja(r$slug)), 1L)
+  cuando(length(donde) == 0L || min(donde) <= max(which(!vieja(r$slug))), paste(r$slug[donde], "en el lugar", donde)) })
 comprobar("un artículo a la vista por norma, y los demás tras su botón", {
   mal <- r$articulos > 1L | (r$todos > 1L) != grepl("^Ver [0-9]+ (artículo|página|parte)s? más$", r$boton)
   cuando(any(mal), paste(r$nombre, r$articulos, r$boton)[mal]) })
@@ -279,6 +290,16 @@ comprobar("el botón muestra los demás", cuando(
   jsonlite::fromJSON(js(LEER))$articulos[1] != r$todos[1], "siguen ocultos"))
 comprobar("con una búsqueda escrita no se ve el resto de la página",
           cuando(js("document.querySelector('#title-block-header').checkVisibility()"), "el título de la portada sigue a la vista"))
+
+# Quien escribe el numero de una norma que dejo de regir la busca a ella.
+numero <- Filter(function(n) identical(n[["vigencia"]][["estado"]], "sin_efecto"), normas)
+if (length(numero) > 0L) {
+  n <- numero[[1]]; abrir("index.html"); buscar(paste("resolución", n[["numero"]]))
+  q <- jsonlite::fromJSON(js(LEER))$slug
+  comprobar("y buscada por su número, sale primero", cuando(
+    !q[1] %in% c(n[["slug"]], unlist(n[["grupo_acto"]][["otros_miembros"]])), paste("primero sale", q[1])))
+  abrir("index.html"); buscar("reglamento interno"); ver_todo()
+}
 
 cat("Filtros\n")
 total <- nrow(r)

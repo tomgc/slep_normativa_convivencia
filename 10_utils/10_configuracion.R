@@ -47,6 +47,10 @@ SITIO_LANG   <- "es"
 # la etiqueta que ve el usuario y fija el orden de presentacion en los indices
 # (jerarquia normativa: ley > DFL > decreto > acto administrativo > dictamen). Un codigo
 # es una ley, pero se busca y se cita por su nombre y no por su numero.
+#
+# Los dos ultimos NO son normas: una orientacion del Ministerio o un protocolo que un
+# servicio escribio para sus propios establecimientos explican o sirven de modelo, pero no
+# obligan. Van al final de todo listado y cada uno lo dice arriba (TIPOS_QUE_ORIENTAN).
 TIPOS_NORMA <- c(
   ley      = "Ley",
   codigo   = "Código",
@@ -54,9 +58,12 @@ TIPOS_NORMA <- c(
   dto      = "Decreto supremo",
   circular = "Circular",
   rex      = "Resolución exenta",
-  dictamen = "Dictamen"
+  dictamen = "Dictamen",
+  orientacion = "Orientación",
+  protocolo   = "Protocolo"
 )
 ORDEN_TIPOS <- names(TIPOS_NORMA)
+TIPOS_QUE_ORIENTAN <- c("orientacion", "protocolo")
 
 # El tipo cuando va en el NOMBRE de una norma ("Decreto Supremo 315") y no cuando
 # la describe ("Decreto supremo, 2011"). El nombre propio de una norma lleva
@@ -103,16 +110,19 @@ REEMPLAZOS_TITULO <- c(
 #   sin_efecto     dejó de regir por un acto que puede no estar en el corpus.
 #   anterior       rige, pero una ley posterior cambió aquello de lo que habla.
 #                  Exige `rotulo`, que nombra esa ley.
-# Los tres últimos exigen además un `aviso` con sus `fuentes`, que es lo que lee la
+#   no_es_norma    orienta y no obliga. Lo llevan todos los TIPOS_QUE_ORIENTAN y ninguno
+#                  de los demás: 32 se detiene si no calza.
+# Los cuatro últimos exigen además un `aviso` con sus `fuentes`, que es lo que lee la
 # persona.
 ESTADOS_VIGENCIA <- c(
   sin_confirmar = "Vigencia sin confirmar",
   vigente       = "Vigente",
   sustituido    = "Sustituido",
   sin_efecto    = "Sin efecto",
-  anterior      = NA_character_
+  anterior      = NA_character_,
+  no_es_norma   = "No es una norma"
 )
-ESTADOS_CON_AVISO <- c("sustituido", "sin_efecto", "anterior")
+ESTADOS_CON_AVISO <- c("sustituido", "sin_efecto", "anterior", "no_es_norma")
 
 # ---- Servicios Locales de Educación Pública ---------------------------------
 # Unos pocos artículos rigen con otro texto en los establecimientos de los Servicios
@@ -446,6 +456,13 @@ PALABRAS_VACIAS_CONSULTA <- c(
 RAICES_COMUNES_ALIAS <- c(
   "aprueb", "circul", "decret", "derech", "dictam", "dto", "educac", "escola", "establ", "estado", "estudi", "ley", "modifi", "oficia", "person", "recono", "reglam", "sobre", "suprem", "uso"
 )
+
+# Una entrada de ALIAS_CONSULTA es de una norma o de un tema («tema:jornada-escolar»). Esto
+# dice como se llama ese tema en los datos («jornada escolar»).
+temas_de_entradas <- function() {
+  temas <- names(TEMAS_PALABRAS_CLAVE)
+  setNames(temas, paste0("tema:", slugificar(temas)))
+}
 
 # Procedencia de cada alias. Un alias sin procedencia es indistinguible de uno
 # inventado, que es exactamente lo que este encargo tiene prohibido.

@@ -111,11 +111,12 @@ identidad <- function(n) {
 
 # "Ley, 2011. Vigencia sin confirmar." Es la insignia que pide la decision de
 # funcionalidad del 2026-08-25: toda norma declara a la vista de que tipo de fuente
-# viene, en cada lugar donde aparece. Va como texto y no sobre un color.
+# viene, en cada lugar donde aparece. Va como texto y no sobre un color. En lo que
+# orienta, ademas, quien lo publica: "Orientación, 2026. Ministerio de Educación".
 texto_tipo <- function(n) {
   anio <- if (is.null(n[["anio"]])) "sin año determinado" else as.character(n[["anio"]])
   que_es <- if (is.null(identidad(n))) paste0(n$tipo_etiqueta, ", ", anio) else identidad(n)
-  paste(c(que_es, estado_en_palabras(n)), collapse = ". ")
+  paste(c(que_es, n[["emisor"]], estado_en_palabras(n)), collapse = ". ")
 }
 linea_tipo <- function(n)
   sprintf('<p class="linea">%s</p>',
@@ -129,17 +130,31 @@ dato_buscador <- function(nombre, valor) sprintf(
   '<span data-pagefind-meta="%s[data-valor]" data-valor="%s"></span>', nombre,
   gsub('"', "&quot;", escapar_html(valor), fixed = TRUE))
 
+# "34 normas" o, si hay de los dos, "34 normas y 4 documentos que orientan": lo que no es
+# una norma no se cuenta como si lo fuera.
+orienta <- function(n) n$tipo %in% TIPOS_QUE_ORIENTAN
+contar_documentos <- function(ns) {
+  n_orientan <- sum(vapply(ns, orienta, logical(1)))
+  n_normas <- length(ns) - n_orientan
+  paste(c(
+    if (n_normas > 0L) paste(n_normas, if (n_normas == 1L) "norma" else "normas"),
+    if (n_orientan > 0L) paste(n_orientan, if (n_orientan == 1L) "documento que orienta" else "documentos que orientan")
+  ), collapse = " y ")
+}
+
 # Las normas que dejaron de regir van despues de las demas en cada listado.
 dejo_de_regir <- function(n) n$vigencia$estado %in% c("sustituido", "sin_efecto")
 
-# El aviso nombra a la norma que sustituye a esta (lo comprueba 32) y aqui ese
-# nombre se vuelve enlace.
-con_enlace_a_sustituta <- function(texto, n) {
+# El aviso nombra a la norma que sustituye a esta, o a las que declara en `enlaza` (las
+# dos cosas las comprueba 32), y aqui ese nombre se vuelve enlace. En el texto corto
+# puede no estar, y entonces no hay nada que enlazar.
+con_enlaces <- function(texto, destinos) {
   h <- escapar_html(texto)
-  destino <- n$vigencia$sustituido_por
-  if (is.null(destino)) return(h)
-  nombre <- escapar_html(nombre_del_acto(nombre_de(destino)))
-  sub(nombre, sprintf('<a href="%s.html">%s</a>', destino, nombre), h, fixed = TRUE)
+  for (destino in unique(unlist(destinos))) {
+    nombre <- escapar_html(nombre_del_acto(nombre_de(destino)))
+    h <- sub(nombre, sprintf('<a href="%s.html">%s</a>', destino, nombre), h, fixed = TRUE)
+  }
+  h
 }
 
 enlaces_fuentes <- function(fuentes) vapply(fuentes, function(f) {
@@ -154,7 +169,7 @@ bloque_avisos <- function(n) {
     vapply(n$avisos, function(a) {
       paste0('<div class="aviso" role="note">',
              sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(a$rotulo),
-                     con_enlace_a_sustituta(a$texto, n)),
+                     con_enlaces(a$texto, c(n$vigencia$sustituido_por, a$enlaza))),
              sprintf('<p class="procedencia">%s %s</p>', escapar_html(a$antes_de_fuentes),
                      paste(enlaces_fuentes(a$fuentes), collapse = "; ")),
              "</div>")
@@ -166,7 +181,7 @@ bloque_avisos <- function(n) {
 # Aviso corto, en los listados.
 avisos_cortos <- function(n) vapply(n$avisos, function(a)
   sprintf('<p class="norma-aviso"><strong>%s.</strong> %s</p>', escapar_html(a$rotulo),
-          con_enlace_a_sustituta(a$corto, n)), character(1))
+          con_enlaces(a$corto, c(n$vigencia$sustituido_por, a$enlaza))), character(1))
 
 # Una norma dentro de un listado: nombre, tipo, titulo y avisos. Es la misma en los
 # indices, en las paginas de tema y, desde el navegador, en los resultados.
@@ -329,7 +344,7 @@ aviso_articulo <- function(a) {
   v <- a[["aviso"]]
   if (is.null(v)) return(NULL)
   c('<div class="aviso" role="note" data-pagefind-ignore>',
-    sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(v$rotulo), escapar_html(v$texto)),
+    sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(v$rotulo), con_enlaces(v$texto, v$enlaza)),
     sprintf('<p class="procedencia">Consta en: %s</p>', paste(enlaces_fuentes(v$fuentes), collapse = "; ")),
     "</div>")
 }
@@ -358,7 +373,8 @@ pagina_norma <- function(n) {
     paste0("anio:", if (is.null(n$anio)) "sin año determinado" else as.character(n$anio)),
     paste0("fuente:", n$tipo_fuente),
     paste0("texto:", if (ocr_sin_revisar) "OCR sin revisar" else "verificado"),
-    paste0("vigencia:", n$vigencia$rotulo)
+    paste0("vigencia:", n$vigencia$rotulo),
+    paste0("rige:", if (dejo_de_regir(n)) "no" else "si")
   )
   if (length(n$tema) > 0L) filtros <- c(filtros, paste0("tema:", n$tema))
   spans_filtro <- c(
@@ -377,7 +393,7 @@ pagina_norma <- function(n) {
     titulo_pestana(if (identical(tolower(corto), tolower(titulo))) corto
                    else paste(c(corto, titulo), collapse = ": ")),
     "toc: true",
-    paste("toc-title:", escalar_yaml(if (es_ocr) "Páginas" else "Articulado")),
+    paste("toc-title:", escalar_yaml(if (es_ocr) "Páginas" else if (n$n_articulos > 0L) "Articulado" else "Contenido")),
     "---",
     ""
   )
@@ -443,7 +459,9 @@ pagina_norma <- function(n) {
     "<summary>Ficha del documento</summary>",
     "<dl>",
     if (!is.null(n$titulo) && !identical(titulo, n$titulo)) fila("Título oficial", escapar_html(n$titulo)),
-    fila("Tipo de fuente", sprintf("Normativa: %s", escapar_html(n$tipo_etiqueta)), n[["fuente_tipo"]]),
+    fila("Tipo de fuente", if (orienta(n)) sprintf("%s, no es una norma", n$tipo_etiqueta)
+         else sprintf("Normativa: %s", escapar_html(n$tipo_etiqueta)), n[["fuente_tipo"]]),
+    if (!is.null(n[["emisor"]])) fila("Quién lo publica", escapar_html(n[["emisor"]]), n[["fuente_emisor"]]),
     if (!is.null(n[["nombre"]])) fila("Nombre", escapar_html(n[["nombre"]]), n[["fuente_nombre"]]),
     fila("Año de publicación",
          if (is.null(n[["anio"]])) "Sin dato. No se pudo leer en el documento." else n[["anio"]],
@@ -530,6 +548,7 @@ pagina_norma <- function(n) {
         "",
         "```{=html}",
         if (ocr_sin_revisar) '<p class="linea" data-pagefind-ignore>Transcripción sin revisar</p>',
+        aviso_articulo(a),
         sprintf('<div class="transcripcion" id="cuerpo-%s">', a$id),
         paste0("<pre>", escapar_html(a$texto), "</pre>"),
         "</div>",
@@ -1077,7 +1096,8 @@ CAPAS_TEMA <- list(
   list(id = "codigos",    titulo = "Códigos",                        tipos = c("codigo")),
   list(id = "reglamento", titulo = "Decretos y decretos con fuerza de ley", tipos = c("dfl", "dto")),
   list(id = "actos",      titulo = "Circulares y resoluciones",      tipos = c("circular", "rex")),
-  list(id = "dictamenes", titulo = "Dictámenes",                     tipos = c("dictamen"))
+  list(id = "dictamenes", titulo = "Dictámenes",                     tipos = c("dictamen")),
+  list(id = "orientan",   titulo = "Lo que orienta y no obliga",     tipos = TIPOS_QUE_ORIENTAN)
 )
 
 TOPE_EXTRACTO <- 700L
@@ -1088,6 +1108,11 @@ TOPE_EXTRACTO <- 700L
 # invariante de contenido prohibe. Un parrafo entero nunca miente por recorte.
 # Si el parrafo es larguisimo se corta en el ultimo punto antes del tope y se
 # marca el corte, con el enlace al articulo completo siempre a la vista.
+# Una nota al pie menciona el tema, pero no lo trata: su numero es el de una llamada en alto.
+es_nota_al_pie <- function(bloque, texto) {
+  numero <- regmatches(bloque, regexpr("^[0-9]{1,3}(?= )", bloque, perl = TRUE))
+  length(numero) == 1L && grepl(chartr("0123456789", "\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079", numero), texto, fixed = TRUE)
+}
 extracto_tematico <- function(n, claves) {
   plano_de <- function(x) tolower(stringi::stri_trans_general(x, "Latin-ASCII"))
   patron <- paste0("\\b(?:", paste(vapply(claves, function(k)
@@ -1103,7 +1128,7 @@ extracto_tematico <- function(n, claves) {
     # De un articulo transcrito, solo lo suyo: lo que sigue es de la ley que lo trae.
     suyo <- if (is.null(seg$ajeno)) seg$texto else partes_ajeno(seg$texto)$transcrito
     for (bloque in strsplit(suyo, "\n\n", fixed = TRUE)[[1]]) {
-      if (!nzchar(trimws(bloque))) next
+      if (!nzchar(trimws(bloque)) || es_nota_al_pie(bloque, seg$texto)) next
       if (!grepl(patron, plano_de(bloque), perl = TRUE)) next
       texto <- trimws(bloque)
       cortado <- FALSE
@@ -1154,15 +1179,15 @@ pagina_tema <- function(tema, normas_tema, claves) {
   c("---",
     paste("title:", escalar_yaml(con_mayuscula(tema))),
     titulo_pestana(con_mayuscula(tema)),
-    paste("subtitle:", escalar_yaml(if (length(normas_tema) == 1L) "1 norma trata este tema" else
-      sprintf("%d normas tratan este tema", length(normas_tema)))),
+    paste("subtitle:", escalar_yaml(paste(contar_documentos(normas_tema),
+      if (length(normas_tema) == 1L) "trata este tema" else "tratan este tema"))),
     "toc: true",
     'toc-title: "Tipos de fuente"',
     "---",
     "",
     "```{=html}",
     '<div class="aviso" role="note">',
-    "<p>Cada extracto es un párrafo de la norma que menciona el tema, sin cambios, ",
+    "<p>Cada extracto es un párrafo del documento que menciona el tema, sin cambios, ",
     "y enlaza al artículo completo. Las secciones siguen la jerarquía normativa. Qué norma ",
     "entra en cada tema lo decide una lista de palabras clave, no una lectura interpretativa.</p>",
     if (any(vapply(normas_tema, function(n) identical(n$origen_texto, "ocr_pendiente_revision"), logical(1))))
@@ -1175,7 +1200,8 @@ pagina_tema <- function(tema, normas_tema, claves) {
 
 # ---- Home -------------------------------------------------------------------
 pagina_home <- function(cat) {
-  n_normas <- length(cat$normas)
+  n_orientan <- sum(vapply(cat$normas, orienta, logical(1)))
+  n_normas <- length(cat$normas) - n_orientan
   n_arts   <- cat$n_articulos
   n_ocr    <- sum(vapply(cat$normas, function(x)
     identical(x$origen_texto, "ocr_pendiente_revision"), logical(1)))
@@ -1198,7 +1224,7 @@ pagina_home <- function(cat) {
     "",
     "## Recorrer la biblioteca",
     "",
-    "[Por tipo de norma](indice-tipo.qmd), desde las leyes hasta los dictámenes.",
+    "[Por tipo de documento](indice-tipo.qmd), desde las leyes hasta los dictámenes.",
     "",
     "[Por tema](indice-tema.qmd), como violencia escolar, expulsiones o inclusión.",
     "",
@@ -1207,6 +1233,9 @@ pagina_home <- function(cat) {
     "## Qué contiene",
     "",
     sprintf("%d normas y %d artículos. El texto de las normas se reproduce sin editar.", n_normas, n_arts),
+    if (n_orientan > 0L) sprintf(
+      "Además, %d documentos que orientan y no obligan, como las orientaciones del Ministerio de Educación. No son normas, y cada uno lo dice.",
+      n_orientan),
     if (n_ocr > 0L) sprintf(
       "El texto de %d documentos es una transcripción automática que nadie ha revisado todavía, y cada uno lo dice en su página.", n_ocr),
     "",
@@ -1264,13 +1293,16 @@ pagina_acerca <- function(cat) {
     "**Anterior a una ley:** Sigue citándose, pero una ley posterior cambió aquello de lo que",
     "habla. El aviso nombra esa ley.",
     "",
+    "**No es una norma:** Es una orientación o un protocolo. Explica o sirve de modelo, pero no",
+    "obliga. Para citar una obligación se usa la norma, que el aviso enlaza cuando está aquí.",
+    "",
     "**Solo el extracto** o **Lámina informativa:** Lo que está cargado no es la norma completa.",
     "",
     "**Selección de artículos:** De un código se muestran solo los artículos que pueden aparecer en",
     "una situación de convivencia. El aviso enlaza el código completo.",
     "",
-    "**Transcripción sin revisar:** El texto lo leyó un programa a partir de un escaneo. No es una",
-    "cita textual.",
+    "**Transcripción sin revisar:** El texto lo leyó un programa a partir de un escaneo. Puede",
+    "traer letras cambiadas o faltarle líneas. No es una cita textual.",
     "",
     "## Qué dice la línea bajo un artículo",
     "",
@@ -1317,6 +1349,9 @@ pagina_acerca <- function(cat) {
     "<ul>",
     vapply(n_ocr, function(n) sprintf("<li>%s</li>", enlace_norma(n$slug)), character(1)),
     "</ul>",
+    vapply(Filter(function(n) any(vapply(n$articulos, function(a) isTRUE(a$transcrita), logical(1))), normas), function(n)
+      sprintf("<p>En la %s, además, hay %d secciones que salen de páginas escaneadas. Tampoco se pueden citar, y cada una lo dice.</p>",
+              enlace_norma(n$slug), sum(vapply(n$articulos, function(a) isTRUE(a$transcrita), logical(1)))), character(1)),
     "```",
     "",
     "Se publica con su aviso para que el documento se pueda encontrar y recorrer. Para citar,",
@@ -1411,7 +1446,9 @@ datos_buscador <- list(
   palabras_vacias       = PALABRAS_VACIAS_CONSULTA,
   raices_comunes        = RAICES_COMUNES_ALIAS,
   filtros               = filtros_buscador,
-  hay_piezas            = length(piezas) > 0L,
+  # El nombre con que el filtro conoce el tema de cada entrada de ALIAS_CONSULTA.
+  temas                 = as.list(temas_de_entradas()),
+  hay_otros             = length(piezas) > 0L || any(vapply(normas, orienta, logical(1))),
   alias = unname(Map(function(e, a) c(e, a),
                      ALIAS_CONSULTA[["entrada"]], ALIAS_CONSULTA[["alias"]]))
 )
@@ -1430,8 +1467,18 @@ log_msg(sprintf("Buscador: %d alias de %d entradas inyectados en la plantilla (%
                 nrow(ALIAS_CONSULTA), length(unique(ALIAS_CONSULTA[["entrada"]])),
                 nchar(json_buscador)), origen = ORIGEN)
 
+# Un aviso que se declara y no se ve es peor que no tenerlo: quien lo escribio cree que esta.
+# Las paginas transcritas no mostraban los de sus paginas, y nada lo decia.
 for (n in normas) {
-  writeLines(pagina_norma(n), file.path(destino, paste0(n$slug, ".qmd")))
+  pagina <- pagina_norma(n)
+  rotulos <- unlist(lapply(c(n$avisos, lapply(n$articulos, function(a) a[["aviso"]])), function(a) a[["rotulo"]]))
+  for (r in unique(rotulos)) {
+    veces <- lengths(regmatches(pagina, gregexpr(sprintf("<strong>%s.</strong>", escapar_html(r)), pagina, fixed = TRUE)))
+    if (veces < sum(rotulos == r))
+      stop(sprintf("'%s': el aviso «%s» está declarado %d veces y la página lo muestra %d.",
+                   n$slug, r, sum(rotulos == r), veces))
+  }
+  writeLines(pagina, file.path(destino, paste0(n$slug, ".qmd")))
 }
 writeLines(pagina_home(cat_json), file.path(destino, "index.qmd"))
 writeLines(pagina_acerca(cat_json), file.path(destino, "acerca.qmd"))
@@ -1441,8 +1488,9 @@ por_tipo <- split(normas, vapply(normas, function(n) n$tipo, character(1)))
 por_tipo <- por_tipo[intersect(ORDEN_TIPOS, names(por_tipo))]
 names(por_tipo) <- unname(TIPOS_NORMA[names(por_tipo)])
 writeLines(
-  pagina_indice("Por tipo de norma",
-                "En el orden de la jerarquía normativa, desde la ley hasta la interpretación administrativa.",
+  pagina_indice("Por tipo de documento",
+                paste0("En el orden de la jerarquía normativa, desde la ley hasta la interpretación administrativa.",
+                       if (any(vapply(normas, orienta, logical(1)))) " Al final, lo que orienta y no obliga."),
                 por_tipo),
   file.path(destino, "indice-tipo.qmd")
 )
@@ -1497,7 +1545,7 @@ writeLines(
     "toc: false",
     "---",
     "",
-    "| Tema | Normas | Tipos de fuente |",
+    "| Tema | Documentos | Tipos de fuente |",
     "|:---|:---:|:---|",
     filas_tema,
     "",
