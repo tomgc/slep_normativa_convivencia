@@ -44,8 +44,9 @@ los mantiene el cierre.
 | 4 | traspaso_cierre_v04.md | 10 | Opus 5 y Fable 5 | Integrar las revisiones externas del motor, emitir y ejecutar el encargo v11 (índice lateral, expansión de consulta, P7, instrumento) y fijar el principio de precedencia que reformula el v12. |
 | 6 | traspaso_cierre_v05.md | 10 | Opus 5.6 | Revisión integral, propósito redefinido en entrevista, mapa de fuentes y ruta aprobada hasta el piloto. |
 | 7 | traspaso_cierre_v06.md | 14 | Opus 5.6 | Encargos 1 y 2 publicados juntos, lista maestra de documentos con sus fuentes revisadas enteras y borrador de la primera ruta. |
+| 8 | traspaso_cierre_v07.md | 14 | Opus 5.6 | Leyes al día, bien leídas y bien atribuidas, publicadas; avisos en lo que tiene plazo o quedó superado; circulares y protocolos preparados. |
 | Refinamientos menores no atribuibles | — | 0 | — | — |
-| **Total** | 6 | 76 | | |
+| **Total** | 7 | 90 | | |
 
 ## Detalle cronológico
 
@@ -221,6 +222,23 @@ los mantiene el cierre.
 75. Textos de partida para pedir versiones digitales a la Superintendencia y al Ministerio y la clave de Ley Chile. El titular los presenta como persona natural y con sus palabras. Archivo `50_documentacion/andamios/20270101_documentos_por_conseguir_v1.md`.
 76. Medición en una copia del cambio de las leyes y los decretos por su archivo sin notas al margen: ninguna ancla se mueve, entran artículos que faltaban y se pierden relaciones que solo decían las notas. Replantea el encargo 3. Archivo `50_documentacion/activa/50_ruta_desarrollo.md`.
 
+### Sesión 8 — 2027-01-01
+
+77. Megaencargo de leyes, elegido por el titular en lugar del encargo 3 solo: lectura sin notas ajenas, versión al día, a qué norma pertenece cada artículo y nueve textos nuevos. Publicado. Resuelve P3, P11, P18 y parte de P4 del traspaso v06. Expediente `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`.
+78. Cuando una ley dice otra cosa para los Servicios Locales, el sitio muestra los dos textos, con un rótulo que dice a quién se aplica cada uno. Decisión del titular. Archivo `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`, sección 1.
+79. De los códigos Penal y Procesal Penal entra una selección que se declara en la página, con enlace al texto completo. Decisión del titular, misma decisión, sección 2.
+80. Avisos antes del texto en los artículos 10 y 11 del Decreto 315, que mostraban como exigible algo que todavía no lo es o que dejó de serlo. Aprobados por el titular y publicados.
+81. Diez avisos de plazo en la Ley General de Educación y la Ley de Subvenciones, entre ellos los artículos 16 D a 16 H, que se exigen desde el 1 de abril de 2027. Archivo `50_documentacion/andamios/20270101_propuesta_avisos_plazos_v1.md`.
+82. Ocho avisos de textos superados por una ley posterior, sobre todo porque desde julio de 2026 no se puede expulsar sin el informe previo de una comisión. Aprobados por el titular y publicados.
+83. Vigencia confirmada del Dictamen 75, de 2025, y de la Resolución Exenta 707, de 2022, con su fuente en la lista maestra. Resuelve P19 del traspaso v06.
+84. Las orientaciones y los protocolos tendrán su propio tipo, dirán quién los emite y llevarán el aviso «No es una norma». Decisión del titular. Archivo `50_documentacion/activa/decisiones/20270101_decision_circulares_orientaciones.md`, sección 1.
+85. La Resolución Exenta 860 avisará arriba y en cada punto que cambió después, y la 594, de 2019, se suma a la primera carga. Decisión del titular, misma decisión, sección 2. Amplía la entrada 73.
+86. Comprobación completa de normas, vigencia y aplicación, pedida por el titular antes de cerrar: confirmó casi todo, corrigió lo que no estaba bien y dejó escrito lo que no se puede afirmar. Archivo `50_documentacion/andamios/20270101_verificacion_normativa_v1.md`.
+87. Encargo siguiente elegido por el titular, circulares y protocolos de las cuatro rutas, con el motor en fila. Quedó preparado y con sus decisiones tomadas. Archivo `50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md`.
+88. Un artículo que cambió otra norma lo dirá, y el Decreto 24 avisará que el Consejo Escolar se exige en todo establecimiento. El titular sumó las dos correcciones al encargo de la entrada 87. Archivo `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`, sección 7.
+89. Regla 11 de la biblioteca, mirar qué cambió cada norma y qué tiene plazo antes de cargarla, y manual de transferencia de fondos de JUNJI en la lista maestra (fila D280).
+90. El borrador de la ruta de violencia y acoso suma el informe previo de la comisión, que omitía. Corrige la entrada 65.
+
 ## Delta del backlog
 
 | Versión | Entradas nuevas | Taxonomía | Lectura |
@@ -231,3 +249,4 @@ los mantiene el cierre.
 | v04 | 10 (tramo 43→52) | sin cambios; recuento diferido, reparto archivado: 43:gobernanza_docs; 44:gobernanza_docs; 45:infraestructura_pipeline; 46:sitio_navegacion; 47:sitio_navegacion; 48:infraestructura_pipeline; 49:infraestructura_pipeline; 50:gobernanza_docs; 51:sitio_navegacion; 52:gobernanza_docs | La sesión reparte entre gobernanza_docs (integración, encargo, evaluación) y el par sitio_navegacion / infraestructura_pipeline que el encargo v11 movió; la entrada 51 es la única de esta sesión que abre trabajo nuevo en vez de cerrarlo. |
 | v05 | 10 (tramo 53→62) | sin cambios; recuento diferido, reparto archivado: 53:gobernanza_docs; 54:sitio_navegacion; 55:gobernanza_docs; 56:gobernanza_docs; 57:gobernanza_docs; 58:sitio_navegacion; 59:corpus_insumos; 60:corpus_insumos; 61:gobernanza_docs; 62:gobernanza_docs | La sesión fue de definición, no de construcción: el proyecto pasa de biblioteca con buscador a motor de orientación. El peso se mueve del buscador al corpus y a la firma de convivencia. |
 | v06 | 14 (tramo 63→76) | sin cambios; recuento diferido, reparto archivado: 63:sitio_navegacion; 64:diseno_visual; 65:contenido_interpretativo; 66:corpus_insumos; 67:corpus_insumos; 68:corpus_insumos; 69:corpus_insumos; 70:infraestructura_pipeline; 71:corpus_insumos; 72:contenido_interpretativo; 73:corpus_insumos; 74:infraestructura_pipeline; 75:gobernanza_docs; 76:corpus_insumos | El peso de la sesión está en el corpus: pasa de un mapa de fuentes a documentos descargados, con huella y con reglas. El producto volvió a cambiar y el contenido interpretativo se mueve por primera vez desde la fundación. |
+| v07 | 14 (tramo 77→90) | sin cambios; recuento diferido, reparto archivado: 77:corpus_insumos; 78:sitio_navegacion; 79:corpus_insumos; 80:ocr_curaduria; 81:ocr_curaduria; 82:ocr_curaduria; 83:corpus_insumos; 84:gobernanza_docs; 85:corpus_insumos; 86:gobernanza_docs; 87:gobernanza_docs; 88:gobernanza_docs; 89:corpus_insumos; 90:contenido_interpretativo | El corpus creció y, sobre todo, empezó a decir qué parte de cada texto se puede aplicar hoy. La curaduría vuelve a moverse por primera vez desde la sesión 3, ahora con avisos que aprueba el titular. |

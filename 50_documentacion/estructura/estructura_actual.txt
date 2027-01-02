@@ -1,18 +1,21 @@
 ============================================================
  ESTRUCTURA DEL PROYECTO
  Raíz: slep_normativa_convivencia
- Fecha: 2027-01-01 14:52:51
- Total: 42 carpetas, 358 archivos
+ Fecha: 2027-01-01 23:50:26
+ Total: 46 carpetas, 437 archivos
  Fuente: git ls-files -c -o --exclude-standard (escaner v6)
 ============================================================
 
 ├── 10_utils/
 │   ├── 10_anclas.R    [10.58K]
+│   ├── 10_atribucion.R    [8.39K]
 │   ├── 10_autoprueba_coincidencia_parcial.R    [4.43K]
-│   ├── 10_configuracion.R    [36.64K]
-│   ├── 10_curaduria.R    [6.87K]
+│   ├── 10_citas.R    [9.59K]
+│   ├── 10_configuracion.R    [40.64K]
+│   ├── 10_curaduria.R    [11.95K]
+│   ├── 10_ley_chile.R    [6.76K]
 │   ├── 10_locale.R    [11.49K]
-│   ├── 10_utils.R    [6.33K]
+│   ├── 10_utils.R    [6.60K]
 ├── 20_insumos/
 │   ├── curaduria/
 │   │   ├── piezas/
@@ -40,34 +43,59 @@
 │   │   │   │   ├── ficha_ley_21809_convivencia_educativa.md    [3.83K]
 │   │   │   │   ├── glosario.md    [16.37K]
 │   │   │   ├── README.md    [5.09K]
-│   │   ├── metadatos_curados.json    [11.02K]
+│   │   ├── metadatos_curados.json    [36.71K]
+│   │   ├── modificaciones_ley_chile.json    [66.67K]
 │   ├── normativa/
 │   │   ├── circular_193_estudiantes_embarazadas.pdf    [1.26M]
 │   │   ├── circular_586_tea.pdf    [8.73M]
 │   │   ├── circular_812_identidad_genero.pdf    [512.15K]
-│   │   ├── dfl_1_estatuto_asistentes_educacion.pdf    [329.96K]
-│   │   ├── dfl_315_perdida_reconocimiento_oficial.pdf    [323.62K]
+│   │   ├── codigo_penal.pdf    [1.34M]
+│   │   ├── codigo_procesal_penal.pdf    [563.90K]
+│   │   ├── dfl_1_estatuto_asistentes_educacion.pdf    [289.22K]
+│   │   ├── dfl_2_ley_general_educacion.pdf    [249.48K]
+│   │   ├── dfl_2_subvenciones.pdf    [455.76K]
+│   │   ├── dfl_315_perdida_reconocimiento_oficial.pdf    [318.27K]
 │   │   ├── dictamen_065_revision_mochilas.pdf    [2.51M]
 │   │   ├── dictamen_078_detectores_revision_mochilas.pdf    [1.75M]
 │   │   ├── dictamen_52_77_expulsion.pdf    [257.24K]
 │   │   ├── dictamen_71_expulsion_cancelacion_matricula.pdf    [604.43K]
-│   │   ├── dto_215_uniforme_escolar.pdf    [46.97K]
+│   │   ├── dto_215_uniforme_escolar.pdf    [57.37K]
+│   │   ├── dto_24_consejos_escolares.pdf    [61.94K]
+│   │   ├── dto_453_estatuto_docente.pdf    [537.38K]
+│   │   ├── dto_565_centros_padres_apoderados.pdf    [66.55K]
+│   │   ├── ley_19968_tribunales_familia.pdf    [277.85K]
+│   │   ├── ley_19979_jornada_escolar_completa.pdf    [98.76K]
+│   │   ├── ley_20370_general_educacion.pdf    [142.12K]
+│   │   ├── ley_20536_violencia_escolar.pdf    [54.13K]
+│   │   ├── ley_20845_inclusion_escolar.pdf    [182.94K]
+│   │   ├── ley_20911_formacion_ciudadana.pdf    [54.86K]
+│   │   ├── ley_21057_entrevistas_ninez.pdf    [98.60K]
+│   │   ├── ley_21128_aula_segura.pdf    [54.47K]
+│   │   ├── ley_21430_garantias_ninez.pdf    [192.80K]
+│   │   ├── ley_21545_tea.pdf    [78.57K]
+│   │   ├── ley_21643_acoso_trabajo.pdf    [78.34K]
+│   │   ├── ley_21801_celulares.pdf    [58.61K]
+│   │   ├── ley_21809_convivencia_educativa.pdf    [144.96K]
+│   │   ├── ley_21827_seguridad_orden_respeto.pdf    [62.96K]
+│   │   ├── README.md    [10.80K]
+│   │   ├── rex_181_celulares.pdf    [24.79K]
+│   │   ├── rex_482_instrucciones_reglamentos_internos.pdf    [24.71K]
+│   │   ├── rex_482_reglamentos_b.pdf    [14.85M]
+│   ├── normativa_con_notas/
+│   │   ├── dfl_1_estatuto_asistentes_educacion.pdf    [329.96K]
+│   │   ├── dfl_315_perdida_reconocimiento_oficial.pdf    [323.62K]
 │   │   ├── dto_24_consejos_escolares.pdf    [53.60K]
 │   │   ├── dto_453_estatuto_docente.pdf    [553.82K]
 │   │   ├── dto_565_centros_padres_apoderados.pdf    [57.80K]
 │   │   ├── ley_19979_jornada_escolar_completa.pdf    [96.14K]
-│   │   ├── ley_20370_general_educacion.pdf    [142.12K]
-│   │   ├── ley_20536_violencia_escolar.pdf    [43.73K]
 │   │   ├── ley_20845_inclusion_escolar.pdf    [195.76K]
-│   │   ├── ley_20911_formacion_ciudadana.pdf    [44.44K]
-│   │   ├── ley_21430_garantias_ninez.pdf    [182.33K]
-│   │   ├── ley_21545_tea.pdf    [68.15K]
-│   │   ├── ley_21801_celulares.pdf    [48.20K]
-│   │   ├── ley_21809_convivencia_educativa.pdf    [134.52K]
-│   │   ├── README.md    [7.46K]
-│   │   ├── rex_181_celulares.pdf    [24.79K]
-│   │   ├── rex_482_instrucciones_reglamentos_internos.pdf    [24.71K]
-│   │   ├── rex_482_reglamentos_b.pdf    [14.85M]
+│   │   ├── README.md    [1.70K]
+│   ├── normativa_servicio_local/
+│   │   ├── dfl_2_ley_general_educacion_servicio_local.pdf    [249.42K]
+│   │   ├── dfl_2_subvenciones_servicio_local.pdf    [456.02K]
+│   │   ├── ley_19979_jornada_escolar_completa_servicio_local.pdf    [99.37K]
+│   │   ├── ley_20845_inclusion_escolar_servicio_local.pdf    [185.48K]
+│   │   ├── README.md    [1.30K]
 │   ├── ocr/
 │   │   ├── circular_193_estudiantes_embarazadas/
 │   │   │   ├── pagina_001.txt    [170.00B]
@@ -153,61 +181,72 @@
 │   ├── 34_plantillas_sitio/
 │   │   ├── busqueda.html    [19.65K]
 │   │   ├── cabecera.html    [1022.00B]
-│   │   ├── estilo.css    [11.31K]
+│   │   ├── estilo.css    [11.57K]
 │   │   ├── variables_color.css    [758.00B]
-│   ├── 30_manifiesto_corpus.R    [5.91K]
-│   ├── 31_extraer_texto.R    [16.56K]
-│   ├── 32_segmentar_articulos.R    [30.21K]
-│   ├── 33_relaciones.R    [20.34K]
-│   ├── 34_generar_paginas.R    [70.15K]
+│   ├── 30_manifiesto_corpus.R    [7.24K]
+│   ├── 31_extraer_texto.R    [17.52K]
+│   ├── 32_segmentar_articulos.R    [33.71K]
+│   ├── 33_relaciones.R    [16.60K]
+│   ├── 34_generar_paginas.R    [79.67K]
 │   ├── 35_renderizar_sitio.R    [2.41K]
 │   ├── 36_indexar_pagefind.R    [2.88K]
 ├── 40_salidas/
 │   ├── datos/
 │   │   ├── normas/
-│   │   │   ├── circular_193_estudiantes_embarazadas.json    [31.46K]
-│   │   │   ├── circular_586_tea.json    [4.14K]
-│   │   │   ├── circular_812_identidad_genero.json    [39.49K]
-│   │   │   ├── dfl_1_estatuto_asistentes_educacion.json    [267.87K]
-│   │   │   ├── dfl_315_perdida_reconocimiento_oficial.json    [76.63K]
-│   │   │   ├── dictamen_065_revision_mochilas.json    [24.23K]
-│   │   │   ├── dictamen_078_detectores_revision_mochilas.json    [35.58K]
-│   │   │   ├── dictamen_52_77_expulsion.json    [40.31K]
-│   │   │   ├── dictamen_71_expulsion_cancelacion_matricula.json    [38.13K]
-│   │   │   ├── dto_215_uniforme_escolar.json    [10.71K]
-│   │   │   ├── dto_24_consejos_escolares.json    [16.63K]
-│   │   │   ├── dto_453_estatuto_docente.json    [133.28K]
-│   │   │   ├── dto_565_centros_padres_apoderados.json    [20.56K]
-│   │   │   ├── ley_19979_jornada_escolar_completa.json    [59.67K]
-│   │   │   ├── ley_20370_general_educacion.json    [110.59K]
-│   │   │   ├── ley_20536_violencia_escolar.json    [8.83K]
-│   │   │   ├── ley_20845_inclusion_escolar.json    [160.97K]
-│   │   │   ├── ley_20911_formacion_ciudadana.json    [8.57K]
-│   │   │   ├── ley_21430_garantias_ninez.json    [165.76K]
-│   │   │   ├── ley_21545_tea.json    [33.07K]
-│   │   │   ├── ley_21801_celulares.json    [14.49K]
-│   │   │   ├── ley_21809_convivencia_educativa.json    [115.29K]
-│   │   │   ├── rex_181_celulares.json    [2.72K]
-│   │   │   ├── rex_482_instrucciones_reglamentos_internos.json    [3.83K]
-│   │   │   ├── rex_482_reglamentos_b.json    [134.75K]
-│   │   ├── anclas_publicadas.json    [168.47K]
-│   │   ├── catalogo.json    [36.56K]
-│   │   ├── manifiesto_corpus.json    [6.69K]
-│   │   ├── relaciones.json    [253.35K]
+│   │   │   ├── circular_193_estudiantes_embarazadas.json    [31.56K]
+│   │   │   ├── circular_586_tea.json    [4.28K]
+│   │   │   ├── circular_812_identidad_genero.json    [39.59K]
+│   │   │   ├── codigo_penal.json    [81.92K]
+│   │   │   ├── codigo_procesal_penal.json    [9.15K]
+│   │   │   ├── dfl_1_estatuto_asistentes_educacion.json    [306.87K]
+│   │   │   ├── dfl_2_ley_general_educacion.json    [251.25K]
+│   │   │   ├── dfl_2_subvenciones.json    [166.69K]
+│   │   │   ├── dfl_315_perdida_reconocimiento_oficial.json    [85.04K]
+│   │   │   ├── dictamen_065_revision_mochilas.json    [24.37K]
+│   │   │   ├── dictamen_078_detectores_revision_mochilas.json    [35.72K]
+│   │   │   ├── dictamen_52_77_expulsion.json    [41.35K]
+│   │   │   ├── dictamen_71_expulsion_cancelacion_matricula.json    [38.24K]
+│   │   │   ├── dto_215_uniforme_escolar.json    [10.90K]
+│   │   │   ├── dto_24_consejos_escolares.json    [17.97K]
+│   │   │   ├── dto_453_estatuto_docente.json    [159.03K]
+│   │   │   ├── dto_565_centros_padres_apoderados.json    [21.09K]
+│   │   │   ├── ley_19968_tribunales_familia.json    [266.09K]
+│   │   │   ├── ley_19979_jornada_escolar_completa.json    [66.24K]
+│   │   │   ├── ley_20370_general_educacion.json    [111.64K]
+│   │   │   ├── ley_20536_violencia_escolar.json    [11.02K]
+│   │   │   ├── ley_20845_inclusion_escolar.json    [172.76K]
+│   │   │   ├── ley_20911_formacion_ciudadana.json    [8.95K]
+│   │   │   ├── ley_21057_entrevistas_ninez.json    [56.91K]
+│   │   │   ├── ley_21128_aula_segura.json    [9.31K]
+│   │   │   ├── ley_21430_garantias_ninez.json    [166.01K]
+│   │   │   ├── ley_21545_tea.json    [33.50K]
+│   │   │   ├── ley_21643_acoso_trabajo.json    [39.12K]
+│   │   │   ├── ley_21801_celulares.json    [15.95K]
+│   │   │   ├── ley_21809_convivencia_educativa.json    [120.69K]
+│   │   │   ├── ley_21827_seguridad_orden_respeto.json    [19.57K]
+│   │   │   ├── rex_181_celulares.json    [2.89K]
+│   │   │   ├── rex_482_instrucciones_reglamentos_internos.json    [4.00K]
+│   │   │   ├── rex_482_reglamentos_b.json    [134.89K]
+│   │   ├── anclas_publicadas.json    [323.87K]
+│   │   ├── catalogo.json    [58.15K]
+│   │   ├── manifiesto_corpus.json    [9.95K]
+│   │   ├── relaciones.json    [465.15K]
 ├── 50_documentacion/
 │   ├── activa/
 │   │   ├── decisiones/
 │   │   │   ├── 20260825_decision_funcionalidad_sitio.md    [6.16K]
 │   │   │   ├── 20260910_decision_precedencia_buscador.md    [13.62K]
 │   │   │   ├── 20261231_decision_proposito_alcance.md    [8.39K]
-│   │   ├── 50_biblioteca_documentos.md    [7.98K]
+│   │   │   ├── 20270101_decision_circulares_orientaciones.md    [2.51K]
+│   │   │   ├── 20270101_decision_leyes_al_dia.md    [6.74K]
+│   │   ├── 50_biblioteca_documentos.md    [9.29K]
 │   │   ├── 50_busqueda_mensual.md    [6.59K]
-│   │   ├── 50_datos_versionados_autorizados.md    [8.14K]
-│   │   ├── 50_lista_maestra_documentos.csv    [161.01K]
+│   │   ├── 50_datos_versionados_autorizados.md    [8.40K]
+│   │   ├── 50_lista_maestra_documentos.csv    [163.31K]
 │   │   ├── 50_locale_utf8.md    [5.58K]
-│   │   ├── 50_ruta_desarrollo.md    [17.06K]
-│   │   ├── backlog_acumulativo.md    [21.77K]
-│   │   ├── ESTADO.md    [1.79K]
+│   │   ├── 50_ruta_desarrollo.md    [19.71K]
+│   │   ├── backlog_acumulativo.md    [25.63K]
+│   │   ├── ESTADO.md    [1.48K]
 │   │   ├── POLITICA_PROYECTO.md    [77.68K]
 │   │   ├── SETTINGS_Y_PROMPTS_OPERACIONALES.md    [159.47K]
 │   ├── andamios/
@@ -259,7 +298,7 @@
 │   │   │   ├── aud_fragmento_negativo_a2.md    [2.31K]
 │   │   │   ├── aud_procedimiento.R    [30.10K]
 │   │   ├── logs/
-│   │   │   ├── cierres_log.md    [51.69K]
+│   │   │   ├── cierres_log.md    [57.70K]
 │   │   ├── 20260825_indagacion_pre_cierre.md    [47.71K]
 │   │   ├── 20260825_prompt_claude_design_v1.md    [3.23K]
 │   │   ├── 20260826_analisis_ejecucion_v3.md    [10.18K]
@@ -294,19 +333,58 @@
 │   │   ├── 20261231_escaneo_integral_v1.md    [13.54K]
 │   │   ├── 20261231_mapa_fuentes_corpus_v1.md    [27.08K]
 │   │   ├── 20261231_propuesta_motor_sin_ia_externa_v1.md    [7.39K]
-│   │   ├── 20270101_borrador_ruta_violencia_acoso_v1.md    [8.50K]
+│   │   ├── 20270101_borrador_ruta_violencia_acoso_v1.md    [8.97K]
+│   │   ├── 20270101_brief_circulares_protocolos_v1.md    [9.23K]
 │   │   ├── 20270101_documentos_por_conseguir_v1.md    [11.98K]
+│   │   ├── 20270101_propuesta_avisos_plazos_v1.md    [7.24K]
 │   │   ├── 20270101_repaso_sesion07_v1.md    [12.24K]
+│   │   ├── 20270101_repaso_sesion08_v1.md    [9.65K]
 │   │   ├── 20270101_revision_ministerio_junji_v1.md    [12.73K]
 │   │   ├── 20270101_revision_superintendencia_v1.md    [14.99K]
+│   │   ├── 20270101_verificacion_normativa_v1.md    [5.27K]
 │   │   ├── cruce_referencia_instrumentos.csv    [4.88K]
-│   │   ├── paquete_cierre_v06.md    [49.75K]
+│   │   ├── paquete_cierre_v07.md    [53.32K]
 │   │   ├── registro_errores_sesion06.md    [3.17K]
 │   │   ├── registro_errores_sesion07.md    [15.44K]
+│   │   ├── registro_errores_sesion08.md    [16.29K]
 │   ├── decisiones/
 │   │   ├── 50_equivalencia_firma.txt    [10.96K]
 │   ├── encargos/
 │   │   ├── 202701/
+│   │   │   ├── 20270101_leyes_bien_leidas/
+│   │   │   │   ├── anexos/
+│   │   │   │   │   ├── 50_0_entorno_esperado.txt    [113.00B]
+│   │   │   │   │   ├── 50_archivos.R    [3.30K]
+│   │   │   │   │   ├── 50_archivos.txt    [6.12K]
+│   │   │   │   │   ├── 50_auditoria.R    [8.53K]
+│   │   │   │   │   ├── 50_deshacer.sh    [1.40K]
+│   │   │   │   │   ├── 50_en_otro_orden.txt    [1.40K]
+│   │   │   │   │   ├── 50_fiel_al_pdf.R    [7.60K]
+│   │   │   │   │   ├── 50_fotos.R    [3.09K]
+│   │   │   │   │   ├── 50_instalar.sh    [1.95K]
+│   │   │   │   │   ├── 50_md5_por_tarea.txt    [20.43K]
+│   │   │   │   │   ├── 50_pruebas.sh    [1.94K]
+│   │   │   │   │   ├── 50_t1_datos.patch.gz    [1.33K]
+│   │   │   │   │   ├── 50_t1_huella_de_lectura.patch    [8.43K]
+│   │   │   │   │   ├── 50_t2_modificaciones.patch    [84.16K]
+│   │   │   │   │   ├── 50_t3_datos.patch.gz    [217.79K]
+│   │   │   │   │   ├── 50_t3_sin_notas_y_encabezados.patch    [69.79K]
+│   │   │   │   │   ├── 50_t4_datos.patch.gz    [126.13K]
+│   │   │   │   │   ├── 50_t4_ultima_modificacion.patch    [19.32K]
+│   │   │   │   │   ├── 50_t5_datos.patch.gz    [4.54K]
+│   │   │   │   │   ├── 50_t5_version_y_vigencia.patch    [15.09K]
+│   │   │   │   │   ├── 50_t6_datos.patch.gz    [268.53K]
+│   │   │   │   │   ├── 50_t6_nueve_textos.patch    [90.47K]
+│   │   │   │   │   ├── 50_t7_atribucion.patch    [25.61K]
+│   │   │   │   │   ├── 50_t7_datos.patch.gz    [60.11K]
+│   │   │   │   │   ├── 50_t8_datos.patch.gz    [11.46K]
+│   │   │   │   │   ├── 50_t8_servicios_locales.patch    [56.54K]
+│   │   │   │   │   ├── 50_t9_documentos.patch    [32.58K]
+│   │   │   │   │   ├── 50_verificar.R    [2.21K]
+│   │   │   │   │   ├── maquetas.html    [18.42K]
+│   │   │   │   ├── 50_encargo.md    [29.56K]
+│   │   │   │   ├── 50_evaluacion.md    [2.41K]
+│   │   │   │   ├── 50_log.md    [49.82K]
 │   │   │   ├── 20270101_sitio_veraz_citas_estables/
 │   │   │   │   ├── anexos/
 │   │   │   │   │   ├── 50_0_entorno_esperado.txt    [113.00B]
@@ -370,30 +448,35 @@
 │   │   │   │   ├── andamios/
 │   │   │   │   │   ├── 20260910_encargo_v12_precedencia_v1.md    [59.92K]
 │   │   │   ├── 50_migracion_rutas.md    [6.22K]
-│   │   ├── 50_indice_encargos.md    [1.99K]
+│   │   ├── 50_indice_encargos.md    [2.45K]
 │   ├── estructura/
-│   │   ├── 20261208_134657_estructura.md    [21.17K]
-│   │   ├── 20261208_134657_estructura.txt    [21.32K]
 │   │   ├── 20261231_223303_estructura.md    [21.77K]
 │   │   ├── 20261231_223303_estructura.txt    [21.93K]
-│   │   ├── estructura_actual.md    [21.77K]
-│   │   ├── estructura_actual.txt    [21.93K]
+│   │   ├── 20270101_145251_estructura.md    [24.59K]
+│   │   ├── 20270101_145251_estructura.txt    [24.76K]
+│   │   ├── estructura_actual.md    [24.59K]
+│   │   ├── estructura_actual.txt    [24.76K]
 │   ├── traspasos/
 │   │   ├── archivo/
 │   │   │   ├── traspaso_cierre_v01.md    [17.84K]
 │   │   │   ├── traspaso_cierre_v02.md    [19.95K]
 │   │   │   ├── traspaso_cierre_v03.md    [44.31K]
 │   │   │   ├── traspaso_cierre_v04.md    [47.26K]
-│   │   ├── traspaso_cierre_v05.md    [29.30K]
+│   │   │   ├── traspaso_cierre_v05.md    [29.30K]
+│   │   ├── traspaso_cierre_v06.md    [43.71K]
 ├── tests/
 │   ├── consulta_pagefind.mjs    [3.83K]
-│   ├── consultas_evaluacion.R    [6.21K]
+│   ├── consultas_evaluacion.R    [6.65K]
 │   ├── inventario_anclas.R    [9.98K]
 │   ├── medir_buscador.R    [20.01K]
-│   ├── medir_interfaz.R    [23.64K]
+│   ├── medir_interfaz.R    [25.56K]
 │   ├── probar_anclas.R    [6.29K]
-│   ├── probar_curaduria.R    [4.44K]
-│   ├── revisar_lista_maestra.R    [16.50K]
+│   ├── probar_atribucion.R    [8.24K]
+│   ├── probar_curaduria.R    [5.24K]
+│   ├── probar_encabezados.R    [6.81K]
+│   ├── probar_modificaciones.R    [9.02K]
+│   ├── probar_servicio_local.R    [4.96K]
+│   ├── revisar_lista_maestra.R    [17.47K]
 │   ├── servidor_local.R    [2.59K]
 ├── _quarto.yml    [2.71K]
 ├── 00_escanear_proyecto.R    [14.44K]
@@ -401,26 +484,27 @@
 ├── 00_ocr_documentos.R    [16.78K]
 ├── 00_ocr_vision.swift    [2.34K]
 ├── 00_run_all.R    [10.12K]
-├── CLAUDE.md    [30.07K]
+├── CLAUDE.md    [32.99K]
 ├── LICENSE    [1.63K]
 ├── package-lock.json    [3.83K]
 ├── package.json    [56.00B]
-├── README.md    [11.62K]
+├── README.md    [13.83K]
 
 ============================================================
  CONTEO POR EXTENSIÓN
 ============================================================
 
-  .md              133
-  .txt              81
-  .R                63
-  .json             33
-  .pdf              25
-  .patch             9
-  .html              4
+  .md              146
+  .txt              85
+  .R                75
+  .pdf              45
+  .json             43
+  .patch            18
+  .gz                7
+  .html              5
+  .sh                5
   .css               2
   .csv               2
-  .sh                2
   .(sin extensión)   1
   .mjs               1
   .swift             1
