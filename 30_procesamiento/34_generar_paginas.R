@@ -142,20 +142,21 @@ con_enlace_a_sustituta <- function(texto, n) {
   sub(nombre, sprintf('<a href="%s.html">%s</a>', destino, nombre), h, fixed = TRUE)
 }
 
+enlaces_fuentes <- function(fuentes) vapply(fuentes, function(f) {
+  if (is.null(f$url)) escapar_html(f$texto)
+  else sprintf('<a href="%s">%s</a>', escapar_html(f$url), escapar_html(f$texto))
+}, character(1))
+
 # Aviso completo, arriba de la pagina de la norma: lo primero que se lee.
 bloque_avisos <- function(n) {
   if (length(n$avisos) == 0L) return(character(0))
   c("```{=html}",
     vapply(n$avisos, function(a) {
-      fuentes <- vapply(a$fuentes, function(f) {
-        if (is.null(f$url)) escapar_html(f$texto)
-        else sprintf('<a href="%s">%s</a>', escapar_html(f$url), escapar_html(f$texto))
-      }, character(1))
       paste0('<div class="aviso" role="note">',
              sprintf("<p><strong>%s.</strong> %s</p>", escapar_html(a$rotulo),
                      con_enlace_a_sustituta(a$texto, n)),
              sprintf('<p class="procedencia">%s %s</p>', escapar_html(a$antes_de_fuentes),
-                     paste(fuentes, collapse = "; ")),
+                     paste(enlaces_fuentes(a$fuentes), collapse = "; ")),
              "</div>")
     }, character(1)),
     "```",
@@ -296,6 +297,30 @@ cuerpo_articulo <- function(a) {
   c(parrafos_html(partes$transcrito),
     if (!is.null(partes$sigue)) c(sprintf('<p class="linea" data-pagefind-ignore>%s</p>', LINEA_SIGUE_LA_LEY),
                                   parrafos_html(partes$sigue)))
+}
+
+# Un articulo que en los establecimientos de los Servicios Locales rige con otro texto: la
+# linea de arriba avisa que hay dos, y el segundo va completo debajo del general. Nunca se
+# muestra uno solo sin decirlo: el Consejo Escolar de la Ley 19.979 es consultivo en el
+# texto general y resolutivo en algunas materias en un Servicio Local.
+linea_servicio_local <- function(a) {
+  if (is.null(a$servicio_local)) return(NULL)
+  sprintf('<p class="linea" data-pagefind-ignore>%s</p>', if (a$servicio_local$solo)
+    "Solo rige en los establecimientos de los Servicios Locales. En el texto general no existe."
+    else "Texto general. En los establecimientos de los Servicios Locales rige otro, que está más abajo.")
+}
+
+bloque_servicio_local <- function(a) {
+  s <- a$servicio_local
+  if (is.null(s)) return(NULL)
+  c('<div class="aviso">',
+    "<p><strong>Texto para los establecimientos de los Servicios Locales</strong></p>",
+    parrafos_html(if (s$solo) a$texto else s$texto),
+    sprintf('<p class="procedencia">Rige desde el traspaso a cada Servicio Local. En Costa Central fue el %s.%s Consta en: %s</p>',
+            fecha_en_palabras(TRASPASO_COSTA_CENTRAL$fecha),
+            if (is.null(s$incluye)) "" else sprintf(" Incluye un cambio posterior, de la %s.", escapar_html(s$incluye)),
+            paste(enlaces_fuentes(c(s$fuentes, list(TRASPASO_COSTA_CENTRAL$fuente))), collapse = "; ")),
+    "</div>")
 }
 
 # ---- Pagina de una norma ----------------------------------------------------
@@ -516,9 +541,11 @@ pagina_norma <- function(n) {
       "",
       "```{=html}",
       linea_ajeno(a),
+      linea_servicio_local(a),
       linea_modificacion(a),
       sprintf('<div class="articulo" id="cuerpo-%s">', a$id),
-      cuerpo_articulo(a),
+      if (!isTRUE(a$servicio_local$solo)) cuerpo_articulo(a),
+      bloque_servicio_local(a),
       "</div>",
       "```",
       "")

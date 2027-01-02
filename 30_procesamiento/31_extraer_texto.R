@@ -343,6 +343,20 @@ escribir_atomico(
   function(o, p) jsonlite::write_json(o, p, auto_unbox = TRUE, pretty = TRUE)
 )
 
+# ---- Textos que rigen solo en los Servicios Locales --------------------------
+# Ley Chile guarda aparte el texto que empieza a regir con el traspaso a cada Servicio
+# Local. De esos PDF salen unos pocos articulos, que 32 pone junto al texto general. Se
+# leen con las mismas reglas que el resto y van a su propia carpeta, para que nadie los
+# confunda con una norma del corpus. Son cuatro: se leen siempre.
+dir_local <- ruta_salidas("intermedios", "texto_servicio_local")
+fs::dir_create(dir_local)
+for (ruta_pdf in sort(fs::dir_ls(ruta_insumos("normativa_servicio_local"), glob = "*.pdf"))) {
+  r <- extraer_documento(ruta_pdf)
+  stopifnot(identical(r$origen_texto, "capa_texto_pdf"))
+  escribir_atomico(r$texto, file.path(dir_local, paste0(r$slug, ".txt")),
+                   function(o, p) writeLines(o, p, useBytes = FALSE))
+}
+
 origenes <- table(vapply(resultados, function(r) r$origen_texto, character(1)))
 log_msg(sprintf("Extraccion terminada: %d documentos (%s)%s.",
                 length(resultados),

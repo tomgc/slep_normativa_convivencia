@@ -67,6 +67,10 @@ PAGINAS <- c("portada" = "index", "por tipo" = "indice-tipo", "temas" = "indice-
              "un código, con una selección" = una(function(n) identical(n[["tipo"]], "codigo")),
              "una transcripción sin revisar con aviso" = una(function(n)
                identical(n[["origen_texto"]], "ocr_pendiente_revision") && length(n[["avisos"]]) > 0L),
+             "una norma con dos textos" = una(function(n) any(vapply(n[["articulos"]], function(a)
+               isFALSE(a[["servicio_local"]][["solo"]]), logical(1)))),
+             "una ley que transcribe a otra" = una(function(n) any(vapply(n[["articulos"]], function(a)
+               !is.null(a[["ajeno"]]), logical(1)))),
              "una norma sustituida" = una(function(n) identical(n[["vigencia"]][["estado"]], "sustituido")),
              "una pieza firmada" = sub("[.]html$", "", list.files(SITIO, "^pieza-.*[.]html$")[1]))
 # El corpus cambia: si un dia no hay una de estas clases, se dice y se mide el resto.
@@ -205,6 +209,18 @@ comprobar("ningún color escrito fuera de variables_color.css", unlist(lapply(pl
 })))
 
 cat("Aire y centrado (como la maqueta aprobada, a 1280 px)\n")
+# Bajo el nombre de un artículo van una o dos líneas, y después el texto con aire. Y donde
+# termina uno transcrito, otra línea dice que sigue la ley.
+pantalla(1280, "light")
+apretados <- character(0)
+for (p in PAGINAS) {
+  abrir(paste0(p, ".html"))
+  aire <- js("JSON.stringify([...document.querySelectorAll('.titulo-articulo')].flatMap((h) => { const r = []; let a = h; for (let e = h.nextElementSibling; e && e.matches('.linea, .articulo, .transcripcion'); e = e.nextElementSibling) { const t = e.matches('.linea') ? e : (e.firstElementChild ?? e); r.push([t.getBoundingClientRect().top - a.getBoundingClientRect().bottom, e.matches('.linea') ? 4 : 16, h.textContent]); a = e; } return r; }).filter(([d, m]) => d < m - 0.5).concat([...document.querySelectorAll('.articulo > .linea')].flatMap((l) => { const c = (e) => e.getBoundingClientRect(); return [[c(l).top - c(l.previousElementSibling).bottom, 24, 'entre la transcripción y la ley'], [c(l.nextElementSibling).top - c(l).bottom, 12, 'entre la línea y lo que sigue']]; }).filter(([d, m]) => d < m - 0.5)).map(([d, m, t]) => t + ': ' + d + ' px'))")
+  aire <- unlist(jsonlite::fromJSON(aire))
+  if (length(aire) > 0L) apretados <- c(apretados, paste0(p, ", ", aire))
+}
+comprobar("las líneas de un artículo no quedan apretadas", apretados)
+
 pantalla(1280, "dark"); abrir("index.html"); buscar("reglamento interno")
 d <- jsonlite::fromJSON(js("
 (() => {

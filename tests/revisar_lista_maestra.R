@@ -32,7 +32,8 @@ suppressPackageStartupMessages(library(dplyr))
 ORIGEN <- "lista_maestra"
 RUTA_LISTA  <- here::here("50_documentacion", "activa", "50_lista_maestra_documentos.csv")
 RUTA_VISTA  <- ruta_salidas("intermedios", "lista_maestra.xlsx")
-CARPETAS    <- c(ruta_salidas("intermedios", "textos_por_cargar"), ruta_normativa())
+CARPETAS    <- c(ruta_salidas("intermedios", "textos_por_cargar"), ruta_normativa(),
+                 ruta_insumos("normativa_servicio_local"))
 DIAS_REVISION <- 35L   # la revision es mensual; pasado este plazo, se avisa
 
 # ---- Columnas y valores permitidos ------------------------------------------
@@ -69,6 +70,7 @@ VALORES <- list(
   aprobacion_convivencia = c("No requiere", "Pendiente", "Con observaciones", "Aprobada"),
   estado_biblioteca = c("En el sitio, al día", "En el sitio, con una versión anterior",
                         "En el sitio, incompleto", "En el sitio, como histórico",
+                        "Incorporado en otra ficha",
                         "Por incorporar", "Falta el documento", "No se incorpora")
 )
 FECHAS <- c("version_oficial", "version_en_sitio", "fecha_descarga", "aprobacion_fecha",

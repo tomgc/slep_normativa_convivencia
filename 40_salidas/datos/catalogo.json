@@ -1,7 +1,7 @@
 {
   "generado_por": "30_procesamiento/32_segmentar_articulos.R",
   "n_normas": 34,
-  "n_articulos": 1433,
+  "n_articulos": 1434,
   "normas": [
     {
       "slug": "ley_19968_tribunales_familia",
@@ -645,8 +645,8 @@
       "fuente_tipo": null,
       "tipo_fuente": "normativa",
       "numero": "1",
-      "nombre": null,
-      "fuente_nombre": null,
+      "nombre": "Estatuto Docente",
+      "fuente_nombre": "así lo llama la Superintendencia de Educación, en la Resolución Exenta 482, al citarlo",
       "titulo": "FIJA TEXTO REFUNDIDO, COORDINADO Y SISTEMATIZADO DE LA LEY Nº 19.070 QUE APROBO EL ESTATUTO DE LOS PROFESIONALES DE LA EDUCACION, Y DE LAS LEYES QUE LA COMPLEMENTAN Y MODIFICAN",
       "anio": 1997,
       "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "participación de la comunidad", "jornada escolar", "estatuto del personal", "reconocimiento oficial"],
@@ -659,7 +659,25 @@
         "rotulo": "Vigente",
         "sustituye_a": []
       },
-      "avisos": [],
+      "avisos": [
+        {
+          "clase": "servicio_local",
+          "rotulo": "Texto general",
+          "texto": "En los establecimientos de los Servicios Locales varios de estos artículos rigen con otro texto desde el traspaso, y esta página todavía no los muestra. Antes de aplicar un artículo a un docente de un Servicio Local, revise también la versión de Ley Chile que trae los cambios del traspaso. Esa versión conserva artículos que una ley posterior derogó, como el 70. Ninguna de las dos sirve sola.",
+          "corto": "En los Servicios Locales varios artículos rigen con otro texto, que esta página no muestra.",
+          "antes_de_fuentes": "Consta en:",
+          "fuentes": [
+            {
+              "texto": "Ley 21.040",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+            },
+            {
+              "texto": "Ley Chile, versión con los cambios del traspaso",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=60439&idVersion=2222-02-02"
+            }
+          ]
+        }
+      ],
       "grupo_acto": null,
       "version": "2026-07-01",
       "promulgada": "1996-09-10",
@@ -708,8 +726,8 @@
       "fuente_origen_texto": null,
       "notas_ficha": [],
       "marca_revisar": [],
-      "n_articulos": 103,
-      "n_segmentos": 104,
+      "n_articulos": 104,
+      "n_segmentos": 105,
       "id_ley_chile": 127911
     },
     {

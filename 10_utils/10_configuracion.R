@@ -114,6 +114,15 @@ ESTADOS_VIGENCIA <- c(
 )
 ESTADOS_CON_AVISO <- c("sustituido", "sin_efecto", "anterior")
 
+# ---- Servicios Locales de Educación Pública ---------------------------------
+# Unos pocos artículos rigen con otro texto en los establecimientos de los Servicios
+# Locales, desde el traspaso a cada uno. El de Costa Central lo dispuso para el 1 de julio
+# de 2025 la Resolución Exenta 7.343, del Ministerio de Educación.
+TRASPASO_COSTA_CENTRAL <- list(
+  fecha = "2025-07-01",
+  fuente = list(texto = "Resolución Exenta 7.343, de 2025, que dispuso el traspaso a Costa Central",
+                url = "https://www.diariooficial.interior.gob.cl/publicaciones/2025/06/07/44168/01/2655112.pdf"))
+
 # ---- Umbral de capa de texto ------------------------------------------------
 # Un PDF de norma con menos de este numero de caracteres alfabeticos no tiene
 # capa de texto util: es un escaneo de imagen. Umbral tomado de la regla de

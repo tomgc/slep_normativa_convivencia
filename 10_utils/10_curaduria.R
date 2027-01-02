@@ -29,7 +29,7 @@ exigir_objeto <- function(x, donde, campo) {
 
 # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
 CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo", "nombre",
-                      "vigencia", "alcance_texto", "seleccion", "notas_ficha")
+                      "vigencia", "alcance_texto", "seleccion", "servicio_local", "notas_ficha")
 
 # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
 # «sin efecto» declarado para una norma que no existe no se publica nunca.
@@ -59,24 +59,28 @@ revisar_claves <- function(curadas, slugs) {
 #   vigencia        la norma dejo de regir, fue sustituida o quedo anterior a una ley.
 #   alcance_texto   el documento cargado no es la norma completa (un extracto, una
 #                   lamina). No dice nada sobre si rige.
+leer_fuentes <- function(fuentes, donde, campo) {
+  if (length(fuentes) == 0L) {
+    stop(sprintf("Curaduria, '%s': el aviso de `%s` no trae `fuentes`. Es obligatorio.",
+                 donde, campo), call. = FALSE)
+  }
+  lapply(fuentes, function(f) {
+    exigir_objeto(f, donde, sprintf("cada una de las `fuentes` del aviso de `%s`", campo))
+    exigir_texto(f[["texto"]], donde, sprintf("una fuente del aviso de `%s` no trae `texto`", campo))
+    f[intersect(c("texto", "url"), names(f))]
+  })
+}
+
 leer_aviso <- function(a, rotulo, donde, campo) {
   exigir_texto(rotulo, donde, sprintf("`%s` sin `rotulo`", campo))
   if (!is.null(a)) exigir_objeto(a, donde, sprintf("el aviso de `%s`", campo))
   for (k in c("texto", "corto")) {
     exigir_texto(a[[k]], donde, sprintf("el aviso de `%s` no trae `%s`", campo, k))
   }
-  if (length(a[["fuentes"]]) == 0L) {
-    stop(sprintf("Curaduria, '%s': el aviso de `%s` no trae `fuentes`. Es obligatorio.",
-                 donde, campo), call. = FALSE)
-  }
-  for (f in a[["fuentes"]]) {
-    exigir_objeto(f, donde, sprintf("cada una de las `fuentes` del aviso de `%s`", campo))
-    exigir_texto(f[["texto"]], donde, sprintf("una fuente del aviso de `%s` no trae `texto`", campo))
-  }
   list(clase = campo, rotulo = rotulo, texto = a[["texto"]], corto = a[["corto"]],
        # Lo que va antes de las fuentes. Casi siempre es «Consta en».
        antes_de_fuentes = if (is.null(a[["antes_de_fuentes"]])) "Consta en:" else a[["antes_de_fuentes"]],
-       fuentes = lapply(a[["fuentes"]], function(f) f[intersect(c("texto", "url"), names(f))]))
+       fuentes = leer_fuentes(a[["fuentes"]], donde, campo))
 }
 
 vigencia_de <- function(donde, v) {
@@ -143,6 +147,40 @@ aplicar_seleccion <- function(arts, seleccion, donde) {
   seleccion[["corto"]] <- poner(exigir_texto(seleccion[["corto"]], donde, "`seleccion` sin `corto`"))
   list(articulos = arts[ids %in% quiere],
        aviso = leer_aviso(seleccion, "Selección de artículos", donde, "seleccion"))
+}
+
+# ---- Textos que rigen solo en los Servicios Locales --------------------------
+# La curaduria declara que articulos cambian y de donde consta; el texto sale del PDF de
+# 20_insumos/normativa_servicio_local/ y nunca se escribe a mano. `arts` es el articulado
+# general y `suyos`, el de ese otro PDF, los dos como los entrega la segmentacion.
+# Un articulo que solo existe ahi entra detras del que lo antecede, con `solo = TRUE`.
+plano <- function(x) gsub("[^a-z0-9]", "", tolower(stringi::stri_trans_general(x, "Latin-ASCII")))
+
+agregar_servicio_local <- function(arts, suyos, declarados, donde) {
+  base_de <- function(s) vapply(s, function(a) a[["base"]], character(1))
+  for (k in names(declarados)) {
+    i <- which(base_de(suyos) == k)
+    if (length(i) != 1L) {
+      stop(sprintf("Curaduria, '%s': `servicio_local` nombra `%s`, que no está una sola vez en el PDF de los Servicios Locales.",
+                   donde, k), call. = FALSE)
+    }
+    fuentes <- leer_fuentes(declarados[[k]][["fuentes"]], donde, "servicio_local")
+    j <- which(base_de(arts) == k)
+    if (length(j) == 1L) {
+      if (identical(plano(arts[[j]][["texto"]]), plano(suyos[[i]][["texto"]]))) {
+        stop(sprintf("Curaduria, '%s': `servicio_local` declara `%s`, pero los dos textos dicen lo mismo.",
+                     donde, k), call. = FALSE)
+      }
+      incluye <- declarados[[k]][["incluye"]]   # la ley posterior al traspaso que también lo cambió
+      arts[[j]][["servicio_local"]] <- c(list(solo = FALSE, texto = suyos[[i]][["texto"]], fuentes = fuentes),
+                                         if (!is.null(incluye)) list(incluye = incluye))
+    } else {
+      nuevo <- suyos[[i]]
+      nuevo[["servicio_local"]] <- list(solo = TRUE, fuentes = fuentes)
+      arts <- append(arts, list(nuevo), after = match(base_de(suyos)[i - 1L], base_de(arts)))
+    }
+  }
+  arts
 }
 
 # La vigencia de un acto que vive en dos archivos se declara en el GRUPO, una sola

@@ -7,11 +7,12 @@
     "grupos_acto declara que dos o mas archivos del corpus son el MISMO acto administrativo. Se declara UNA SOLA VEZ por grupo, no una vez por miembro: si cada slug declarara su mitad, bastaria con editar uno para que el sitio afirmara dos cosas incompatibles, que es el mismo motivo por el que la sustitucion se declara una sola vez. El derivador no emite vinculos de remision dentro de un grupo y dirige al slug 'resolucion' toda remision de terceros hacia cualquier miembro.",
     "vigencia declara el estado de una norma: 'vigente' (comprobada, con 'fuente'), 'sustituido' (con 'sustituido_por' y 'fuente'), 'sin_efecto' o 'anterior' (con 'rotulo', que nombra la ley posterior). Una norma sin este campo se publica como «Vigencia sin confirmar». Si el acto vive en dos archivos, se declara una sola vez, en su grupo de 'grupos_acto'.",
     "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige.",
-    "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento.",
+    "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento. 'antes_de_fuentes' cambia la frase que las presenta («Consta en:»), si no calza.",
     "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada.",
     "nombre declara cómo se llama una norma que nadie cita por su número (Código Penal, Ley General de Educación), con su 'fuente_nombre'. Un código siempre lo lleva, porque su archivo no trae número.",
     "seleccion deja solo algunos artículos de una norma muy larga. Lleva 'articulos' (sus identificadores), 'texto' y 'corto', donde {n} y {total} los cuenta la corrida, y 'fuentes'. Un artículo derogado o que no existe detiene la corrida.",
-    "vigencia.texto_refundido dice que la norma que la sustituye es su texto refundido: toda cita a la antigua se dirige a ella."
+    "vigencia.texto_refundido dice que la norma que la sustituye es su texto refundido: toda cita a la antigua se dirige a ella.",
+    "servicio_local declara los artículos que rigen con otro texto en los establecimientos de los Servicios Locales, desde el traspaso. En 'articulos', cada uno con las 'fuentes' que lo dicen; el texto no se escribe aquí: sale del PDF de 20_insumos/normativa_servicio_local/. 'incluye' nombra la ley posterior al traspaso cuyo cambio también trae ese texto. Con 'aviso' en vez de 'articulos', la página solo lo advierte, y ese aviso lleva además su 'rotulo'."
   ],
   "normas": {
     "circular_193_estudiantes_embarazadas": {
@@ -78,6 +79,8 @@
       "fuente_anios_alternativos": "texto refundido: el documento refunde el Dictamen N° 52, de 17 de febrero de 2020, y el N° 77, de 19 de diciembre de 2025, ambos citados en su propia sección ANTECEDENTES. El catálogo lo ubica en 2025; una cita a «Dictamen N° 52, de 2020» apunta a este documento."
     },
     "dfl_1_estatuto_asistentes_educacion": {
+      "nombre": "Estatuto Docente",
+      "fuente_nombre": "así lo llama la Superintendencia de Educación, en la Resolución Exenta 482, al citarlo",
       "anios_alternativos": [
         1996
       ],
@@ -85,6 +88,23 @@
       "vigencia": {
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      },
+      "servicio_local": {
+        "aviso": {
+          "rotulo": "Texto general",
+          "texto": "En los establecimientos de los Servicios Locales varios de estos artículos rigen con otro texto desde el traspaso, y esta página todavía no los muestra. Antes de aplicar un artículo a un docente de un Servicio Local, revise también la versión de Ley Chile que trae los cambios del traspaso. Esa versión conserva artículos que una ley posterior derogó, como el 70. Ninguna de las dos sirve sola.",
+          "corto": "En los Servicios Locales varios artículos rigen con otro texto, que esta página no muestra.",
+          "fuentes": [
+            {
+              "texto": "Ley 21.040",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+            },
+            {
+              "texto": "Ley Chile, versión con los cambios del traspaso",
+              "url": "https://www.bcn.cl/leychile/navegar?idNorma=60439&idVersion=2222-02-02"
+            }
+          ]
+        }
       }
     },
     "dto_453_estatuto_docente": {
@@ -167,12 +187,54 @@
       "vigencia": {
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      },
+      "servicio_local": {
+        "articulos": {
+          "art-7": {
+            "incluye": "Ley 21.809",
+            "fuentes": [
+              {
+                "texto": "Ley 21.040, artículos 79, número 1, y segundo transitorio",
+                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+              },
+              {
+                "texto": "Ley 21.809, artículo 8",
+                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"
+              }
+            ]
+          },
+          "art-8": {
+            "fuentes": [
+              {
+                "texto": "Ley 21.040, artículos 79, número 2, letras a y b, y segundo transitorio",
+                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+              }
+            ]
+          }
+        }
       }
     },
     "ley_20845_inclusion_escolar": {
       "vigencia": {
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      },
+      "servicio_local": {
+        "articulos": {
+          "art-37-transitorio": {
+            "incluye": "Ley 21.819",
+            "fuentes": [
+              {
+                "texto": "Ley 21.040, artículos 83 y segundo transitorio",
+                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+              },
+              {
+                "texto": "Ley 21.819, artículo 1, número 45",
+                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1224471"
+              }
+            ]
+          }
+        }
       }
     },
     "ley_20911_formacion_ciudadana": {
@@ -254,6 +316,26 @@
       "vigencia": {
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      },
+      "servicio_local": {
+        "articulos": {
+          "art-46": {
+            "fuentes": [
+              {
+                "texto": "Ley 21.040, artículos 81, número 1, y segundo transitorio",
+                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+              }
+            ]
+          },
+          "art-89": {
+            "fuentes": [
+              {
+                "texto": "Ley 21.040, artículos 81, número 2, y segundo transitorio",
+                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+              }
+            ]
+          }
+        }
       }
     },
     "dfl_2_subvenciones": {
@@ -262,6 +344,18 @@
       "vigencia": {
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      },
+      "servicio_local": {
+        "articulos": {
+          "art-4-bis": {
+            "fuentes": [
+              {
+                "texto": "Ley 21.040, artículos 78 y segundo transitorio",
+                "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+              }
+            ]
+          }
+        }
       }
     },
     "codigo_penal": {

@@ -31,8 +31,8 @@
   "fuente_origen_texto": null,
   "notas_ficha": [],
   "marca_revisar": [],
-  "n_articulos": 103,
-  "n_segmentos": 104,
+  "n_articulos": 104,
+  "n_segmentos": 105,
   "articulos": [
     {
       "id": "preambulo",
@@ -160,6 +160,21 @@
           "donde": "Art. 2º Nº 1"
         }
       ]
+    },
+    {
+      "id": "art-4-bis",
+      "etiqueta": "Artículo 4° bis",
+      "es_articulo": true,
+      "texto": "Artículo 4° bis.- Los Servicios Locales de Educación Pública podrán acogerse al beneficio de la subvención que establece esta ley, respecto de los establecimientos educacionales de su dependencia, siempre que éstos cumplan con los requisitos fijados en el artículo 6.",
+      "servicio_local": {
+        "solo": true,
+        "fuentes": [
+          {
+            "texto": "Ley 21.040, artículos 78 y segundo transitorio",
+            "url": "https://www.bcn.cl/leychile/navegar?idNorma=1111237"
+          }
+        ]
+      }
     },
     {
       "id": "art-5",

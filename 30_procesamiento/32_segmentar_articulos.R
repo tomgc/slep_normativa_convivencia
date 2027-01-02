@@ -450,6 +450,17 @@ construir_norma <- function(meta) {
   es_ocr <- origen_texto %in% c("ocr_pendiente_revision", "ocr_revisado")
 
   arts <- if (!nzchar(texto)) list() else if (es_ocr) segmentar_ocr(texto) else segmentar(texto)
+  # Los articulos que en los Servicios Locales rigen con otro texto.
+  local <- curado[["servicio_local"]]
+  if (!is.null(local[["articulos"]])) {
+    ruta_local <- ruta_salidas("intermedios", "texto_servicio_local", paste0(slug, "_servicio_local.txt"))
+    if (!fs::file_exists(ruta_local)) {
+      stop(sprintf("Curaduria, '%s': declara `servicio_local` y falta su PDF, normativa_servicio_local/%s_servicio_local.pdf.",
+                   slug, slug), call. = FALSE)
+    }
+    arts <- agregar_servicio_local(
+      arts, segmentar(paste(readLines(ruta_local, warn = FALSE), collapse = "\n")), local[["articulos"]], slug)
+  }
   seleccion <- aplicar_seleccion(arts, curado[["seleccion"]], slug)
   arts <- seleccion[["articulos"]]
   # Los temas salen de lo que se publica: con el codigo entero, los 73 articulos elegidos
@@ -520,7 +531,9 @@ construir_norma <- function(meta) {
     vigencia = vigencia[setdiff(names(vigencia), "aviso")],
     # Lo que la persona tiene que leer antes que el texto. Lista vacia si no hay nada.
     avisos = c(avisos_de(slug, vigencia, curado[["alcance_texto"]]),
-               if (!is.null(seleccion[["aviso"]])) list(seleccion[["aviso"]])),
+               if (!is.null(seleccion[["aviso"]])) list(seleccion[["aviso"]]),
+               if (!is.null(local[["aviso"]]))
+                 list(leer_aviso(local[["aviso"]], local[["aviso"]][["rotulo"]], slug, "servicio_local"))),
     # Grupo de acto administrativo: declara que este archivo y otro son el MISMO
     # acto. Lo consume 33_relaciones.R para no emitir vinculos dentro del grupo
     # y para dirigir a la resolucion toda cita de terceros al acto.
