@@ -32,7 +32,7 @@
 | Ley 21.128, artículo 1, y Ley 20.845, artículo 2 | Muestran ese mismo procedimiento sin decir que después cambió | Aviso con enlace al texto que rige |
 | Ley 20.536, artículo único | Habla del encargado de convivencia. Desde el 1 de julio de 2026 es el coordinador de convivencia educativa (Ley General de Educación, artículo 15). Sus otros artículos sí avisan | Aviso con enlace |
 | Borrador de la ruta de violencia y acoso | Omitía el informe previo | Corregido |
-| Decreto 24, artículos 2 y 5 (encontrado en el repaso posterior) | Dice que el Consejo Escolar existe en los establecimientos subvencionados y que es consultivo. La Ley 19.979 lo exige desde julio de 2026 en cada establecimiento, y en los Servicios Locales resuelve sobre el calendario y el reglamento interno | Aviso aprobado para el segundo encargo. La Ley 19.979, en el sitio, sí muestra lo que rige |
+| Decreto 24, artículos 2 y 5 (encontrado en el repaso posterior) | Dice que el Consejo Escolar es consultivo. En los Servicios Locales resuelve sobre el calendario y el reglamento interno. (Corregido el 2027-01-02: decía que se exige en cada establecimiento desde julio de 2026, y se exige en los que reciben subvenciones o aportes del Estado) | Aviso aprobado para el segundo encargo. La Ley 19.979, en el sitio, sí muestra lo que rige |
 
 El titular aprobó los avisos el 2027-01-01. Son ocho, contando los cuatro del Estatuto Docente (sección 3). La decisión: `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`, sección 6.
 

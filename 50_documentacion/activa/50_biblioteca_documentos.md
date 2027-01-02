@@ -2,7 +2,7 @@
 
 > **Destino:** `50_documentacion/activa/50_biblioteca_documentos.md`
 > **Fecha:** 2027-01-01, sesión 7. **Autor:** Área de Monitoreo.
-> **Estado:** vigente. Las reglas las fijó y aprobó el titular el 2027-01-01.
+> **Estado:** vigente. Las reglas las fijó y aprobó el titular el 2027-01-01. La 12 entró con el encargo del 2027-01-02.
 > **La lista:** `50_documentacion/activa/50_lista_maestra_documentos.csv`, una fila por documento.
 
 ---
@@ -22,6 +22,7 @@
 9. **Al cambiar una ley, un decreto o un código por su versión nueva se actualizan tres cosas a la vez:** el PDF, su fila en la lista y sus modificaciones en `20_insumos/curaduria/modificaciones_ley_chile.json`, que se leen de las notas al margen de Ley Chile. Si la versión no coincide, la corrida se detiene. (Se suma con el encargo de las leyes al día, que es el que agrega ese archivo.)
 10. **La lista se comprueba en cada publicación.** Si se contradice o no coincide con el sitio, no se publica (sección 5).
 11. **Antes de cargar una norma se mira qué la cambió y qué tiene plazo.** En una ley: sus artículos transitorios, los de la ley que la modificó y las notas que Ley Chile muestra junto a cada artículo. En una circular: la lista maestra y el Diario Oficial, porque el PDF oficial suele ser el original. En un dictamen o una circular se compara además su contenido con las leyes posteriores: puede no estar derogado y aun así haber quedado superado. Lo que se encuentre va en un aviso antes del texto (decisiones `20270101_decision_leyes_al_dia.md` y `20270101_decision_circulares_orientaciones.md`).
+12. **Antes de cargar un documento se mira si se puede reproducir y si dice algo personal de alguien.** Si quien lo escribió pide permiso, va solo su ficha, con el índice y el enlace, y el permiso lo pide el titular. Si dice algo de una persona (su salud, su condición), esas páginas no entran al repositorio, ni en el texto ni en el PDF. Ver `20270101_decision_circulares_orientaciones.md`, secciones 3 y 4.
 
 ## 2. Cómo se consigue un documento
 
@@ -58,7 +59,7 @@
 
 | Valor | Cuándo |
 |---|---|
-| No requiere | El texto viene digital desde la fuente oficial: no hay transcripción que aprobar. También lo que no se va a citar |
+| No requiere | El texto viene digital desde la fuente oficial: no hay transcripción que aprobar. Si unas páginas del PDF son un escaneo, como en la Circular 707, queda «Pendiente» por ellas. También lo que no se va a citar |
 | Pendiente | Es un escaneo, y nadie de convivencia ha comparado su transcripción con el original |
 | Con observaciones | Lo revisaron y pidieron correcciones |
 | Aprobada | Lo compararon completo. Lleva el cargo de quien aprobó y la fecha |
@@ -68,6 +69,8 @@ En «Aprobada por» va el cargo, no el nombre: el repositorio es público. Para 
 **Fecha de incorporación:** el día en que el documento quedó en el sitio. Mientras no esté, va vacía.
 
 **Incorporado en otra ficha:** el documento no tiene página propia. El sitio muestra de él unos pocos artículos dentro de otra norma, y la observación dice cuáles. Es el caso de los textos que rigen solo en los Servicios Locales.
+
+**En el sitio, solo su ficha:** la página dice qué es, quién lo publica, en qué página trata cada cosa y dónde se lee. El texto no está, porque quien lo escribió no deja reproducirlo.
 
 **Reglas de la tabla:** no se borra una fila ni se reutiliza un identificador. Una edición nueva del mismo documento conserva su fila. Lo que se descarta queda como «No se incorpora», con el motivo. Las fechas van como año, mes y día (2027-01-31). El separador es el punto y coma.
 

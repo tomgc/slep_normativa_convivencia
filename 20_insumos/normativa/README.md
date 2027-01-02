@@ -1,7 +1,9 @@
 # `20_insumos/normativa/` — corpus normativo
 
 🔒 **Read-only.** Estos PDF son la fuente legal de verdad del proyecto. El
-pipeline solo los lee; nunca se editan, se regeneran ni se recomprimen.
+pipeline solo los lee; nunca se editan, se regeneran ni se recomprimen. Hay una
+excepción, `orientacion_desregulacion_autismo.pdf`, que tiene páginas en blanco:
+el motivo está en «Documentos incorporados el 2027-01-02».
 
 Todos provienen de fuentes oficiales: Biblioteca del Congreso Nacional (leyes,
 DFL y decretos supremos), Ministerio de Educación y Superintendencia de
@@ -118,19 +120,53 @@ códigos el PDF está completo y el sitio publica solo los artículos que declar
 
 ---
 
-## Documentos sin capa de texto (4 de 24)
+## Documentos incorporados el 2027-01-02
 
-Cuatro PDF son escaneos de imagen: `pdftools::pdf_text()` devuelve **cero**
-caracteres alfabéticos sobre ellos.
+Los textos que faltaban de las cuatro rutas del piloto. Cinco son escaneos, el Dictamen 75
+trae un texto que ya venía de un reconocimiento automático, y tres páginas de la 707 también.
+
+| Documento | Págs. | md5 |
+|---|---:|---|
+| `circular_586_autismo.pdf` | 26 | `810eee87c0b5ecf6530c9aaa0757ea1f` |
+| `circular_707_no_discriminacion.pdf` | 44 | `5776417f2308a515a72b5e25397c99ff` |
+| `dictamen_075_situacion_economica.pdf` | 10 | `96a00652e7dd498a9523facf17cab8d5` |
+| `orientacion_desregulacion_autismo.pdf` | 62 | `c85ddd146236b1de7d5ed3b9b58bd024` |
+| `orientacion_ley_21809.pdf` | 15 | `14f608616fefb4255bd9363f8152fb8f` |
+| `rex_594_salidas_pedagogicas_parvularia.pdf` | 3 | `b7e9b70fa1ba3e5bf4b2c26acb6abbea` |
+| `rex_651_baja_matricula_parvularia.pdf` | 6 | `707bd9fa01b863512a8fb8472cf30aa1` |
+| `rex_808_revision_mochilas.pdf` | 11 | `d3501119e71e794634885480785acece` |
+| `rex_852_reglamentos_internos.pdf` | 25 | `dc6d8920ba9efd6154e0e8e1f355e752` |
+| `rex_860_reglamentos_parvularia.pdf` | 32 | `ebd255a04b9a26d9c81a2a30b0756060` |
+
+**`circular_193_estudiantes_embarazadas.pdf` se cambió por la resolución completa,** de 18
+páginas (`ad47dd1982e6cdf0deb5d03cfdfc308a`). El de 16 traía solo la circular, que es el mismo
+texto: sus páginas conservan su dirección.
+
+**`orientacion_desregulacion_autismo.pdf` no es el archivo oficial tal cual.** Sus créditos
+dicen algo personal de quienes participaron, así que esa página va en blanco. También van en blanco el
+índice, el anexo (un extracto de un libro de otra institución) y la bibliografía: son las
+páginas 2 a 4 y 51 a 62. El oficial, completo, está en la dirección que da la ficha, y su huella
+(`e107d00601868c54bfad2c1517181eae`), en la lista maestra (D120).
+
+**Los dos protocolos de JUNJI no están aquí:** piden permiso escrito para reproducirlos. El
+sitio publica su ficha.
+
+---
+
+## Documentos sin capa de texto
+
+De los 24 primeros, cuatro PDF son escaneos de imagen: `pdftools::pdf_text()` devuelve **cero**
+caracteres alfabéticos sobre ellos. Los cinco que se sumaron el 2027-01-02 son `rex_594`,
+`rex_651`, `rex_808`, `rex_852` y `rex_860`.
 
 | Canónico | Págs. | Qué es |
 |---|---:|---|
-| `circular_193_estudiantes_embarazadas.pdf` | 16 | Circular 193, estudiantes embarazadas, madres y padres |
+| `circular_193_estudiantes_embarazadas.pdf` | 18 | Circular 193, estudiantes embarazadas, madres y padres |
 | `circular_586_tea.pdf` | 1 | Circular 586, ley TEA |
 | `circular_812_identidad_genero.pdf` | 10 | Circular 812, derechos de niñas, niños y estudiantes trans |
 | `rex_482_reglamentos_b.pdf` | 48 | Cuerpo de la Circular 482 sobre reglamentos internos |
 
-Desde el **2026-08-25** los cuatro tienen transcripción automática, generada por
+Desde el **2026-08-25** esos cuatro tienen transcripción automática, generada por
 `00_ocr_documentos.R` y depositada en `20_insumos/ocr/<slug>/pagina_NNN.txt`, una
 página por archivo. Esa transcripción está en estado `ocr_pendiente_revision`:
 **no es cita textual** y el sitio lo declara junto al enlace al PDF y sobre el
@@ -171,7 +207,8 @@ estaba condicionada a md5 idéntico y por lo tanto **no se ejerció**.
 1. Dejar el PDF en esta carpeta con nombre canónico
    `<tipo>_<numero>_<materia>.pdf`, donde `<tipo>` es uno de `ley`, `dfl`,
    `dto`, `circular`, `rex`, `dictamen` (los que declara `TIPOS_NORMA` en
-   `10_utils/10_configuracion.R`). Un código no lleva número: `codigo_penal.pdf`.
+   `10_utils/10_configuracion.R`). Un código no lleva número: `codigo_penal.pdf`. Tampoco
+   una `orientacion` ni un `protocolo`.
    Una ley, un decreto o un código se baja de Ley Chile **sin notas al margen**.
 2. Agregar su fila a la tabla de equivalencias de arriba, con el md5.
 3. Correr `Rscript -e 'source("00_run_all.R"); run_all()'` desde la raíz.

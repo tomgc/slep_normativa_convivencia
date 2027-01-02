@@ -18,9 +18,12 @@ encontrar es "ley X, artículo Y".
 
 ## Qué contiene
 
-34 documentos: leyes, códigos, decretos con fuerza de ley, decretos supremos, circulares,
+42 normas: leyes, códigos, decretos con fuerza de ley, decretos supremos, circulares,
 resoluciones exentas y dictámenes de la Superintendencia de Educación. De los dos códigos
-se publica una selección de artículos.
+se publica una selección de artículos. Y cuatro documentos que **orientan y no obligan**: dos
+del Ministerio de Educación y dos protocolos de JUNJI. Cada uno dice quién lo publica y que
+no es una norma. De los de JUNJI va solo la ficha, con su índice y el enlace, porque su texto no
+se puede reproducir sin permiso escrito.
 
 Además de la página de cada norma, el sitio ofrece **páginas temáticas** que
 cruzan lo que dicen todas las fuentes sobre una misma materia, y un bloque de
@@ -35,31 +38,40 @@ cambió su materia y los documentos que no son la norma completa llevan un aviso
 fuente, en su página y en los resultados. Se declara en
 `20_insumos/curaduria/metadatos_curados.json`.
 
-Bajo el nombre de un artículo puede haber una o dos líneas. Las hay de tres clases:
+Bajo el nombre de un artículo puede haber una o dos líneas. Las hay de cuatro clases:
 
 - **Su última modificación**, según Ley Chile
   (`20_insumos/curaduria/modificaciones_ley_chile.json`).
 - **De qué norma es**, si una ley lo transcribe para modificar a otra. El artículo 16 B que
   trae la Ley 21.809 se titula «Artículo 16 B de la Ley General de Educación», que es como
   se cita.
+- **Que cambió a otra norma.** 48 artículos muestran lo que agregaron o reemplazaron en otra
+  el día en que se dictaron. La línea dice cuál es y, si está en el sitio, lleva a ella. Si no
+  está, advierte que pudo cambiar o dejar de regir.
 - **Que hay otro texto para los establecimientos de los Servicios Locales**, que va debajo
   del general. Ocurre en cinco artículos. Un sexto, el 4 bis de la Ley de Subvenciones,
   solo existe para ellos.
 
 Todos provienen de **fuentes oficiales** (Biblioteca del Congreso Nacional,
-Ministerio de Educación, Superintendencia de Educación) y se conservan en el
-repositorio tal como se descargaron, sin edición de ninguna clase. Los PDF de
+Ministerio de Educación, Superintendencia de Educación, JUNJI). Los PDF se conservan en el
+repositorio tal como se descargaron, sin edición de ninguna clase, con dos excepciones: de los
+protocolos de JUNJI no hay PDF, y el de los lineamientos sobre desregulación emocional va sin
+los créditos, que dicen algo personal de quienes participaron, ni el índice, el anexo y la
+bibliografía. La ficha enlaza al documento completo. Los PDF de
 `20_insumos/normativa/` son la fuente legal de verdad: el pipeline solo los lee.
 
 El texto que muestra el sitio es **transcripción literal** del PDF. No hay
 resúmenes, paráfrasis ni interpretaciones: la única limpieza que aplica el
 pipeline es unir palabras cortadas por guion al final de línea, colapsar espacios
-y quitar encabezados y pies repetidos de página.
+y quitar encabezados y pies repetidos de página. En las circulares largas y las
+orientaciones, además, cada nota al pie va al final de la sección que la llama y las
+tablas se leen celda por celda. No cambia ni una letra.
 
-Cinco documentos se publican con una **transcripción automática todavía sin revisar**,
-señalada en todas partes: cuatro son escaneos sin texto y el quinto, el Dictamen 78,
-trae un texto que ya venía de un reconocimiento automático. Esa transcripción no es
-cita textual: para citar, vale el PDF.
+Once documentos se publican con una **transcripción automática todavía sin revisar**,
+señalada en todas partes: nueve son escaneos sin texto, y los Dictámenes 75 y 78 traen
+un texto que ya venía de un reconocimiento automático. También tres secciones de la
+Circular 707, que salen de páginas escaneadas. Esa transcripción no es cita textual:
+para citar, vale el PDF.
 
 > **Este sitio no es asesoría jurídica ni una fuente oficial.** Ante cualquier
 > discrepancia, manda el texto publicado en el Diario Oficial.
@@ -82,7 +94,8 @@ slep_normativa_convivencia/
 │   ├── 10_curaduria.R           reglas de la vigencia, los avisos (de una norma o de un artículo) y las selecciones
 │   ├── 10_ley_chile.R           versión de cada norma y qué ley modificó cada artículo
 │   ├── 10_citas.R               cómo se reconoce que un texto cita a una norma
-│   ├── 10_atribucion.R          de qué norma es un artículo transcrito en otra
+│   ├── 10_atribucion.R          de qué norma es un artículo transcrito en otra, y cuál cambió
+│   ├── 10_secciones.R           lectura de circulares largas y orientaciones por secciones
 │   └── 10_locale.R              guarda de locale UTF-8 (copia del kit)
 ├── 20_insumos/
 │   ├── normativa/               los PDF que se publican, read-only
@@ -133,7 +146,9 @@ Rscript -e 'source("00_run_all.R"); run_all(from = 34)'   # desde la generación
 1. Dejar el PDF en `20_insumos/normativa/` con nombre canónico
    `<tipo>_<numero>_<materia>.pdf`, donde `<tipo>` es uno de `ley`, `dfl`,
    `dto`, `circular`, `rex`, `dictamen`. Un código no lleva número: `codigo_penal.pdf`.
-   Lo que se baja de Ley Chile va **sin notas al margen**.
+   Tampoco una `orientacion` ni un `protocolo`, que llevan su `nombre` en la curaduría.
+   Lo que se baja de Ley Chile va **sin notas al margen**. Antes de cargar algo se mira si se
+   puede reproducir y si dice algo personal de alguien (`50_documentacion/activa/50_biblioteca_documentos.md`).
 2. Correr el pipeline:
 
    ```bash
@@ -182,13 +197,14 @@ Rscript tests/probar_modificaciones.R   # lo guardado de Ley Chile, contra los P
 Rscript tests/probar_encabezados.R  # todo artículo se reconoce y ninguna nota quedó en el texto
 Rscript tests/probar_atribucion.R   # cada artículo transcrito dice de qué norma es
 Rscript tests/probar_servicio_local.R   # los textos que rigen solo en los Servicios Locales
+Rscript tests/probar_secciones.R    # las circulares largas se leen completas y por secciones
 Rscript tests/revisar_lista_maestra.R   # la lista maestra, contra el sitio y los archivos
 Rscript tests/inventario_anclas.R   # toda cita publicada sigue llevando a su artículo
 Rscript tests/medir_buscador.R      # diez consultas de evaluación
 Rscript tests/medir_interfaz.R      # el sitio en un navegador, claro y oscuro (usa Chrome)
 ```
 
-`probar_atribucion.R` y las tres últimas miran el sitio ya construido. Cómo se ve el sitio lo decide la guía de
+`probar_atribucion.R`, `probar_curaduria.R`, `probar_secciones.R` y las tres últimas miran el sitio ya construido. Cómo se ve el sitio lo decide la guía de
 estilo gráfico del Área; lo que hay que respetar está al comienzo de
 `30_procesamiento/34_plantillas_sitio/estilo.css`.
 
@@ -205,9 +221,9 @@ de una carpeta subida a mano.
 
 ## Documentos escaneados: OCR y su revisión
 
-Cuatro de los PDF son escaneos de imagen (medido el 2026-08-25):
-`circular_193`, `circular_586`, `circular_812` y `rex_482_reglamentos_b`. De
-ellos se obtuvo una transcripción automática con `00_ocr_documentos.R`, que
+Nueve de los PDF son escaneos de imagen (medido el 2027-01-02): `circular_193`, `circular_812`,
+la lámina de la 586 (`circular_586_tea`), `rex_482_reglamentos_b`, `rex_594`, `rex_651`,
+`rex_808`, `rex_852` y `rex_860`. De ellos se obtuvo una transcripción automática con `00_ocr_documentos.R`, que
 **no es parte del pipeline** y se corre una sola vez por documento nuevo.
 
 Su salida vive en `20_insumos/ocr/<slug>/pagina_NNN.txt`, una página por archivo,
@@ -279,4 +295,5 @@ se versiona como insumo en vez de reconstruirse en cada corrida.
 El **código** de este repositorio es MIT. La licencia **no alcanza** a los
 documentos normativos de `20_insumos/normativa/`, `20_insumos/normativa_con_notas/` y
 `20_insumos/normativa_servicio_local/`: son normas jurídicas chilenas
-de acceso público, cuyo régimen lo fija la ley, no este repositorio.
+de acceso público y documentos oficiales del Ministerio de Educación, cuyo régimen lo fija la
+ley, no este repositorio.

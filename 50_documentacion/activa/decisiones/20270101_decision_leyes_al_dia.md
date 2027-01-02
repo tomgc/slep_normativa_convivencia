@@ -104,14 +104,19 @@ cambió lo que dice.
 En 11 leyes del sitio hay 48 artículos que muestran lo que agregaron o reemplazaron en otra
 norma el día en que se dictaron (el titular aprobó la línea con un primer recuento de 37, que
 no contaba la Ley 19.968 ni el artículo 88 de la Ley 21.430). Ese texto pudo cambiar después, y hoy no lo advierten. Y el
-Decreto 24 dice que el Consejo Escolar es de los establecimientos subvencionados y consultivo.
+Decreto 24 dice que el Consejo Escolar es consultivo, y en un Servicio Local resuelve en dos materias.
 
 **Se decidió,** para el segundo encargo:
 
 - **Una línea en esos artículos:** «Este artículo cambió otra norma. Lo que rige hoy se lee en
   ella», con su enlace cuando está en el sitio. La pone el programa, no se escribe a mano.
-- **Un aviso en el Decreto 24,** artículos 2 y 5: el Consejo Escolar se exige en cada
-  establecimiento desde julio de 2026 (Ley 19.979, artículo 7), y en un Servicio Local
-  resuelve sobre el calendario y el reglamento interno (artículo 8, en el texto que rige ahí).
+- **Un aviso en el Decreto 24,** artículos 2 y 5: en un Servicio Local el Consejo Escolar
+  resuelve sobre el calendario y el reglamento interno (Ley 19.979, artículo 8, en el texto que
+  rige ahí).
+
+**Corregido el 2027-01-02:** esta sección decía que el Consejo Escolar se exige en cada
+establecimiento desde julio de 2026. Se exige en los que reciben subvenciones o aportes del
+Estado. Los demás forman un Comité de Buena Convivencia Educativa u otra instancia parecida
+(Ley General de Educación, artículo 15; Resolución Exenta 852, punto V.8.1).
 
 La preparación: `50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md`.

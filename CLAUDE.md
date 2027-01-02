@@ -319,7 +319,7 @@ redacta respuestas. Propósito y bordes:
 `50_documentacion/activa/decisiones/20261231_decision_proposito_alcance.md`.
 Ruta vigente, con sus encargos: `50_documentacion/activa/50_ruta_desarrollo.md`.
 
-**Lo construido hoy** es la base: 34 PDF → JSON por artículo → sitio Quarto
+**Lo construido hoy** es la base: 44 PDF y dos fichas → JSON por artículo → sitio Quarto
 estático en GitHub Pages con búsqueda Pagefind a nivel de artículo. El motor de
 reconocimiento, las rutas y el registro del piloto todavía no existen.
 
@@ -368,12 +368,14 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | `20_insumos/curaduria/modificaciones_ley_chile.json` | 🔒 qué norma modificó cada artículo, según Ley Chile; NINGÚN script lo escribe. Siete normas se comprueban contra su PDF con notas; las demás se leyeron en el sitio el 2027-01-01 |
 | `20_insumos/ocr/<slug>/pagina_NNN.txt` | transcripción de los escaneos; la corrige el equipo a mano |
 | `20_insumos/curaduria/metadatos_curados.json` | 🔒 lo edita una persona; NINGÚN script lo escribe |
+| `20_insumos/curaduria/secciones_documentos.json` | 🔒 dónde empieza cada sección de una circular larga o de una orientación; NINGÚN script lo escribe |
 | `00_ocr_documentos.R` | OCR de escaneos; herramienta suelta, NO es paso del pipeline |
 | `30_procesamiento/30_manifiesto_corpus.R` | huella por documento; decide qué se reprocesa |
 | `30_procesamiento/31_extraer_texto.R` | PDF → texto plano limpio (incremental) |
 | `30_procesamiento/32_segmentar_articulos.R` | texto → artículos + JSON por norma |
 | `10_utils/10_anclas.R` | conserva el identificador de cada artículo ya publicado |
-| `10_utils/10_curaduria.R` | reglas de lo que declara el equipo: vigencia, avisos (de una norma o de un artículo), selecciones y textos de los Servicios Locales |
+| `10_utils/10_curaduria.R` | reglas de lo que declara el equipo: vigencia, avisos (de una norma o de un artículo), lo que orienta y no obliga, fichas sin texto, selecciones y textos de los Servicios Locales |
+| `10_utils/10_secciones.R` | lectura de una circular larga o de una orientación por sus secciones, con sus notas al pie y sus tablas |
 | `10_utils/10_ley_chile.R` | versión de cada norma y última modificación de cada artículo |
 | `10_utils/10_citas.R` | cómo se reconoce que un texto cita a una norma, con su año |
 | `10_utils/10_atribucion.R` | de qué norma es un artículo que una ley transcribe |
@@ -385,7 +387,7 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | `40_salidas/datos/catalogo.json` | catálogo maestro (versionado) |
 | `40_salidas/datos/normas/<slug>.json` | una norma por archivo (versionado) |
 | `40_salidas/datos/anclas_publicadas.json` | 🔒 lista de citas ya publicadas (versionada); solo crece |
-| `tests/` | pruebas de anclas, curaduría, modificaciones, encabezados, atribución, Servicios Locales, lista maestra, buscador e interfaz; las corre cada publicación |
+| `tests/` | pruebas de anclas, curaduría, modificaciones, encabezados, atribución, Servicios Locales, secciones, lista maestra, buscador e interfaz; las corre cada publicación |
 | `10_utils/10_configuracion.R` | TODAS las rutas, regex y taxonomías |
 
 ### 11.5 Convenciones propias
@@ -404,7 +406,10 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
   archivo cambia, la aprobación vuelve a «Pendiente».
 - **Fidelidad normativa, invariante duro.** El texto extraído no se corrige, no
   se resume y no se parafrasea. Limpieza permitida y nada más: guiones de corte
-  de línea, saltos, encabezados y pies repetidos. Un resumen alterado en un
+  de línea, saltos, encabezados y pies repetidos. En lo que se lee por secciones,
+  además, cada nota al pie va al final de la sección que la llama, su llamada se
+  escribe en números altos y las tablas se leen celda por celda: cambia el lugar,
+  nunca las letras (`tests/probar_secciones.R`). Un resumen alterado en un
   sitio institucional es un riesgo jurídico, no un detalle de estilo.
 - **Nada se inventa.** Título, año o tema que no se puedan derivar del texto
   quedan `null` con marca `MARCA_REVISAR` en el JSON. Nunca un año plausible.
@@ -434,6 +439,20 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 - **Un artículo que todavía no se exige, o que dejó de regir, lo dice antes de su texto.**
   Ley Chile a veces muestra uno así. Se declara en `avisos_articulos` de la curaduría, con
   su fuente. Una nota en la ficha no basta, porque está plegada.
+- **Lo que orienta no obliga, y lo dice antes de su texto.** Una orientación o un protocolo
+  lleva quién lo publica (`emisor`) y el aviso «No es una norma», que enlaza a lo que sí se
+  cita. Si falta, la corrida se detiene.
+- **Lo que no se puede reproducir va solo con su ficha** (`solo_ficha`): ni su PDF ni su texto
+  entran al repositorio. Es el caso de los protocolos de JUNJI, que pide permiso escrito.
+- **Antes de cargar un documento se mira si dice algo personal de alguien** (su salud, su
+  condición). Esas páginas no entran, ni en el texto ni en el PDF, y la ficha enlaza al oficial
+  (`enlace_oficial`).
+- **Una circular larga o una orientación se corta por secciones declaradas**
+  (`secciones_documentos.json`). El `id` de una sección es la dirección de una cita, y su
+  nombre solo lleva números que el documento trae.
+- **Si un artículo cambió una norma que no está en el sitio, la línea no dice que rige:** dice
+  que pudo cambiar o dejar de regir. Si de ella hay solo una selección, manda a Ley Chile.
+- **Un aviso nunca dice que todo lo demás sigue igual.** Dice lo que se comprobó.
 - **Un texto original que después se refundió queda como histórico**
   (`vigencia.texto_refundido`), y toda cita a su número se dirige al refundido.
 - **La interfaz sigue la guía de estilo gráfico del Área.** Antes de tocar cualquier
@@ -442,14 +461,17 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
   `variables_color.css`, cinco tamaños de letra, nada apretado. La comprueba
   `tests/medir_interfaz.R`. Los archivos de la tipografía gobCL no entran aquí: este
   repositorio es público.
-- **Cuatro PDF no tienen capa de texto** (escaneos): `circular_193`,
-  `circular_586`, `circular_812` y `rex_482_reglamentos_b`. Desde el 2026-08-25
-  se publican con transcripción automática en estado `ocr_pendiente_revision`.
+- **Nueve PDF no tienen capa de texto** (escaneos): `circular_193`, `circular_812`, la lámina
+  `circular_586_tea`, `rex_482_reglamentos_b`, `rex_594`, `rex_651`, `rex_808`, `rex_852` y
+  `rex_860`. Se publican con transcripción automática en estado `ocr_pendiente_revision`. Si el
+  PDF trae antes la resolución que aprueba el documento, como la 193 y la 860, se declara en
+  `paginas_de_resolucion`, y las demás páginas se citan por el número que llevan impreso.
 - **El texto OCR no es cita textual hasta que una persona lo revise.** El campo
   `origen_texto` gobierna cómo lo presenta el sitio, y solo `capa_texto_pdf` y
   `ocr_revisado` se muestran como cita. El texto reconocido se segmenta por
   PÁGINA, nunca con anclas `art-N`: un texto sin revisar no puede parecerse a un
-  artículo verificado. Ningún script mueve un documento a `ocr_revisado`.
+  artículo verificado. Las páginas escaneadas de un PDF digital, como tres de la
+  Circular 707, van en su sección con el mismo rótulo (`transcrita`). Ningún script mueve un documento a `ocr_revisado`.
 - **Nada interpretativo se publica sin firma.** Fichas, FAQ y glosario viven en
   `20_insumos/curaduria/piezas/`; el generador publica una pieza solo si declara
   `estado: validada` Y trae `validado_por`. Una pieza validada sin firma **aborta**
@@ -485,3 +507,4 @@ texto. Al sitio llegan solo ejemplos redactados de nuevo.
 | 2027-01-01 | Sesión 7, encargo `50_documentacion/encargos/202701/20270101_sitio_veraz_citas_estables/`: 806 anclas congeladas con prueba en cada publicación; vigencia sin confirmar por defecto y avisos en seis documentos; el Decreto 315 deja de figurar como decreto con fuerza de ley (relaciones 552 → 557, remisión 46 → 51); resultados con tipo, estado y aviso; filtros por tipo, tema y año; guía de estilo gráfico en todo el sitio; y paquetes de R de fecha fija en la publicación. El buscador sigue en 8 de 10 |
 | 2027-01-01 | Sesión 7, biblioteca de documentos: lista maestra con 279 filas, sus reglas y su comprobación en cada publicación (`tests/revisar_lista_maestra.R`), orden fijo para conseguir un documento y revisión completa de los sitios de la Superintendencia, el Ministerio, la Subsecretaría de Educación Parvularia y JUNJI |
 | 2027-01-01 | Sesión 8, encargo `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`: 14 leyes y decretos sin notas al margen (535 notas menos dentro del texto), nueve textos nuevos (34 normas), 759 anclas nuevas y ninguna movida; qué ley modificó cada artículo, de qué norma es cada artículo transcrito, «Vigente» con su versión en las leyes, los decretos y los códigos, y los seis artículos que en los Servicios Locales rigen con otro texto o solo existen ahí. La Ley 20.370 queda como texto histórico. El buscador sigue en 8 de 10, con respuestas que suben y otras que bajan de lugar (el orden es del encargo 5). Después, avisos antes del texto en 19 artículos y en los Dictámenes 52 y 77: lo que todavía tiene plazo, lo que dejó de regir y lo que una ley posterior superó |
+| 2027-01-02 | Sesión 9, encargo `50_documentacion/encargos/202701/20270102_circulares_y_orientaciones/`: lo que faltaba de las cuatro rutas: 12 documentos nuevos y la Circular 193 completa (46 documentos en el sitio, de ellos cuatro que orientan y no obligan, dos solo con su ficha), 208 anclas nuevas y ninguna movida. Tipos «Orientación» y «Protocolo» con su aviso «No es una norma», lectura por secciones, avisos en las páginas transcritas, 48 artículos que dicen que cambiaron otra norma, y los avisos del Decreto 24. El buscador deja al final lo que ya no rige y sigue en 8 de 10, con la respuesta de C01 cambiada: ahora es la Resolución Exenta 808, que rige. Con la respuesta anterior serían 7 |

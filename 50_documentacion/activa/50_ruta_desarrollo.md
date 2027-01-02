@@ -72,11 +72,15 @@ Falta probar cómo se ven las páginas y el buscador con esos archivos. Las cifr
 
 **Para lo que queda del encargo 4:** el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022, siguen vigentes (comprobado el 2027-01-01; las fuentes están en la lista maestra, filas D076 y D107). La preparación de los 13 documentos, del protocolo de Integra (que no está publicado) y de dos correcciones que sumó el titular: `50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md`.
 
+**Lo que quedaba del encargo 4** se hace en `50_documentacion/encargos/202701/20270102_circulares_y_orientaciones/` (sesión 9): son los números 2, 3, 4, 6, 11, 15, 17 a 21 y 25 de la §5, la Resolución Exenta 594 y la 651. De los dos protocolos de JUNJI va solo la ficha, porque piden permiso escrito para reproducirlos. El de Integra (número 16) no está publicado, y el texto digital de la 812 (número 22) se espera de la Superintendencia.
+
+**Del mismo encargo, sobre el buscador:** lo que dejó de regir pasa al final de la lista, salvo que sea lo primero que se encuentra. Resuelve el tercer punto de los que siguen.
+
 **Antes del encargo 5:** las reglas de orden aprobadas en septiembre se escribieron con otros documentos en el sitio, y hay que volver a aprobar tres cosas:
 
 - **Dos temas apuntan a la Ley 20.370,** que se refundió en la Ley General de Educación: embarazo y maternidad, y reconocimiento oficial.
 - **Dos apuntan al Dictamen 78,** que es anterior a la Ley 21.827 y a la Resolución Exenta 808: seguridad escolar y revisión de pertenencias.
-- **Ninguna regla baja lo que quedó sin efecto.** La regla 3 solo ordena lo sustituido. Hoy «acoso escolar» entrega primero la Resolución Exenta 482, sin efecto desde diciembre de 2026.
+- **Ninguna regla baja lo que quedó sin efecto.** La regla 3 solo ordena lo sustituido. Hasta el 2027-01-02 «acoso escolar» entregaba primero la Resolución Exenta 482, sin efecto desde diciembre de 2026.
 
 Además, las filas que llevan a la Ley 21.809 (convivencia, acoso, medidas disciplinarias, participación y encargado de convivencia) tienen que llevar a la Ley General de Educación, que es la que se cita.
 
