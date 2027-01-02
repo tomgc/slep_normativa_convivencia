@@ -327,6 +327,53 @@
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
       },
+      "avisos_articulos": {
+        "art-10": {
+          "rotulo": "El último inciso depende del reglamento interno",
+          "texto": "Lo agregó la Ley 21.827. Si una medida requiere cambiar el reglamento interno, se aplica solo cuando el cambio esté incorporado y comunicado a la comunidad escolar.",
+          "fuentes": [{"texto": "Ley 21.827, de 2026, artículo transitorio", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1226950"}]
+        },
+        "art-13": {
+          "rotulo": "La reserva de cupos de los particulares pagados se exige completa desde el año escolar 2028",
+          "texto": "Para el año escolar 2027 tienen que asegurar al menos un cupo prioritario por curso.",
+          "fuentes": [{"texto": "Ley 21.544, de 2023, artículo tercero transitorio", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1188864"}]
+        },
+        "art-16-d": {
+          "rotulo": "Hay plazo hasta el 1 de abril de 2027 para implementarlo",
+          "texto": "Es el plazo de los establecimientos subvencionados o que reciben aportes del Estado. Durante los seis meses siguientes, lo que la Superintendencia detecte en sus programas de fiscalización se orienta y no se sanciona, salvo los hechos graves. Los cuestionarios de la Agencia de Calidad se aplican por primera vez un año después de implementada toda la ley.",
+          "fuentes": [{"texto": "Ley 21.809, de 2026, artículos primero, quinto, sexto y duodécimo transitorios", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"}]
+        },
+        "art-16-e": {
+          "rotulo": "Hay plazo hasta el 1 de abril de 2027 para implementarlo",
+          "texto": "Es el plazo de los establecimientos subvencionados o que reciben aportes del Estado. Durante los seis meses siguientes, lo que la Superintendencia detecte en sus programas de fiscalización se orienta y no se sanciona, salvo los hechos graves.",
+          "fuentes": [{"texto": "Ley 21.809, de 2026, artículos primero, quinto y sexto transitorios", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"}, {"texto": "Resolución Exenta 852, de 2026, de la Superintendencia de Educación, punto IX", "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf"}]
+        },
+        "art-16-f": {
+          "rotulo": "Hay plazo hasta el 1 de abril de 2027 para implementarlo",
+          "texto": "Es el plazo de los establecimientos subvencionados o que reciben aportes del Estado. Durante los seis meses siguientes, lo que la Superintendencia detecte en sus programas de fiscalización se orienta y no se sanciona, salvo los hechos graves.",
+          "fuentes": [{"texto": "Ley 21.809, de 2026, artículos primero, quinto y sexto transitorios", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"}]
+        },
+        "art-16-g": {
+          "rotulo": "Hay plazo hasta el 1 de abril de 2027 para implementarlo",
+          "texto": "Es el plazo de los establecimientos subvencionados o que reciben aportes del Estado. Durante los seis meses siguientes, lo que la Superintendencia detecte en sus programas de fiscalización se orienta y no se sanciona, salvo los hechos graves.",
+          "fuentes": [{"texto": "Ley 21.809, de 2026, artículos primero, quinto y sexto transitorios", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"}]
+        },
+        "art-16-h": {
+          "rotulo": "Hay plazo hasta el 1 de abril de 2027 para implementarlo",
+          "texto": "Es el plazo de los establecimientos subvencionados o que reciben aportes del Estado. Durante los seis meses siguientes, lo que la Superintendencia detecte en sus programas de fiscalización se orienta y no se sanciona, salvo los hechos graves.",
+          "fuentes": [{"texto": "Ley 21.809, de 2026, artículos primero, quinto y sexto transitorios", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"}, {"texto": "Resolución Exenta 852, de 2026, de la Superintendencia de Educación, punto IX", "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf"}]
+        },
+        "art-16-j": {
+          "rotulo": "La revisión se aplica solo si ya está en el reglamento interno",
+          "texto": "El cambio del reglamento tiene que estar incorporado y comunicado a la comunidad escolar.",
+          "fuentes": [{"texto": "Ley 21.827, de 2026, artículo transitorio", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1226950"}]
+        },
+        "art-25": {
+          "rotulo": "Rige desde el año escolar 2030",
+          "texto": "Hasta entonces, séptimo y octavo siguen en la enseñanza básica.",
+          "fuentes": [{"texto": "Artículo octavo transitorio de esta ley", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1014974"}]
+        }
+      },
       "servicio_local": {
         "articulos": {
           "art-46": {
@@ -354,6 +401,13 @@
       "vigencia": {
         "estado": "vigente",
         "fuente": "Ley Chile, consultada el 1 de enero de 2027"
+      },
+      "avisos_articulos": {
+        "art-6": {
+          "rotulo": "En la letra d), dos contenidos del reglamento interno tienen su propio plazo",
+          "texto": "La prohibición de vestimentas que impidan identificar el rostro se aplica solo cuando el reglamento la incorpore y se comunique a la comunidad escolar. Los contenidos del artículo 16 E de la Ley General de Educación tienen plazo hasta el 1 de abril de 2027.",
+          "fuentes": [{"texto": "Ley 21.827, de 2026, artículo transitorio", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1226950"}, {"texto": "Ley 21.809, de 2026, artículos primero, quinto y sexto transitorios", "url": "https://www.bcn.cl/leychile/navegar?idNorma=1222799"}, {"texto": "Resolución Exenta 852, de 2026, de la Superintendencia de Educación, punto IX", "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf"}]
+        }
       },
       "servicio_local": {
         "articulos": {
