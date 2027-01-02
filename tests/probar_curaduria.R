@@ -98,6 +98,12 @@ sin_fuente <- vapply(normas, function(n)
   identical(n[["vigencia"]][["estado"]], "vigente") && is.null(n[["vigencia"]][["fuente"]]), logical(1))
 con_aviso <- vapply(normas, function(n) any(vapply(n[["avisos"]], function(a)
   identical(a[["clase"]], "vigencia"), logical(1))), logical(1))
+comprobar("el aviso de un documento que rige no cambia su vigencia y pide lo mismo que los demás", {
+  rige <- vigencia_de("prueba", list(estado = "vigente", fuente = "x"))
+  a <- avisos_de("prueba", rige, NULL, c(list(rotulo = "Hay plazo"), aviso))
+  identical(a[[1]][["rotulo"]], "Hay plazo") && identical(a[[1]][["clase"]], "aviso_documento") &&
+    grepl("sin `rotulo`", reparo(avisos_de("prueba", rige, NULL, aviso)), fixed = TRUE)
+})
 comprobar("ninguna norma dice «Vigente» sin fuente", !any(sin_fuente))
 comprobar("toda norma sustituida, sin efecto o anterior trae su aviso",
           all(con_aviso[estado %in% ESTADOS_CON_AVISO]))

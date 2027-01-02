@@ -27,6 +27,12 @@
 # articulo; en C01, C04 y C10 la vigente se suma a lo que se acepta. Ninguna consulta
 # cambio de texto.
 #
+# Cambio del 2027-01-02: entraron las circulares que rigen. C01 esperaba el Dictamen 65, que
+# esta sustituido y dice que no se puede revisar una mochila; ahora espera la Resolución
+# Exenta 808, que dice cuando y como. En C05 entra la Circular 193 y sale la Ley 20.370,
+# que es un texto historico. C07 acepta ademas el articulo 7 de la Ley 19.979, que tambien
+# nombra a los integrantes.
+#
 # LA CLASE sin_respuesta
 # ----------------------
 # Consultas que el equipo puede escribir razonablemente y que el corpus NO
@@ -54,8 +60,8 @@ CONSULTAS_EVALUACION <- tibble::tribble(
 
   # ---- Las diez historicas (v9) ---------------------------------------------
   "C01", "pueden revisar la mochila de un alumno",
-    "dictamen_065_revision_mochilas.html#fuentes",
-    "dictamen_065_revision_mochilas.html#fuentes;dictamen_065_revision_mochilas.html#materia;dfl_2_ley_general_educacion.html#art-16-j",
+    "rex_808_revision_mochilas.html#ocr-pagina-005",
+    "rex_808_revision_mochilas.html#ocr-pagina-005;rex_808_revision_mochilas.html#ocr-pagina-006;dfl_2_ley_general_educacion.html#art-16-j",
     "historica", "v9_reconstruida",
   "C02", "se puede usar el celular en la sala de clases",
     "ley_21801_celulares.html#art-10-bis",
@@ -71,7 +77,7 @@ CONSULTAS_EVALUACION <- tibble::tribble(
     "historica", "v9_reconstruida",
   "C05", "una alumna embarazada puede seguir yendo al colegio",
     "dfl_2_ley_general_educacion.html#art-11",
-    "dfl_2_ley_general_educacion.html#art-11;ley_20370_general_educacion.html#art-11",
+    "dfl_2_ley_general_educacion.html#art-11;circular_193_estudiantes_embarazadas.html#ocr-pagina-006",
     "historica", "v9_reconstruida",
   "C06", "cuántos días tiene el apoderado para apelar una expulsión",
     "ley_20845_inclusion_escolar.html#art-3",
@@ -79,7 +85,7 @@ CONSULTAS_EVALUACION <- tibble::tribble(
     "historica", "v9_reconstruida",
   "C07", "quiénes tienen que estar en el consejo escolar",
     "dto_24_consejos_escolares.html#art-3",
-    "dto_24_consejos_escolares.html#art-3",
+    "dto_24_consejos_escolares.html#art-3;ley_19979_jornada_escolar_completa.html#art-7",
     "historica", "v9_reconstruida",
   "C08", "el colegio puede obligar a los alumnos a usar uniforme",
     "dto_215_uniforme_escolar.html#art-1",

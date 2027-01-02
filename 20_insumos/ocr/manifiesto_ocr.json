@@ -2,9 +2,9 @@
   "generado_por": "00_ocr_documentos.R",
   "motor": "Apple Vision (VNRecognizeTextRequest, .accurate, es-ES)",
   "rasterizador": "pdftoppm (poppler)",
-  "sistema": "Darwin 25.6.0",
+  "sistema": "Darwin 27.3.0",
   "dpi": 300,
-  "fecha": "2026-08-25",
+  "fecha": "2027-01-02",
   "nota_hashes": "hashes_paginas es la huella de la GENERACION, no del estado actual: la compuerta compara contra ella para detectar correccion humana. No se recalcula sobre paginas que la herramienta no regenero.",
   "documentos": [
     {
@@ -120,6 +120,62 @@
         "pagina_046.txt": "d24fed97f16aa2b83dd89d9f47051694",
         "pagina_047.txt": "4c87cf300df8466dc438adf994c88945",
         "pagina_048.txt": "883202960efd63a8047a50625a1fc109"
+      }
+    },
+    {
+      "slug": "rex_808_revision_mochilas",
+      "paginas": 11,
+      "paginas_pdf": 11,
+      "caracteres": 36583,
+      "paginas_vacias": 0,
+      "md5_pdf": "d3501119e71e794634885480785acece",
+      "hashes_paginas": {
+        "pagina_001.txt": "57d70eb10b379c73c68ab4af3e814b92",
+        "pagina_002.txt": "579cd918c48663095037622ab54b988b",
+        "pagina_003.txt": "385d58871758c93ca5675ce1be5e422c",
+        "pagina_004.txt": "97141edbf0961680d3067482a46ae88a",
+        "pagina_005.txt": "89bad2ccd27290a2f1633e2a5a8c4283",
+        "pagina_006.txt": "d900475c4d1247d481abbb07f1066551",
+        "pagina_007.txt": "ba5df6232efc930223090a02728bbaef",
+        "pagina_008.txt": "e904f9d8904b2b70cdd70469c6150a54",
+        "pagina_009.txt": "a06940c30ad43cf407364ef957e3aa96",
+        "pagina_010.txt": "a44ea870933bffc52b91a0c7bd007692",
+        "pagina_011.txt": "29438b904cc58464d74c49e50e95a79a"
+      }
+    },
+    {
+      "slug": "rex_852_reglamentos_internos",
+      "paginas": 25,
+      "paginas_pdf": 25,
+      "caracteres": 76129,
+      "paginas_vacias": 0,
+      "md5_pdf": "dc6d8920ba9efd6154e0e8e1f355e752",
+      "hashes_paginas": {
+        "pagina_001.txt": "312e37709fd8d765a48c46a3e8c3ecff",
+        "pagina_002.txt": "0bdb257927419162920494a1a0d105b6",
+        "pagina_003.txt": "fe49dab8c8482255c86509306eccee54",
+        "pagina_004.txt": "055781b793761c9fc03e6f57b8372abc",
+        "pagina_005.txt": "7764eb586af26746613c8fc77c683a17",
+        "pagina_006.txt": "2b460444043c9abfbf9b54c6160be223",
+        "pagina_007.txt": "011a9bfddae2af78b80734177cbbce46",
+        "pagina_008.txt": "3324b0d6dbdc01ebec66d0ed8a784444",
+        "pagina_009.txt": "ec6fced0b2a7de77bf3250dda86b7473",
+        "pagina_010.txt": "75e305bca4b55d8712f93099227068d1",
+        "pagina_011.txt": "c2911c88ccb78fa764dbf831a3ed3905",
+        "pagina_012.txt": "acce538b257b82e901fa0234207bd18a",
+        "pagina_013.txt": "5907183cd9f52d66085bdaf07391b346",
+        "pagina_014.txt": "5cba618abfc8fec755e3d1e6043b8543",
+        "pagina_015.txt": "2f8b46573c380f93a4a6ed673cdc6613",
+        "pagina_016.txt": "a262ced0c652a982b2857848a3c27ad2",
+        "pagina_017.txt": "61b4b56e2c34324755c538a3549d73e6",
+        "pagina_018.txt": "b6a55435698f5228ff583274189a8594",
+        "pagina_019.txt": "3bc27e75f1a5696226f5d2e2baca2bb7",
+        "pagina_020.txt": "8e2e0cf6209796e096c38a460a81c90c",
+        "pagina_021.txt": "27e5da6b18ebb6d5de131d72ced0656e",
+        "pagina_022.txt": "ee814e8ab793343649ec6e62735d8e5d",
+        "pagina_023.txt": "95f32c43eb6c6a1fbc49648da7f7a920",
+        "pagina_024.txt": "d2c234caafc52eb9c5989cf4f19235fc",
+        "pagina_025.txt": "54612777da2f4da770513d629b4463f0"
       }
     }
   ]

@@ -29,7 +29,7 @@ exigir_objeto <- function(x, donde, campo) {
 
 # Lo que puede declararse de una norma. Cada valor puede traer ademas su `fuente_*`.
 CLAVES_CURADURIA <- c("origen_texto", "anio", "anios_alternativos", "titulo", "tipo", "nombre",
-                      "emisor", "vigencia", "alcance_texto", "seleccion", "servicio_local", "avisos_articulos",
+                      "emisor", "vigencia", "aviso_documento", "alcance_texto", "seleccion", "servicio_local", "avisos_articulos",
                       "notas_ficha")
 
 # Un nombre mal escrito no produce ningun error por si solo: el dato se ignora, y un
@@ -57,10 +57,12 @@ revisar_claves <- function(curadas, slugs) {
 # Un aviso es lo que lee la persona. Trae siempre cuatro cosas: un rotulo de dos o
 # tres palabras, el texto completo (arriba de la pagina de la norma), el texto corto
 # (en los resultados del buscador) y de donde consta. Cuando su texto nombra a otra norma
-# del sitio, `enlaza` dice a cual, y ese nombre se vuelve un enlace. Hay dos clases:
+# del sitio, `enlaza` dice a cual, y ese nombre se vuelve un enlace. Hay tres clases:
 #   vigencia        la norma dejo de regir, fue sustituida o quedo anterior a una ley.
 #   alcance_texto   el documento cargado no es la norma completa (un extracto, una
 #                   lamina). No dice nada sobre si rige.
+#   aviso_documento la norma rige, y antes de leerla hay que saber algo: que todavia corre
+#                   un plazo, que cambio despues, que nombra algo que ya no existe.
 leer_fuentes <- function(fuentes, donde, campo) {
   if (length(fuentes) == 0L) {
     stop(sprintf("Curaduria, '%s': el aviso de `%s` no trae `fuentes`. Es obligatorio.",
@@ -114,7 +116,7 @@ vigencia_de <- function(donde, v) {
   v
 }
 
-avisos_de <- function(donde, vigencia, alcance) {
+avisos_de <- function(donde, vigencia, alcance, documento = NULL) {
   c(
     list(),
     if (vigencia[["estado"]] %in% ESTADOS_CON_AVISO)
@@ -122,6 +124,10 @@ avisos_de <- function(donde, vigencia, alcance) {
     if (!is.null(alcance)) {
       exigir_objeto(alcance, donde, "`alcance_texto`")
       list(leer_aviso(alcance, alcance[["rotulo"]], donde, "alcance_texto"))
+    },
+    if (!is.null(documento)) {
+      exigir_objeto(documento, donde, "`aviso_documento`")
+      list(leer_aviso(documento, documento[["rotulo"]], donde, "aviso_documento"))
     }
   )
 }

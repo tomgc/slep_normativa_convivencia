@@ -11,6 +11,7 @@
     "dfl_2_subvenciones",
     "dfl_315_perdida_reconocimiento_oficial",
     "dictamen_065_revision_mochilas",
+    "dictamen_075_situacion_economica",
     "dictamen_078_detectores_revision_mochilas",
     "dictamen_52_77_expulsion",
     "dictamen_71_expulsion_cancelacion_matricula",
@@ -35,6 +36,8 @@
     "rex_181_celulares",
     "rex_482_instrucciones_reglamentos_internos",
     "rex_482_reglamentos_b",
+    "rex_808_revision_mochilas",
+    "rex_852_reglamentos_internos",
     "tema-convivencia-escolar",
     "tema-derechos-de-la-ninez",
     "tema-embarazo-y-maternidad",
@@ -708,6 +711,18 @@
       {"id":"materia","base":"materia","inicio":"materiasobrelaprocedenciadeimplementarprotocolospreventivosderevisiondemochilasybolsosaestudiantesydeinstalarporticosdetectoresdemetalesalinteriordelosestableci"},
       {"id":"antecedentes","base":"antecedentes","inicio":"antecedentesordinarion1defecha28dejuniode2022delpresidentedelafederaciondeinstitucionesdeeducacionparticularfidedeatacamaresolucionexentan413del9dejuniode2017qu"},
       {"id":"fuentes","base":"fuentes","inicio":"fuentesconstitucionpoliticadelarepublicadechiledfln2de2009delministeriodeeducacionleyn21430leyn20845dicn0065santiago28dic2022demauriciofariasarenassuperintenden"}
+    ],
+    "dictamen_075_situacion_economica": [
+      {"id":"ocr-pagina-001","base":"ocr-pagina-001","inicio":"2rmateriarespectodelaprohibiciondeimponermedidasdisciplinariasaestudianteseimpedirlarenovaciondematriculaporelnopagodecompromisospecuniariosdesuspadresmadresyap"},
+      {"id":"ocr-pagina-002","base":"ocr-pagina-002","inicio":"contralamujercedcmenelarticulo30delaconvencioninternacionalsobrelaprotecciondelosderechosdetodoslostrabajadoresmigratoriosydesusfamiliarescpdtmfenelarticulo24de"},
+      {"id":"ocr-pagina-003","base":"ocr-pagina-003","inicio":"imperativoperentoriaabsolutayconefectoergaomnesquenoaceptaexcepcionniconvencionencontrarioasiloestableceladudhensuarticulo1todoslossereshumanosnacenlibreseigual"},
+      {"id":"ocr-pagina-004","base":"ocr-pagina-004","inicio":"hechoyderechoaccesibilidadpornodiscriminacionyelqueseencuentrealalcancedetodosaccesibilidadeconomicasobreestamateriaelpropiocomitedescensuobservaciongeneralni24"},
+      {"id":"ocr-pagina-005","base":"ocr-pagina-005","inicio":"puedeverseafectadoporunacausaqueleresultacompletamenteajenacomoloeslafaltadepagoporpartedesuspadresmadresoapoderadoslaleydesubvencionesporsupartequerigerespecto"},
+      {"id":"ocr-pagina-006","base":"ocr-pagina-006","inicio":"trayectoriaseducativas13entantoderechodetodaslaspersonaselestadotieneeldeberdeotorgarleespecialproteccionasuejercicio14porellolosorganosdelaadministraciondelest"},
+      {"id":"ocr-pagina-007","base":"ocr-pagina-007","inicio":"familiasdelosestudiantesaportanencomplementoalosfondospublicosparaapoyareldesarrolloeducativodelosestudiantes18respectoaaquellaestructuradefinanciamientocabemen"},
+      {"id":"ocr-pagina-008","base":"ocr-pagina-008","inicio":"cumplimientodeunaseriedecondicionesnormadasporelestadolasquevandesdelaaplicaciondeprincipiosgeneralescomoeldenodiscriminacionhastaelcumplimientodelosrequisitosp"},
+      {"id":"ocr-pagina-009","base":"ocr-pagina-009","inicio":"contractualencuentranunlimiteindisponibleenelirrestrictorespetodelosderechosfundamentalesdeloseducandossinqueseaadmisiblequeseexijaelpagoolasuscripciondecomprom"},
+      {"id":"ocr-pagina-010","base":"ocr-pagina-010","inicio":"cuandoelincumplimientoseproducesinjustificacionyenuncontextoenquesemantienelasituacionsocioeconomicaoriginalalmomentodelacelebraciondelcontratoyaqueenesecasonos"}
     ],
     "dictamen_078_detectores_revision_mochilas": [
       {"id":"ocr-pagina-001","base":"ocr-pagina-001","inicio":"materiasobreelusodemediostecnologicosparaladetecciondearmasyarticulosincendiadosapartirdealeyn21809ylapotestadderevisarmochilasbolsosuotrosefectospersonalesalin"},
@@ -1686,6 +1701,46 @@
       {"id":"ocr-pagina-046","base":"ocr-pagina-046","inicio":"superintendenciadeeducacionano2018gobiernopeldechilesuperintendenciadeeducacioncircularqueimparteinstruccionessobrereglamentosinternosdelosestablecimientoseduca"},
       {"id":"ocr-pagina-047","base":"ocr-pagina-047","inicio":"superintendenciadeeducacionano2018fechaemision20062018superintendenciadeeducacioncircularqueimparteinstruccionessobrereglamentosinternosdelosestablecimientosedu"},
       {"id":"ocr-pagina-048","base":"ocr-pagina-048","inicio":"superintendenciadeeducacionsabiernano2018fechaemision20062018superintendenciadeeducacioncircularqueimparteinstruccionessobrereglamentosinternosdelosestablecimie"}
+    ],
+    "rex_808_revision_mochilas": [
+      {"id":"ocr-pagina-001","base":"ocr-pagina-001","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
+      {"id":"ocr-pagina-002","base":"ocr-pagina-002","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
+      {"id":"ocr-pagina-003","base":"ocr-pagina-003","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
+      {"id":"ocr-pagina-004","base":"ocr-pagina-004","inicio":"deeducacioncircularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygener"},
+      {"id":"ocr-pagina-005","base":"ocr-pagina-005","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
+      {"id":"ocr-pagina-006","base":"ocr-pagina-006","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
+      {"id":"ocr-pagina-007","base":"ocr-pagina-007","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
+      {"id":"ocr-pagina-008","base":"ocr-pagina-008","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
+      {"id":"ocr-pagina-009","base":"ocr-pagina-009","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
+      {"id":"ocr-pagina-010","base":"ocr-pagina-010","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"},
+      {"id":"ocr-pagina-011","base":"ocr-pagina-011","inicio":"circularqueimparteinstruccionessobrelaimplementaciondelafacultadderevisiondemochilasbolsosuotrosefectospersonalesreguladasenelarticulo16jdelaleygeneraldeeducaci"}
+    ],
+    "rex_852_reglamentos_internos": [
+      {"id":"ocr-pagina-001","base":"ocr-pagina-001","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediacacjlcgobiernodechilciadeedufiscalapruebacircularqueimparteinstruccionessobrereglamentosinternosdelo"},
+      {"id":"ocr-pagina-002","base":"ocr-pagina-002","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechilequeenlalegislacionnacionaleldecretoconfuerzadeleyn2de2009delministeriodeeducacionleyg"},
+      {"id":"ocr-pagina-003","base":"ocr-pagina-003","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechilebinteressuperiordelninoninayadolescentecnodiscriminacionarbitrariaeinclusiondlegalida"},
+      {"id":"ocr-pagina-004","base":"ocr-pagina-004","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechile1aprobacionyactualizacion2difusionviiifiscalizacionixentradaenvigencia17171818introdu"},
+      {"id":"ocr-pagina-005","base":"ocr-pagina-005","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodecaile14leyn21430sobregarantiasyproteccionintegraldelosderechosdelaninezyadolescencialeydeg"},
+      {"id":"ocr-pagina-006","base":"ocr-pagina-006","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediaobiernodechile33resolucionexentan181de2026delasuperintendenciadeeducacionqueapruebacircularqueimpart"},
+      {"id":"ocr-pagina-007","base":"ocr-pagina-007","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechilecnodiscriminacionarbitrariaeinclusionlosestablecimientosnopuedenincurrirendistincione"},
+      {"id":"ocr-pagina-008","base":"ocr-pagina-008","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechilequefomentaasuvezeldesarrollodecuidadosafectosyproteccionyquehacevisibleslasnecesidade"},
+      {"id":"ocr-pagina-009","base":"ocr-pagina-009","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediasodechepadresymadresquenosonapoderadosoquepierdendichacalidadconservansuderechoaserinformadossobreel"},
+      {"id":"ocr-pagina-010","base":"ocr-pagina-010","inicio":"deeducacionreglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechile6losretirosanticipadosdeestudiantesysisepermiteelretiroautonomolaformadeac"},
+      {"id":"ocr-pagina-011","base":"ocr-pagina-011","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechileceldirectorpuedeeximirdelusototaloparcialdeluniformeporuntiempodeterminadoporrazonese"},
+      {"id":"ocr-pagina-012","base":"ocr-pagina-012","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechilev65salidaspedagogicasyviajesdeestudioelreglamentodeberegularlaorganizacionyejecuciond"},
+      {"id":"ocr-pagina-013","base":"ocr-pagina-013","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechilev74estudiantescontrastornodelespectroautistaydesregulacionemocionalyconductuallosesta"},
+      {"id":"ocr-pagina-014","base":"ocr-pagina-014","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechilelosestablecimientosdelosservicioslocalesdeeducacionpublicaelconsejoescolartienecaract"},
+      {"id":"ocr-pagina-015","base":"ocr-pagina-015","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechilebsalvoquelaleyordenesuactivacionelresponsableevaluafundadamentesicorrespondeactivarel"},
+      {"id":"ocr-pagina-016","base":"ocr-pagina-016","inicio":"deeducacionreglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechilev97medidasdeproteccionelreglamentodeberegularlasmedidasdeprotecciondelaper"},
+      {"id":"ocr-pagina-017","base":"ocr-pagina-017","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechile8prohibanelingresoalestablecimientoporincumplimientodeluniformeescolar9autoricenrevis"},
+      {"id":"ocr-pagina-018","base":"ocr-pagina-018","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediaesihaydiferenciasentreversionesseconsideraracomodocumentovalidoelqueconstequehayasidoinformadoynotif"},
+      {"id":"ocr-pagina-019","base":"ocr-pagina-019","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechileanexon1contenidominimodelaregulaciondesalidaspedagogicasyviajesdeestudiolaregulaciond"},
+      {"id":"ocr-pagina-020","base":"ocr-pagina-020","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechileanexon2contenidominimodelprotocolodeaccidentesescolareselprotocolodeaccidentesescolar"},
+      {"id":"ocr-pagina-021","base":"ocr-pagina-021","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechileanexon3contenidominimodelprotocolodeacosoescolarmaltratoyviolenciaentreintegrantesdel"},
+      {"id":"ocr-pagina-022","base":"ocr-pagina-022","inicio":"uperintendenciareglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechileanexon4contenidominimodelprotocolodeabusosexualagresionessexualesyhech"},
+      {"id":"ocr-pagina-023","base":"ocr-pagina-023","inicio":"reglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechileanexon5contenidominimodelprotocolodevulneraciondederechosdeestudianteselprotocolonume"},
+      {"id":"ocr-pagina-024","base":"ocr-pagina-024","inicio":"deeducacionreglamentosinternosenestablecimientosdeensenanzabasicaymediagobiernodechileanexon6contenidominimodelprotocolodesituacionesrelacionadascondrogasalcoho"},
+      {"id":"ocr-pagina-025","base":"ocr-pagina-025","inicio":"deeducacionreglamentosinternosenestablecimientosdeensenanzabasicaymedianodehill2publiqueseenelsitiowebinstitucionalyunextractoeneldiariooficial3dejeseconstancia"}
     ]
   }
 }

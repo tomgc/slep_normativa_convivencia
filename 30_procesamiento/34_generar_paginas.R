@@ -1297,6 +1297,8 @@ pagina_acerca <- function(cat) {
     "",
     "**Vigente, versión del:** Se comprobó en Ley Chile que la norma rige. La fecha es la que da",
     "Ley Chile para el texto que se muestra. La ficha de cada norma dice qué día se comprobó.",
+    "En una circular, una resolución o un dictamen dice solo «Vigente», y la ficha dice con qué",
+    "documento oficial se comprobó.",
     "",
     "**Vigencia sin confirmar:** Nadie ha comprobado todavía si la norma sigue vigente, o si el",
     "texto cargado es su última versión. Antes de usarla, revísela en",

@@ -7,6 +7,7 @@
     "grupos_acto declara que dos o mas archivos del corpus son el MISMO acto administrativo. Se declara UNA SOLA VEZ por grupo, no una vez por miembro: si cada slug declarara su mitad, bastaria con editar uno para que el sitio afirmara dos cosas incompatibles, que es el mismo motivo por el que la sustitucion se declara una sola vez. El derivador no emite vinculos de remision dentro de un grupo y dirige al slug 'resolucion' toda remision de terceros hacia cualquier miembro.",
     "vigencia declara el estado de una norma: 'vigente' (comprobada, con 'fuente'), 'sustituido' (con 'sustituido_por' y 'fuente'), 'sin_efecto' o 'anterior' (con 'rotulo', que nombra la ley posterior). Una norma sin este campo se publica como «Vigencia sin confirmar». Si el acto vive en dos archivos, se declara una sola vez, en su grupo de 'grupos_acto'.",
     "alcance_texto avisa que el documento cargado no es la norma completa (un extracto, una lámina). No dice nada sobre si rige.",
+    "aviso_documento dice lo que hay que saber antes de leer una norma que rige: un plazo que todavía corre, un cambio posterior, una figura que ya no existe. Lleva su 'rotulo'.",
     "Todo aviso trae 'texto' (arriba de la página de la norma), 'corto' (en los resultados del buscador) y 'fuentes', una lista de {texto, url}; 'url' se omite cuando la fuente es el propio documento. 'antes_de_fuentes' cambia la frase que las presenta («Consta en:»), si no calza.",
     "tipo corrige el tipo que trae el nombre del archivo, con su 'fuente_tipo'. El archivo no se renombra: su nombre es la dirección de una página ya publicada.",
     "nombre declara cómo se llama una norma que nadie cita por su número (Código Penal, Ley General de Educación), con su 'fuente_nombre'. Un código siempre lo lleva, porque su archivo no trae número.",
@@ -36,6 +37,51 @@
     "circular_812_identidad_genero": {
       "origen_texto": "ocr_pendiente_revision",
       "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2026-08-25; sin revisar"
+    },
+    "rex_852_reglamentos_internos": {
+      "origen_texto": "ocr_pendiente_revision",
+      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2027-01-02. Las líneas y los signos que no leyó se completaron a la vista del PDF; sin revisar por convivencia",
+      "titulo": "Circular que imparte instrucciones sobre reglamentos internos de los establecimientos educacionales de enseñanza básica y media con reconocimiento oficial del Estado",
+      "fuente_titulo": "el propio documento, en su encabezado",
+      "anio": 2026,
+      "fuente_anio": "el propio documento, que lleva el timbre del 10 de diciembre de 2026",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "el propio documento, dictado en diciembre de 2026: rige desde su publicación en el sitio de la Superintendencia. Revisado el 1 de enero de 2027"
+      },
+      "aviso_documento": {
+        "rotulo": "Hay plazo hasta el 1 de abril de 2027",
+        "texto": "Es el plazo para adecuar el reglamento interno a esta circular, con un proceso participativo. En los seis meses que siguen, la Superintendencia observa o recomienda en vez de sancionar lo nuevo, salvo un hecho grave.",
+        "corto": "Es el plazo para adecuar el reglamento interno.",
+        "fuentes": [{"texto": "Esta misma circular, puntos VIII y IX", "url": "rex_852_reglamentos_internos.html#ocr-pagina-018"}]
+      }
+    },
+    "rex_808_revision_mochilas": {
+      "origen_texto": "ocr_pendiente_revision",
+      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2027-01-02. Las líneas y los signos que no leyó se completaron a la vista del PDF; sin revisar por convivencia",
+      "titulo": "Circular que imparte instrucciones sobre la implementación de la facultad de revisión de mochilas, bolsos u otros efectos personales reguladas en el artículo 16 J de la Ley General de Educación",
+      "fuente_titulo": "el propio documento, en el encabezado de cada página",
+      "anio": 2026,
+      "fuente_anio": "la Resolución Exenta 852, de 2026, que la cita con ese año; en el documento la fecha es un timbre",
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "la Resolución Exenta 852, de 2026, la cita entre sus fuentes. Revisado el 1 de enero de 2027"
+      }
+    },
+    "dictamen_075_situacion_economica": {
+      "origen_texto": "ocr_pendiente_revision",
+      "fuente_origen_texto": "la capa de texto del PDF la produjo un reconocedor en el origen y arrastra sus errores («Óhile» por «Chile», «matricula» por «matrícula»). No se publica como cita textual hasta que una persona la revise",
+      "titulo": "Respecto de la prohibición de imponer medidas disciplinarias a estudiantes e impedir la renovación de matrícula por el no pago de compromisos pecuniarios de sus padres, madres y apoderados, por razones socioeconómicas, en establecimientos educacionales con financiamiento compartido",
+      "fuente_titulo": "la línea MATERIA del propio documento",
+      "anio": 2025,
+      "fuente_anio": "el propio documento, que lleva el timbre del 21 de julio de 2025",
+      "notas_ficha": [
+        "La Resolución Exenta 580, de 2025, da instrucciones para aplicarlo. Todavía no está en esta biblioteca."
+      ],
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "la Resolución Exenta 580, de 2025, da instrucciones para aplicarlo, y la Resolución Exenta 852, de 2026, manda aplicar la 580. Revisado el 1 de enero de 2027"
+      }
     },
     "rex_482_reglamentos_b": {
       "origen_texto": "ocr_pendiente_revision",
@@ -171,6 +217,7 @@
         "aviso": {
           "texto": "Afirma que no existe habilitación legal para revisar mochilas. Esa habilitación existe desde el 12 de agosto de 2026 (artículo 16 J de la Ley General de Educación) y la regula la Resolución Exenta 808, que sigue citando este dictamen para el examen de proporcionalidad.",
           "corto": "No considera la habilitación para revisar mochilas, que existe desde agosto de 2026.",
+          "enlaza": ["rex_808_revision_mochilas", "dfl_2_ley_general_educacion"],
           "fuentes": [
             {
               "texto": "Ley 21.827, artículo 1, número 2",
@@ -652,6 +699,7 @@
         "aviso": {
           "texto": "La dejó sin efecto la Resolución Exenta 852, de diciembre de 2026. Los establecimientos tienen plazo hasta el 1 de abril de 2027 para adecuar su reglamento interno.",
           "corto": "La dejó sin efecto la Resolución Exenta 852, de diciembre de 2026.",
+          "enlaza": ["rex_852_reglamentos_internos"],
           "fuentes": [
             {
               "texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto",

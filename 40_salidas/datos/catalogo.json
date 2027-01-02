@@ -1,6 +1,6 @@
 {
   "generado_por": "30_procesamiento/32_segmentar_articulos.R",
-  "n_normas": 34,
+  "n_normas": 37,
   "n_articulos": 1434,
   "normas": [
     {
@@ -1208,7 +1208,8 @@
               "texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto",
               "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf"
             }
-          ]
+          ],
+          "enlaza": ["rex_852_reglamentos_internos"]
         }
       ],
       "grupo_acto": {
@@ -1266,7 +1267,8 @@
               "texto": "Resolución Exenta 852, de 2026, resuelvos tercero y cuarto",
               "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0852-APRUEBA-CIRCULAR-QUE-IMPARTE-INSTRUCCIONES-SOBRE-REGLAMENTOS-INTERNOS-DE-ENSENANZA-BASICA-Y-MEDIA.pdf"
             }
-          ]
+          ],
+          "enlaza": ["rex_852_reglamentos_internos"]
         }
       ],
       "grupo_acto": {
@@ -1289,6 +1291,96 @@
       "marca_revisar": ["titulo", "texto_ocr"],
       "n_articulos": 0,
       "n_segmentos": 48
+    },
+    {
+      "slug": "rex_808_revision_mochilas",
+      "tipo": "rex",
+      "tipo_etiqueta": "Resolución exenta",
+      "fuente_tipo": null,
+      "tipo_fuente": "normativa",
+      "emisor": null,
+      "fuente_emisor": null,
+      "numero": "808",
+      "nombre": null,
+      "fuente_nombre": null,
+      "titulo": "Circular que imparte instrucciones sobre la implementación de la facultad de revisión de mochilas, bolsos u otros efectos personales reguladas en el artículo 16 J de la Ley General de Educación",
+      "anio": 2026,
+      "tema": ["violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "trastorno del espectro autista", "jornada escolar", "estatuto del personal", "reconocimiento oficial", "revisión de pertenencias"],
+      "fuente_anio": "la Resolución Exenta 852, de 2026, que la cita con ese año; en el documento la fecha es un timbre",
+      "anios_alternativos": [],
+      "fuente_anios_alternativos": null,
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "la Resolución Exenta 852, de 2026, la cita entre sus fuentes. Revisado el 1 de enero de 2027",
+        "rotulo": "Vigente",
+        "sustituye_a": []
+      },
+      "avisos": [],
+      "grupo_acto": null,
+      "version": null,
+      "promulgada": null,
+      "publicada": null,
+      "paginas": 11,
+      "pdf": "rex_808_revision_mochilas.pdf",
+      "sin_capa_texto": true,
+      "origen_texto": "ocr_pendiente_revision",
+      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2027-01-02. Las líneas y los signos que no leyó se completaron a la vista del PDF; sin revisar por convivencia",
+      "notas_ficha": [],
+      "marca_revisar": ["texto_ocr"],
+      "n_articulos": 0,
+      "n_segmentos": 11
+    },
+    {
+      "slug": "rex_852_reglamentos_internos",
+      "tipo": "rex",
+      "tipo_etiqueta": "Resolución exenta",
+      "fuente_tipo": null,
+      "tipo_fuente": "normativa",
+      "emisor": null,
+      "fuente_emisor": null,
+      "numero": "852",
+      "nombre": null,
+      "fuente_nombre": null,
+      "titulo": "Circular que imparte instrucciones sobre reglamentos internos de los establecimientos educacionales de enseñanza básica y media con reconocimiento oficial del Estado",
+      "anio": 2026,
+      "tema": ["convivencia escolar", "violencia y acoso escolar", "medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "identidad de género", "embarazo y maternidad", "trastorno del espectro autista", "uso de dispositivos móviles", "uniforme y presentación personal", "jornada escolar", "estatuto del personal", "reconocimiento oficial", "seguridad escolar", "revisión de pertenencias"],
+      "fuente_anio": "el propio documento, que lleva el timbre del 10 de diciembre de 2026",
+      "anios_alternativos": [],
+      "fuente_anios_alternativos": null,
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "el propio documento, dictado en diciembre de 2026: rige desde su publicación en el sitio de la Superintendencia. Revisado el 1 de enero de 2027",
+        "rotulo": "Vigente",
+        "sustituye_a": []
+      },
+      "avisos": [
+        {
+          "clase": "aviso_documento",
+          "rotulo": "Hay plazo hasta el 1 de abril de 2027",
+          "texto": "Es el plazo para adecuar el reglamento interno a esta circular, con un proceso participativo. En los seis meses que siguen, la Superintendencia observa o recomienda en vez de sancionar lo nuevo, salvo un hecho grave.",
+          "corto": "Es el plazo para adecuar el reglamento interno.",
+          "antes_de_fuentes": "Consta en:",
+          "fuentes": [
+            {
+              "texto": "Esta misma circular, puntos VIII y IX",
+              "url": "rex_852_reglamentos_internos.html#ocr-pagina-018"
+            }
+          ]
+        }
+      ],
+      "grupo_acto": null,
+      "version": null,
+      "promulgada": null,
+      "publicada": null,
+      "paginas": 25,
+      "pdf": "rex_852_reglamentos_internos.pdf",
+      "sin_capa_texto": true,
+      "origen_texto": "ocr_pendiente_revision",
+      "fuente_origen_texto": "OCR generado por 00_ocr_documentos.R el 2027-01-02. Las líneas y los signos que no leyó se completaron a la vista del PDF; sin revisar por convivencia",
+      "notas_ficha": [],
+      "marca_revisar": ["texto_ocr"],
+      "n_articulos": 0,
+      "n_segmentos": 25
     },
     {
       "slug": "dictamen_52_77_expulsion",
@@ -1439,6 +1531,44 @@
       "n_segmentos": 10
     },
     {
+      "slug": "dictamen_075_situacion_economica",
+      "tipo": "dictamen",
+      "tipo_etiqueta": "Dictamen",
+      "fuente_tipo": null,
+      "tipo_fuente": "normativa",
+      "emisor": null,
+      "fuente_emisor": null,
+      "numero": "075",
+      "nombre": null,
+      "fuente_nombre": null,
+      "titulo": "Respecto de la prohibición de imponer medidas disciplinarias a estudiantes e impedir la renovación de matrícula por el no pago de compromisos pecuniarios de sus padres, madres y apoderados, por razones socioeconómicas, en establecimientos educacionales con financiamiento compartido",
+      "anio": 2025,
+      "tema": ["medidas disciplinarias", "inclusión y no discriminación", "derechos de la niñez", "participación de la comunidad", "embarazo y maternidad", "reconocimiento oficial"],
+      "fuente_anio": "el propio documento, que lleva el timbre del 21 de julio de 2025",
+      "anios_alternativos": [],
+      "fuente_anios_alternativos": null,
+      "vigencia": {
+        "estado": "vigente",
+        "fuente": "la Resolución Exenta 580, de 2025, da instrucciones para aplicarlo, y la Resolución Exenta 852, de 2026, manda aplicar la 580. Revisado el 1 de enero de 2027",
+        "rotulo": "Vigente",
+        "sustituye_a": []
+      },
+      "avisos": [],
+      "grupo_acto": null,
+      "version": null,
+      "promulgada": null,
+      "publicada": null,
+      "paginas": 10,
+      "pdf": "dictamen_075_situacion_economica.pdf",
+      "sin_capa_texto": false,
+      "origen_texto": "ocr_pendiente_revision",
+      "fuente_origen_texto": "la capa de texto del PDF la produjo un reconocedor en el origen y arrastra sus errores («Óhile» por «Chile», «matricula» por «matrícula»). No se publica como cita textual hasta que una persona la revise",
+      "notas_ficha": ["La Resolución Exenta 580, de 2025, da instrucciones para aplicarlo. Todavía no está en esta biblioteca."],
+      "marca_revisar": ["texto_ocr"],
+      "n_articulos": 0,
+      "n_segmentos": 10
+    },
+    {
       "slug": "dictamen_078_detectores_revision_mochilas",
       "tipo": "dictamen",
       "tipo_etiqueta": "Dictamen",
@@ -1476,7 +1606,8 @@
               "texto": "Resolución Exenta 808, de 2026, nota 2",
               "url": "https://www.supereduc.cl/wp-content/uploads/2026/12/REX-No-0808-APRUEBA-CIRCULAR-QUE-IMPARTE-INST.-SOBRE-IMPLEMENTACION-DE-LA-FACULTAD-DE-REVISION-DE-MOCHILAS-Y-OTROS.pdf"
             }
-          ]
+          ],
+          "enlaza": ["rex_808_revision_mochilas", "dfl_2_ley_general_educacion"]
         }
       ],
       "grupo_acto": null,

@@ -532,7 +532,7 @@ construir_norma <- function(meta) {
     # deriva el pipeline mas abajo, para que las dos direcciones no diverjan.
     vigencia = vigencia[setdiff(names(vigencia), "aviso")],
     # Lo que la persona tiene que leer antes que el texto. Lista vacia si no hay nada.
-    avisos = c(avisos_de(slug, vigencia, curado[["alcance_texto"]]),
+    avisos = c(avisos_de(slug, vigencia, curado[["alcance_texto"]], curado[["aviso_documento"]]),
                if (!is.null(seleccion[["aviso"]])) list(seleccion[["aviso"]]),
                if (!is.null(local[["aviso"]]))
                  list(leer_aviso(local[["aviso"]], local[["aviso"]][["rotulo"]], slug, "servicio_local"))),

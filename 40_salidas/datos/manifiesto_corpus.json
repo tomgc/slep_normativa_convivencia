@@ -1,6 +1,6 @@
 {
   "generado_por": "30_procesamiento/30_manifiesto_corpus.R",
-  "n_documentos": 34,
+  "n_documentos": 37,
   "documentos": [
     {
       "slug": "circular_193_estudiantes_embarazadas",
@@ -80,6 +80,14 @@
       "md5_ocr": null,
       "origen_declarado": "-",
       "huella": "637a11c73e0008858aba6b28411a1e9d:-:-:3adad40e91e940435c31337aaba6fc22",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "dictamen_075_situacion_economica",
+      "md5_pdf": "96a00652e7dd498a9523facf17cab8d5",
+      "md5_ocr": null,
+      "origen_declarado": "ocr_pendiente_revision",
+      "huella": "96a00652e7dd498a9523facf17cab8d5:-:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
       "estado": "sin_cambio"
     },
     {
@@ -272,6 +280,22 @@
       "md5_ocr": "26bc45ed7e942a7760813325fde1fb98",
       "origen_declarado": "ocr_pendiente_revision",
       "huella": "fb6d0ed59ea2e9fbe374c06bffa0b381:26bc45ed7e942a7760813325fde1fb98:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "rex_808_revision_mochilas",
+      "md5_pdf": "d3501119e71e794634885480785acece",
+      "md5_ocr": "a52e936d9f2954f67ac7350c871fd20c",
+      "origen_declarado": "ocr_pendiente_revision",
+      "huella": "d3501119e71e794634885480785acece:a52e936d9f2954f67ac7350c871fd20c:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
+      "estado": "sin_cambio"
+    },
+    {
+      "slug": "rex_852_reglamentos_internos",
+      "md5_pdf": "dc6d8920ba9efd6154e0e8e1f355e752",
+      "md5_ocr": "68c81a131034a381c291e7ddc8d9f8c6",
+      "origen_declarado": "ocr_pendiente_revision",
+      "huella": "dc6d8920ba9efd6154e0e8e1f355e752:68c81a131034a381c291e7ddc8d9f8c6:ocr_pendiente_revision:3adad40e91e940435c31337aaba6fc22",
       "estado": "sin_cambio"
     }
   ]
