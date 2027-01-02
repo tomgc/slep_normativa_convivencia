@@ -66,11 +66,19 @@ Nueve, uno a la vez. Cada uno deja el sitio funcionando y se evalúa antes de em
 
 Falta probar cómo se ven las páginas y el buscador con esos archivos. Las cifras se vuelven a contar en R al redactar el encargo.
 
-**Cambio del 2027-01-01, decidido por el titular en la sesión 8:** el encargo 3 se hace junto con la parte del 4 que viene de Ley Chile, en `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`. Son 11 de los 25 textos de la §5: los números 1, 5, 7, 8, 9, 10, 12, 13, 14, 23 y 24. El resto del encargo 4 (las circulares, los dictámenes y los protocolos de las cuatro rutas) va después, cuando este se haya evaluado. Las tres decisiones que tomó el titular están en `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`.
+**Cambio del 2027-01-01, decidido por el titular en la sesión 8:** el encargo 3 se hace junto con la parte del 4 que viene de Ley Chile, en `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`. Son 11 de los 25 textos de la §5: los números 1, 5, 7, 8, 9, 10, 12, 13, 14, 23 y 24. El resto del encargo 4 (las circulares, los dictámenes y los protocolos de las cuatro rutas) va después, cuando este se haya evaluado. Las decisiones que tomó el titular están en `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`. **Cumplido y publicado el 2027-01-01** (commit `069b319`).
 
 **Lo que se midió al preparar ese encargo** corrige dos frases de arriba: eran 166 los artículos sin ancla, no 107 (158 por encabezados que no se reconocían y 8 por las notas), y las tres relaciones que se perdían vuelven, ahora como «Modificó los artículos 7 bis y 8 de esta norma».
 
-**Antes de lo que queda del encargo 4:** confirmar que siguen vigentes el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022. Son de la primera carga y la lista maestra los tiene «Sin confirmar».
+**Para lo que queda del encargo 4:** el Dictamen 75, de 2025, y la Resolución Exenta 707, de 2022, siguen vigentes (comprobado el 2027-01-01; las fuentes están en la lista maestra, filas D076 y D107). La preparación de los 12 documentos y del protocolo de Integra, que no está publicado: `50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md`.
+
+**Antes del encargo 5:** las reglas de orden aprobadas en septiembre se escribieron con otros documentos en el sitio, y hay que volver a aprobar tres cosas:
+
+- **Dos temas apuntan a la Ley 20.370,** que se refundió en la Ley General de Educación: embarazo y maternidad, y reconocimiento oficial.
+- **Dos apuntan al Dictamen 78,** que es anterior a la Ley 21.827 y a la Resolución Exenta 808: seguridad escolar y revisión de pertenencias.
+- **Ninguna regla baja lo que quedó sin efecto.** La regla 3 solo ordena lo sustituido. Hoy «acoso escolar» entrega primero la Resolución Exenta 482, sin efecto desde diciembre de 2026.
+
+Además, las filas que llevan a la Ley 21.809 (convivencia, acoso, medidas disciplinarias, participación y encargado de convivencia) tienen que llevar a la Ley General de Educación, que es la que se cita.
 
 Van en este calendario: 1 y 2 la primera semana; 3 la segunda; 4 la tercera; 5 y 6 entre la tercera y la cuarta; 7, 8 y 9 en febrero, con la última semana de holgura.
 

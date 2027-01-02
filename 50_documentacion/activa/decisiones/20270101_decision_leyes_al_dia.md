@@ -2,7 +2,7 @@
 
 > **Destino:** `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`
 > **Fecha:** 2027-01-01, sesión 8. **Autor:** Área de Monitoreo.
-> **Origen:** cuatro decisiones del titular, tomadas de a una, con alternativas y maqueta.
+> **Origen:** cinco decisiones del titular, tomadas de a una, con alternativas y maqueta.
 > **Se construyó en:** `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`.
 
 ---
@@ -64,3 +64,17 @@ decreto, el 241, de 2017.
 **Se decidió** mostrar un aviso con su fuente antes del texto de esos dos artículos. Una
 nota en la ficha no basta: está plegada, y quien cita el artículo no la ve. Los avisos se
 declaran en `avisos_articulos`, en `20_insumos/curaduria/metadatos_curados.json`.
+
+## 5. Lo mismo vale para la Ley General de Educación y la Ley de Subvenciones
+
+Diez artículos más se mostraban como exigibles y todavía tienen plazo o condición: nueve de
+la Ley General de Educación (10, 13, 16 D a 16 H, 16 J y 25) y el 6 de la Ley de
+Subvenciones. Los 16 D a 16 H son el plan de gestión y el reglamento interno: los
+establecimientos subvencionados tienen hasta el 1 de abril de 2027.
+
+**Se decidió** poner en cada uno el mismo aviso de la sección 4. Los textos, lo que se dejó
+fuera y la fecha en que se revisa cada aviso:
+`50_documentacion/andamios/20270101_propuesta_avisos_plazos_v1.md`.
+
+**Regla desde ahora:** al cargar o actualizar una ley se leen sus artículos transitorios, los
+de la ley que la modificó y las notas que Ley Chile muestra junto a cada artículo.

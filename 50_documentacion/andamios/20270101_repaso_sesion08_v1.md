@@ -36,3 +36,22 @@
 - **P4:** quedan 12 documentos y el protocolo de Integra, que no está publicado. Su preparación: `20270101_brief_circulares_protocolos_v1.md`.
 - **Buscador:** resuelve las mismas ocho consultas de diez, pero varias respuestas bajan de lugar (C10, del 8 al 23). El orden es del encargo 5.
 - **Para el 1 de enero de 2028:** el aviso del artículo 10 del Decreto 315 se retira cuando esos límites empiecen a exigirse.
+
+## 4. La publicación
+
+Todo quedó publicado el 2027-01-01 en el commit `069b319`. Se comprobó en el sitio real, no en el reporte: las 56 páginas tienen el mismo contenido que las probadas, las 848 citas que ya existían siguen funcionando (hoy son 1616) y los avisos del Decreto 315 se ven antes del texto, también en un teléfono.
+
+**Para el kit:** la consola niega `git push` y su ensayo aunque el mensaje los pida. El titular tuvo que aprobarlo a mano. Un mensaje que publica tiene que avisarlo antes.
+
+## 5. Segundo repaso, después de publicar
+
+| Qué se supuso | Con qué se midió | Resultado | Qué cambia |
+|---|---|---|---|
+| El Decreto 315 era el único texto que muestra como exigible algo que todavía no lo es | Las notas de Ley Chile de la Ley General de Educación, la Ley de Subvenciones, el Código Penal, el Estatuto Docente y las leyes 19.968, 21.057 y 21.643, en el navegador, y los artículos transitorios de las leyes que están en el sitio | No. Hay diez artículos más: nueve de la Ley General de Educación y uno de la Ley de Subvenciones | Avisos en los diez, aprobados por el titular. Sus textos: `20270101_propuesta_avisos_plazos_v1.md` |
+| Las reglas de orden aprobadas bajan lo que ya no rige | Lectura de la decisión `20260910_decision_precedencia_buscador.md` contra el estado de cada norma | No. Solo ordenan lo sustituido, y cuatro filas apuntan a documentos que ya no rigen | Anotado en la ruta, §3, «Antes del encargo 5» |
+| El borrador de la ruta de violencia y acoso cita el artículo 16 E sin decir que hay plazo | Lectura del borrador | Lo dice en su sección de reglamentos en transición | Nada |
+| El aviso del Decreto 315 se lee bien en un teléfono | Captura a 390 píxeles de ancho | Sí | Nada |
+
+**Se corrigió** la ruta de desarrollo, que daba por pendientes el encargo 3 y la vigencia del Dictamen 75 y de la Resolución Exenta 707.
+
+**Queda para el traspaso:** los avisos con fecha no se retiran solos. Los del 1 de abril de 2027 se revisan ese día; el del artículo 10 del Decreto 315, el 1 de enero de 2028.
