@@ -133,6 +133,8 @@ Las 20 situaciones valen doble: miden el motor con ejemplos que no escribió qui
 
 **El número 25 lo sumó el titular el 2027-01-01:** desde 2025 JUNJI tiene dos protocolos, y la ruta de vulneración de derechos necesita los dos. La delegación para escribir en `20_insumos/` lo incluye.
 
+**La Resolución Exenta 594, de 2019, se suma a la primera carga** (titular, 2027-01-01). Cambió un punto de la 860, la número 3 de la tabla, y el PDF oficial de la 860 no lo trae. La delegación para escribir en `20_insumos/` la incluye.
+
 **Desde el 2027-01-01, el estado de cada texto vive en la lista maestra** (`50_documentacion/activa/50_lista_maestra_documentos.csv`, columna «Tanda de carga» igual a 1) y no en esta tabla. Sus reglas: `50_documentacion/activa/50_biblioteca_documentos.md`.
 
 **Para el encargo 4, siete normas tienen dos versiones.** Ley Chile guarda aparte los cambios que rigen desde el traspaso a cada Servicio Local. En Costa Central el traspaso fue el 1 de julio de 2025, así que pueden regir para sus establecimientos y no para los municipales o particulares. Son la Ley General de Educación, la Ley de Subvenciones, el Estatuto Docente y las leyes 20.529, 20.248, 20.845 y 19.979. Se comparan artículo por artículo antes de cargarlas. **Resuelto el 2027-01-01 para las que están en el sitio:** cambian seis artículos de cuatro normas, y se muestran los dos textos, salvo en el 4 bis de la Ley de Subvenciones, que solo existe para los Servicios Locales. El Estatuto Docente lleva solo un aviso, porque ninguno de sus dos textos sirve completo. Las leyes 20.529 y 20.248 se comparan cuando se carguen.

@@ -2,7 +2,7 @@
 
 > **Destino:** `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`
 > **Fecha:** 2027-01-01, sesión 8. **Autor:** Área de Monitoreo.
-> **Origen:** cinco decisiones del titular, tomadas de a una, con alternativas y maqueta.
+> **Origen:** seis decisiones del titular, tomadas de a una, con alternativas y maqueta.
 > **Se construyó en:** `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/`.
 
 ---
@@ -78,3 +78,23 @@ fuera y la fecha en que se revisa cada aviso:
 
 **Regla desde ahora:** al cargar o actualizar una ley se leen sus artículos transitorios, los
 de la ley que la modificó y las notas que Ley Chile muestra junto a cada artículo.
+
+## 6. Un texto superado por una ley posterior también lo dice
+
+Al comprobar todo otra vez aparecieron documentos que siguen formalmente vigentes, o cuya
+vigencia no se puede confirmar, pero que muestran algo que una ley posterior cambió.
+
+**Se decidió** agregar ocho avisos:
+
+| Dónde | Qué dice |
+|---|---|
+| Dictámenes 52 y 77 | Son anteriores a la Ley 21.809: falta el informe previo de la comisión para expulsar o cancelar la matrícula |
+| Ley 21.128, artículo 1, y Ley 20.845, artículo 2 | Ese procedimiento cambió después, y dónde está el que rige |
+| Ley 20.536, artículo único | El encargado de convivencia es hoy el coordinador de convivencia educativa |
+| Estatuto Docente, artículos 18 M, 18 N, 18 Ñ y 18 S | Pueden estar rigiendo con otro texto, y hay que confirmarlo antes de aplicarlos |
+
+El último no afirma qué texto rige, porque Ley Chile no lo resuelve. La comprobación
+completa: `50_documentacion/andamios/20270101_verificacion_normativa_v1.md`.
+
+**Regla desde ahora:** la pregunta no es solo si un documento rige, sino si una ley posterior
+cambió lo que dice.

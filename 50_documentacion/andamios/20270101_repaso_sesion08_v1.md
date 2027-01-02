@@ -41,7 +41,7 @@
 
 Todo quedó publicado el 2027-01-01 en el commit `069b319`. Se comprobó en el sitio real, no en el reporte: las 56 páginas tienen el mismo contenido que las probadas, las 848 citas que ya existían siguen funcionando (hoy son 1616) y los avisos del Decreto 315 se ven antes del texto, también en un teléfono.
 
-**Para el kit:** la consola niega `git push` y su ensayo aunque el mensaje los pida. El titular tuvo que aprobarlo a mano. Un mensaje que publica tiene que avisarlo antes.
+**Para el kit:** la consola negó el ensayo del envío y el primer envío, y el titular tuvo que aprobarlo a mano. El segundo, con la autorización escrita en la primera línea del mensaje, pasó sin detenerse (commits `6030f62` y `dc23746`). Un mensaje que publica lleva la autorización arriba y avisa que puede pedirla.
 
 ## 5. Segundo repaso, después de publicar
 
@@ -55,3 +55,15 @@ Todo quedó publicado el 2027-01-01 en el commit `069b319`. Se comprobó en el s
 **Se corrigió** la ruta de desarrollo, que daba por pendientes el encargo 3 y la vigencia del Dictamen 75 y de la Resolución Exenta 707.
 
 **Queda para el traspaso:** los avisos con fecha no se retiran solos. Los del 1 de abril de 2027 se revisan ese día; el del artículo 10 del Decreto 315, el 1 de enero de 2028.
+
+## 6. Tercer repaso, al preparar el segundo encargo
+
+| Qué se supuso | Con qué se midió | Resultado | Qué cambia |
+|---|---|---|---|
+| Los diez avisos quedaron publicados como se probaron | Descarga de las 56 páginas del sitio, comparadas con las de la copia | Iguales, y las 1616 citas funcionan | Nada |
+| La 860 rige, aunque en marzo de 2026 se dictó otra circular de parvularia, la 202 | Extracto de la Resolución Exenta 324, de 2026, en el Diario Oficial | Rige: la 324 derogó la 202 y dejó vigente la 860 | La fila D130 cita las dos fuentes |
+| La 594, de 2019, sigue rigiendo | Extracto de la 349, de 2023, y texto de la 651, de 2026 | Sí: ninguna de las dos toca el anexo 5 | La fila D126 pasa a «Vigente» y a la primera carga |
+| Las otras circulares del encargo no cambiaron después | La lista de fuentes de la 852, de diciembre de 2026, que dice cuándo una fue modificada, y dos búsquedas en la web y el Diario Oficial | No han cambiado | Nada en su carga. Regla nueva en `50_biblioteca_documentos.md`, número 11 |
+| En un jardín que no es de JUNJI se aplica su propio protocolo, como dice el aviso aprobado | Capítulo VII, punto 1, y anexo 1 de la 860 | Sí: el reglamento interno tiene que traer uno | Nada |
+
+**Para el encargo:** son 13 documentos y 95 páginas por transcribir, no 12 y 92.

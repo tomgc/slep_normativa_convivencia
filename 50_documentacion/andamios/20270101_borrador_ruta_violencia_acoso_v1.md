@@ -3,7 +3,7 @@
 > **Destino:** `50_documentacion/andamios/20270101_borrador_ruta_violencia_acoso_v1.md`
 > **Fecha:** 2027-01-01, sesión 7. **Autor:** Área de Monitoreo.
 > **Estado:** borrador para la reunión del 13 al 15 de enero. Sin revisar por convivencia y sin firma: No se publica ni entra a `20_insumos/curaduria/`.
-> **Leído para escribirlo:** artículos 10 y 16 A a 16 H de la Ley General de Educación, artículos 173 a 178 del Código Procesal Penal y artículo 3 de la Ley 20.084, en Ley Chile, y la Resolución Exenta 852 en su PDF oficial, todo el 2027-01-01.
+> **Leído para escribirlo:** artículos 10 y 16 A a 16 H de la Ley General de Educación, artículo 6 letra d de la Ley de Subvenciones (sumado al verificar el borrador), artículos 173 a 178 del Código Procesal Penal y artículo 3 de la Ley 20.084, en Ley Chile, y la Resolución Exenta 852 en su PDF oficial, todo el 2027-01-01.
 
 **Cómo usar estas hojas**
 
@@ -24,7 +24,8 @@ Valen para el acoso y para otras agresiones entre estudiantes. Lo que solo vale 
 | **Informar a las familias** que el protocolo se activó, que terminó y qué medidas se tomaron con su hija o hijo. | El del reglamento | Resolución Exenta 852 de 2026, V.9.5 y Anexo 3 |
 | **Investigar.** Se oye a los involucrados y se reciben sus antecedentes. Sin careos y sin repetir relatos de manera innecesaria. | Hasta dos meses | Ley General de Educación, artículo 16 E letra g. Resolución Exenta 852 de 2026, V.9.5 |
 | **Decidir las medidas,** formativas o disciplinarias, en proporción a la falta y a la edad. Una medida disciplinaria exige un procedimiento previo, con derecho a ser oído, a presentar descargos y a pedir que se reconsidere. | El del reglamento | Ley General de Educación, artículos 16 B y 16 E letra i |
-| **Si se expulsa o se cancela la matrícula,** que es excepcional, se informa a la Superintendencia y a la Secretaría Regional Ministerial. | Cinco días hábiles | Ley General de Educación, artículo 16 E letra i |
+| **Antes de expulsar o cancelar la matrícula,** que es excepcional, una comisión elabora un informe: profesor jefe, coordinador de convivencia educativa y un integrante del equipo técnico pedagógico. Decide solo el director, y si se aparta del informe explica por qué en detalle. | Antes de la decisión. La familia puede pedir que se reconsidere | Ley de Subvenciones, artículo 6 letra d, desde el 1 de julio de 2026 |
+| **Si se expulsa o se cancela la matrícula,** se informa a la Superintendencia y a la Secretaría Regional Ministerial. | Cinco días hábiles | Ley General de Educación, artículo 16 E letra i |
 | **Apoyar y registrar.** Medidas pedagógicas o psicosociales para los estudiantes involucrados, y registro de lo evaluado, lo hecho y lo decidido. | Durante todo el proceso | Resolución Exenta 852 de 2026, Anexo 3 |
 
 **Además**

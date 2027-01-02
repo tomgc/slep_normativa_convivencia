@@ -21,6 +21,7 @@
 8. **Si cambia el archivo, la aprobación vuelve a «Pendiente».** Lo que se aprobó era otro texto. Al reemplazar un archivo se actualizan su huella y su fecha de descarga.
 9. **Al cambiar una ley, un decreto o un código por su versión nueva se actualizan tres cosas a la vez:** el PDF, su fila en la lista y sus modificaciones en `20_insumos/curaduria/modificaciones_ley_chile.json`, que se leen de las notas al margen de Ley Chile. Si la versión no coincide, la corrida se detiene. (Se suma con el encargo de las leyes al día, que es el que agrega ese archivo.)
 10. **La lista se comprueba en cada publicación.** Si se contradice o no coincide con el sitio, no se publica (sección 5).
+11. **Antes de cargar una norma se mira qué la cambió y qué tiene plazo.** En una ley: sus artículos transitorios, los de la ley que la modificó y las notas que Ley Chile muestra junto a cada artículo. En una circular: la lista maestra y el Diario Oficial, porque el PDF oficial suele ser el original. En un dictamen o una circular se compara además su contenido con las leyes posteriores: puede no estar derogado y aun así haber quedado superado. Lo que se encuentre va en un aviso antes del texto (decisiones `20270101_decision_leyes_al_dia.md` y `20270101_decision_circulares_orientaciones.md`).
 
 ## 2. Cómo se consigue un documento
 

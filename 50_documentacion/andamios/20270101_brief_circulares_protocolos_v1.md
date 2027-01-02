@@ -11,6 +11,7 @@
 | D060 | Resolución Exenta 852, de 2026, reglamentos internos | 25 | Escaneo | Transcribir en la máquina con macOS y cargar con su rótulo |
 | D130 | Resolución Exenta 860, de 2018, reglamentos de parvularia | 32 | Escaneo | Transcribir y cargar |
 | D128 | Resolución Exenta 651, de 2026, modifica la 860 | 6 | Escaneo | Transcribir y cargar, con su relación con la 860 |
+| D126 | Resolución Exenta 594, de 2019, modifica la 860 | 3 | Escaneo | Transcribir y cargar. La sumó el titular en la decisión 2 |
 | D059 | Resolución Exenta 808, de 2026, revisión de mochilas | 11 | Escaneo | Transcribir y cargar |
 | D105 | Resolución Exenta 193, de 2018, embarazo | 18 | Escaneo | Ver «Direcciones publicadas» |
 | D076 | Dictamen 75, de 2025, situación económica | 10 | Reconocimiento automático del propio PDF | Cargar como transcripción sin revisar |
@@ -21,7 +22,7 @@
 | D133 | Protocolo de vulneración de derechos, JUNJI | 77 | Texto digital | Cargar como orientación |
 | D227 | Protocolo de maltrato y agresiones sexuales, JUNJI | 81 | Texto digital | Cargar como orientación |
 
-Son 12 documentos: seis con texto digital, uno con reconocimiento automático y cinco escaneos (92 páginas por transcribir).
+Son 13 documentos: seis con texto digital, uno con reconocimiento automático y seis escaneos (95 páginas por transcribir).
 
 **No entran:** la Resolución Exenta 812 (D108), porque la que está en el sitio es la misma, página por página, y el protocolo de Integra (D134), que no está publicado.
 
@@ -38,10 +39,18 @@ Son 12 documentos: seis con texto digital, uno con reconocimiento automático y 
 
 ## Decisiones del titular, de a una y con maqueta
 
-1. Cómo se ve un documento que orienta y no obliga. Recomendación: su propio tipo, «Orientación o protocolo», con una línea bajo el título que diga que no es una norma y quién lo emite.
-2. Si la Resolución Exenta 860 muestra aviso en los puntos que cambió la 651. Recomendación: sí, con el mismo formato de «Última modificación».
+1. Cómo se ve un documento que orienta y no obliga. **Resuelta el 2027-01-01:** `50_documentacion/activa/decisiones/20270101_decision_circulares_orientaciones.md`, sección 1.
+2. Cómo se marca en la Resolución Exenta 860 lo que cambió después. **Resuelta el 2027-01-01:** sección 2 del mismo archivo.
 
 ## Riesgos
 
 - La transcripción corre solo en la máquina con macOS (`00_ocr_documentos.R`), y su texto no es una cita hasta que convivencia lo revise.
 - La circular de medidas disciplinarias, anunciada en la Resolución Exenta 852, puede salir antes del encargo. Si sale, entra primero a la lista maestra.
+
+## Lo que se encontró al preparar las decisiones (2027-01-01)
+
+- **La 860 cambió dos veces, no una.** El PDF oficial es el original de 2018. La 594, de 2019, reemplazó el punto ii del anexo 5 (página 30), y la 651, de 2026, agregó el punto 2.2 del capítulo VI, que el original no trae (va en la página 15). Entre medio hubo otras dos, la 301 y la 349, de 2023, que ya no rigen. En marzo de 2026 la Resolución Exenta 202 dictó otra circular de parvularia, y en abril la 324 la derogó y dejó vigente la 860.
+- **Las demás circulares no han cambiado.** La 852, de diciembre de 2026, cita a la 193, la 586, la 808 y la 812 sin modificaciones, y cuando una las tiene lo dice (la 30, «modificada por la 432»). Ley Chile tiene en versión única el extracto de la 707 (1 de enero de 2027) y el de la 586 (agosto de 2025, en una copia). Buscadas además en la web y en el Diario Oficial: no aparece ninguna que las cambie.
+- **El programa no muestra un aviso en una página transcrita.** `avisos_articulos` solo se ve en las normas con artículos, y no avisa que lo ignoró. Falta una línea en `30_procesamiento/34_generar_paginas.R`, probada en una copia.
+- **Los dos protocolos de JUNJI están escritos para sus propios jardines.** Su texto trata aparte a los que administra otro sostenedor. El aviso aprobado necesita una precisión: el manual de transferencia de fondos de JUNJI (Resolución Exenta 1289, de 2025) pide que cada jardín tenga su propio protocolo y cita los de JUNJI como referencia, pero el convenio de los Servicios Locales obliga a cumplir las directrices de JUNJI. El aviso tiene que decir que un jardín con convenio revise además lo que su convenio le exige.
+- **Dos borradores de piezas enlazan a secciones del Dictamen 78 que no existen,** `faq_revision_de_mochilas.md` y `faq_seguridad_y_deteccion.md`. No están publicados.
