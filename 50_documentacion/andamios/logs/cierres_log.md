@@ -943,3 +943,123 @@ mismo criterio de conteo del v05.
 - **Hash de documentación (F7.2):** `32377c7`, 8 rutas: traspaso v06, traspaso v05
   archivado, backlog, índice de encargos y 4 salidas del escáner.
 - **Push:** `por publicar` (`push_autorizado: si`).
+
+## v07 — 2027-01-01
+
+**Instrumento:** `cierre_sesion_autonomo_cc_v21.md` | kit `bb43131`.
+**Sesión cerrada:** 8. **Traspaso:** v07. **Tramo del backlog:** 77→90.
+
+### F0.0 — Kit y normativos
+
+- **Kit:** sincronizado en el PASO A, sin cambios locales y con
+  `rev-list --left-right --count @{u}...HEAD` = `0 0`.
+- **Normativos: al día.** POLITICA `Versión 6.9` y SETTINGS `Versión 57`, con los
+  archivos de `50_documentacion/activa/` idénticos a los de `gobernanza/` del kit.
+
+### Severidades
+
+| condicion | severidad | resultado |
+|---|---|---|
+| F0.0a kit sincronizado y limpio | BLOQUEA | pasa |
+| F0.0b normativos al día | REPARA | pasa |
+| F0.1 repositorio, `traspasos/` y alias de estación | BLOQUEA | pasa |
+| F0.2 paquete único, front matter, delimitadores y placeholders | BLOQUEA | pasa |
+| F0.2 campos derivados con valor o `raiz_proyecto` | ADVIERTE | pasa |
+| F0.3 guardia de repositorio | BLOQUEA | pasa |
+| F0.4 correlativo triple v07 | BLOQUEA | pasa |
+| F0.5 entradas contadas = declaradas (14) | BLOQUEA | pasa |
+| F0.5 numeración provisional contigua | BLOQUEA | pasa |
+| F0.5 desplazamiento `k` = 0 | REPARA | pasa |
+| F0.5 `sesion_nueva` | ADVIERTE | pasa |
+| F0.5 `fecha_cierre` | ADVIERTE | pasa |
+| F0.5bis reparto contra disco | BLOQUEA | pasa |
+| F0.5ter `recuento_tematico: diferido` | REPARA | pasa |
+| F0.6 `settings_version` | BLOQUEA | pasa |
+| F0.6 `compuerta_dudas` (9) | BLOQUEA | pasa |
+| F0.6 `fuera_del_repositorio` (6) | BLOQUEA | pasa |
+| F0.7 destinos del cierre limpios | BLOQUEA | pasa |
+| F0.7bis archivos que no deben entrar a git | BLOQUEA | pasa |
+| F0.8 marcadores del bloque ESTADO | BLOQUEA | pasa |
+| F2 encabezados estructurales únicos | BLOQUEA | pasa |
+| F2 formato de la fila del resumen | REPARA | pasa |
+| F2 columna Modelo de la fila del resumen | ADVIERTE | advertencia: el paquete no declara el modelo; se escribió `Opus 5.6`, el que ejecutó el cierre |
+| F3 catálogo aplicable sin disparo | ADVIERTE | pasa |
+| F3 cifras sin rótulo | ADVIERTE | advertencia: celdas de conteo del Resumen y del Delta sin rótulo en el catálogo, séptima aparición (R14 a R16 propuestos en el log v03) |
+| I1 numeración contigua 1→90 | BLOQUEA | pasa |
+| I2 cuadratura | BLOQUEA | pasa |
+| I2ter recuento diferido intacto | BLOQUEA | pasa |
+| I3 filas del resumen | BLOQUEA | pasa |
+| I4 magnitudes viejas | ADVIERTE | advertencia: 5 apariciones en el backlog, las 5 históricas legítimas |
+| I5 autorreferencias | ADVIERTE | pasa |
+| I6 gobernanza | BLOQUEA | pasa |
+| I7 un solo traspaso vigente | BLOQUEA | pasa |
+| IE1 encargos fuera de un expediente | ADVIERTE | pasa |
+| IE2 fichas válidas | ADVIERTE | pasa |
+| IE3 índice de encargos | REPARA | reparada: expediente `20270101_leyes_bien_leidas` en `auditado` → `cerrado` |
+| IE4 raíz de `andamios/` sin encargos | ADVIERTE | pasa |
+| F7.1 rutas excluidas en el staging | BLOQUEA | pasa |
+| F8 distribución idéntica | BLOQUEA | pasa |
+
+### Renumeración
+
+`renumeracion: sin desplazamiento`. Última entrada en disco 76, primera
+provisional 77. Patrón de entrada: `^[0-9]+\. `.
+
+`reparacion: índice de encargos — expediente en auditado → cerrado (regenerado, 1 fila cambiada)`.
+
+### F3 — Disparos por rótulo del catálogo
+
+Catálogo aplicable heredado del v06: {R2, R5, R6}. Los tres disparan, con el
+mismo criterio de conteo del v06.
+
+| ID | Rótulo | Disparos |
+|---|---|---:|
+| R2 | Mapa de tramos (celdas `tramo N→M` del Delta) | 7 |
+| R5 | Encabezado del Detalle cronológico | 1 |
+| R6 | Cabecera del Resumen estadístico por sesión | 1 |
+| — | Cero disparos: R1, R3, R4, R7, R8, R9, R10, R11 | 0 |
+| — | Fuera del catálogo por declaración (`diferido`): R12, R13 | — |
+
+**Catálogo aplicable para el cierre siguiente: {R2, R5, R6}.**
+
+### F4 — Invariantes
+
+- **I1:** 90 entradas contiguas. **I2:** 17 + 15 + 10 + 10 + 10 + 14 + 14 = 90,
+  igual al Total. **I3:** 6 → 7 filas de sesión.
+- **I2ter:** la tabla de Clasificación temática queda idéntica. Sigue sin columna
+  N, así que no hay suma que comparar y el recuento diferido es legítimo.
+- **Reparto archivado:** 77 corpus_insumos; 78 sitio_navegacion; 79 corpus_insumos;
+  80 ocr_curaduria; 81 ocr_curaduria; 82 ocr_curaduria; 83 corpus_insumos;
+  84 gobernanza_docs; 85 corpus_insumos; 86 gobernanza_docs; 87 gobernanza_docs;
+  88 gobernanza_docs; 89 corpus_insumos; 90 contenido_interpretativo.
+- **I4, las 5 apariciones:** las filas de las sesiones 6 y 7 del Resumen, el
+  encabezado de la sesión 7, el número de la entrada 76 y el `tramo 63→76` de la
+  fila v06 del Delta. El `7,76` de la entrada 38 es un contraste de color, no una
+  magnitud del backlog.
+- **IE1 e IE4:** 0 archivos de encargo fuera de `encargos/`.
+- **IE2:** `fichas: 2 | validas: 2 | invalidas: 0 | interrumpidas: 0`.
+- **IE3:** índice regenerado, `filas_cambiadas: 1`.
+
+### Desviaciones declaradas
+
+1. La fila del resumen se insertó tras la última fila de sesión y se recalculó el
+   pie Total (6 → 7 y 76 → 90), como en los cierres anteriores: la tabla termina
+   en dos filas que no son de sesión.
+2. El renombrado del traspaso v06 se retiró del staging antes de F7.1 y se volvió
+   a agregar en F7.2, para que el commit de trabajo no lo arrastrara.
+
+### Commits y push
+
+- **Hash de trabajo (F7.1):** `917cc53`, 9 rutas:
+  `50_documentacion/activa/50_lista_maestra_documentos.csv`,
+  `50_documentacion/activa/50_ruta_desarrollo.md`,
+  `50_documentacion/activa/decisiones/20270101_decision_leyes_al_dia.md`,
+  `50_documentacion/andamios/20270101_brief_circulares_protocolos_v1.md`,
+  `50_documentacion/andamios/20270101_repaso_sesion08_v1.md`,
+  `50_documentacion/andamios/20270101_verificacion_normativa_v1.md`,
+  `50_documentacion/andamios/registro_errores_sesion08.md`,
+  `50_documentacion/encargos/202701/20270101_leyes_bien_leidas/50_evaluacion.md` y
+  `CLAUDE.md`.
+- **Hash de documentación (F7.2):** `683f966`, 8 rutas: traspaso v07, traspaso v06
+  archivado, backlog, índice de encargos y 4 salidas del escáner.
+- **Push:** `por publicar` (`push_autorizado: si`).
