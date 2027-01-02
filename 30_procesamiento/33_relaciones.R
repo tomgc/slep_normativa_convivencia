@@ -11,7 +11,7 @@
 # que dice una ley, en un sitio institucional, es exactamente el riesgo que este
 # proyecto existe para no correr.
 #
-# Tres tipos, cada uno medible y auditable:
+# Cada tipo es medible y auditable:
 #
 #   (La explicacion describe el rol del DESTINO de la relacion, porque el destino
 #    es lo que rotula el enlace en la pagina. Redactada desde el sujeto se leia al
@@ -20,6 +20,9 @@
 #   sustitucion  Se lee del campo `vigencia`, que a su vez sale de la curaduria
 #                humana con procedencia obligatoria. Es la relacion mas fuerte:
 #                cambia que norma hay que aplicar.
+#   modificacion La norma B cambio articulos de la norma A. Lo dicen las notas al margen
+#                de Ley Chile, guardadas como dato (10_utils/10_ley_chile.R). Antes se
+#                leia de rebote, como una cita, porque la nota venia dentro del texto.
 #   remision     La norma A cita el numero de la norma B en el texto de uno de
 #                sus articulos. Se mide con un patron por norma que exige la
 #                PALABRA del tipo junto al numero ("ley 20.370", "dictamen N° 65"),
@@ -133,6 +136,35 @@ rel_grupo <- unlist(lapply(normas, function(n) {
          fuente = n$grupo_acto$fuente)
   })
 }), recursive = FALSE)
+
+# ---- (2ter) Modificacion ------------------------------------------------------
+# Las dos puntas se unen por el identificador de Ley Chile y no por el nombre: hay mas de
+# un «Decreto 19». Los articulos se nombran si son pocos; si son muchos, se cuentan.
+MAX_ARTICULOS_NOMBRADOS <- 4L
+ID_LEY_CHILE <- unlist(lapply(normas, function(n) n$id_ley_chile))
+en_palabras <- function(x) if (length(x) < 2L) x else
+  paste(paste(x[-length(x)], collapse = ", "), "y", x[length(x)])
+numero_de_etiqueta <- function(x) gsub("[\u00b0\u00ba]", "", sub("^Art[i\u00ed]culo\\s+", "", x))
+
+rel_modificacion <- list()
+for (a in normas) {
+  quien <- lapply(a$articulos, function(s) unlist(lapply(s$modificaciones, function(m) m$id_ley_chile)))
+  for (slug_b in names(ID_LEY_CHILE)) {
+    tocados <- a$articulos[vapply(quien, function(q) ID_LEY_CHILE[[slug_b]] %in% q, logical(1))]
+    if (length(tocados) == 0L || identical(slug_b, a$slug)) next
+    ids <- vapply(tocados, function(s) s$id, character(1))
+    numeros <- numero_de_etiqueta(vapply(tocados, function(s) s$etiqueta, character(1)))
+    cuales <- if (length(ids) == 1L) c("el artículo", "su artículo")
+              else if (length(ids) <= MAX_ARTICULOS_NOMBRADOS) c("los artículos", "sus artículos")
+    cuales <- if (is.null(cuales)) sprintf(c("%d artículos", "%d de sus artículos"), length(ids))
+              else paste(cuales, en_palabras(numeros))
+    rel_modificacion <- c(rel_modificacion, list(
+      list(desde = a$slug, hacia = slug_b, tipo = "modificacion", articulos = I(ids),
+           explicacion = sprintf("Modificó %s de esta norma.", cuales[1])),
+      list(desde = slug_b, hacia = a$slug, tipo = "modificacion", articulos = I(ids),
+           explicacion = sprintf("Esta norma modificó %s.", cuales[2]))))
+  }
+}
 
 # ---- (2) Remision textual ----------------------------------------------------
 # Se recorre articulo por articulo para poder decir EN CUAL se cita, que es la
@@ -304,7 +336,7 @@ for (a in normas) {
   }
 }
 
-todas <- c(rel_sustitucion, rel_sustituye, rel_grupo, rel_remision, rel_tema)
+todas <- c(rel_sustitucion, rel_sustituye, rel_grupo, rel_modificacion, rel_remision, rel_tema)
 
 # ---- Supresion intra-grupo ---------------------------------------------------
 # Entre miembros de un mismo acto administrativo el UNICO vinculo legitimo es el
@@ -368,10 +400,10 @@ if (length(descartadas) > 0L) {
 }
 
 por_tipo <- table(factor(vapply(todas, function(r) r$tipo, character(1)),
-                         levels = c("sustitucion", "grupo_acto", "remision", "tema")))
-log_msg(sprintf("Relaciones: %d en total — %d sustitucion, %d mismo acto, %d remision, %d tema.",
+                         levels = c("sustitucion", "grupo_acto", "modificacion", "remision", "tema")))
+log_msg(sprintf("Relaciones: %d en total — %d sustitucion, %d mismo acto, %d modificacion, %d remision, %d tema.",
                 length(todas), por_tipo[["sustitucion"]], por_tipo[["grupo_acto"]],
-                por_tipo[["remision"]], por_tipo[["tema"]]),
+                por_tipo[["modificacion"]], por_tipo[["remision"]], por_tipo[["tema"]]),
         origen = ORIGEN)
 
 escribir_atomico(

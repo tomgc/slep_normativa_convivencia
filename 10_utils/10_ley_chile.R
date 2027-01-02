@@ -69,3 +69,48 @@ leer_modificaciones <- function(ruta = RUTA_MODIFICACIONES) {
   }
   x
 }
+
+# ---- Lo que se agrega a cada norma -------------------------------------------
+# Pone en la norma su identificador en Ley Chile y, en cada artículo, qué normas lo
+# modificaron, de la más antigua a la más nueva. Se detiene si la versión guardada no es
+# la del PDF (se cambió el documento y no sus modificaciones, o al revés) o si nombra un
+# artículo que la norma no tiene.
+con_modificaciones <- function(n, datos) {
+  d <- datos[["normas"]][[n[["slug"]]]]
+  if (is.null(d)) return(n)
+  if (!identical(d[["version"]], n[["version"]])) {
+    stop(sprintf(paste0("%s: el PDF es la versión del %s y sus modificaciones son de la versión del %s.\n",
+                        "  Hay que actualizar las dos cosas a la vez: el PDF y %s."),
+                 n[["slug"]], if (is.null(n[["version"]])) "(sin fecha)" else n[["version"]],
+                 d[["version"]], basename(RUTA_MODIFICACIONES)), call. = FALSE)
+  }
+  ids <- vapply(n[["articulos"]], function(a) a[["id"]], character(1))
+  sobran <- setdiff(names(d[["articulos"]]), ids)
+  if (length(sobran) > 0L) {
+    stop(sprintf("%s: %s nombra artículos que la norma no tiene: %s.", n[["slug"]],
+                 basename(RUTA_MODIFICACIONES), paste(sobran, collapse = ", ")), call. = FALSE)
+  }
+  n[["id_ley_chile"]] <- d[["id_ley_chile"]]
+  n[["articulos"]] <- lapply(n[["articulos"]], function(a) {
+    m <- d[["articulos"]][[a[["id"]]]]
+    if (length(m) == 0L) return(a)
+    a[["modificaciones"]] <- lapply(names(m), function(k) {
+      d <- datos[["modificatorias"]][[k]]
+      c(list(norma = k), d[intersect(names(d), c("publicada", "id_ley_chile"))], list(donde = m[[k]]))
+    })
+    fechas <- vapply(a[["modificaciones"]], function(x) x[["publicada"]], character(1))
+    a[["modificaciones"]] <- a[["modificaciones"]][order(fechas, method = "radix")]
+    a
+  })
+  n
+}
+
+# La más nueva. Si dos normas se publicaron el mismo día, las dos.
+ultima_modificacion <- function(articulo) {
+  m <- articulo[["modificaciones"]]
+  if (length(m) == 0L) return(list())
+  fechas <- vapply(m, function(x) x[["publicada"]], character(1))
+  m[fechas == max(fechas)]
+}
+
+enlace_ley_chile <- function(id) paste0("https://www.bcn.cl/leychile/navegar?idNorma=", id)

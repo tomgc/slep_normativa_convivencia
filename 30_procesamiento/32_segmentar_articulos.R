@@ -20,6 +20,7 @@ instalar_si_falta(c("jsonlite", "fs", "stringi", "here"))
 source(here::here("10_utils", "10_configuracion.R"))
 source(here::here("10_utils", "10_curaduria.R"))
 source(here::here("10_utils", "10_anclas.R"))
+source(here::here("10_utils", "10_ley_chile.R"))
 
 ORIGEN <- "32_segmentar"
 
@@ -505,6 +506,8 @@ construir_norma <- function(meta) {
     # acto. Lo consume 33_relaciones.R para no emitir vinculos dentro del grupo
     # y para dirigir a la resolucion toda cita de terceros al acto.
     grupo_acto = grupo_acto_de(slug),
+    # De la ficha de Ley Chile, en la primera pagina: desde cuando rige esta version.
+    version = fecha_de_ficha(cabecera, "version"),
     paginas = meta$paginas,
     pdf = paste0(slug, ".pdf"),
     sin_capa_texto = isTRUE(meta$sin_capa_texto),
@@ -541,6 +544,10 @@ paginas_sitio <- c(
 congeladas <- aplicar_anclas_publicadas(
   normas, paginas_sitio, leer_anclas_publicadas(ruta_datos("anclas_publicadas.json")))
 normas <- congeladas[["normas"]]
+
+# Que norma modifico cada articulo. Va despues de las anclas porque se declara con ellas.
+MODIFICACIONES <- leer_modificaciones()
+normas <- lapply(normas, con_modificaciones, datos = MODIFICACIONES)
 log_msg(sprintf("Anclas publicadas: %d de norma, todas conservadas; %d nuevas y %d páginas nuevas.",
                 sum(lengths(congeladas[["lista"]][["normas"]])), congeladas[["nuevas"]],
                 congeladas[["paginas_nuevas"]]), origen = ORIGEN)

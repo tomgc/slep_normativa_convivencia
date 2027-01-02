@@ -26,6 +26,7 @@
 source(here::here("10_utils", "10_utils.R"))
 instalar_si_falta(c("jsonlite", "fs", "here", "stringi", "yaml"))
 source(here::here("10_utils", "10_configuracion.R"))
+source(here::here("10_utils", "10_ley_chile.R"))
 
 ORIGEN <- "34_generar_paginas"
 
@@ -163,7 +164,7 @@ norma_en_listado <- function(n, ademas = NULL) c(
 # temas: medidas disciplinarias", y el buscador dejaria de responder sobre texto
 # legal para responder sobre sus propios metadatos.
 #
-# Orden: sustitucion > mismo acto > remision > tema. Es orden de fuerza juridica,
+# Orden: sustitucion > mismo acto > modificacion > remision > tema. Es orden de fuerza juridica,
 # no de similitud: que una norma haya sido sustituida cambia cual hay que
 # aplicar; que otro archivo sea el mismo acto cambia que hay que leer para tener
 # el acto completo; que comparta temas solo sugiere donde seguir leyendo.
@@ -180,6 +181,7 @@ bloque_relacionados <- function(n) {
   por <- function(t) Filter(function(r) identical(r$tipo, t), propias)
   sus <- por("sustitucion")
   gru <- por("grupo_acto")
+  mod <- por("modificacion")
   rem <- por("remision")
   tem <- por("tema")
   tem <- tem[order(-vapply(tem, function(r) r$n_temas, integer(1)),
@@ -194,7 +196,7 @@ bloque_relacionados <- function(n) {
   #
   # Una norma aparece una sola vez, con todos sus vinculos, y si dejo de regir o quedo
   # anterior a una ley, eso va primero: nadie deberia enterarse despues de abrirla.
-  vinculos <- c(sus, gru, rem, tem)
+  vinculos <- c(sus, gru, mod, rem, tem)
   hacia <- vapply(vinculos, function(r) r$hacia, character(1))
   item <- function(destino) sprintf(
     '<li><p class="norma-nombre">%s</p><p class="linea">%s</p></li>',
@@ -216,9 +218,32 @@ bloque_relacionados <- function(n) {
     if (omitidas > 0L)
       sprintf('<p class="procedencia">Se muestran las %d normas con más temas en común. Hay %d más con menos.</p>',
               TOPE_RELACIONES_TEMA, omitidas) else NULL,
-    '<p class="procedencia">Estos vínculos los calcula un programa a partir de la vigencia declarada, las citas y los temas de cada norma. No son una lectura interpretativa.</p>',
+    '<p class="procedencia">Estos vínculos los calcula un programa a partir de la vigencia declarada, las modificaciones que informa Ley Chile, las citas y los temas de cada norma. No son una lectura interpretativa.</p>',
     "```",
     "")
+}
+
+# ---- Bajo el nombre de un articulo --------------------------------------------
+# slug de cada norma del sitio, por su identificador en Ley Chile. Se llena en la corrida.
+SLUG_LEY_CHILE <- new.env(parent = emptyenv())
+
+# "Ley 21.809, de 2026", con enlace a su pagina si esta en el sitio y, si no, a Ley Chile.
+enlace_modificatoria <- function(m) {
+  nombre <- sub(", de [0-9]{4}$", "", m$norma)
+  slug <- if (is.null(m$id_ley_chile)) NULL else SLUG_LEY_CHILE[[as.character(m$id_ley_chile)]]
+  destino <- if (!is.null(slug)) paste0(slug, ".html")
+             else if (!is.null(m$id_ley_chile)) enlace_ley_chile(m$id_ley_chile)
+  paste0(if (is.null(destino)) nombre else sprintf('<a href="%s">%s</a>', destino, nombre),
+         sub("^.*(, de [0-9]{4})$", "\\1", m$norma))
+}
+
+# Fuera del indice de busqueda: si entrara, buscar "ley 21.809" devolveria cada articulo
+# que esa ley toco y no la ley.
+linea_modificacion <- function(a) {
+  m <- ultima_modificacion(a)
+  if (length(m) == 0L) return(NULL)
+  sprintf('<p class="linea" data-pagefind-ignore>Última modificación: %s</p>',
+          paste(vapply(m, enlace_modificatoria, character(1)), collapse = " y "))
 }
 
 # ---- Pagina de una norma ----------------------------------------------------
@@ -432,6 +457,7 @@ pagina_norma <- function(n) {
     c(encabezado_articulo(a),
       "",
       "```{=html}",
+      linea_modificacion(a),
       sprintf('<div class="articulo" id="cuerpo-%s">', a$id),
       parrafos_html(a$texto),
       "</div>",
@@ -1198,6 +1224,8 @@ RELACIONES <- jsonlite::fromJSON(ruta_datos("relaciones.json"),
                                  simplifyDataFrame = FALSE)$relaciones
 
 for (n in normas) assign(n$slug, nombre_corto(n), envir = NOMBRES)
+for (n in normas) if (!is.null(n$id_ley_chile))
+  assign(as.character(n$id_ley_chile), n$slug, envir = SLUG_LEY_CHILE)
 for (n in normas) if (n$vigencia$estado %in% ESTADOS_CON_AVISO)
   assign(n$slug, n$vigencia$rotulo, envir = ESTADO_CON_AVISO)
 

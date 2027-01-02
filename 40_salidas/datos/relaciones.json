@@ -266,10 +266,11 @@
       "explicacion": "Comparten 2 temas: Medidas disciplinarias, reconocimiento oficial."
     }
   ],
-  "n_relaciones": 554,
+  "n_relaciones": 562,
   "por_tipo": {
     "sustitucion": 2,
     "grupo_acto": 2,
+    "modificacion": 8,
     "remision": 48,
     "tema": 502
   },
@@ -301,6 +302,62 @@
       "tipo": "grupo_acto",
       "explicacion": "Es la resolución del mismo acto administrativo.",
       "fuente": "indagación del 2026-08-25 (50_documentacion/andamios/20260825_indagacion_pre_cierre.md, §1.3): los dos PDF son el mismo acto administrativo, la Resolución Exenta N° 482, de 22 de junio de 2018, de la Superintendencia de Educación. rex_482_instrucciones_reglamentos_internos es la resolución propiamente tal (1 página, con capa de texto) y rex_482_reglamentos_b es el cuerpo de la circular que ella aprueba (48 páginas, escaneadas). Declarado por el equipo el 2026-08-26."
+    },
+    {
+      "desde": "ley_19979_jornada_escolar_completa",
+      "hacia": "ley_20845_inclusion_escolar",
+      "tipo": "modificacion",
+      "articulos": ["art-7-bis", "art-8"],
+      "explicacion": "Modificó los artículos 7 bis y 8 de esta norma."
+    },
+    {
+      "desde": "ley_20845_inclusion_escolar",
+      "hacia": "ley_19979_jornada_escolar_completa",
+      "tipo": "modificacion",
+      "articulos": ["art-7-bis", "art-8"],
+      "explicacion": "Esta norma modificó sus artículos 7 bis y 8."
+    },
+    {
+      "desde": "ley_19979_jornada_escolar_completa",
+      "hacia": "ley_21809_convivencia_educativa",
+      "tipo": "modificacion",
+      "articulos": ["art-7"],
+      "explicacion": "Modificó el artículo 7 de esta norma."
+    },
+    {
+      "desde": "ley_21809_convivencia_educativa",
+      "hacia": "ley_19979_jornada_escolar_completa",
+      "tipo": "modificacion",
+      "articulos": ["art-7"],
+      "explicacion": "Esta norma modificó su artículo 7."
+    },
+    {
+      "desde": "dfl_1_estatuto_asistentes_educacion",
+      "hacia": "ley_19979_jornada_escolar_completa",
+      "tipo": "modificacion",
+      "articulos": ["art-7", "art-7-bis", "art-24", "art-69-bis", "art-23-transitorio"],
+      "explicacion": "Modificó 5 artículos de esta norma."
+    },
+    {
+      "desde": "ley_19979_jornada_escolar_completa",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "tipo": "modificacion",
+      "articulos": ["art-7", "art-7-bis", "art-24", "art-69-bis", "art-23-transitorio"],
+      "explicacion": "Esta norma modificó 5 de sus artículos."
+    },
+    {
+      "desde": "dfl_1_estatuto_asistentes_educacion",
+      "hacia": "ley_21809_convivencia_educativa",
+      "tipo": "modificacion",
+      "articulos": ["art-8-bis", "art-37"],
+      "explicacion": "Modificó los artículos 8 bis y 37 de esta norma."
+    },
+    {
+      "desde": "ley_21809_convivencia_educativa",
+      "hacia": "dfl_1_estatuto_asistentes_educacion",
+      "tipo": "modificacion",
+      "articulos": ["art-8-bis", "art-37"],
+      "explicacion": "Esta norma modificó sus artículos 8 bis y 37."
     },
     {
       "desde": "ley_19979_jornada_escolar_completa",

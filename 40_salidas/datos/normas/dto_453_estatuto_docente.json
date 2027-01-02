@@ -18,12 +18,13 @@
   },
   "avisos": [],
   "grupo_acto": null,
+  "version": "2022-03-07",
   "paginas": 41,
   "pdf": "dto_453_estatuto_docente.pdf",
   "sin_capa_texto": false,
   "origen_texto": "capa_texto_pdf",
   "fuente_origen_texto": null,
-  "notas_ficha": [],
+  "notas_ficha": ["Artículo 11: dice «reo» porque así se publicó. La Ley 19.047, artículo 9, modificado por las leyes 19.114 y 19.158, ordenó reemplazar esa palabra por «procesado», «inculpado», «condenado», «demandado» o «ejecutado», o mantenerla, según corresponda, y cambiar «encargatoria de reo» por «auto de procesamiento». Lo advierte Ley Chile en una nota.", "Artículo 9: repite «Decreto Supremo decreto supremo» porque el cambio que le hizo el Decreto 215, publicado el 5 de enero de 2012, no suprimió la frase anterior. Lo advierte Ley Chile en una nota."],
   "marca_revisar": [],
   "n_articulos": 187,
   "n_segmentos": 188,
@@ -44,13 +45,29 @@
       "id": "art-2",
       "etiqueta": "Artículo 2°",
       "es_articulo": true,
-      "texto": "Artículo 2° Asimismo, en los términos del artículo 1° del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, este reglamento será aplicable a los profesionales de la educación que ocupen cargos directivos y técnico-pedagógicos que por su naturaleza requieran ser servidos por estos profesionales y que se desempeñen en los departamentos de administración de educación municipal."
+      "texto": "Artículo 2° Asimismo, en los términos del artículo 1° del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, este reglamento será aplicable a los profesionales de la educación que ocupen cargos directivos y técnico-pedagógicos que por su naturaleza requieran ser servidos por estos profesionales y que se desempeñen en los departamentos de administración de educación municipal.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-3",
       "etiqueta": "Artículo 3°",
       "es_articulo": true,
-      "texto": "Artículo 3° Este Reglamento regula: a. Los requisitos, deberes, derechos y obligaciones de carácter profesional comunes a todos los profesionales de la educación mencionados en el artículo 1° del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación; b. La carrera de los profesionales de la educación que se desempeñen en el sector municipal; y c. El contrato de los profesionales de la educación que se desempeñan en establecimientos educacionales particulares sean subvencionados o no y los administrados de acuerdo a lo dispuesto en el Decreto Ley N° 3.166."
+      "texto": "Artículo 3° Este Reglamento regula: a. Los requisitos, deberes, derechos y obligaciones de carácter profesional comunes a todos los profesionales de la educación mencionados en el artículo 1° del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación; b. La carrera de los profesionales de la educación que se desempeñen en el sector municipal; y c. El contrato de los profesionales de la educación que se desempeñan en establecimientos educacionales particulares sean subvencionados o no y los administrados de acuerdo a lo dispuesto en el Decreto Ley N° 3.166.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-4",
@@ -68,7 +85,15 @@
       "id": "art-6",
       "etiqueta": "Artículo 6°",
       "es_articulo": true,
-      "texto": "Artículo 6° Se aplicará a los profesionales de la educación de establecimientos educacionales particulares pagados, reconocidos oficialmente, lo referente a derechos, deberes, requisitos y obligaciones de carácter profesional y lo atingente a su contrato de trabajo contenidos respectivamente en los Títulos I, II, con excepción del Párrafo VII y el inciso tercero del artículo 50° del Párrafo IX; y los párrafos I, II, con excepción de los tres incisos finales del artículo 151 y artículo 152; IV con excepción del artículo 158, VI y VII con excepción del artículo 163 del TITULO IV."
+      "texto": "Artículo 6° Se aplicará a los profesionales de la educación de establecimientos educacionales particulares pagados, reconocidos oficialmente, lo referente a derechos, deberes, requisitos y obligaciones de carácter profesional y lo atingente a su contrato de trabajo contenidos respectivamente en los Títulos I, II, con excepción del Párrafo VII y el inciso tercero del artículo 50° del Párrafo IX; y los párrafos I, II, con excepción de los tres incisos finales del artículo 151 y artículo 152; IV con excepción del artículo 158, VI y VII con excepción del artículo 163 del TITULO IV.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 2"
+        }
+      ]
     },
     {
       "id": "art-7",
@@ -86,13 +111,29 @@
       "id": "art-9",
       "etiqueta": "Artículo 9°",
       "es_articulo": true,
-      "texto": "Artículo 9° Están legalmente habilitados para ejercer la función docente los que se hubieren inscrito en su oportunidad en el Registro correspondiente del Colegio de Profesores según lo prescrito en el Decreto Ley N° 678 de 1974 o tuvieren autorización del Ministerio de Educación según lo dispuesto en el Decreto con\n\nFuerza de Ley N° 29 de 1981 de Educación y en el Decreto Supremo decreto supremo Nº 352 de 2003, del Ministerio de Educación, que reglamenta el ejercicio de la función docente. En el caso de la enseñanza media, estarán también autorizados para ejercer la función docente quienes estén en posesión de un título profesional o licenciatura de al menos 8 semestres, de una universidad acreditada, en un área afín a la especialidad que impartan, de acuerdo a lo establecido en el artículo 46, letra g) del decreto con fuerza de ley Nº 2, de 2009, del Ministerio de Educación."
+      "texto": "Artículo 9° Están legalmente habilitados para ejercer la función docente los que se hubieren inscrito en su oportunidad en el Registro correspondiente del Colegio de Profesores según lo prescrito en el Decreto Ley N° 678 de 1974 o tuvieren autorización del Ministerio de Educación según lo dispuesto en el Decreto con\n\nFuerza de Ley N° 29 de 1981 de Educación y en el Decreto Supremo decreto supremo Nº 352 de 2003, del Ministerio de Educación, que reglamenta el ejercicio de la función docente. En el caso de la enseñanza media, estarán también autorizados para ejercer la función docente quienes estén en posesión de un título profesional o licenciatura de al menos 8 semestres, de una universidad acreditada, en un área afín a la especialidad que impartan, de acuerdo a lo establecido en el artículo 46, letra g) del decreto con fuerza de ley Nº 2, de 2009, del Ministerio de Educación.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 4; Art. ÚNICO N° 3"
+        }
+      ]
     },
     {
       "id": "art-10",
       "etiqueta": "Artículo 10°",
       "es_articulo": true,
-      "texto": "Artículo 10° No obstante lo dispuesto anteriormente, los profesionales de la educación están afectos a las siguientes inhabilidades para ejercer sus labores docentes. a. Las contempladas en el artículo 9° de la Constitución Política de la República de Chile, que impide a los responsables de conductas terroristas por un plazo de quince (15) años ejercer funciones o cargos públicos sean o no de elección popular, o de Rector o Director de establecimiento de educación o para ejercer en ellos funciones de enseñanza.\n\nb. Las generales contempladas en el Código Penal de inhabilitación absoluta o especial perpetua para cargos y oficios públicos, derechos políticos y profesiones titulares y la de inhabilitación absoluta o especial temporal para cargos y oficios públicos y profesiones titulares, en los casos y respecto de las personas a las que se apliquen estas penas ya sea como principales o accesorias, según lo dispuesto en dicho cuerpo legal.\n\nc. Las especiales contempladas en el artículo 4° del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación de inhabilidad para ejercer labores docentes cuando hayan sido condenado por los delitos de aborto, rapto, violación, estupro, incesto, corrupción de menores y otros actos deshonestos, ultrajes públicos a las buenas costumbres, homicidio o infanticidio."
+      "texto": "Artículo 10° No obstante lo dispuesto anteriormente, los profesionales de la educación están afectos a las siguientes inhabilidades para ejercer sus labores docentes. a. Las contempladas en el artículo 9° de la Constitución Política de la República de Chile, que impide a los responsables de conductas terroristas por un plazo de quince (15) años ejercer funciones o cargos públicos sean o no de elección popular, o de Rector o Director de establecimiento de educación o para ejercer en ellos funciones de enseñanza.\n\nb. Las generales contempladas en el Código Penal de inhabilitación absoluta o especial perpetua para cargos y oficios públicos, derechos políticos y profesiones titulares y la de inhabilitación absoluta o especial temporal para cargos y oficios públicos y profesiones titulares, en los casos y respecto de las personas a las que se apliquen estas penas ya sea como principales o accesorias, según lo dispuesto en dicho cuerpo legal.\n\nc. Las especiales contempladas en el artículo 4° del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación de inhabilidad para ejercer labores docentes cuando hayan sido condenado por los delitos de aborto, rapto, violación, estupro, incesto, corrupción de menores y otros actos deshonestos, ultrajes públicos a las buenas costumbres, homicidio o infanticidio.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-11",
@@ -140,13 +181,41 @@
       "id": "art-18",
       "etiqueta": "Artículo 18°",
       "es_articulo": true,
-      "texto": "Artículo 18° La función docente directiva es aquella de carácter profesional de nivel superior que, sobre la base de una formación y experiencia docente específica para la función se ocupa de lo atinente a la dirección, administración, supervisión y coordinación de la educación y que conlleva tuición y responsabilidad adicionales directas sobre el personal docente, paradocente, administrativo, auxiliar o de servicios menores y respecto de los alumnos. Se considerará también como formación y experiencia docente específica para la función la de quienes estén en posesión de un título profesional o licenciatura de al menos ocho semestres y hayan ejercido funciones docentes al menos durante tres años en un establecimiento educacional. Sin perjuicio de lo establecido en el inciso anterior, la función principal del director de un establecimiento educacional será dirigir y liderar el proyecto educativo institucional. Los directores de establecimientos educacionales, para dar cumplimiento a las funciones a que se refiere el inciso precedente, y para asegurar la calidad del trabajo educativo, contarán en el ámbito pedagógico, como mínimo, con las siguientes atribuciones:\n\na.- Formular, hacer seguimiento y evaluar las metas y objetivos del establecimiento educacional, los planes y programas de estudio y las estrategias para su implementación; b.- Organizar y orientar las instancias de trabajo técnico-pedagógico y de desarrollo profesional de los docentes del establecimiento, y c.- Adoptar las medidas necesarias para que los padres y apoderados reciban regularmente información sobre el funcionamiento del establecimiento y el progreso de sus hijos.\n\nEstas atribuciones podrán ser delegadas dentro del equipo directivo del establecimiento."
+      "texto": "Artículo 18° La función docente directiva es aquella de carácter profesional de nivel superior que, sobre la base de una formación y experiencia docente específica para la función se ocupa de lo atinente a la dirección, administración, supervisión y coordinación de la educación y que conlleva tuición y responsabilidad adicionales directas sobre el personal docente, paradocente, administrativo, auxiliar o de servicios menores y respecto de los alumnos. Se considerará también como formación y experiencia docente específica para la función la de quienes estén en posesión de un título profesional o licenciatura de al menos ocho semestres y hayan ejercido funciones docentes al menos durante tres años en un establecimiento educacional. Sin perjuicio de lo establecido en el inciso anterior, la función principal del director de un establecimiento educacional será dirigir y liderar el proyecto educativo institucional. Los directores de establecimientos educacionales, para dar cumplimiento a las funciones a que se refiere el inciso precedente, y para asegurar la calidad del trabajo educativo, contarán en el ámbito pedagógico, como mínimo, con las siguientes atribuciones:\n\na.- Formular, hacer seguimiento y evaluar las metas y objetivos del establecimiento educacional, los planes y programas de estudio y las estrategias para su implementación; b.- Organizar y orientar las instancias de trabajo técnico-pedagógico y de desarrollo profesional de los docentes del establecimiento, y c.- Adoptar las medidas necesarias para que los padres y apoderados reciban regularmente información sobre el funcionamiento del establecimiento y el progreso de sus hijos.\n\nEstas atribuciones podrán ser delegadas dentro del equipo directivo del establecimiento.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 177, de 2005",
+          "publicada": "2006-04-20",
+          "id_ley_chile": 249020,
+          "donde": "Art. único Nº 1"
+        },
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 5"
+        }
+      ]
     },
     {
       "id": "art-18-bis",
       "etiqueta": "Artículo 18 bis",
       "es_articulo": true,
-      "texto": "Artículo 18 bis: En los establecimientos educacionales de dependencia directa de los Departamentos de Administración de Educación Municipal o de las Corporaciones Municipales de Educación, el director, complementariamente, deberá gestionar administrativa y financieramente el establecimiento y cumplir las demás funciones, atribuciones y responsabilidades que le otorguen las leyes.\n\nLos directores del sector municipal, para cumplir con las funciones complementarias que les otorga el inciso anterior, contarán con las siguientes atribuciones:\n\na) En el ámbito administrativo: organizar, supervisar y evaluar el trabajo de los docentes y del personal regido por la ley Nº 19.464. En el ejercicio de estas facultades podrá proponer anualmente al sostenedor el término de la relación laboral de hasta un 5% de los docentes del respectivo establecimiento, siempre que hubieren resultado mal evaluados según lo establecido en el artículo 70 del decreto con fuerza de ley Nº 1 de 1996, del Ministerio de Educación; proponer al sostenedor el personal a contrata y de reemplazo, tanto docente como el regido por la ley Nº 19.464; designar y remover a quienes ejerzan los cargos de Subdirector, Inspector General y Jefe Técnico del establecimiento de acuerdo a lo establecido en el artículo 34 C del decreto con fuerza de ley Nº 1 de 1996, del Ministerio de Educación, ser consultado en la selección de los profesores cuando vayan a ser destinados a ese establecimiento; proponer al sostenedor los incrementos de las asignaciones contempladas en el inciso primero del artículo 47 del decreto con fuerza de ley Nº 1 de 1996, del Ministerio de Educación, y las asignaciones especiales de acuerdo a lo establecido en el inciso segundo del mismo artículo; y promover una adecuada convivencia en el establecimiento.\n\nb) En el ámbito financiero: asignar, administrar y controlar los recursos que les fueren delegados en conformidad a la ley y, especialmente, los delegados en virtud de la Ley Nº 19.410 y sus modificaciones."
+      "texto": "Artículo 18 bis: En los establecimientos educacionales de dependencia directa de los Departamentos de Administración de Educación Municipal o de las Corporaciones Municipales de Educación, el director, complementariamente, deberá gestionar administrativa y financieramente el establecimiento y cumplir las demás funciones, atribuciones y responsabilidades que le otorguen las leyes.\n\nLos directores del sector municipal, para cumplir con las funciones complementarias que les otorga el inciso anterior, contarán con las siguientes atribuciones:\n\na) En el ámbito administrativo: organizar, supervisar y evaluar el trabajo de los docentes y del personal regido por la ley Nº 19.464. En el ejercicio de estas facultades podrá proponer anualmente al sostenedor el término de la relación laboral de hasta un 5% de los docentes del respectivo establecimiento, siempre que hubieren resultado mal evaluados según lo establecido en el artículo 70 del decreto con fuerza de ley Nº 1 de 1996, del Ministerio de Educación; proponer al sostenedor el personal a contrata y de reemplazo, tanto docente como el regido por la ley Nº 19.464; designar y remover a quienes ejerzan los cargos de Subdirector, Inspector General y Jefe Técnico del establecimiento de acuerdo a lo establecido en el artículo 34 C del decreto con fuerza de ley Nº 1 de 1996, del Ministerio de Educación, ser consultado en la selección de los profesores cuando vayan a ser destinados a ese establecimiento; proponer al sostenedor los incrementos de las asignaciones contempladas en el inciso primero del artículo 47 del decreto con fuerza de ley Nº 1 de 1996, del Ministerio de Educación, y las asignaciones especiales de acuerdo a lo establecido en el inciso segundo del mismo artículo; y promover una adecuada convivencia en el establecimiento.\n\nb) En el ámbito financiero: asignar, administrar y controlar los recursos que les fueren delegados en conformidad a la ley y, especialmente, los delegados en virtud de la Ley Nº 19.410 y sus modificaciones.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 177, de 2005",
+          "publicada": "2006-04-20",
+          "id_ley_chile": 249020,
+          "donde": "Art. único Nº 2"
+        },
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 6"
+        }
+      ]
     },
     {
       "id": "art-19",
@@ -158,7 +227,21 @@
       "id": "art-20",
       "etiqueta": "Artículo 20°",
       "es_articulo": true,
-      "texto": "Artículo 20° Constituyen actividades curriculares no lectivas entre otras, las siguientes: 1. Actividades relacionadas con planes y programas de estudio: a. Clases de reforzamiento a las asignaturas del plan de estudios; b. Funcionamiento de academias, talleres y clubes; c. Investigación, estudio y elaboración de planes y programas de estudio; d. Relativas al proceso de titulación en educación media técnico-profesional; e. Vinculadas con los procesos de validación, y convalidación de estudios; f. Conferencias, charlas u otras acciones en terreno sobre temas o aspectos específicos vinculadas con la labor docente. g. Clases de preparación para la prueba de aptitud académica. 2. Actividades relacionadas con la administración de la educación, tales como: a. Actividades complementarias a las funciones de dirección, planificación, orientación, supervisión y evaluación educacional. b. Matrícula de alumnos. c. Anotación de datos y constancia en formularios oficiales, tales como: libro de vida o libro de clases, registro diario de asistencia, registro de recepción y distribución de material recibido, ficha escolar, certificados, actas de exámenes, registros diversos, informes. d. Secretarías de los diversos Consejos. e. Supervisión del mantenimiento y conservación de máquinas, equipos, herramientas e instalaciones de los talleres, laboratorios, terrenos, oficinas de práctica y gabinete, cuando corresponda. 3. Actividades anexas a la función docente propiamente tal, como: a. Elaboración y corrección de instrumentos evaluativos del proceso enseñanza aprendizaje; b. Preparación, selección y confección de material didáctico; c. Régimen escolar y comportamiento de los alumnos; d. Planificación de clases; e. Funciones de monitores en programas de auto aprendizaje; f. Acciones de alfabetización a apoderados y adultos de la comunidad; g. Atención individual de alumnos y apoderados; h. Estudios relacionados con el desarrollo del proceso educativo; i. Investigación docente; j. Complementarias a las funciones del Gabinete Técnico en la educación especial o diferencial; k. Jefaturas de Departamentos de asignaturas o de Consejo de Profesores Jefes; l. Consejo de Profesores del establecimiento; m. Otras reuniones técnicas como talleres y actividades de perfeccionamiento dentro del establecimiento educacional; n. Realización de visitas a instituciones cuyas actividades se relacionan con los objetivos de los programas de estudio, ya sea del docente sólo o con sus alumnos; ñ. Preparación del modelos simulados de rendimiento en procesos de aprendizaje tecnológico; o. Coordinación técnica con funcionarios del Ministerio de Educación; p. Acciones directas de vinculación del establecimiento educacional con la comunidad: capacitación, diagnósticos, investigaciones, y otras. q. Diseñar diversas estrategias curriculares tendientes a incentivar el uso de los recursos para el aprendizaje como un apoyo a las prácticas pedagógicas en todas las áreas del conocimiento. r. Organizar actividades de extensión utilizando el tiempo libre en la lectura recreativa y promover trabajos de investigación que desarrollen en los estudiantes capacidades analíticas, deductivas y críticas. 4. Actividades relacionadas con la Jefatura de curso, tales como: a. Reuniones periódicas con padres y apoderados; b. Atención individual de padres y apoderados; c. Consejos de profesores de curso y Consejo de Curso; d. Atención individual a los alumnos; e. Confrontación periódica de la realidad del grupo con el estudio hecho al comienzo del año escolar; f. Transcripción y entrega de calificaciones periódicas a los alumnos y a los padres y apoderados; g. Elaboración de los informes educacionales; h. Visitas, foros, paneles, conferencias, charlas de orientación educacional y vocacional. 5. Actividades coprogramáticas y culturales, tales como:\n\na. Coordinación de actividades culturales y recreativas; b. Participación en actos oficiales de carácter cultural, cívico y educativo del colegio y de la comunidad, cuando ésta lo solicite; c. Realización de actos cívicos y culturales; d. Giras de estudio o excursiones escolares; 6. Actividades extraescolares, tales como: a. Las referidas al área científico-tecnológica (academias, concursos, otros semejantes); b. Las relacionadas con el área artística (grupos de teatro, musicales, de pintura, concursos, otros); c. Las relativas al área cívico-social (brigadas y otros); d. Las que se refieren al área deportiva (clubes deportivos, programas especiales, otros). 7. Actividades vinculadas con organismos o acciones propias del quehacer escolar, tales como: a. Asesoramiento a: - Centros de Alumnos; - Centros de Ex-alumnos; - Centros de Padres y Apoderados. b. Desarrollar acciones de: - Bienestar; - Cruz Roja y/o Primeros Auxilios; - Escuela para Padres; - Coordinación y participación en comisiones mixtas salud-educación. c. Organizar y asesorar: - Biblioteca del establecimiento; - Diarios Murales; - Ropero escolar; - Brigada de Seguridad en el Tránsito; - Brigada de Boy Scouts o Girl Guides. - Brigadas o Grupos Ecológicos. 8. Actividades vinculadas con la coordinación de acciones con organismos o instituciones que incidan directa o indirectamente en la educación, tales como: a. Asistencialidad escolar; b. Del sector cultural como Bibliotecas Museos y otras; c. De educación superior; d. Comisiones de Senescencia; e. Instituciones de la comunidad; 9. Participación en Asociaciones Gremiales de profesores legalmente constituidas, de conformidad con lo que se señala en el artículo siguiente."
+      "texto": "Artículo 20° Constituyen actividades curriculares no lectivas entre otras, las siguientes: 1. Actividades relacionadas con planes y programas de estudio: a. Clases de reforzamiento a las asignaturas del plan de estudios; b. Funcionamiento de academias, talleres y clubes; c. Investigación, estudio y elaboración de planes y programas de estudio; d. Relativas al proceso de titulación en educación media técnico-profesional; e. Vinculadas con los procesos de validación, y convalidación de estudios; f. Conferencias, charlas u otras acciones en terreno sobre temas o aspectos específicos vinculadas con la labor docente. g. Clases de preparación para la prueba de aptitud académica. 2. Actividades relacionadas con la administración de la educación, tales como: a. Actividades complementarias a las funciones de dirección, planificación, orientación, supervisión y evaluación educacional. b. Matrícula de alumnos. c. Anotación de datos y constancia en formularios oficiales, tales como: libro de vida o libro de clases, registro diario de asistencia, registro de recepción y distribución de material recibido, ficha escolar, certificados, actas de exámenes, registros diversos, informes. d. Secretarías de los diversos Consejos. e. Supervisión del mantenimiento y conservación de máquinas, equipos, herramientas e instalaciones de los talleres, laboratorios, terrenos, oficinas de práctica y gabinete, cuando corresponda. 3. Actividades anexas a la función docente propiamente tal, como: a. Elaboración y corrección de instrumentos evaluativos del proceso enseñanza aprendizaje; b. Preparación, selección y confección de material didáctico; c. Régimen escolar y comportamiento de los alumnos; d. Planificación de clases; e. Funciones de monitores en programas de auto aprendizaje; f. Acciones de alfabetización a apoderados y adultos de la comunidad; g. Atención individual de alumnos y apoderados; h. Estudios relacionados con el desarrollo del proceso educativo; i. Investigación docente; j. Complementarias a las funciones del Gabinete Técnico en la educación especial o diferencial; k. Jefaturas de Departamentos de asignaturas o de Consejo de Profesores Jefes; l. Consejo de Profesores del establecimiento; m. Otras reuniones técnicas como talleres y actividades de perfeccionamiento dentro del establecimiento educacional; n. Realización de visitas a instituciones cuyas actividades se relacionan con los objetivos de los programas de estudio, ya sea del docente sólo o con sus alumnos; ñ. Preparación del modelos simulados de rendimiento en procesos de aprendizaje tecnológico; o. Coordinación técnica con funcionarios del Ministerio de Educación; p. Acciones directas de vinculación del establecimiento educacional con la comunidad: capacitación, diagnósticos, investigaciones, y otras. q. Diseñar diversas estrategias curriculares tendientes a incentivar el uso de los recursos para el aprendizaje como un apoyo a las prácticas pedagógicas en todas las áreas del conocimiento. r. Organizar actividades de extensión utilizando el tiempo libre en la lectura recreativa y promover trabajos de investigación que desarrollen en los estudiantes capacidades analíticas, deductivas y críticas. 4. Actividades relacionadas con la Jefatura de curso, tales como: a. Reuniones periódicas con padres y apoderados; b. Atención individual de padres y apoderados; c. Consejos de profesores de curso y Consejo de Curso; d. Atención individual a los alumnos; e. Confrontación periódica de la realidad del grupo con el estudio hecho al comienzo del año escolar; f. Transcripción y entrega de calificaciones periódicas a los alumnos y a los padres y apoderados; g. Elaboración de los informes educacionales; h. Visitas, foros, paneles, conferencias, charlas de orientación educacional y vocacional. 5. Actividades coprogramáticas y culturales, tales como:\n\na. Coordinación de actividades culturales y recreativas; b. Participación en actos oficiales de carácter cultural, cívico y educativo del colegio y de la comunidad, cuando ésta lo solicite; c. Realización de actos cívicos y culturales; d. Giras de estudio o excursiones escolares; 6. Actividades extraescolares, tales como: a. Las referidas al área científico-tecnológica (academias, concursos, otros semejantes); b. Las relacionadas con el área artística (grupos de teatro, musicales, de pintura, concursos, otros); c. Las relativas al área cívico-social (brigadas y otros); d. Las que se refieren al área deportiva (clubes deportivos, programas especiales, otros). 7. Actividades vinculadas con organismos o acciones propias del quehacer escolar, tales como: a. Asesoramiento a: - Centros de Alumnos; - Centros de Ex-alumnos; - Centros de Padres y Apoderados. b. Desarrollar acciones de: - Bienestar; - Cruz Roja y/o Primeros Auxilios; - Escuela para Padres; - Coordinación y participación en comisiones mixtas salud-educación. c. Organizar y asesorar: - Biblioteca del establecimiento; - Diarios Murales; - Ropero escolar; - Brigada de Seguridad en el Tránsito; - Brigada de Boy Scouts o Girl Guides. - Brigadas o Grupos Ecológicos. 8. Actividades vinculadas con la coordinación de acciones con organismos o instituciones que incidan directa o indirectamente en la educación, tales como: a. Asistencialidad escolar; b. Del sector cultural como Bibliotecas Museos y otras; c. De educación superior; d. Comisiones de Senescencia; e. Instituciones de la comunidad; 9. Participación en Asociaciones Gremiales de profesores legalmente constituidas, de conformidad con lo que se señala en el artículo siguiente.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 725, de 1993",
+          "publicada": "1993-12-01",
+          "id_ley_chile": 15286,
+          "donde": "Art. único"
+        },
+        {
+          "norma": "Decreto 126, de 2002",
+          "publicada": "2002-07-01",
+          "id_ley_chile": 199876,
+          "donde": "ECONOMIA Art. 2º a)"
+        }
+      ]
     },
     {
       "id": "art-21",
@@ -170,7 +253,15 @@
       "id": "art-22",
       "etiqueta": "Artículo 22°",
       "es_articulo": true,
-      "texto": "Artículo 22° Para los efectos del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación y de este Reglamento, se entenderán, en cada establecimiento como \"año laboral docente\" el período comprendido entre el primer día hábil del mes en que se inicia el año escolar y el último del mes inmediatamente anterior a aquél en que se inicia el año escolar siguiente."
+      "texto": "Artículo 22° Para los efectos del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación y de este Reglamento, se entenderán, en cada establecimiento como \"año laboral docente\" el período comprendido entre el primer día hábil del mes en que se inicia el año escolar y el último del mes inmediatamente anterior a aquél en que se inicia el año escolar siguiente.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-23",
@@ -182,145 +273,343 @@
       "id": "art-24",
       "etiqueta": "Artículo 24°",
       "es_articulo": true,
-      "texto": "Artículo 24°.- Derogado."
+      "texto": "Artículo 24°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 188, de 2017",
+          "publicada": "2017-12-02",
+          "id_ley_chile": 1111887,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-25",
       "etiqueta": "Artículo 25°",
       "es_articulo": true,
-      "texto": "Artículo 25°.- Derogado."
+      "texto": "Artículo 25°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 188, de 2017",
+          "publicada": "2017-12-02",
+          "id_ley_chile": 1111887,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-26",
       "etiqueta": "Artículo 26°",
       "es_articulo": true,
-      "texto": "Artículo 26°.- Derogado."
+      "texto": "Artículo 26°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 188, de 2017",
+          "publicada": "2017-12-02",
+          "id_ley_chile": 1111887,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-27",
       "etiqueta": "Artículo 27°",
       "es_articulo": true,
-      "texto": "Artículo 27°.- Derogado.\n\nPARRAFO IV Perfeccionamiento Derogado"
+      "texto": "Artículo 27°.- Derogado.\n\nPARRAFO IV Perfeccionamiento Derogado",
+      "modificaciones": [
+        {
+          "norma": "Decreto 188, de 2017",
+          "publicada": "2017-12-02",
+          "id_ley_chile": 1111887,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-28",
       "etiqueta": "Artículo 28°",
       "es_articulo": true,
-      "texto": "Artículo 28°.- Derogado."
+      "texto": "Artículo 28°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-29",
       "etiqueta": "Artículo 29°",
       "es_articulo": true,
-      "texto": "Artículo 29°.- Derogado."
+      "texto": "Artículo 29°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-29-a",
       "etiqueta": "Artículo 29° A",
       "es_articulo": true,
-      "texto": "Artículo 29° A.- Derogado."
+      "texto": "Artículo 29° A.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-29-b",
       "etiqueta": "Artículo 29° B",
       "es_articulo": true,
-      "texto": "Artículo 29° B.- Derogado."
+      "texto": "Artículo 29° B.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-30",
       "etiqueta": "Artículo 30°",
       "es_articulo": true,
-      "texto": "Artículo 30°.- Derogado."
+      "texto": "Artículo 30°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-30-a",
       "etiqueta": "Artículo 30° A",
       "es_articulo": true,
-      "texto": "Artículo 30° A.- Derogado."
+      "texto": "Artículo 30° A.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-31",
       "etiqueta": "Artículo 31°",
       "es_articulo": true,
-      "texto": "Artículo 31°.- Derogado."
+      "texto": "Artículo 31°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-32",
       "etiqueta": "Artículo 32°",
       "es_articulo": true,
-      "texto": "Artículo 32°.- Derogado.\n\nPARRAFO V Acreditación Derogado"
+      "texto": "Artículo 32°.- Derogado.\n\nPARRAFO V Acreditación Derogado",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-33",
       "etiqueta": "Artículo 33°",
       "es_articulo": true,
-      "texto": "Artículo 33°.- Derogado."
+      "texto": "Artículo 33°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-34",
       "etiqueta": "Artículo 34°",
       "es_articulo": true,
-      "texto": "Artículo 34°.- Derogado."
+      "texto": "Artículo 34°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-35",
       "etiqueta": "Artículo 35°",
       "es_articulo": true,
-      "texto": "Artículo 35°.- Derogado."
+      "texto": "Artículo 35°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-36",
       "etiqueta": "Artículo 36°",
       "es_articulo": true,
-      "texto": "Artículo 36°.- DEROGADO"
+      "texto": "Artículo 36°.- DEROGADO",
+      "modificaciones": [
+        {
+          "norma": "Decreto 213, de 2001",
+          "publicada": "2001-10-04",
+          "id_ley_chile": 190168,
+          "donde": "Art. único G)"
+        }
+      ]
     },
     {
       "id": "art-37",
       "etiqueta": "Artículo 37°",
       "es_articulo": true,
-      "texto": "Artículo 37°.- Derogado."
+      "texto": "Artículo 37°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-37-a",
       "etiqueta": "Artículo 37° A",
       "es_articulo": true,
-      "texto": "Artículo 37° A.- Derogado."
+      "texto": "Artículo 37° A.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-38",
       "etiqueta": "Artículo 38°",
       "es_articulo": true,
-      "texto": "Artículo 38°.- Derogado."
+      "texto": "Artículo 38°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-39",
       "etiqueta": "Artículo 39°",
       "es_articulo": true,
-      "texto": "Artículo 39°.- Derogado.\n\nPARRAFO VI Registro Público Derogado"
+      "texto": "Artículo 39°.- Derogado.\n\nPARRAFO VI Registro Público Derogado",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-40",
       "etiqueta": "Artículo 40°",
       "es_articulo": true,
-      "texto": "Artículo 40°.- Derogado."
+      "texto": "Artículo 40°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-41",
       "etiqueta": "Artículo 41°",
       "es_articulo": true,
-      "texto": "Artículo 41°.- Derogado."
+      "texto": "Artículo 41°.- Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-42",
       "etiqueta": "Artículo 42°",
       "es_articulo": true,
-      "texto": "Artículo 42°.- Derogado.\n\nPARRAFO VII Del procedimiento para aplicar las sanciones del artículo 12 bis DFL Nº 1, de 1996 de Educación. - Derogado"
+      "texto": "Artículo 42°.- Derogado.\n\nPARRAFO VII Del procedimiento para aplicar las sanciones del artículo 12 bis DFL Nº 1, de 1996 de Educación. - Derogado",
+      "modificaciones": [
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-42-a",
       "etiqueta": "Artículo 42° A",
       "es_articulo": true,
-      "texto": "Artículo 42° A.- Derogado.\n\nPARRAFO VIII Becas para Perfeccionamiento"
+      "texto": "Artículo 42° A.- Derogado.\n\nPARRAFO VIII Becas para Perfeccionamiento",
+      "modificaciones": [
+        {
+          "norma": "Decreto 213, de 2001",
+          "publicada": "2001-10-04",
+          "id_ley_chile": 190168,
+          "donde": "Art. único N)"
+        },
+        {
+          "norma": "Decreto 401, de 2017",
+          "publicada": "2019-10-10",
+          "id_ley_chile": 1137266,
+          "donde": "Art. SEGUNDO"
+        }
+      ]
     },
     {
       "id": "art-43",
@@ -428,7 +717,15 @@
       "id": "art-60",
       "etiqueta": "Artículo 60°",
       "es_articulo": true,
-      "texto": "Artículo 60° Las normas de este Título son aplicables: a. A los profesionales de la educación que se desempeñan en los establecimientos educacionales del sector municipal. b. A los profesionales de la educación que ocupan cargos directivos y técnico-pedagógicos en los organismos de administración del sector en los términos señalados en la parte final del artículo 1° del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación."
+      "texto": "Artículo 60° Las normas de este Título son aplicables: a. A los profesionales de la educación que se desempeñan en los establecimientos educacionales del sector municipal. b. A los profesionales de la educación que ocupan cargos directivos y técnico-pedagógicos en los organismos de administración del sector en los términos señalados en la parte final del artículo 1° del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-61",
@@ -440,7 +737,15 @@
       "id": "art-62",
       "etiqueta": "Artículo 62°",
       "es_articulo": true,
-      "texto": "Artículo 62° Los profesionales de la educación que se desempeñan en el sector municipal se regirán por las normas del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, en lo que le sean aplicables y supletoriamente por las del Código del Trabajo y sus leyes complementarias, y las de este Reglamento."
+      "texto": "Artículo 62° Los profesionales de la educación que se desempeñan en el sector municipal se regirán por las normas del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, en lo que le sean aplicables y supletoriamente por las del Código del Trabajo y sus leyes complementarias, y las de este Reglamento.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-63",
@@ -458,31 +763,71 @@
       "id": "art-65",
       "etiqueta": "Artículo 65º",
       "es_articulo": true,
-      "texto": "Artículo 65º: Para incorporarse a la dotación del sector municipal será necesario cumplir con los siguientes requisitos: 1.- Ser ciudadano, de acuerdo a lo establecido en el inciso primero del artículo 13 de la Constitución Política de la República; 2.- Haber cumplido con la Ley de Reclutamiento y Movilización, cuando fuere procedente; 3.- Tener salud compatible con el desempeño del cargo; 4.- Ser profesional de la educación, estar legalmente habilitado o autorizado para ejercer la función docente de acuerdo a lo señalado en el artículo 2º del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación; y 5.- No estar inhabilitado para el ejercicio de funciones o cargos públicos de acuerdo a la Constitución y la ley, ni hallarse condenado por crimen o simple delito ni condenado en virtud de la ley 19.325, sobre Violencia Intrafamiliar. Para incorporarse a la función docente directiva y de unidades técnico-pedagógicos, los postulantes deberán cumplir con el requisito de contar, a lo menos, con perfeccionamiento en las áreas pertinentes a dicha función y una experiencia docente de cinco años. Sin perjuicio de lo dispuesto en el inciso anterior, podrán incorporarse a la función docente directiva quienes estén en posesión de un título profesional o licenciatura de al menos 8 semestres y hayan ejercido funciones docentes al menos durante 3 años en un establecimiento educacional, sin que les sea exigible el requisito establecido en el número 4 del inciso primero del presente artículo."
+      "texto": "Artículo 65º: Para incorporarse a la dotación del sector municipal será necesario cumplir con los siguientes requisitos: 1.- Ser ciudadano, de acuerdo a lo establecido en el inciso primero del artículo 13 de la Constitución Política de la República; 2.- Haber cumplido con la Ley de Reclutamiento y Movilización, cuando fuere procedente; 3.- Tener salud compatible con el desempeño del cargo; 4.- Ser profesional de la educación, estar legalmente habilitado o autorizado para ejercer la función docente de acuerdo a lo señalado en el artículo 2º del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación; y 5.- No estar inhabilitado para el ejercicio de funciones o cargos públicos de acuerdo a la Constitución y la ley, ni hallarse condenado por crimen o simple delito ni condenado en virtud de la ley 19.325, sobre Violencia Intrafamiliar. Para incorporarse a la función docente directiva y de unidades técnico-pedagógicos, los postulantes deberán cumplir con el requisito de contar, a lo menos, con perfeccionamiento en las áreas pertinentes a dicha función y una experiencia docente de cinco años. Sin perjuicio de lo dispuesto en el inciso anterior, podrán incorporarse a la función docente directiva quienes estén en posesión de un título profesional o licenciatura de al menos 8 semestres y hayan ejercido funciones docentes al menos durante 3 años en un establecimiento educacional, sin que les sea exigible el requisito establecido en el número 4 del inciso primero del presente artículo.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1 y 8"
+        }
+      ]
     },
     {
       "id": "art-66",
       "etiqueta": "Artículo 66º",
       "es_articulo": true,
-      "texto": "Artículo 66º: Podrán ingresar a la dotación docente los extranjeros que cumplan con los requisitos de los números 3, 4 y 5 del artículo 65º del presente Reglamento, previa autorización del director del establecimiento educacional con acuerdo del Jefe del Departamento de Administración de Educación Municipal o de la Corporación Municipal."
+      "texto": "Artículo 66º: Podrán ingresar a la dotación docente los extranjeros que cumplan con los requisitos de los números 3, 4 y 5 del artículo 65º del presente Reglamento, previa autorización del director del establecimiento educacional con acuerdo del Jefe del Departamento de Administración de Educación Municipal o de la Corporación Municipal.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 9"
+        }
+      ]
     },
     {
       "id": "art-67",
       "etiqueta": "Artículo 67º",
       "es_articulo": true,
-      "texto": "Artículo 67º: La dirección de los Departamentos de Administración de Educación Municipal, sea cual fuere su denominación, podrá ser ejercida por profesionales que estén en posesión de un título profesional o licenciatura de al menos ocho semestres."
+      "texto": "Artículo 67º: La dirección de los Departamentos de Administración de Educación Municipal, sea cual fuere su denominación, podrá ser ejercida por profesionales que estén en posesión de un título profesional o licenciatura de al menos ocho semestres.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 10"
+        }
+      ]
     },
     {
       "id": "art-68",
       "etiqueta": "Artículo 68º",
       "es_articulo": true,
-      "texto": "Artículo 68º: Los requisitos señalados en el artículo 65º deberán acreditarse por las certificaciones de las autoridades correspondientes. En el caso del requisito Nº 5, de no poder acreditarse del modo antes indicado, será materia de una declaración jurada."
+      "texto": "Artículo 68º: Los requisitos señalados en el artículo 65º deberán acreditarse por las certificaciones de las autoridades correspondientes. En el caso del requisito Nº 5, de no poder acreditarse del modo antes indicado, será materia de una declaración jurada.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 11"
+        }
+      ]
     },
     {
       "id": "art-69",
       "etiqueta": "Artículo 69°",
       "es_articulo": true,
-      "texto": "Artículo 69° Los profesionales de la educación pueden ingresar a una dotación docente en calidad de titulares o en calidad de contratados. Los titulares son aquellos que ingresan a la dotación docente previo concurso público de antecedentes. Los contratados son aquellos que desempeñan labores docentes transitorias, experimentales, optativas, especiales o de reemplazo de titulares. Los docentes a contrata podrán desempeñar funciones docentes directivas."
+      "texto": "Artículo 69° Los profesionales de la educación pueden ingresar a una dotación docente en calidad de titulares o en calidad de contratados. Los titulares son aquellos que ingresan a la dotación docente previo concurso público de antecedentes. Los contratados son aquellos que desempeñan labores docentes transitorias, experimentales, optativas, especiales o de reemplazo de titulares. Los docentes a contrata podrán desempeñar funciones docentes directivas.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 12 a); Art. ÚNICO N° 12 b)"
+        }
+      ]
     },
     {
       "id": "art-70",
@@ -494,19 +839,43 @@
       "id": "art-71",
       "etiqueta": "Artículo 71º",
       "es_articulo": true,
-      "texto": "Artículo 71º: El número de horas correspondientes a docentes en calidad de contratados en una misma Municipalidad o Corporación Educacional, no podrá exceder del 20% del total de horas de la dotación de las mismas, a menos que en la comuna no haya suficientes docentes que puedan ser integrados en calidad de titulares, en razón de no haberse presentado postulantes a los respectivos concursos, o existiendo aquéllos, no hayan cumplido con los requisitos exigidos en las bases de los mismos. Los docentes a contrata podrán desempeñar funciones docentes directivas\n\nDe la Dotación Docente"
+      "texto": "Artículo 71º: El número de horas correspondientes a docentes en calidad de contratados en una misma Municipalidad o Corporación Educacional, no podrá exceder del 20% del total de horas de la dotación de las mismas, a menos que en la comuna no haya suficientes docentes que puedan ser integrados en calidad de titulares, en razón de no haberse presentado postulantes a los respectivos concursos, o existiendo aquéllos, no hayan cumplido con los requisitos exigidos en las bases de los mismos. Los docentes a contrata podrán desempeñar funciones docentes directivas\n\nDe la Dotación Docente",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 13"
+        }
+      ]
     },
     {
       "id": "art-72",
       "etiqueta": "Artículo 72",
       "es_articulo": true,
-      "texto": "Artículo 72: Se entiende por dotación docente el número total de profesionales de la educación que sirven funciones de docencia, docencia directiva y técnico-pedagógica, que requiere el funcionamiento de los establecimientos educacionales del sector municipal de una comuna, expresada en horas cronológicas de trabajo semanales, incluyendo a quienes desempeñen funciones directivas y técnico-pedagógicas en los organismos de administración educacional de dicho sector."
+      "texto": "Artículo 72: Se entiende por dotación docente el número total de profesionales de la educación que sirven funciones de docencia, docencia directiva y técnico-pedagógica, que requiere el funcionamiento de los establecimientos educacionales del sector municipal de una comuna, expresada en horas cronológicas de trabajo semanales, incluyendo a quienes desempeñen funciones directivas y técnico-pedagógicas en los organismos de administración educacional de dicho sector.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 14"
+        }
+      ]
     },
     {
       "id": "art-73",
       "etiqueta": "Artículo 73º",
       "es_articulo": true,
-      "texto": "Artículo 73º: La dotación docente de los establecimientos educacionales de cada comuna, incluyendo a quienes desempeñen cargos y horas directivos y técnico-pedagógicos en los organismos de administración educacional del sector, será fijada a más tardar el 15 de noviembre del año anterior a aquel en que comience a regir, una vez aprobado el Plan Anual de Desarrollo Educativo Municipal por el Concejo Municipal, por el Departamento de Administración Educacional de la Municipalidad respectiva o por la Corporación Educacional correspondiente, de acuerdo con lo dispuesto en la ley. Dicha fijación se hará conforme al número de alumnos del establecimiento por niveles y cursos y según el tipo de educación y la modalidad curricular, cuando éstas sean de carácter especial. Estas dotaciones serán determinadas por el sostenedor respectivo mediante resolución fundada. Ésta deberá publicarse en la página web del municipio y estar siempre disponible a quien lo solicite."
+      "texto": "Artículo 73º: La dotación docente de los establecimientos educacionales de cada comuna, incluyendo a quienes desempeñen cargos y horas directivos y técnico-pedagógicos en los organismos de administración educacional del sector, será fijada a más tardar el 15 de noviembre del año anterior a aquel en que comience a regir, una vez aprobado el Plan Anual de Desarrollo Educativo Municipal por el Concejo Municipal, por el Departamento de Administración Educacional de la Municipalidad respectiva o por la Corporación Educacional correspondiente, de acuerdo con lo dispuesto en la ley. Dicha fijación se hará conforme al número de alumnos del establecimiento por niveles y cursos y según el tipo de educación y la modalidad curricular, cuando éstas sean de carácter especial. Estas dotaciones serán determinadas por el sostenedor respectivo mediante resolución fundada. Ésta deberá publicarse en la página web del municipio y estar siempre disponible a quien lo solicite.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 15"
+        }
+      ]
     },
     {
       "id": "art-74",
@@ -518,157 +887,371 @@
       "id": "art-75",
       "etiqueta": "Artículo 75°",
       "es_articulo": true,
-      "texto": "Artículo 75° Derogado."
+      "texto": "Artículo 75° Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 16"
+        }
+      ]
     },
     {
       "id": "art-76",
       "etiqueta": "Artículo 76º",
       "es_articulo": true,
-      "texto": "Artículo 76º: La Municipalidad o Corporación que fija la dotación docente de cada comuna, deberá realizar las adecuaciones que procedan por alguna de las siguientes causales: 1.- Variación en el número de alumnos del sector municipal de una comuna; 2.- Modificaciones curriculares; 3.- Cambios en el tipo de educación que se imparte; 4.- Fusión de establecimientos educacionales; 5.- Reorganización de la entidad de administración educacional; y Cualquier variación de la dotación docente de una comuna, regirá a contar del inicio del año escolar siguiente. Todas estas causales para la fijación o la adecuación de la dotación docente deberán estar fundamentadas en el Plan de Desarrollo Educativo Municipal. En todo caso, las modificaciones a la dotación docente que se efectúen de acuerdo a los números 1 a 4 deberán estar basadas en razones de carácter técnico-pedagógico."
+      "texto": "Artículo 76º: La Municipalidad o Corporación que fija la dotación docente de cada comuna, deberá realizar las adecuaciones que procedan por alguna de las siguientes causales: 1.- Variación en el número de alumnos del sector municipal de una comuna; 2.- Modificaciones curriculares; 3.- Cambios en el tipo de educación que se imparte; 4.- Fusión de establecimientos educacionales; 5.- Reorganización de la entidad de administración educacional; y Cualquier variación de la dotación docente de una comuna, regirá a contar del inicio del año escolar siguiente. Todas estas causales para la fijación o la adecuación de la dotación docente deberán estar fundamentadas en el Plan de Desarrollo Educativo Municipal. En todo caso, las modificaciones a la dotación docente que se efectúen de acuerdo a los números 1 a 4 deberán estar basadas en razones de carácter técnico-pedagógico.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 17"
+        }
+      ]
     },
     {
       "id": "art-77",
       "etiqueta": "Artículo 77º",
       "es_articulo": true,
-      "texto": "Artículo 77º: La resolución municipal que fija la dotación docente deberá ser fundada y cumplir con el número máximo de alumnos por curso de acuerdo a lo establecido en el decreto supremo de Educación Nº 8.144, de 1980. Sin perjuicio de lo anterior, podrán aplicarse las excepciones establecidas en el decreto con fuerza de ley Nº 2, de 1998, del Ministerio de Educación."
+      "texto": "Artículo 77º: La resolución municipal que fija la dotación docente deberá ser fundada y cumplir con el número máximo de alumnos por curso de acuerdo a lo establecido en el decreto supremo de Educación Nº 8.144, de 1980. Sin perjuicio de lo anterior, podrán aplicarse las excepciones establecidas en el decreto con fuerza de ley Nº 2, de 1998, del Ministerio de Educación.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 18"
+        }
+      ]
     },
     {
       "id": "art-78",
       "etiqueta": "Artículo 78°",
       "es_articulo": true,
-      "texto": "Artículo 78° Derogado."
+      "texto": "Artículo 78° Derogado.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 19"
+        }
+      ]
     },
     {
       "id": "art-79",
       "etiqueta": "Artículo 79°",
       "es_articulo": true,
-      "texto": "Artículo 79° Derogado.\n\n3.- De los Concursos\n\na. Normas generales"
+      "texto": "Artículo 79° Derogado.\n\n3.- De los Concursos\n\na. Normas generales",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 19"
+        }
+      ]
     },
     {
       "id": "art-80",
       "etiqueta": "Artículo 80º",
       "es_articulo": true,
-      "texto": "Artículo 80º.- La incorporación a una dotación, en calidad de titular se hará por concurso público de antecedentes. Los concursos públicos de antecedentes son aquellos convocados de conformidad a lo dispuesto por las bases elaboradas por el Departamento de Administración de Educación Municipal respectivo o la Corporación Municipal en su caso, y que contienen los requisitos y documentación que deben presentar los postulantes al cargo concursable, de conformidad a lo establecido por el decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación y el presente reglamento. Para estos efectos, existirán Comisiones Calificadoras de Concursos de acuerdo a lo dispuesto en el decreto con fuerza de ley Nº l, de 1996, del Ministerio de Educación, que deberán analizar los antecedentes de los postulantes a los concursos públicos y confeccionar un informe o nómina, según corresponda, de acuerdo al puntaje ponderado que cada uno de ellos obtenga. Lo dispuesto en este Título no se aplicará a los cargos de subdirector, inspector general y jefe técnico, cuyos nombramientos se regirán por lo establecido en el artículo 34 C del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación."
+      "texto": "Artículo 80º.- La incorporación a una dotación, en calidad de titular se hará por concurso público de antecedentes. Los concursos públicos de antecedentes son aquellos convocados de conformidad a lo dispuesto por las bases elaboradas por el Departamento de Administración de Educación Municipal respectivo o la Corporación Municipal en su caso, y que contienen los requisitos y documentación que deben presentar los postulantes al cargo concursable, de conformidad a lo establecido por el decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación y el presente reglamento. Para estos efectos, existirán Comisiones Calificadoras de Concursos de acuerdo a lo dispuesto en el decreto con fuerza de ley Nº l, de 1996, del Ministerio de Educación, que deberán analizar los antecedentes de los postulantes a los concursos públicos y confeccionar un informe o nómina, según corresponda, de acuerdo al puntaje ponderado que cada uno de ellos obtenga. Lo dispuesto en este Título no se aplicará a los cargos de subdirector, inspector general y jefe técnico, cuyos nombramientos se regirán por lo establecido en el artículo 34 C del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-80-bis",
       "etiqueta": "Artículo 80º bis",
       "es_articulo": true,
-      "texto": "Artículo 80º bis: Durante el desarrollo y para la resolución de los concursos deberán considerarse siempre las normas de transparencia, imparcialidad y objetividad del presente reglamento. El cómputo de los plazos establecidos para la convocatoria y resolución de los concursos a que se refiere este párrafo son de días hábiles, entendiéndose que son inhábiles los días sábados, los domingos y los festivos. Será aplicable a los integrantes de las Comisiones Calificadoras de Concursos, en lo que corresponda, las normas sobre probidad administrativa establecidas en la ley Nº 18.575, Orgánica Constitucional de Bases Generales de la Administración del Estado, cuyo texto refundido, coordinado y sistematizado ha sido fijado por el decreto con fuerza de ley Nº 1/19.653, de 2000, del Ministerio Secretaría General de la Presidencia.\n\nb. Normas para proveer los cargos de Docentes."
+      "texto": "Artículo 80º bis: Durante el desarrollo y para la resolución de los concursos deberán considerarse siempre las normas de transparencia, imparcialidad y objetividad del presente reglamento. El cómputo de los plazos establecidos para la convocatoria y resolución de los concursos a que se refiere este párrafo son de días hábiles, entendiéndose que son inhábiles los días sábados, los domingos y los festivos. Será aplicable a los integrantes de las Comisiones Calificadoras de Concursos, en lo que corresponda, las normas sobre probidad administrativa establecidas en la ley Nº 18.575, Orgánica Constitucional de Bases Generales de la Administración del Estado, cuyo texto refundido, coordinado y sistematizado ha sido fijado por el decreto con fuerza de ley Nº 1/19.653, de 2000, del Ministerio Secretaría General de la Presidencia.\n\nb. Normas para proveer los cargos de Docentes.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-81",
       "etiqueta": "Artículo 81º",
       "es_articulo": true,
-      "texto": "Artículo 81º: La incorporación a una dotación como docente en calidad de titular se hará por concurso público de antecedentes."
+      "texto": "Artículo 81º: La incorporación a una dotación como docente en calidad de titular se hará por concurso público de antecedentes.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-81-bis",
       "etiqueta": "Artículo 81º bis",
       "es_articulo": true,
-      "texto": "Artículo 81º bis: La administración de los concursos de docentes, corresponderá al Departamento de Administración de Educación Municipal respectivo o a la Corporación Municipal en su caso. Los concursos deberán ser publicitados, a lo menos, en un diario de circulación nacional y en el establecimiento donde se produzca la vacante. Las convocatorias se efectuarán al menos una vez al año y tendrán el carácter de nacionales, debiendo efectuarse la convocatoria de una de ellas antes del 15 de diciembre del año en que se produjeron las vacantes con el objeto de llenarlas. Adicionalmente, podrá llamarse a concurso público cada vez que fuere necesario llenar una vacante producida y no fuere posible contratar a un profesional de la educación de acuerdo a lo dispuesto en el artículo 25 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Las postulaciones deberán presentarse dentro del plazo establecido en la convocatoria, el que no podrá ser inferior a treinta días, ante el Departamento de Administración de Educación de la Municipalidad respectiva o la Corporación Educacional de que se trate. Dichas entidades deberán poner todos los antecedentes a disposición de las Comisiones Calificadoras de Concursos dentro del plazo de tres días contados desde la fecha de cierre de las postulaciones. Las bases del concurso deberán mantenerse a disposición de los interesados desde el momento de la convocatoria."
+      "texto": "Artículo 81º bis: La administración de los concursos de docentes, corresponderá al Departamento de Administración de Educación Municipal respectivo o a la Corporación Municipal en su caso. Los concursos deberán ser publicitados, a lo menos, en un diario de circulación nacional y en el establecimiento donde se produzca la vacante. Las convocatorias se efectuarán al menos una vez al año y tendrán el carácter de nacionales, debiendo efectuarse la convocatoria de una de ellas antes del 15 de diciembre del año en que se produjeron las vacantes con el objeto de llenarlas. Adicionalmente, podrá llamarse a concurso público cada vez que fuere necesario llenar una vacante producida y no fuere posible contratar a un profesional de la educación de acuerdo a lo dispuesto en el artículo 25 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Las postulaciones deberán presentarse dentro del plazo establecido en la convocatoria, el que no podrá ser inferior a treinta días, ante el Departamento de Administración de Educación de la Municipalidad respectiva o la Corporación Educacional de que se trate. Dichas entidades deberán poner todos los antecedentes a disposición de las Comisiones Calificadoras de Concursos dentro del plazo de tres días contados desde la fecha de cierre de las postulaciones. Las bases del concurso deberán mantenerse a disposición de los interesados desde el momento de la convocatoria.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-82",
       "etiqueta": "Artículo 82º",
       "es_articulo": true,
-      "texto": "Artículo 82º: Las Comisiones Calificadoras de Concursos para los casos de los docentes estarán integradas, cada una de ellas, por:\n\na) El Director del Departamento de Administración de Educación Municipal o de la Corporación Municipal que corresponda o quien se designe en su reemplazo; b) El director del establecimiento educacional que corresponda a la vacante concursable o quien esté desempeñando el cargo; c) Un docente elegido por sorteo entre los pares de la especialidad de la vacante a llenar; para estos efectos se entenderá por \"especialidad\" el nivel, la modalidad de enseñanza y el sector o subsector de aprendizaje. En el caso en el que número de docentes de cada \"especialidad\" sea inferior a tres, el sorteo se realizará entre todos aquellos que conformen la dotación.\n\nEl secretario municipal de la respectiva comuna actuará como ministro de fe."
+      "texto": "Artículo 82º: Las Comisiones Calificadoras de Concursos para los casos de los docentes estarán integradas, cada una de ellas, por:\n\na) El Director del Departamento de Administración de Educación Municipal o de la Corporación Municipal que corresponda o quien se designe en su reemplazo; b) El director del establecimiento educacional que corresponda a la vacante concursable o quien esté desempeñando el cargo; c) Un docente elegido por sorteo entre los pares de la especialidad de la vacante a llenar; para estos efectos se entenderá por \"especialidad\" el nivel, la modalidad de enseñanza y el sector o subsector de aprendizaje. En el caso en el que número de docentes de cada \"especialidad\" sea inferior a tres, el sorteo se realizará entre todos aquellos que conformen la dotación.\n\nEl secretario municipal de la respectiva comuna actuará como ministro de fe.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-83",
       "etiqueta": "Artículo 83º",
       "es_articulo": true,
-      "texto": "Artículo 83º: Anualmente, quince días antes de la fecha de cierre de recepción de antecedentes del primer concurso nacional que se realice en un año calendario, el Director del Departamento de Administración de Educación Municipal o el Jefe de la Corporación Educacional procederá a efectuar el sorteo a que se refiere el literal c) del artículo anterior. En el sorteo se determinará un miembro titular y uno reemplazante, el que asumirá la designación en caso de impedimento grave, inhabilidad o ausencia del titular. Siempre se entenderá que constituye impedimento grave el que el titular o el reemplazante sea uno de los oponentes del concurso. Los sorteos serán públicos y podrán asistir a ellos todos los profesionales de la educación de la comuna."
+      "texto": "Artículo 83º: Anualmente, quince días antes de la fecha de cierre de recepción de antecedentes del primer concurso nacional que se realice en un año calendario, el Director del Departamento de Administración de Educación Municipal o el Jefe de la Corporación Educacional procederá a efectuar el sorteo a que se refiere el literal c) del artículo anterior. En el sorteo se determinará un miembro titular y uno reemplazante, el que asumirá la designación en caso de impedimento grave, inhabilidad o ausencia del titular. Siempre se entenderá que constituye impedimento grave el que el titular o el reemplazante sea uno de los oponentes del concurso. Los sorteos serán públicos y podrán asistir a ellos todos los profesionales de la educación de la comuna.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-84",
       "etiqueta": "Artículo 84º",
       "es_articulo": true,
-      "texto": "Artículo 84º: Las Comisiones Calificadoras de Concursos deberán constituirse dentro de los cinco días después de terminado el plazo de recepción de postulaciones. Sus decisiones se adoptarán por simple mayoría. En todo caso, deberán dejar constancia de sus actuaciones en actas que deberán suscribir todos sus integrantes y el ministro de fe. Las Comisiones Calificadoras de Concursos deberán analizar los siguientes aspectos: a) Cumplimiento de los requisitos formales de postulación, sin lo cual no podrá ser seleccionado; b) Excelencia en el desempeño profesional del postulante; c) Perfeccionamiento pertinente para el cargo en concurso; d) Concordancia del candidato con el proyecto educativo institucional del establecimiento; y e) Otros que el sostenedor considere necesario para su buen desempeño y que estén contenidos en la convocatoria al concurso.\n\nLa Comisión Calificadora asignará un puntaje a cada uno de estos aspectos para cada postulante, de acuerdo a la ponderación establecida en las bases de cada convocatoria."
+      "texto": "Artículo 84º: Las Comisiones Calificadoras de Concursos deberán constituirse dentro de los cinco días después de terminado el plazo de recepción de postulaciones. Sus decisiones se adoptarán por simple mayoría. En todo caso, deberán dejar constancia de sus actuaciones en actas que deberán suscribir todos sus integrantes y el ministro de fe. Las Comisiones Calificadoras de Concursos deberán analizar los siguientes aspectos: a) Cumplimiento de los requisitos formales de postulación, sin lo cual no podrá ser seleccionado; b) Excelencia en el desempeño profesional del postulante; c) Perfeccionamiento pertinente para el cargo en concurso; d) Concordancia del candidato con el proyecto educativo institucional del establecimiento; y e) Otros que el sostenedor considere necesario para su buen desempeño y que estén contenidos en la convocatoria al concurso.\n\nLa Comisión Calificadora asignará un puntaje a cada uno de estos aspectos para cada postulante, de acuerdo a la ponderación establecida en las bases de cada convocatoria.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-85",
       "etiqueta": "Artículo 85º",
       "es_articulo": true,
-      "texto": "Artículo 85º: Las Comisiones Calificadoras de Concursos evacuarán un informe fundado en un plazo de quince días contados desde la fecha en que los antecedentes son puestos a su disposición. Dicho informe contendrá el puntaje ponderado de cada postulante, a los cuales se les ubicará en un orden decreciente de acuerdo a sus resultados. Este informe deberá ser presentado al Alcalde y podrá contener un máximo de cinco seleccionados, quienes deberán ocupar los primeros lugares ponderados en el concurso. El Alcalde, en un plazo máximo de cinco días contados desde la fecha de recepción del informe de la Comisión, deberá nombrar a cualquiera de seleccionados en el informe mencionado en el inciso anterior.\n\nc. Normas para proveer el cargo de Director."
+      "texto": "Artículo 85º: Las Comisiones Calificadoras de Concursos evacuarán un informe fundado en un plazo de quince días contados desde la fecha en que los antecedentes son puestos a su disposición. Dicho informe contendrá el puntaje ponderado de cada postulante, a los cuales se les ubicará en un orden decreciente de acuerdo a sus resultados. Este informe deberá ser presentado al Alcalde y podrá contener un máximo de cinco seleccionados, quienes deberán ocupar los primeros lugares ponderados en el concurso. El Alcalde, en un plazo máximo de cinco días contados desde la fecha de recepción del informe de la Comisión, deberá nombrar a cualquiera de seleccionados en el informe mencionado en el inciso anterior.\n\nc. Normas para proveer el cargo de Director.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-86",
       "etiqueta": "Artículo 86º",
       "es_articulo": true,
-      "texto": "Artículo 86º: Las vacantes para ejercer el cargo de director serán provistas mediante concurso público convocado de conformidad a lo dispuesto en las bases elaboradas por el Departamento de Administración de Educación Municipal respectivo, o la Corporación Municipal en su caso, de acuerdo al mecanismo de selección directiva establecido en el artículo 31 bis y siguientes del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación."
+      "texto": "Artículo 86º: Las vacantes para ejercer el cargo de director serán provistas mediante concurso público convocado de conformidad a lo dispuesto en las bases elaboradas por el Departamento de Administración de Educación Municipal respectivo, o la Corporación Municipal en su caso, de acuerdo al mecanismo de selección directiva establecido en el artículo 31 bis y siguientes del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-86-bis",
       "etiqueta": "Artículo 86º bis",
       "es_articulo": true,
-      "texto": "Artículo 86º bis: Corresponderá al Departamento de Administración de Educación Municipal respectivo, o a la Corporación Municipal en su caso, la administración de los concursos. El Jefe del Departamento de Administración Municipal o de la Corporación Municipal, según corresponda, deberá convocar a un concurso de selección público abierto para proveer el cargo de director de establecimiento. Estos concursos deberán realizarse con la anticipación necesaria para que el cargo no quede vacante. La convocatoria deberá ser de amplia difusión, debiendo ser comunicada a través de la página web de la respectiva municipalidad o en un diario de circulación nacional. Junto con la publicación mencionada el inciso anterior, la convocatoria deberá ser comunicada al Ministerio de Educación para ser ingresada en un registro público que tendrá por objeto apoyar la difusión de dichos concursos y a la Dirección Nacional del Servicio Civil para el mismo fin. Una vez notificada la Dirección Nacional del Servicio Civil, esta designará, en un plazo máximo de cinco días, al miembro de la Comisión Calificadora de Concursos a que hace referencia la letra b) del artículo 88º del presente reglamento. Las postulaciones deberán presentarse dentro del plazo establecido en la convocatoria, el que no podrá ser inferior a treinta días ni superior a cuarenta y cinco días, ante el Departamento de Administración de Educación de la Municipalidad respectiva o la Corporación Educacional, según corresponda."
+      "texto": "Artículo 86º bis: Corresponderá al Departamento de Administración de Educación Municipal respectivo, o a la Corporación Municipal en su caso, la administración de los concursos. El Jefe del Departamento de Administración Municipal o de la Corporación Municipal, según corresponda, deberá convocar a un concurso de selección público abierto para proveer el cargo de director de establecimiento. Estos concursos deberán realizarse con la anticipación necesaria para que el cargo no quede vacante. La convocatoria deberá ser de amplia difusión, debiendo ser comunicada a través de la página web de la respectiva municipalidad o en un diario de circulación nacional. Junto con la publicación mencionada el inciso anterior, la convocatoria deberá ser comunicada al Ministerio de Educación para ser ingresada en un registro público que tendrá por objeto apoyar la difusión de dichos concursos y a la Dirección Nacional del Servicio Civil para el mismo fin. Una vez notificada la Dirección Nacional del Servicio Civil, esta designará, en un plazo máximo de cinco días, al miembro de la Comisión Calificadora de Concursos a que hace referencia la letra b) del artículo 88º del presente reglamento. Las postulaciones deberán presentarse dentro del plazo establecido en la convocatoria, el que no podrá ser inferior a treinta días ni superior a cuarenta y cinco días, ante el Departamento de Administración de Educación de la Municipalidad respectiva o la Corporación Educacional, según corresponda.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-87",
       "etiqueta": "Artículo 87º",
       "es_articulo": true,
-      "texto": "Artículo 87º: Las convocatorias deberán informar, a lo menos, las siguientes materias:\n\n. Plazo y forma de las postulaciones; . Perfil profesional del cargo; . Competencias y aptitudes requeridas para desempeñar el cargo; . Nivel referencial de remuneraciones; . Forma en que se deberá acreditar el cumplimiento de los requisitos exigidos en el perfil, y . Forma de acceder a las bases del concurso."
+      "texto": "Artículo 87º: Las convocatorias deberán informar, a lo menos, las siguientes materias:\n\n. Plazo y forma de las postulaciones; . Perfil profesional del cargo; . Competencias y aptitudes requeridas para desempeñar el cargo; . Nivel referencial de remuneraciones; . Forma en que se deberá acreditar el cumplimiento de los requisitos exigidos en el perfil, y . Forma de acceder a las bases del concurso.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-87-bis",
       "etiqueta": "Artículo 87º bis",
       "es_articulo": true,
-      "texto": "Artículo 87º bis: Las bases del concurso deberán contener las materias señaladas en el artículo anterior, y a lo menos las siguientes:\n\n. Etapas del proceso; . Proposición del convenio de desempeño, y . La ponderación de los factores y competencias específicas."
+      "texto": "Artículo 87º bis: Las bases del concurso deberán contener las materias señaladas en el artículo anterior, y a lo menos las siguientes:\n\n. Etapas del proceso; . Proposición del convenio de desempeño, y . La ponderación de los factores y competencias específicas.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-88",
       "etiqueta": "Artículo 88º",
       "es_articulo": true,
-      "texto": "Artículo 88º: Las Comisiones Calificadoras de Concursos de directores de establecimientos educacionales estarán integradas por:\n\na) El Jefe del Departamento de Administración de Educación Municipal o de la Corporación Municipal, según corresponda; b) Un miembro del Consejo de Alta Dirección Pública, creado en la ley Nº 19.882, o un representante de este Consejo elegido por éste de una lista de profesionales de reconocido prestigio en el ámbito educacional aprobada por el propio Consejo; c) Un docente, elegido por sorteo, perteneciente a la misma dotación municipal que se desempeñe en otro establecimiento educacional y que pertenezca a la Red Maestros de Maestros o esté acreditado como Profesor de Excelencia Pedagógica, según lo dispuesto en la ley Nº 19.715, o haya sido evaluado como profesor de desempeño destacado en su última evaluación, de acuerdo a lo dispuesto en el artículo 70 del decreto con fuerza de ley Nº 1, de 1997, del Ministerio de Educación.\n\nEl secretario municipal de la respectiva comuna actuará como ministro de fe. En el caso en que los requisitos de la letra c) no puedan cumplirse debido a que el municipio administra solo un establecimiento educacional o que ningún docente de la dotación cumpla con los requisitos del mencionado literal, el integrante de la Comisión Calificadora de Concursos se definirá por sorteo entre todos los docentes pertenecientes a la dotación respectiva. Estarán inhabilitados para formar parte de las comisiones calificadoras a que hace referencia el presente artículo quienes tengan, con cualquiera de los postulantes, una relación de parentesco hasta el segundo grado de consanguinidad y tercero por afinidad."
+      "texto": "Artículo 88º: Las Comisiones Calificadoras de Concursos de directores de establecimientos educacionales estarán integradas por:\n\na) El Jefe del Departamento de Administración de Educación Municipal o de la Corporación Municipal, según corresponda; b) Un miembro del Consejo de Alta Dirección Pública, creado en la ley Nº 19.882, o un representante de este Consejo elegido por éste de una lista de profesionales de reconocido prestigio en el ámbito educacional aprobada por el propio Consejo; c) Un docente, elegido por sorteo, perteneciente a la misma dotación municipal que se desempeñe en otro establecimiento educacional y que pertenezca a la Red Maestros de Maestros o esté acreditado como Profesor de Excelencia Pedagógica, según lo dispuesto en la ley Nº 19.715, o haya sido evaluado como profesor de desempeño destacado en su última evaluación, de acuerdo a lo dispuesto en el artículo 70 del decreto con fuerza de ley Nº 1, de 1997, del Ministerio de Educación.\n\nEl secretario municipal de la respectiva comuna actuará como ministro de fe. En el caso en que los requisitos de la letra c) no puedan cumplirse debido a que el municipio administra solo un establecimiento educacional o que ningún docente de la dotación cumpla con los requisitos del mencionado literal, el integrante de la Comisión Calificadora de Concursos se definirá por sorteo entre todos los docentes pertenecientes a la dotación respectiva. Estarán inhabilitados para formar parte de las comisiones calificadoras a que hace referencia el presente artículo quienes tengan, con cualquiera de los postulantes, una relación de parentesco hasta el segundo grado de consanguinidad y tercero por afinidad.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-88-bis",
       "etiqueta": "Artículo 88º bis",
       "es_articulo": true,
-      "texto": "Artículo 88º bis: Quince días antes de la fecha de cierre de recepción de antecedentes para el concurso, el Jefe del Departamento de Administración de la Educación Municipal o de la Corporación de Educación Municipal, según corresponda, procederá a efectuar el sorteo a que se refiere el literal c) del artículo anterior. El sorteo determinará un miembro titular y uno reemplazante, el que asumirá la designación en caso de impedimento grave, inhabilidad o ausencia del titular. Siempre se entenderá que constituye impedimento grave el que el titular o el reemplazante sea uno de los oponentes del concurso. Los sorteos serán públicos y podrán asistir a ellos todos los profesionales de la educación de la comuna."
+      "texto": "Artículo 88º bis: Quince días antes de la fecha de cierre de recepción de antecedentes para el concurso, el Jefe del Departamento de Administración de la Educación Municipal o de la Corporación de Educación Municipal, según corresponda, procederá a efectuar el sorteo a que se refiere el literal c) del artículo anterior. El sorteo determinará un miembro titular y uno reemplazante, el que asumirá la designación en caso de impedimento grave, inhabilidad o ausencia del titular. Siempre se entenderá que constituye impedimento grave el que el titular o el reemplazante sea uno de los oponentes del concurso. Los sorteos serán públicos y podrán asistir a ellos todos los profesionales de la educación de la comuna.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-89",
       "etiqueta": "Artículo 89º",
       "es_articulo": true,
-      "texto": "Artículo 89º: Aquellos postulantes que sean admitidos en virtud del cumplimiento de los requisitos formales establecidos en las bases del concurso, verificados por la respectiva Municipalidad o Corporación Municipal, deberán participar en un proceso de preselección que contará con el apoyo de asesorías externas. En el caso de los establecimientos educacionales rurales o en aquellos que tengan una matrícula inferior a los 1.200 alumnos, estas asesorías deberán efectuar, al menos, un análisis curricular de adecuación de los candidatos al perfil profesional del cargo. En base a ello, elaborarán un informe fundado que contenga un listado de los candidatos preseleccionados de acuerdo a dicho perfil. A lo menos, a los primeros doce candidatos de dicho listado se les deberá haber efectuado una evaluación psicolaboral. La asesoría externa deberá elaborar el listado de preseleccionados con un mínimo de seis y un máximo de doce candidatos, los que serán entrevistados por la Comisión Calificadora de Concursos, a menos que hubiera un número inferior de postulantes que cumpla con los requisitos exigidos. Si dicho número fuera inferior a tres, el concurso deberá ser declarado desierto por el sostenedor, en atención a que el artículo 32 bis del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, exige dicho número mínimo para conformar la nómina que debe presentar la Comisión Calificadora de Concursos al sostenedor. En el caso de los establecimientos educacionales de una matrícula igual o superior a 1.200 alumnos, estas asesorías deberán efectuar, al menos, un análisis curricular de adecuación de los candidatos al perfil profesional del cargo. En base a ello, elaborarán un informe fundado que contenga un listado de los candidatos preseleccionados de acuerdo a dicho perfil. A lo menos a los primeros quince candidatos de dicho listado se les deberá haber efectuado una evaluación psicolaboral, y una evaluación de los factores de mérito, de liderazgo y de las competencias específicas señaladas en el perfil profesional. La asesoría externa deberá elaborar el listado de preseleccionados con un mínimo de seis y un máximo de quince candidatos, los que serán entrevistados por la Comisión Calificadora de Concursos, a menos que hubiera un número inferior de postulantes que cumpla con los requisitos exigidos. Si dicho número fuera inferior a tres, el concurso deberá ser declarado desierto por el sostenedor, en atención a lo señalado en el inciso anterior. No obstante, en aquellas comunas que tengan menos de diez mil habitantes, el número mínimo de candidatos que deberá incluirse en el listado de preseleccionados será de dos personas, en atención a que el artículo 32 bis del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, exige dicho número mínimo para conformar la nómina que debe presentar la Comisión Calificadora de Concursos al sostenedor en estos casos, si no hubiera más postulantes que cumplan con los requisitos exigidos. El informe mencionado en este artículo, que deberá incluir, al menos, el listado de candidatos preseleccionados, la descripción del análisis curricular efectuado, los resultados de las evaluaciones psicolaborales y, en su caso, la evaluación de los factores de mérito, de liderazgo y de las competencias específicas señaladas en el perfil profesional, deberá ser entregado a la Comisión Calificadora de Concursos en un plazo máximo de 40 días hábiles a contar de la fecha en que los antecedentes sean puestos a disposición de la persona o entidad contratada para efectuar la asesoría. Dichas asesorías deberán ser realizadas por personas o entidades registradas en la Dirección Nacional del Servicio Civil. La persona o entidad a contratar deberá ser elegida por el miembro de la comisión calificadora que representa al Consejo de Alta Dirección Pública, creado en la ley Nº 19.882."
+      "texto": "Artículo 89º: Aquellos postulantes que sean admitidos en virtud del cumplimiento de los requisitos formales establecidos en las bases del concurso, verificados por la respectiva Municipalidad o Corporación Municipal, deberán participar en un proceso de preselección que contará con el apoyo de asesorías externas. En el caso de los establecimientos educacionales rurales o en aquellos que tengan una matrícula inferior a los 1.200 alumnos, estas asesorías deberán efectuar, al menos, un análisis curricular de adecuación de los candidatos al perfil profesional del cargo. En base a ello, elaborarán un informe fundado que contenga un listado de los candidatos preseleccionados de acuerdo a dicho perfil. A lo menos, a los primeros doce candidatos de dicho listado se les deberá haber efectuado una evaluación psicolaboral. La asesoría externa deberá elaborar el listado de preseleccionados con un mínimo de seis y un máximo de doce candidatos, los que serán entrevistados por la Comisión Calificadora de Concursos, a menos que hubiera un número inferior de postulantes que cumpla con los requisitos exigidos. Si dicho número fuera inferior a tres, el concurso deberá ser declarado desierto por el sostenedor, en atención a que el artículo 32 bis del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, exige dicho número mínimo para conformar la nómina que debe presentar la Comisión Calificadora de Concursos al sostenedor. En el caso de los establecimientos educacionales de una matrícula igual o superior a 1.200 alumnos, estas asesorías deberán efectuar, al menos, un análisis curricular de adecuación de los candidatos al perfil profesional del cargo. En base a ello, elaborarán un informe fundado que contenga un listado de los candidatos preseleccionados de acuerdo a dicho perfil. A lo menos a los primeros quince candidatos de dicho listado se les deberá haber efectuado una evaluación psicolaboral, y una evaluación de los factores de mérito, de liderazgo y de las competencias específicas señaladas en el perfil profesional. La asesoría externa deberá elaborar el listado de preseleccionados con un mínimo de seis y un máximo de quince candidatos, los que serán entrevistados por la Comisión Calificadora de Concursos, a menos que hubiera un número inferior de postulantes que cumpla con los requisitos exigidos. Si dicho número fuera inferior a tres, el concurso deberá ser declarado desierto por el sostenedor, en atención a lo señalado en el inciso anterior. No obstante, en aquellas comunas que tengan menos de diez mil habitantes, el número mínimo de candidatos que deberá incluirse en el listado de preseleccionados será de dos personas, en atención a que el artículo 32 bis del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, exige dicho número mínimo para conformar la nómina que debe presentar la Comisión Calificadora de Concursos al sostenedor en estos casos, si no hubiera más postulantes que cumplan con los requisitos exigidos. El informe mencionado en este artículo, que deberá incluir, al menos, el listado de candidatos preseleccionados, la descripción del análisis curricular efectuado, los resultados de las evaluaciones psicolaborales y, en su caso, la evaluación de los factores de mérito, de liderazgo y de las competencias específicas señaladas en el perfil profesional, deberá ser entregado a la Comisión Calificadora de Concursos en un plazo máximo de 40 días hábiles a contar de la fecha en que los antecedentes sean puestos a disposición de la persona o entidad contratada para efectuar la asesoría. Dichas asesorías deberán ser realizadas por personas o entidades registradas en la Dirección Nacional del Servicio Civil. La persona o entidad a contratar deberá ser elegida por el miembro de la comisión calificadora que representa al Consejo de Alta Dirección Pública, creado en la ley Nº 19.882.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        },
+        {
+          "norma": "Decreto 119, de 2012",
+          "publicada": "2012-04-09",
+          "id_ley_chile": 1038801,
+          "donde": "Art. ÚNICO N° 1; Art. ÚNICO N° 2"
+        }
+      ]
     },
     {
       "id": "art-89-bis",
       "etiqueta": "Artículo 89º bis",
       "es_articulo": true,
-      "texto": "Artículo 89º bis: Para efectos de lo dispuesto en el artículo anterior, se entenderá por establecimiento rural los que cumplan con los requisitos establecidos en el artículo 12 del decreto con fuerza de ley Nº 2, de 1998, del Ministerio de Educación. Para efectos de determinar la matrícula del establecimiento, se calculará anualmente considerando el promedio de la asistencia media del año anterior."
+      "texto": "Artículo 89º bis: Para efectos de lo dispuesto en el artículo anterior, se entenderá por establecimiento rural los que cumplan con los requisitos establecidos en el artículo 12 del decreto con fuerza de ley Nº 2, de 1998, del Ministerio de Educación. Para efectos de determinar la matrícula del establecimiento, se calculará anualmente considerando el promedio de la asistencia media del año anterior.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-90",
       "etiqueta": "Artículo 90º",
       "es_articulo": true,
-      "texto": "Artículo 90º: Las Comisiones Calificadoras de Concursos deberán constituirse dentro de cinco días después de terminado el proceso de preselección establecido en el artículo 89º del presente reglamento y confeccionar, en un plazo máximo de quince días contados desde la fecha en que los antecedentes son puestos a su disposición, la nómina que será presentada al sostenedor. Sus decisiones se adoptarán por simple mayoría. En todo caso, deberán dejar constancia de sus actuaciones en actas que deberán suscribir todos sus integrantes y el ministro de fe. Los postulantes preseleccionados, de acuerdo a lo dispuesto en el artículo 89º del presente reglamento, serán entrevistados individualmente por la Comisión Calificadora de Concursos para efectos de confeccionar la mencionada nómina. Las Comisiones Calificadoras de Concursos evacuarán un informe fundado que contendrá la nómina referida, sus respectivos currículos y los informes elaborados por las asesorías externas a que hace referencia el artículo 89º del presente reglamento. La nómina deberá contener un número de entre tres y cinco candidatos para ser presentada al sostenedor. En aquellas comunas que tengan menos de diez mil habitantes, el número de candidatos de la nómina mencionada, podrá ser de dos si no hubiere más postulantes que cumplan con los requisitos exigidos."
+      "texto": "Artículo 90º: Las Comisiones Calificadoras de Concursos deberán constituirse dentro de cinco días después de terminado el proceso de preselección establecido en el artículo 89º del presente reglamento y confeccionar, en un plazo máximo de quince días contados desde la fecha en que los antecedentes son puestos a su disposición, la nómina que será presentada al sostenedor. Sus decisiones se adoptarán por simple mayoría. En todo caso, deberán dejar constancia de sus actuaciones en actas que deberán suscribir todos sus integrantes y el ministro de fe. Los postulantes preseleccionados, de acuerdo a lo dispuesto en el artículo 89º del presente reglamento, serán entrevistados individualmente por la Comisión Calificadora de Concursos para efectos de confeccionar la mencionada nómina. Las Comisiones Calificadoras de Concursos evacuarán un informe fundado que contendrá la nómina referida, sus respectivos currículos y los informes elaborados por las asesorías externas a que hace referencia el artículo 89º del presente reglamento. La nómina deberá contener un número de entre tres y cinco candidatos para ser presentada al sostenedor. En aquellas comunas que tengan menos de diez mil habitantes, el número de candidatos de la nómina mencionada, podrá ser de dos si no hubiere más postulantes que cumplan con los requisitos exigidos.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-90-bis",
       "etiqueta": "Artículo 90º bis",
       "es_articulo": true,
-      "texto": "Artículo 90º bis: El sostenedor, en un plazo máximo de cinco días contados desde la fecha de recepción del informe de la Comisión Calificadora de Concursos, deberá nombrar a cualquiera de los integrantes de la nómina o declarar, previa resolución fundada, desierto el proceso de selección, caso en el cual se realizará un nuevo concurso. El resultado de este proceso se notificará a los integrantes de la nómina de selección de conformidad a lo dispuesto en el artículo 46 de la ley Nº 19.880."
+      "texto": "Artículo 90º bis: El sostenedor, en un plazo máximo de cinco días contados desde la fecha de recepción del informe de la Comisión Calificadora de Concursos, deberá nombrar a cualquiera de los integrantes de la nómina o declarar, previa resolución fundada, desierto el proceso de selección, caso en el cual se realizará un nuevo concurso. El resultado de este proceso se notificará a los integrantes de la nómina de selección de conformidad a lo dispuesto en el artículo 46 de la ley Nº 19.880.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-91",
       "etiqueta": "Artículo 91º",
       "es_articulo": true,
-      "texto": "Artículo 91º: Dentro del plazo máximo de 30 días contados desde su nombramiento definitivo, el director designado deberá firmar con el respectivo sostenedor o con el representante legal de la respectiva Corporación Municipal, un convenio de desempeño de acuerdo a lo dispuesto en el artículo 33 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Si el director designado renunciare dentro de los dos meses siguientes a su nombramiento, el sostenedor podrá designar a otro de los integrantes de la nómina presentada por la comisión calificadora para dicho cargo, sin necesidad de llamar a un nuevo concurso."
+      "texto": "Artículo 91º: Dentro del plazo máximo de 30 días contados desde su nombramiento definitivo, el director designado deberá firmar con el respectivo sostenedor o con el representante legal de la respectiva Corporación Municipal, un convenio de desempeño de acuerdo a lo dispuesto en el artículo 33 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Si el director designado renunciare dentro de los dos meses siguientes a su nombramiento, el sostenedor podrá designar a otro de los integrantes de la nómina presentada por la comisión calificadora para dicho cargo, sin necesidad de llamar a un nuevo concurso.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-91-bis",
       "etiqueta": "Artículo 91º bis",
       "es_articulo": true,
-      "texto": "Artículo 91º bis: El reemplazo del director titular no podrá prolongarse más allá de seis meses desde que dejó de ejercer sus funciones, ya sea por su ausencia o por encontrarse vacante el cargo, al cabo de los cuales obligatoriamente deberá llamarse a concurso.\n\nd. Normas para proveer el cargo de Jefe del Departamento de Administración de Educación Municipal."
+      "texto": "Artículo 91º bis: El reemplazo del director titular no podrá prolongarse más allá de seis meses desde que dejó de ejercer sus funciones, ya sea por su ausencia o por encontrarse vacante el cargo, al cabo de los cuales obligatoriamente deberá llamarse a concurso.\n\nd. Normas para proveer el cargo de Jefe del Departamento de Administración de Educación Municipal.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-91-ter",
       "etiqueta": "Artículo 91º ter",
       "es_articulo": true,
-      "texto": "Artículo 91º ter: Las vacantes para ejercer el cargo de Jefe del Departamento de Administración de Educación Municipal serán provistas mediante concurso público convocado por el Consejo de Alta Dirección Pública mediante el procedimiento establecido para el nombramiento de Altos Directivos Públicos de segundo nivel jerárquico, en lo que corresponda, de acuerdo a los artículos 34 D y siguientes del DFL Nº 1 de 1996, del Ministerio de Educación, sin perjuicio de lo establecido en el artículo 34 J del mismo cuerpo legal.\n\nPARRAFO III De los Derechos del Personal Docente del Sector Municipal\n\n1. ESTABILIDAD"
+      "texto": "Artículo 91º ter: Las vacantes para ejercer el cargo de Jefe del Departamento de Administración de Educación Municipal serán provistas mediante concurso público convocado por el Consejo de Alta Dirección Pública mediante el procedimiento establecido para el nombramiento de Altos Directivos Públicos de segundo nivel jerárquico, en lo que corresponda, de acuerdo a los artículos 34 D y siguientes del DFL Nº 1 de 1996, del Ministerio de Educación, sin perjuicio de lo establecido en el artículo 34 J del mismo cuerpo legal.\n\nPARRAFO III De los Derechos del Personal Docente del Sector Municipal\n\n1. ESTABILIDAD",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 20"
+        }
+      ]
     },
     {
       "id": "art-92",
@@ -722,13 +1305,29 @@
       "id": "art-100",
       "etiqueta": "Artículo 100°",
       "es_articulo": true,
-      "texto": "Artículo 100° Los profesionales de la educación tendrán derecho, a partir desde el 1° de marzo de 1992, a que se les efectúen imposiciones previsionales sobre la totalidad de sus remuneraciones. No obstante, su aplicación se efectuará en forma gradual señalada en el artículo 12 Transitorio del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, para todos aquellos que ejercieron la opción establecida en el artículo 4° del Decreto con Fuerza de Ley N° 1-3063, de 1980 de Interior. Para estos efectos se entiende por remuneraciones lo establecido en el artículo 40° del Código del Trabajo\n\nPARRAFO IV Derechos Remuneratorios\n\n1. Descripción"
+      "texto": "Artículo 100° Los profesionales de la educación tendrán derecho, a partir desde el 1° de marzo de 1992, a que se les efectúen imposiciones previsionales sobre la totalidad de sus remuneraciones. No obstante, su aplicación se efectuará en forma gradual señalada en el artículo 12 Transitorio del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, para todos aquellos que ejercieron la opción establecida en el artículo 4° del Decreto con Fuerza de Ley N° 1-3063, de 1980 de Interior. Para estos efectos se entiende por remuneraciones lo establecido en el artículo 40° del Código del Trabajo\n\nPARRAFO IV Derechos Remuneratorios\n\n1. Descripción",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-101",
       "etiqueta": "Artículo 101°",
       "es_articulo": true,
-      "texto": "Artículo 101° Los profesionales de la educación del sector municipal tendrán derecho a percibir una Remuneración Básica Mínima Nacional y las asignaciones: a) De experiencia; b) De perfeccionamiento; c) De desempeño en condiciones difíciles; d) De responsabilidad directiva y de responsabilidad técnico-pedagógica. e) De administración de educación municipal, que se regirá por lo establecido en el artículo 34 G del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación.\n\nAdemás, las Municipalidades podrán establecer incrementos en las asignaciones anteriores y asignaciones especiales de incentivo profesional, de acuerdo con los factores que se determinen en los reglamentos que al efecto dicte cada una de ellas y a la evaluación que realicen según lo establecido en el artículo 70 bis del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Las asignaciones especiales de incentivo profesional se otorgarán por razones fundadas en el mérito, tendrán el carácter de temporal o permanente y se establecerán para algunos o la totalidad de los profesionales de la educación, de uno o más de los establecimientos de la respectiva Municipalidad.\n\n2 Remuneración Básica Mínima Nacional"
+      "texto": "Artículo 101° Los profesionales de la educación del sector municipal tendrán derecho a percibir una Remuneración Básica Mínima Nacional y las asignaciones: a) De experiencia; b) De perfeccionamiento; c) De desempeño en condiciones difíciles; d) De responsabilidad directiva y de responsabilidad técnico-pedagógica. e) De administración de educación municipal, que se regirá por lo establecido en el artículo 34 G del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación.\n\nAdemás, las Municipalidades podrán establecer incrementos en las asignaciones anteriores y asignaciones especiales de incentivo profesional, de acuerdo con los factores que se determinen en los reglamentos que al efecto dicte cada una de ellas y a la evaluación que realicen según lo establecido en el artículo 70 bis del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Las asignaciones especiales de incentivo profesional se otorgarán por razones fundadas en el mérito, tendrán el carácter de temporal o permanente y se establecerán para algunos o la totalidad de los profesionales de la educación, de uno o más de los establecimientos de la respectiva Municipalidad.\n\n2 Remuneración Básica Mínima Nacional",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 21 a); Art. ÚNICO N° 21 b)"
+        }
+      ]
     },
     {
       "id": "art-102",
@@ -746,25 +1345,57 @@
       "id": "art-104",
       "etiqueta": "Artículo 104°",
       "es_articulo": true,
-      "texto": "Artículo 104° Los valores mínimos establecidos en el artículo 5° Transitorio del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, se reajustarán cada vez y en el mismo porcentaje en que se reajuste el valor de la Unidad de Subvención Educacional establecido en el artículo 9° del Decreto con Fuerza de Ley N° 2, de 1989 de Educación."
+      "texto": "Artículo 104° Los valores mínimos establecidos en el artículo 5° Transitorio del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, se reajustarán cada vez y en el mismo porcentaje en que se reajuste el valor de la Unidad de Subvención Educacional establecido en el artículo 9° del Decreto con Fuerza de Ley N° 2, de 1989 de Educación.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-105",
       "etiqueta": "Artículo 105°",
       "es_articulo": true,
-      "texto": "Artículo 105° Sin perjuicio de lo establecido en el inciso primero del artículo 103° de este Reglamento, los valores mínimos establecidos por ley se complementarán con una cantidad adicional, en las localidades donde la subvención estatal se incremente por concepto de zona, que se pagará con cargo a dicho incremento y en un porcentaje equivalente al de este mismo, según la normativa señalada en el inciso sexto y siguientes del artículo 5° Transitorio del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Este complemento no será considerado para el cálculo de las otras asignaciones a que tenga derecho el profesional de la educación.\n\n3 Asignación de Experiencia"
+      "texto": "Artículo 105° Sin perjuicio de lo establecido en el inciso primero del artículo 103° de este Reglamento, los valores mínimos establecidos por ley se complementarán con una cantidad adicional, en las localidades donde la subvención estatal se incremente por concepto de zona, que se pagará con cargo a dicho incremento y en un porcentaje equivalente al de este mismo, según la normativa señalada en el inciso sexto y siguientes del artículo 5° Transitorio del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Este complemento no será considerado para el cálculo de las otras asignaciones a que tenga derecho el profesional de la educación.\n\n3 Asignación de Experiencia",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-106",
       "etiqueta": "Artículo 106°",
       "es_articulo": true,
-      "texto": "Artículo 106° La asignación de experiencia se aplicará sobre la Remuneración Básica Mínima Nacional y consiste en un porcentaje de ésta, de acuerdo a los años de servicio docentes que acredite el profesional de la educación, cuyos montos corresponden a un 3,38%, los dos primeros años y a un 3,33% por cada dos años adicionales, con un tope máximo de un 50%, para aquellos profesionales que totalicen treinta años de servicios."
+      "texto": "Artículo 106° La asignación de experiencia se aplicará sobre la Remuneración Básica Mínima Nacional y consiste en un porcentaje de ésta, de acuerdo a los años de servicio docentes que acredite el profesional de la educación, cuyos montos corresponden a un 3,38%, los dos primeros años y a un 3,33% por cada dos años adicionales, con un tope máximo de un 50%, para aquellos profesionales que totalicen treinta años de servicios.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 339, de 2018",
+          "publicada": "2022-03-07",
+          "id_ley_chile": 1173378,
+          "donde": "Art. segundo N° 1"
+        }
+      ]
     },
     {
       "id": "art-107",
       "etiqueta": "Artículo 107°",
       "es_articulo": true,
-      "texto": "Artículo 107° El tiempo computable para los efectos de percibir esta asignación corresponderá a servicios docentes efectivos, continuos o discontinuos, prestados en establecimientos educacionales de los niveles de educación parvularia, básica y media, sean estos públicos o particulares, no pudiendo computarse los servicios paralelos desempeñados durante el mismo período. Los períodos inferiores a dos años incrementarán el bienio siguiente."
+      "texto": "Artículo 107° El tiempo computable para los efectos de percibir esta asignación corresponderá a servicios docentes efectivos, continuos o discontinuos, prestados en establecimientos educacionales de los niveles de educación parvularia, básica y media, sean estos públicos o particulares, no pudiendo computarse los servicios paralelos desempeñados durante el mismo período. Los períodos inferiores a dos años incrementarán el bienio siguiente.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 339, de 2018",
+          "publicada": "2022-03-07",
+          "id_ley_chile": 1173378,
+          "donde": "Art. segundo N° 2"
+        }
+      ]
     },
     {
       "id": "art-108",
@@ -800,13 +1431,29 @@
       "id": "art-113",
       "etiqueta": "Artículo 113°",
       "es_articulo": true,
-      "texto": "Artículo 113° En todo caso para la concesión de la asignación de perfeccionamiento será requisito indispensable que los programas, cursos o actividades de perfeccionamiento de post-títulos o de post-grados estén inscritos en el Registro Público conforme a lo indicado en los artículo 40° y 41° de este Reglamento. INCISO DEROGADO"
+      "texto": "Artículo 113° En todo caso para la concesión de la asignación de perfeccionamiento será requisito indispensable que los programas, cursos o actividades de perfeccionamiento de post-títulos o de post-grados estén inscritos en el Registro Público conforme a lo indicado en los artículo 40° y 41° de este Reglamento. INCISO DEROGADO",
+      "modificaciones": [
+        {
+          "norma": "Decreto 213, de 2001",
+          "publicada": "2001-10-04",
+          "id_ley_chile": 190168,
+          "donde": "Art. único O)"
+        }
+      ]
     },
     {
       "id": "art-114",
       "etiqueta": "Artículo 114°",
       "es_articulo": true,
-      "texto": "Artículo 114° El grado de relación con la función profesional que desempeñe el profesor es el siguiente: a. Función docente: Los programas, cursos, o actividades de perfeccionamiento de post-títulos o de post-grados que les permita mejorar el desempeño profesional en su especialidad o mención a través de la actualización o complementación de los conocimientos adquiridos o la adquisición de nuevos conocimientos que tengan relación directa con el proceso enseñanza-aprendizaje; o que les permita desarrollar innovaciones curriculares que estén en función de un mejoramiento sostenido de la calidad de la educación. b. Función docente-directiva o técnico-pedagógica: Los programas, cursos o actividades de perfeccionamiento de post-título o de post-grados que le permitan mejorar el desempeño profesional en la respectiva función. INCISO DEROGADO"
+      "texto": "Artículo 114° El grado de relación con la función profesional que desempeñe el profesor es el siguiente: a. Función docente: Los programas, cursos, o actividades de perfeccionamiento de post-títulos o de post-grados que les permita mejorar el desempeño profesional en su especialidad o mención a través de la actualización o complementación de los conocimientos adquiridos o la adquisición de nuevos conocimientos que tengan relación directa con el proceso enseñanza-aprendizaje; o que les permita desarrollar innovaciones curriculares que estén en función de un mejoramiento sostenido de la calidad de la educación. b. Función docente-directiva o técnico-pedagógica: Los programas, cursos o actividades de perfeccionamiento de post-título o de post-grados que le permitan mejorar el desempeño profesional en la respectiva función. INCISO DEROGADO",
+      "modificaciones": [
+        {
+          "norma": "Decreto 213, de 2001",
+          "publicada": "2001-10-04",
+          "id_ley_chile": 190168,
+          "donde": "Art. único P)"
+        }
+      ]
     },
     {
       "id": "art-115",
@@ -818,7 +1465,15 @@
       "id": "art-116",
       "etiqueta": "Artículo 116°",
       "es_articulo": true,
-      "texto": "Artículo 116° La asignación de perfeccionamiento se pagará a partir del 1° de enero de 1993 de acuerdo a una o más tablas que se fijarán por Decreto Supremo del Ministerio de Educación, configuradas tomando en cuenta los aspectos y variables definidos en los artículos anteriores. Dicho Decreto señalará, además las condiciones de aprobación e inscripción en el Registro respectivo del perfeccionamiento logrado por los profesionales de la educación, con anterioridad a la vigencia del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Sólo podrán considerarse válidos para estos efectos los cursos de perfeccionamiento que haya dictado el Centro de Perfeccionamiento, Experimentación e Investigaciones Pedagógicas u otras instituciones siempre que hayan contado con el patrocinio de éste, como asimismo las actividades de perfeccionamiento de post-título y post-grado otorgados por instituciones de Educación Superior, cuando ellos se hayan elaborado de acuerdo a los objetivos de perfeccionamiento que señala la ley y las modalidades de reconocimiento y aprobación establecidas en este\n\nReglamento, especialmente lo señalado en el artículo 32°, en lo que respectivamente les sean aplicables."
+      "texto": "Artículo 116° La asignación de perfeccionamiento se pagará a partir del 1° de enero de 1993 de acuerdo a una o más tablas que se fijarán por Decreto Supremo del Ministerio de Educación, configuradas tomando en cuenta los aspectos y variables definidos en los artículos anteriores. Dicho Decreto señalará, además las condiciones de aprobación e inscripción en el Registro respectivo del perfeccionamiento logrado por los profesionales de la educación, con anterioridad a la vigencia del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Sólo podrán considerarse válidos para estos efectos los cursos de perfeccionamiento que haya dictado el Centro de Perfeccionamiento, Experimentación e Investigaciones Pedagógicas u otras instituciones siempre que hayan contado con el patrocinio de éste, como asimismo las actividades de perfeccionamiento de post-título y post-grado otorgados por instituciones de Educación Superior, cuando ellos se hayan elaborado de acuerdo a los objetivos de perfeccionamiento que señala la ley y las modalidades de reconocimiento y aprobación establecidas en este\n\nReglamento, especialmente lo señalado en el artículo 32°, en lo que respectivamente les sean aplicables.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-117",
@@ -842,19 +1497,43 @@
       "id": "art-120",
       "etiqueta": "Artículo 120º",
       "es_articulo": true,
-      "texto": "Artículo 120º.- Las asignaciones de responsabilidad directiva y de responsabilidad técnico-pedagógica corresponderán a los profesionales de la educación que sirvan funciones superiores y alcanzarán los siguientes porcentajes mínimos calculados sobre la remuneración básica mínima nacional: a un 25% en el caso de los directores de establecimientos educacionales, a un 20% en el caso de otros directivos y de los jefes de unidades técnico-pedagógicas y a un 15% en el caso de otro personal de las unidades técnico-pedagógicas. Para determinar el porcentaje, el Departamento de Administración de la Educación o la Corporación Educacional respectiva tendrá en cuenta, entre otras, la matrícula y la jerarquía interna de las funciones docente directivas y técnico-pedagógicas de la dotación de cada establecimiento. Tratándose de establecimientos educacionales con una matrícula total de entre 400 y 799 alumnos, la asignación para su director será de un 37.5%. Si el establecimiento tuviese una matrícula total de 800 a 1.199 alumnos, dicha asignación será de un 75% y si tuviese una matrícula total de 1.200 o más alumnos será de 100%. Con todo, en el caso de establecimientos educacionales con una matrícula total de hasta 150 alumnos, la asignación de responsabilidad directiva y de responsabilidad técnico-pedagógica no podrá exceder los porcentajes establecidos en el inciso primero. Tratándose de establecimientos educacionales con una matrícula superior a 150 alumnos e inferior a 400, la asignación del director no podrá exceder de 37.5%. Sin perjuicio de lo anterior, esta asignación podrá ser incrementada en conformidad al artículo 47 del DFL Nº 1 de 1996, del Ministerio de Educación. La asignación establecida en el inciso anterior se calculará anualmente considerando el promedio de la asistencia media del año anterior que reciba subvención escolar."
+      "texto": "Artículo 120º.- Las asignaciones de responsabilidad directiva y de responsabilidad técnico-pedagógica corresponderán a los profesionales de la educación que sirvan funciones superiores y alcanzarán los siguientes porcentajes mínimos calculados sobre la remuneración básica mínima nacional: a un 25% en el caso de los directores de establecimientos educacionales, a un 20% en el caso de otros directivos y de los jefes de unidades técnico-pedagógicas y a un 15% en el caso de otro personal de las unidades técnico-pedagógicas. Para determinar el porcentaje, el Departamento de Administración de la Educación o la Corporación Educacional respectiva tendrá en cuenta, entre otras, la matrícula y la jerarquía interna de las funciones docente directivas y técnico-pedagógicas de la dotación de cada establecimiento. Tratándose de establecimientos educacionales con una matrícula total de entre 400 y 799 alumnos, la asignación para su director será de un 37.5%. Si el establecimiento tuviese una matrícula total de 800 a 1.199 alumnos, dicha asignación será de un 75% y si tuviese una matrícula total de 1.200 o más alumnos será de 100%. Con todo, en el caso de establecimientos educacionales con una matrícula total de hasta 150 alumnos, la asignación de responsabilidad directiva y de responsabilidad técnico-pedagógica no podrá exceder los porcentajes establecidos en el inciso primero. Tratándose de establecimientos educacionales con una matrícula superior a 150 alumnos e inferior a 400, la asignación del director no podrá exceder de 37.5%. Sin perjuicio de lo anterior, esta asignación podrá ser incrementada en conformidad al artículo 47 del DFL Nº 1 de 1996, del Ministerio de Educación. La asignación establecida en el inciso anterior se calculará anualmente considerando el promedio de la asistencia media del año anterior que reciba subvención escolar.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 22"
+        }
+      ]
     },
     {
       "id": "art-121",
       "etiqueta": "Artículo 121º",
       "es_articulo": true,
-      "texto": "Artículo 121º.- Tratándose de establecimientos educacionales de alta concentración de alumnos prioritarios, sus directores recibirán las siguientes asignaciones adicionales dependiendo de su matrícula total, sin perjuicio de la facultad de ser incrementadas en conformidad al artículo 47 del DFL Nº 1 de 1996, del Ministerio de Educación; en los establecimientos educacionales con una matrícula total de entre 400 y 799 alumnos, la asignación para su director será de un 37.5%. Si el establecimiento tuviese una matrícula total de 800 a 1.199 alumnos, dicha asignación será de un 75%, y si tuviese una matrícula total de 1.200 o más alumnos, será de 100%. Para estos efectos, se entenderá por establecimiento educacional de alta concentración de alumnos prioritarios, aquellos que tengan, al menos, un 60% de concentración de alumnos prioritarios de acuerdo a la ley Nº 20.248, hayan o no suscrito el convenio de igualdad de oportunidades y excelencia educativa a que se refiere dicha ley."
+      "texto": "Artículo 121º.- Tratándose de establecimientos educacionales de alta concentración de alumnos prioritarios, sus directores recibirán las siguientes asignaciones adicionales dependiendo de su matrícula total, sin perjuicio de la facultad de ser incrementadas en conformidad al artículo 47 del DFL Nº 1 de 1996, del Ministerio de Educación; en los establecimientos educacionales con una matrícula total de entre 400 y 799 alumnos, la asignación para su director será de un 37.5%. Si el establecimiento tuviese una matrícula total de 800 a 1.199 alumnos, dicha asignación será de un 75%, y si tuviese una matrícula total de 1.200 o más alumnos, será de 100%. Para estos efectos, se entenderá por establecimiento educacional de alta concentración de alumnos prioritarios, aquellos que tengan, al menos, un 60% de concentración de alumnos prioritarios de acuerdo a la ley Nº 20.248, hayan o no suscrito el convenio de igualdad de oportunidades y excelencia educativa a que se refiere dicha ley.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 23"
+        }
+      ]
     },
     {
       "id": "art-122",
       "etiqueta": "Artículo 122º",
       "es_articulo": true,
-      "texto": "Artículo 122º.- En ningún caso los profesionales que desempeñen cargos directivos y técnico-pedagógicos de un establecimiento educacional podrán percibir asignaciones mayores a las del director del mismo establecimiento."
+      "texto": "Artículo 122º.- En ningún caso los profesionales que desempeñen cargos directivos y técnico-pedagógicos de un establecimiento educacional podrán percibir asignaciones mayores a las del director del mismo establecimiento.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 24"
+        }
+      ]
     },
     {
       "id": "art-123",
@@ -866,13 +1545,29 @@
       "id": "art-124",
       "etiqueta": "Artículo 124º",
       "es_articulo": true,
-      "texto": "Artículo 124º: Las asignaciones de desempeño en condiciones difíciles y de responsabilidad directiva o técnico-pedagógica, solamente se mantendrán si el nuevo empleo da derecho a percibirlas\n\nPARRAFO V Del Reglamento Interno"
+      "texto": "Artículo 124º: Las asignaciones de desempeño en condiciones difíciles y de responsabilidad directiva o técnico-pedagógica, solamente se mantendrán si el nuevo empleo da derecho a percibirlas\n\nPARRAFO V Del Reglamento Interno",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 25"
+        }
+      ]
     },
     {
       "id": "art-125",
       "etiqueta": "Artículo 125°",
       "es_articulo": true,
-      "texto": "Artículo 125° Los establecimientos educacionales del sector municipal, dictarán reglamentos internos que deberán aprobarse y darse a conocer a la comunidad escolar, del modo que cada sostenedor establezca y se actualizarán, a lo menos, una vez al año. Las modificaciones y/o las adecuaciones en su caso, deberán aprobarse y darse a conocer del mismo modo establecido en el inciso anterior y deben comenzar a regir a contar del próximo año escolar. INCISO SUPRIMIDO."
+      "texto": "Artículo 125° Los establecimientos educacionales del sector municipal, dictarán reglamentos internos que deberán aprobarse y darse a conocer a la comunidad escolar, del modo que cada sostenedor establezca y se actualizarán, a lo menos, una vez al año. Las modificaciones y/o las adecuaciones en su caso, deberán aprobarse y darse a conocer del mismo modo establecido en el inciso anterior y deben comenzar a regir a contar del próximo año escolar. INCISO SUPRIMIDO.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 26"
+        }
+      ]
     },
     {
       "id": "art-126",
@@ -896,7 +1591,15 @@
       "id": "art-129",
       "etiqueta": "Artículo 129",
       "es_articulo": true,
-      "texto": "Artículo 129: La jornada de trabajo semanal de los profesionales de la educación se conformará por horas docentes de aula, que tendrán una duración máxima de 45 minutos cada una; actividades curriculares no lectivas, y recreos. Cuando el profesional de la educación sea designado o contratado con una jornada de trabajo semanal de 44 horas cronológicas, las horas docentes de aula semanal, no podrán exceder de 28 horas con 30 minutos cronológicos, excluidos los recreos. El tiempo destinado a recreos que corresponderá al profesional de la educación, se computará, por regla general, en 4 minutos por cada hora docente de aula, que podrán acumularse para los efectos de conformar el horario diario de clases. El tiempo restante deberá destinarse a actividades curriculares no lectivas. En el caso que la jornada de trabajo semanal fuere inferior a 44 horas cronológicas semanales, se determinará por medio de una proporción al 65% de su jornada. La proporción semanal entre horas lectivas de aula, las horas de actividades curriculares no lectivas y el tiempo destinado a recreo será la siguiente:\n\n.\n\n.\n\nLas disposiciones de este artículo no se aplicarán a los contratos docentes celebrados entre profesionales de la educación y establecimientos educacionales particulares pagados."
+      "texto": "Artículo 129: La jornada de trabajo semanal de los profesionales de la educación se conformará por horas docentes de aula, que tendrán una duración máxima de 45 minutos cada una; actividades curriculares no lectivas, y recreos. Cuando el profesional de la educación sea designado o contratado con una jornada de trabajo semanal de 44 horas cronológicas, las horas docentes de aula semanal, no podrán exceder de 28 horas con 30 minutos cronológicos, excluidos los recreos. El tiempo destinado a recreos que corresponderá al profesional de la educación, se computará, por regla general, en 4 minutos por cada hora docente de aula, que podrán acumularse para los efectos de conformar el horario diario de clases. El tiempo restante deberá destinarse a actividades curriculares no lectivas. En el caso que la jornada de trabajo semanal fuere inferior a 44 horas cronológicas semanales, se determinará por medio de una proporción al 65% de su jornada. La proporción semanal entre horas lectivas de aula, las horas de actividades curriculares no lectivas y el tiempo destinado a recreo será la siguiente:\n\n.\n\n.\n\nLas disposiciones de este artículo no se aplicarán a los contratos docentes celebrados entre profesionales de la educación y establecimientos educacionales particulares pagados.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 390, de 2016",
+          "publicada": "2017-05-12",
+          "id_ley_chile": 1102684,
+          "donde": "Art. ÚNICO"
+        }
+      ]
     },
     {
       "id": "art-130",
@@ -980,37 +1683,85 @@
       "id": "art-143",
       "etiqueta": "Artículo 143°",
       "es_articulo": true,
-      "texto": "Artículo 143° A los profesionales de la educación clasificados en Lista 3 Demérito, por dos períodos de calificación sucesivos podrá ponérseles término a la relación laboral, según lo dispuesto en el artículo 52° del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación.\n\nPARRAFO VIII Del Término de la Relación Laboral"
+      "texto": "Artículo 143° A los profesionales de la educación clasificados en Lista 3 Demérito, por dos períodos de calificación sucesivos podrá ponérseles término a la relación laboral, según lo dispuesto en el artículo 52° del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación.\n\nPARRAFO VIII Del Término de la Relación Laboral",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-144",
       "etiqueta": "Artículo 144º",
       "es_articulo": true,
-      "texto": "Artículo 144º: Los profesionales de la educación que forman parte de una dotación docente del sector municipal, dejarán de pertenecer a ella, solamente, por las siguientes causales:\n\na) Por renuncia voluntaria; b) Por falta de probidad, conducta inmoral, establecidas fehacientemente en un sumario, de acuerdo al procedimiento establecido en los artículos 127 al 143 de la ley Nº 18.883, en lo que fuere pertinente; c) Por incumplimiento grave de las obligaciones que impone su función, tales como la no concurrencia en forma reiterada del docente a sus labores, impuntualidades reiteradas del docente, incumplimiento de sus obligaciones docentes conforme a los planes y programas de estudio que debe impartir, abandono injustificado del aula de clases o delegación de su trabajo profesional en otras personas.\n\nSe entenderá por no concurrencia en forma reiterada la inasistencia del trabajador a sus labores sin causa justificada durante dos días seguidos, dos lunes en el mes o un total de tres días durante igual período de tiempo;\n\nd) Por término del período por el cual se efectuó el contrato; e) Por obtención de jubilación, pensión o renta vitalicia de un régimen previsional, en relación a las respectivas funciones docentes; f) Por fallecimiento; g) Por aplicación del inciso séptimo del artículo 70 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación; h) Por salud irrecuperable o incompatible con el desempeño de su función en conformidad a lo dispuesto en la ley Nº 18.883.\n\nSe entenderá por salud incompatible, haber hecho uso de licencia médica en un lapso continuo o discontinuo superior a seis meses en los últimos dos años, exceptuando las licencias por accidentes del trabajo, enfermedades profesionales o por maternidad;\n\ni) Por pérdida sobreviniente de algunos de los requisitos de incorporación a una dotación docente; j) Por supresión de las horas que sirvan, en conformidad con lo dispuesto en el artículo 22 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación; k) Por acogerse a la renuncia anticipada conforme a lo establecido en el inciso final del artículo 70 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación; l) Por disposición del sostenedor, a proposición del director del establecimiento en el ejercicio de la facultad contemplada en el inciso tercero letra a) del artículo 7º bis del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, tratándose de los docentes mal evaluados en virtud de lo dispuesto en el artículo 70 del mismo cuerpo legal. Para estos efectos, los establecimientos que contaren con menos de 20 docentes podrán poner término anualmente a la relación laboral de un docente.\n\nA los profesionales de la educación que terminen una relación laboral por las causales de las letras a), c), d), g) y j), se les considerará su experiencia y su perfeccionamiento en posteriores concursos para incorporarse a otra dotación, o para reincorporarse a la misma."
+      "texto": "Artículo 144º: Los profesionales de la educación que forman parte de una dotación docente del sector municipal, dejarán de pertenecer a ella, solamente, por las siguientes causales:\n\na) Por renuncia voluntaria; b) Por falta de probidad, conducta inmoral, establecidas fehacientemente en un sumario, de acuerdo al procedimiento establecido en los artículos 127 al 143 de la ley Nº 18.883, en lo que fuere pertinente; c) Por incumplimiento grave de las obligaciones que impone su función, tales como la no concurrencia en forma reiterada del docente a sus labores, impuntualidades reiteradas del docente, incumplimiento de sus obligaciones docentes conforme a los planes y programas de estudio que debe impartir, abandono injustificado del aula de clases o delegación de su trabajo profesional en otras personas.\n\nSe entenderá por no concurrencia en forma reiterada la inasistencia del trabajador a sus labores sin causa justificada durante dos días seguidos, dos lunes en el mes o un total de tres días durante igual período de tiempo;\n\nd) Por término del período por el cual se efectuó el contrato; e) Por obtención de jubilación, pensión o renta vitalicia de un régimen previsional, en relación a las respectivas funciones docentes; f) Por fallecimiento; g) Por aplicación del inciso séptimo del artículo 70 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación; h) Por salud irrecuperable o incompatible con el desempeño de su función en conformidad a lo dispuesto en la ley Nº 18.883.\n\nSe entenderá por salud incompatible, haber hecho uso de licencia médica en un lapso continuo o discontinuo superior a seis meses en los últimos dos años, exceptuando las licencias por accidentes del trabajo, enfermedades profesionales o por maternidad;\n\ni) Por pérdida sobreviniente de algunos de los requisitos de incorporación a una dotación docente; j) Por supresión de las horas que sirvan, en conformidad con lo dispuesto en el artículo 22 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación; k) Por acogerse a la renuncia anticipada conforme a lo establecido en el inciso final del artículo 70 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación; l) Por disposición del sostenedor, a proposición del director del establecimiento en el ejercicio de la facultad contemplada en el inciso tercero letra a) del artículo 7º bis del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, tratándose de los docentes mal evaluados en virtud de lo dispuesto en el artículo 70 del mismo cuerpo legal. Para estos efectos, los establecimientos que contaren con menos de 20 docentes podrán poner término anualmente a la relación laboral de un docente.\n\nA los profesionales de la educación que terminen una relación laboral por las causales de las letras a), c), d), g) y j), se les considerará su experiencia y su perfeccionamiento en posteriores concursos para incorporarse a otra dotación, o para reincorporarse a la misma.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 27"
+        }
+      ]
     },
     {
       "id": "art-145",
       "etiqueta": "Artículo 145º",
       "es_articulo": true,
-      "texto": "Artículo 145º: En la investigación o sumario administrativo que afecte a un profesional de la educación, la designación del fiscal recaerá en un profesional de la respectiva Municipalidad o Departamento de Educación Municipal o de la Corporación Municipal, designado por el sostenedor. Tratándose de los casos establecidos en las letras b) y c) del artículo anterior, se aplicará lo establecido en el artículo 134 de la ley Nº 18.883."
+      "texto": "Artículo 145º: En la investigación o sumario administrativo que afecte a un profesional de la educación, la designación del fiscal recaerá en un profesional de la respectiva Municipalidad o Departamento de Educación Municipal o de la Corporación Municipal, designado por el sostenedor. Tratándose de los casos establecidos en las letras b) y c) del artículo anterior, se aplicará lo establecido en el artículo 134 de la ley Nº 18.883.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 28"
+        }
+      ]
     },
     {
       "id": "art-146",
       "etiqueta": "Artículo 146°",
       "es_articulo": true,
-      "texto": "Artículo 146° La causal señalada en la letra e) del artículo 144° de este Reglamento, producirá efectos desde la fecha en que la respectiva institución previsional conceda la jubilación, pensión o renta vitalicia."
+      "texto": "Artículo 146° La causal señalada en la letra e) del artículo 144° de este Reglamento, producirá efectos desde la fecha en que la respectiva institución previsional conceda la jubilación, pensión o renta vitalicia.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 29"
+        }
+      ]
     },
     {
       "id": "art-147",
       "etiqueta": "Artículo 147º",
       "es_articulo": true,
-      "texto": "Artículo 147º: Para efectos de la aplicación de la letra j) del artículo 144º, el sostenedor deberá basarse obligatoriamente en la dotación fijada de acuerdo al artículo 22 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, fundamentada en el Plan Anual de Desarrollo Educativo Municipal respectivo, y sujetarse al siguiente orden de prelación para determinar el profesional de la educación que, desempeñando horas de una misma asignatura o de igual nivel y especialidad de enseñanza, cesará en su cargo:\n\na) En primer lugar, con quienes tengan sesenta o más años si son mujeres o sesenta y cinco o más años si son hombres, y no se encuentren calificados como destacados o competentes; b) En segundo lugar, con los profesionales que se encuentren en edad de jubilar, independiente de su calificación; c) En tercer lugar, proseguirá con los profesionales que, no encontrándose en edad de jubilar, sean calificados como insatisfactorios o básicos; d) Enseguida, con quienes tengan salud incompatible para el desempeño de la función, en los términos señalados en la letra h) del artículo 72 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, y e) Finalmente, se ofrecerá la renuncia voluntaria a quienes se desempeñan en la misma asignatura, nivel o especialidad de enseñanza en que se requiere disminuir horas, si lo anterior no fuere suficiente.\n\nEstos órdenes se aplicarán en forma independiente de la calidad de titulares o contratados de los docentes. El decreto alcaldicio o la resolución de la Corporación deberá ser fundado y notificado a los docentes que dejan la dotación. Los profesionales de la educación, sean contratados o titulares, tendrán derecho a una indemnización de cargo del empleador, equivalente al total de las remuneraciones devengadas en el último mes que correspondan al número de horas suprimidas, por cada año de servicio en la respectiva Municipalidad o Corporación, o fracción superior a seis meses, con un máximo de once; o la indemnización a todo evento que hubieren pactado con su empleador conforme al Código del Trabajo, si esta última fuere mayor. Estas indemnizaciones no serán imponibles ni constituirán renta para ningún efecto legal, salvo acuerdo en contrario respecto de las pactadas a todo evento. Si el profesional de la educación proviniere de otra Municipalidad o Corporación sin solución de continuidad, tendrá derecho a que se le considere todo el tiempo servido en esas condiciones. Mientras dichas indemnizaciones, según corresponda, no se hayan pagado, los profesionales de la educación que dejan la dotación mantendrán su derecho a las remuneraciones y demás beneficios, tanto legales como contractuales, quedando sujetos a lo establecido en el artículo 74 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación."
+      "texto": "Artículo 147º: Para efectos de la aplicación de la letra j) del artículo 144º, el sostenedor deberá basarse obligatoriamente en la dotación fijada de acuerdo al artículo 22 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, fundamentada en el Plan Anual de Desarrollo Educativo Municipal respectivo, y sujetarse al siguiente orden de prelación para determinar el profesional de la educación que, desempeñando horas de una misma asignatura o de igual nivel y especialidad de enseñanza, cesará en su cargo:\n\na) En primer lugar, con quienes tengan sesenta o más años si son mujeres o sesenta y cinco o más años si son hombres, y no se encuentren calificados como destacados o competentes; b) En segundo lugar, con los profesionales que se encuentren en edad de jubilar, independiente de su calificación; c) En tercer lugar, proseguirá con los profesionales que, no encontrándose en edad de jubilar, sean calificados como insatisfactorios o básicos; d) Enseguida, con quienes tengan salud incompatible para el desempeño de la función, en los términos señalados en la letra h) del artículo 72 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, y e) Finalmente, se ofrecerá la renuncia voluntaria a quienes se desempeñan en la misma asignatura, nivel o especialidad de enseñanza en que se requiere disminuir horas, si lo anterior no fuere suficiente.\n\nEstos órdenes se aplicarán en forma independiente de la calidad de titulares o contratados de los docentes. El decreto alcaldicio o la resolución de la Corporación deberá ser fundado y notificado a los docentes que dejan la dotación. Los profesionales de la educación, sean contratados o titulares, tendrán derecho a una indemnización de cargo del empleador, equivalente al total de las remuneraciones devengadas en el último mes que correspondan al número de horas suprimidas, por cada año de servicio en la respectiva Municipalidad o Corporación, o fracción superior a seis meses, con un máximo de once; o la indemnización a todo evento que hubieren pactado con su empleador conforme al Código del Trabajo, si esta última fuere mayor. Estas indemnizaciones no serán imponibles ni constituirán renta para ningún efecto legal, salvo acuerdo en contrario respecto de las pactadas a todo evento. Si el profesional de la educación proviniere de otra Municipalidad o Corporación sin solución de continuidad, tendrá derecho a que se le considere todo el tiempo servido en esas condiciones. Mientras dichas indemnizaciones, según corresponda, no se hayan pagado, los profesionales de la educación que dejan la dotación mantendrán su derecho a las remuneraciones y demás beneficios, tanto legales como contractuales, quedando sujetos a lo establecido en el artículo 74 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1 y 30"
+        }
+      ]
     },
     {
       "id": "art-147-bis",
       "etiqueta": "Artículo 147º bis",
       "es_articulo": true,
-      "texto": "Artículo 147º bis: Los profesionales de la educación que terminen su relación laboral por la causal de la letra k) del artículo 144º anterior, tendrán derecho a la indemnización contemplada en el artículo 73 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, y quedarán sujetos a lo prescrito en el artículo 74 del mismo decreto. Aquellos profesionales que dejen de pertenecer a la dotación por las causales de las letras g) y l) del artículo 144º, tendrán derecho a una bonificación de conformidad a lo dispuesto en el artículo 73 bis del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, y de igual manera quedarán obligados a lo dispuesto en el 74 del mismo texto legal."
+      "texto": "Artículo 147º bis: Los profesionales de la educación que terminen su relación laboral por la causal de la letra k) del artículo 144º anterior, tendrán derecho a la indemnización contemplada en el artículo 73 del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, y quedarán sujetos a lo prescrito en el artículo 74 del mismo decreto. Aquellos profesionales que dejen de pertenecer a la dotación por las causales de las letras g) y l) del artículo 144º, tendrán derecho a una bonificación de conformidad a lo dispuesto en el artículo 73 bis del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, y de igual manera quedarán obligados a lo dispuesto en el 74 del mismo texto legal.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 31"
+        }
+      ]
     },
     {
       "id": "art-148",
@@ -1028,13 +1779,29 @@
       "id": "art-150",
       "etiqueta": "Artículo 150°",
       "es_articulo": true,
-      "texto": "Artículo 150° Las relaciones laborales a que se refiere el artículo anterior serán de derecho privado, y se regirán por el Código del Trabajo y sus disposiciones complementarias en todo aquello que no esté expresamente establecido en el Título IV del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación y de este Reglamento.\n\nPARRAFO II Normas Especiales del Contrato de Trabajo"
+      "texto": "Artículo 150° Las relaciones laborales a que se refiere el artículo anterior serán de derecho privado, y se regirán por el Código del Trabajo y sus disposiciones complementarias en todo aquello que no esté expresamente establecido en el Título IV del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación y de este Reglamento.\n\nPARRAFO II Normas Especiales del Contrato de Trabajo",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-151",
       "etiqueta": "Artículo 151°",
       "es_articulo": true,
-      "texto": "Artículo 151° Los contratos de trabajo de los profesionales de la educación a que se refiere este título, deberán contener especialmente las siguientes estipulaciones: a. Descripción de las labores docentes que se encomiendan, determinándose específicamente si éstas corresponden a docencia, docencia-directiva o docencia técnico-pedagógica. b. Determinación de la jornada semanal de trabajo, diferenciándose las funciones de docencia de aula de otras actividades contratadas. Con todo cuando se trate de labores docentes se aclarará la parte de jornada destinada a docencia de aula y la parte que corresponda a actividades curriculares no lectivas. c. Lugar y horario para la prestación de los servicios: - Si el empleador tuviere varios establecimientos educacionales en una misma ciudad y el profesional de la educación sirviere en más de uno de ellos, indicar en cuales se desempeña, señalando el lugar preciso en que están ubicados y el tiempo que destinarán a cada uno. - El tiempo que el profesional de la educación utilice en un mismo día para trasladarse de un establecimiento a otro en virtud de una misma relación laboral se considerará trabajado para todos los efectos del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación y este Reglamento y el costo de movilización será de cargo del empleador. Ambas circunstancias deberán señalarse expresamente. d. Duración del contrato, el que podrá ser de plazo fijo, de plazo indefinido o de reemplazo.\n\nEl Contrato de plazo fijo tendrá una duración de un año laboral docente, pudiendo renovarse en conformidad a lo dispuesto en el Código del Trabajo.\n\nEl Contrato de reemplazo es aquel en virtud del cual un docente presta servicios en un establecimiento educacional para suplir transitoriamente a otro con contrato vigente que no puede desempeñar su función, cualquiera que sea la causa. En el contrato respectivo debe establecerse el nombre del docente que se reemplaza y la causa de su ausencia.\n\nEl contrato de reemplazo puede tener una duración inferior al tiempo de ausencia del docente reemplazado, cuando así se estipule expresamente."
+      "texto": "Artículo 151° Los contratos de trabajo de los profesionales de la educación a que se refiere este título, deberán contener especialmente las siguientes estipulaciones: a. Descripción de las labores docentes que se encomiendan, determinándose específicamente si éstas corresponden a docencia, docencia-directiva o docencia técnico-pedagógica. b. Determinación de la jornada semanal de trabajo, diferenciándose las funciones de docencia de aula de otras actividades contratadas. Con todo cuando se trate de labores docentes se aclarará la parte de jornada destinada a docencia de aula y la parte que corresponda a actividades curriculares no lectivas. c. Lugar y horario para la prestación de los servicios: - Si el empleador tuviere varios establecimientos educacionales en una misma ciudad y el profesional de la educación sirviere en más de uno de ellos, indicar en cuales se desempeña, señalando el lugar preciso en que están ubicados y el tiempo que destinarán a cada uno. - El tiempo que el profesional de la educación utilice en un mismo día para trasladarse de un establecimiento a otro en virtud de una misma relación laboral se considerará trabajado para todos los efectos del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación y este Reglamento y el costo de movilización será de cargo del empleador. Ambas circunstancias deberán señalarse expresamente. d. Duración del contrato, el que podrá ser de plazo fijo, de plazo indefinido o de reemplazo.\n\nEl Contrato de plazo fijo tendrá una duración de un año laboral docente, pudiendo renovarse en conformidad a lo dispuesto en el Código del Trabajo.\n\nEl Contrato de reemplazo es aquel en virtud del cual un docente presta servicios en un establecimiento educacional para suplir transitoriamente a otro con contrato vigente que no puede desempeñar su función, cualquiera que sea la causa. En el contrato respectivo debe establecerse el nombre del docente que se reemplaza y la causa de su ausencia.\n\nEl contrato de reemplazo puede tener una duración inferior al tiempo de ausencia del docente reemplazado, cuando así se estipule expresamente.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-152",
@@ -1112,7 +1879,15 @@
       "id": "art-164",
       "etiqueta": "Artículo 164°",
       "es_articulo": true,
-      "texto": "Artículo 164° Las normas del estatuto de los profesionales de la educación tienen una vigencia general al 1° de julio de 1991, fecha de publicación en el Diario Oficial del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. No obstante, las normas que establecen la Renta Básica Mínima Nacional, su valor y las asignaciones de experiencia, de desempeño en condiciones difíciles y la de responsabilidad directiva y técnico-pedagógica, rigen retroactivamente a partir desde el 1° de marzo de 1991."
+      "texto": "Artículo 164° Las normas del estatuto de los profesionales de la educación tienen una vigencia general al 1° de julio de 1991, fecha de publicación en el Diario Oficial del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. No obstante, las normas que establecen la Renta Básica Mínima Nacional, su valor y las asignaciones de experiencia, de desempeño en condiciones difíciles y la de responsabilidad directiva y técnico-pedagógica, rigen retroactivamente a partir desde el 1° de marzo de 1991.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-165",
@@ -1148,7 +1923,15 @@
       "id": "art-170",
       "etiqueta": "Artículo 170°",
       "es_articulo": true,
-      "texto": "Artículo 170° El complemento adicional por zona, a que se refiere el artículo 105 de este Reglamento deberá pagarse, conforme a lo señalado en los incisos sexto y siguientes del artículo 5° Transitorio del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación en un plazo que no podrá exceder el 31 de diciembre de 1993. En todo caso su financiamiento deberá corresponder al incremento de la subvención educacional que perciben los sostenedores de acuerdo a lo dispuesto en el artículo 10° del D.F.L. N° 2 de 1989 del Ministerio de Educación."
+      "texto": "Artículo 170° El complemento adicional por zona, a que se refiere el artículo 105 de este Reglamento deberá pagarse, conforme a lo señalado en los incisos sexto y siguientes del artículo 5° Transitorio del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación en un plazo que no podrá exceder el 31 de diciembre de 1993. En todo caso su financiamiento deberá corresponder al incremento de la subvención educacional que perciben los sostenedores de acuerdo a lo dispuesto en el artículo 10° del D.F.L. N° 2 de 1989 del Ministerio de Educación.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 215, de 2011",
+          "publicada": "2012-01-05",
+          "id_ley_chile": 1035866,
+          "donde": "Art. ÚNICO N° 1"
+        }
+      ]
     },
     {
       "id": "art-transitorio",
@@ -1156,5 +1939,6 @@
       "es_articulo": true,
       "texto": "Artículo transitorio La primera calificación que se practicará de acuerdo al procedimiento establecido en el Párrafo VII del Título III de este Reglamento abarcará el período comprendido entre el 1° de marzo de 1993 y el 28 de febrero de 1994.\n\nAnótese, tómese razón, publíquese e insértese en la recopilación de reglamentos de la Contraloría General de la República.- PATRICIO AYLWIN AZOCAR, Presidente de la República.- Ricardo Lagos Escobar, Ministro de Educación. Lo que transcribo a usted para su conocimiento.- Saluda atentamente a Ud.- Raúl Allard Neumann, Subsecretario de Educación.\n\nCONTRALORIA GENERAL DE LA REPUBLICA División Jurídica División de Municipalidades Cursa con alcances Decreto N° 453, de 1991, del Ministerio de Educación Núm. 21.619.- Santiago, 31 de Agosto de 1992. Esta Contraloría General ha tomado razón del documento indicado en el rubro, que aprueba el Reglamento del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación, por ajustarse a derecho.\n\nSin perjuicio de lo anterior, cumple con hacer presente, en relación con el artículo 14 de ese instrumento, que la comunicación a que alude sólo procede efectuarla a este Organismo Contralor, cuando se trate de profesionales de la educación que se desempeñen en colegios que dependen directamente de los Departamentos de Administración de la Educación Municipal, y de quienes ocupen en éstos últimos cargos directivos o técnico-pedagógicos, que por su naturaleza requieran ser servidos por esos profesionales. En cuanto a los artículos 45 y 46 del Párrafo VII, Título II del Reglamento en examen, sobre \"Becas para Perfeccionamiento\", cabe precisar que el otorgamiento y distribución equitativa de estos beneficios debe hacerse necesariamente a través del Centro de Perfeccionamiento, Experimentación e Investigaciones Pedagógicas, según lo ordena, de manera expresa, el artículo 12, inciso segundo, del decreto con fuerza de ley Nº 1, de 1996, del Ministerio de Educación. Asimismo, en lo que concierne al artículo 74, es necesario puntualizar que de acuerdo con el criterio sustentado en el dictamen N° 12.956, de 1992, en la dotación docente comunal debe incluirse a todo el personal del sector municipal regido por la ley N° 19.070, que trabaje tanto en los establecimientos educacionales, como en los organismos de administración de dicho sector. Por otra parte, respecto del artículo 117, es del caso señalar que en conformidad con el artículo 47, inciso primero del citado cuerpo legal, el derecho a conservar la asignación de perfeccionamiento a que se refiere, únicamente corresponde a los profesionales de la educación que presten servicios en establecimientos educacionales del sector municipal. Enseguida, debe anotarse que lo dispuesto en el inciso cuarto del artículo 129 del decreto en estudio, sólo es aplicable en aquellos casos contemplados en los incisos segundo y tercero del mismo precepto, pero no cuando la designación comprende una proporción de horas de aula inferior al máximo del 75% de la jornada, que contempla la ley, como sucede, por ejemplo, con la situación prevista en el artículo 130 del mismo reglamento. A su vez, en cuanto al inciso segundo, parte final, del precitado artículo 129, en cuya virtud \"cada recreo tendrá por regla general una duración de 4 minutos, que podrán acumularse para los efectos de conformar el horario diario de clases\", cabe manifestar que según aparece del contexto de esta disposición su alcance no es otro que el de establecer que por cada hora de clases a los docentes les corresponderá, por regla general, cuatro minutos de recreo. Finalmente, es oportuno consignar que las Municipalidades que administren directamente establecimientos de enseñanza deben remitir a la Contraloría General las respectivas dotaciones docentes, para que ésta pueda dar debido cumplimiento al trámite de registro a que están afectos los decretos alcaldicios relativos al ingreso y cese de funciones de los profesionales de la educación pertinentes. Con los alcances que anteceden, se da curso al documento del epígrafe. Dios guarde a US.- Miguel Solar Mandiola, Contralor General de la República subrogante.\n\nAl Señor Ministro de Educación Presente"
     }
-  ]
+  ],
+  "id_ley_chile": 13511
 }

@@ -41,6 +41,37 @@ comprobar("una modificatoria que no existe se detiene",
           inherits(try(leer_modificaciones(tmp), silent = TRUE), "try-error"))
 unlink(tmp)
 
+cat("En la norma\n")
+norma <- list(slug = "ley_x", version = "2026-01-01",
+              articulos = list(list(id = "art-1"), list(id = "art-2")))
+declarado <- list(
+  modificatorias = list("Ley 2, de 2020" = list(publicada = "2020-05-01", id_ley_chile = 2L),
+                        "Ley 1, de 2010" = list(publicada = "2010-05-01")),
+  normas = list(ley_x = list(id_ley_chile = 9L, version = "2026-01-01", articulos = list(
+    "art-2" = list("Ley 2, de 2020" = "Art. 1", "Ley 1, de 2010" = "Art. 3")))))
+r <- con_modificaciones(norma, declarado)
+comprobar("quedan de la más antigua a la más nueva", identical(
+  vapply(r[["articulos"]][[2]][["modificaciones"]], function(m) m[["norma"]], character(1)),
+  c("Ley 1, de 2010", "Ley 2, de 2020")))
+comprobar("la última es la más nueva",
+          identical(ultima_modificacion(r[["articulos"]][[2]])[[1]][["norma"]], "Ley 2, de 2020"))
+comprobar("un artículo sin cambios no dice nada", length(ultima_modificacion(r[["articulos"]][[1]])) == 0L)
+otra <- norma; otra[["version"]] <- "2026-02-01"
+comprobar("si el PDF es de otra versión, se detiene",
+          inherits(try(con_modificaciones(otra, declarado), silent = TRUE), "try-error"))
+ajeno <- declarado; names(ajeno[["normas"]][["ley_x"]][["articulos"]]) <- "art-9"
+comprobar("si nombra un artículo que no existe, se detiene",
+          inherits(try(con_modificaciones(norma, ajeno), silent = TRUE), "try-error"))
+sin_datos <- setdiff(
+  vapply(Filter(function(n) n[["tipo"]] %in% c("ley", "dfl", "dto", "codigo") &&
+                  !identical(n[["vigencia"]][["estado"]], "sustituido"),
+                jsonlite::fromJSON(ruta_datos("catalogo.json"), simplifyVector = FALSE)[["normas"]]),
+         function(n) n[["slug"]], character(1)),
+  c(names(DATOS[["normas"]]), "ley_20370_general_educacion"))
+comprobar(paste0("toda ley, decreto y código del sitio tiene sus datos",
+                 if (length(sin_datos)) paste0(". Faltan ", paste(sin_datos, collapse = ", ")) else ""),
+          length(sin_datos) == 0L)
+
 cat("Contra los PDF con notas al margen\n")
 # Una nota que sigue en la línea de abajo se junta con ella antes de buscar la fecha.
 fechas_de_notas <- function(pdf) {

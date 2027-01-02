@@ -18,6 +18,7 @@
   },
   "avisos": [],
   "grupo_acto": null,
+  "version": "1996-01-19",
   "paginas": 6,
   "pdf": "dto_565_centros_padres_apoderados.pdf",
   "sin_capa_texto": false,
@@ -110,7 +111,15 @@
       "id": "art-13",
       "etiqueta": "Artículo 13°",
       "es_articulo": true,
-      "texto": "Artículo 13°.- Los Centros de Padres que desearen obtener personalidad jurídica, se constituirán de acuerdo a las normas señaladas en el Título XXXIII del Libro I del Código Civil, con las modalidades que se señalan en este reglamento, pudiendo adoptar los estatutos que libremente aprueben o el estatuto tipo aprobado por los Ministerios de Justicia y de Educación. Los Centros de Padres que se acojan al estatuto tipo, se constituirán por instrumento privado protocolizado, suscrito por los constituyentes. Asimismo los Centros de Padres se podrán constituir como personas jurídicas de acuerdo con las normas señaladas en la Ley N° 19.418 de 1995, que establece normas sobre Juntas de Vecinos y demás organizaicones comunitarias, con las modalidades que se señalan en este Reglamento, pudiendo adoptar los estatutos que libremente aprueben o el estatuto tipo aprobado por los Ministerio del Interior y de Educación."
+      "texto": "Artículo 13°.- Los Centros de Padres que desearen obtener personalidad jurídica, se constituirán de acuerdo a las normas señaladas en el Título XXXIII del Libro I del Código Civil, con las modalidades que se señalan en este reglamento, pudiendo adoptar los estatutos que libremente aprueben o el estatuto tipo aprobado por los Ministerios de Justicia y de Educación. Los Centros de Padres que se acojan al estatuto tipo, se constituirán por instrumento privado protocolizado, suscrito por los constituyentes. Asimismo los Centros de Padres se podrán constituir como personas jurídicas de acuerdo con las normas señaladas en la Ley N° 19.418 de 1995, que establece normas sobre Juntas de Vecinos y demás organizaicones comunitarias, con las modalidades que se señalan en este Reglamento, pudiendo adoptar los estatutos que libremente aprueben o el estatuto tipo aprobado por los Ministerio del Interior y de Educación.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 828, de 1995",
+          "publicada": "1996-01-19",
+          "id_ley_chile": 15819,
+          "donde": "Art. único a)"
+        }
+      ]
     },
     {
       "id": "art-14",
@@ -152,7 +161,16 @@
       "id": "art-4-transitorio",
       "etiqueta": "Artículo 4° transitorio",
       "es_articulo": true,
-      "texto": "Artículo 4°.- Los ministerio del Interior y de Educación aprobarán el Estatuto Tipo a que se refiere el inciso final del artículo 13 agregado por el presente Decreto. Los Centros de Padres constituidos como organizaciones comunitarias de carácter funcional, deberán adecuar los Estatutos que los rigen al Decreto Supremo de Educación N° 565, de 1990 antes del plazo de 180 días, contados desde la publicación en el Dario Oficial del Estatuto Tipo que aprueben los Ministerios del Interior y Educación.\n\nAnótese, tómese razón y publíquese.- PATRICIO AYLWIN AZOCAR, Presidente de la República.- Ricardo Lagos Escobar, Ministro de Educación. Lo que transcribo a Ud. para su conocimiento.- Saluda a Ud.- Raúl Allard Neumann, Subsecretario de Educación."
+      "texto": "Artículo 4°.- Los ministerio del Interior y de Educación aprobarán el Estatuto Tipo a que se refiere el inciso final del artículo 13 agregado por el presente Decreto. Los Centros de Padres constituidos como organizaciones comunitarias de carácter funcional, deberán adecuar los Estatutos que los rigen al Decreto Supremo de Educación N° 565, de 1990 antes del plazo de 180 días, contados desde la publicación en el Dario Oficial del Estatuto Tipo que aprueben los Ministerios del Interior y Educación.\n\nAnótese, tómese razón y publíquese.- PATRICIO AYLWIN AZOCAR, Presidente de la República.- Ricardo Lagos Escobar, Ministro de Educación. Lo que transcribo a Ud. para su conocimiento.- Saluda a Ud.- Raúl Allard Neumann, Subsecretario de Educación.",
+      "modificaciones": [
+        {
+          "norma": "Decreto 828, de 1995",
+          "publicada": "1996-01-19",
+          "id_ley_chile": 15819,
+          "donde": "Art. único b)"
+        }
+      ]
     }
-  ]
+  ],
+  "id_ley_chile": 14275
 }

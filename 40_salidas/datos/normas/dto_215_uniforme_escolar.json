@@ -18,6 +18,7 @@
   },
   "avisos": [],
   "grupo_acto": null,
+  "version": "2009-10-08",
   "paginas": 4,
   "pdf": "dto_215_uniforme_escolar.pdf",
   "sin_capa_texto": false,
@@ -82,5 +83,6 @@
       "es_articulo": true,
       "texto": "Artículo octavo: Derógase el decreto supremo de Educación Nº 57, de 2002 y la rectificación publicada en el Diario Oficial del 20 de julio de 2002.\n\nAnótese, tómese razón y publíquese.- MICHELLE BACHELET JERIA, Presidenta de la República.- Mónica Jiménez de la Jara, Ministra de Educación. Lo que transcribo a usted para su conocimiento.- Saluda atentamente a usted, Cristián Martínez Ahumada, Subsecretario de Educación."
     }
-  ]
+  ],
+  "id_ley_chile": 1006988
 }
